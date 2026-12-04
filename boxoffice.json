@@ -1,0 +1,466 @@
+{
+ "schema": "egyseries.boxoffice/1",
+ "updated_at": "2026-12-04T20:47:39+02:00",
+ "primary_source": {
+  "name": "Cinema Track",
+  "url": "https://cinema-track.com/daily/?date=",
+  "terms": "robots: search=yes, ai-train=no, use=reference; no explicit republication licence"
+ },
+ "cadence": "publish every 2 days or when the same figures appear in two published sources",
+ "films": {
+  "hadoota": {
+   "en": "Hadoota",
+   "ar": "حدوتة",
+   "release": "11/11/2026",
+   "status": "now",
+   "release_ar": "11 نوفمبر 2026"
+  },
+  "leila-bazet-khalis": {
+   "en": "Leila Bazet Khalis",
+   "ar": "ليلة باظت خالص",
+   "release": "25/11/2026",
+   "status": "now",
+   "release_ar": "25 نوفمبر 2026"
+  },
+  "wala-kan-ala-el-bal": {
+   "en": "Wala Kan Ala El-Bal",
+   "ar": "ولا كان عالبال",
+   "release": "21/10/2026",
+   "status": "now",
+   "release_ar": "21 أكتوبر 2026"
+  },
+  "matloub-aaeleyan": {
+   "en": "Matloub Aaeleyan",
+   "ar": "مطلوب عائليا",
+   "release": "07/10/2026",
+   "status": "now",
+   "release_ar": "7 أكتوبر 2026"
+  },
+  "crybto": {
+   "en": "Crybto",
+   "ar": "كريبتو",
+   "release": "18/11/2026",
+   "status": "now",
+   "release_ar": "18 نوفمبر 2026"
+  },
+  "naseeb": {
+   "en": "Naseeb",
+   "ar": "نصيب",
+   "release": "28/10/2026",
+   "status": "now",
+   "release_ar": "28 أكتوبر 2026"
+  },
+  "khally-balak-min-nafsak": {
+   "en": "Khally Balak Min Nafsak",
+   "ar": "خلي بالك من نفسك",
+   "release": "22/07/2026",
+   "status": "now",
+   "release_ar": "22 يوليو 2026"
+  }
+ },
+ "rows": [
+  {
+   "d": "2026-11-30",
+   "f": "hadoota",
+   "rev": 3872359,
+   "tix": 26897,
+   "cin": 73,
+   "vs": -32.8,
+   "total": 167582418,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "almasryalyoum.com/news/details/4425605"
+  },
+  {
+   "d": "2026-11-30",
+   "f": "leila-bazet-khalis",
+   "rev": 914833,
+   "tix": 7077,
+   "cin": 67,
+   "vs": null,
+   "total": 10372312,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "almasryalyoum.com/news/details/4425605"
+  },
+  {
+   "d": "2026-11-30",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 270900,
+   "tix": 2136,
+   "cin": 46,
+   "vs": -27.2,
+   "total": 44871269,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "almasryalyoum.com/news/details/4425605"
+  },
+  {
+   "d": "2026-11-30",
+   "f": "matloub-aaeleyan",
+   "rev": 154338,
+   "tix": 1144,
+   "cin": 52,
+   "vs": -43.7,
+   "total": 80103522,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "almasryalyoum.com/news/details/4425605"
+  },
+  {
+   "d": "2026-11-30",
+   "f": "crybto",
+   "rev": 105969,
+   "tix": 814,
+   "cin": 18,
+   "vs": -54.3,
+   "total": 3571132,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "almasryalyoum.com/news/details/4425605"
+  },
+  {
+   "d": "2026-11-30",
+   "f": "naseeb",
+   "rev": 576,
+   "tix": 6,
+   "cin": 2,
+   "vs": -69.5,
+   "total": 4391769,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "almasryalyoum.com/news/details/4425605"
+  },
+  {
+   "d": "2026-11-30",
+   "f": "khally-balak-min-nafsak",
+   "rev": 428,
+   "tix": 4,
+   "cin": 1,
+   "vs": -42.9,
+   "total": 90839241,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "almasryalyoum.com/news/details/4425605"
+  },
+  {
+   "d": "2026-12-01",
+   "f": "hadoota",
+   "rev": 3630755,
+   "tix": 22664,
+   "cin": 73,
+   "vs": -35.0,
+   "total": 167582418,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "honaalkaheera.com"
+  },
+  {
+   "d": "2026-12-01",
+   "f": "leila-bazet-khalis",
+   "rev": 836820,
+   "tix": 5394,
+   "cin": 67,
+   "vs": null,
+   "total": 10372312,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "honaalkaheera.com"
+  },
+  {
+   "d": "2026-12-01",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 251265,
+   "tix": 1744,
+   "cin": 46,
+   "vs": -31.4,
+   "total": 44871269,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "honaalkaheera.com"
+  },
+  {
+   "d": "2026-12-01",
+   "f": "matloub-aaeleyan",
+   "rev": 154588,
+   "tix": 1043,
+   "cin": 52,
+   "vs": -38.8,
+   "total": 80103522,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "honaalkaheera.com"
+  },
+  {
+   "d": "2026-12-01",
+   "f": "crybto",
+   "rev": 106033,
+   "tix": 691,
+   "cin": 18,
+   "vs": -50.5,
+   "total": 3571132,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "honaalkaheera.com"
+  },
+  {
+   "d": "2026-12-01",
+   "f": "khally-balak-min-nafsak",
+   "rev": 926,
+   "tix": 14,
+   "cin": 1,
+   "vs": -35.7,
+   "total": 90839241,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "honaalkaheera.com"
+  },
+  {
+   "d": "2026-12-01",
+   "f": "naseeb",
+   "rev": 329,
+   "tix": 5,
+   "cin": 2,
+   "vs": -83.9,
+   "total": 4391769,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00",
+   "corr": "honaalkaheera.com"
+  },
+  {
+   "d": "2026-12-02",
+   "f": "hadoota",
+   "rev": 3424299,
+   "tix": 20789,
+   "cin": 73,
+   "vs": -36.3,
+   "total": 167582418,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-02",
+   "f": "leila-bazet-khalis",
+   "rev": 760487,
+   "tix": 4716,
+   "cin": 67,
+   "vs": -31.2,
+   "total": 10372312,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-02",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 240310,
+   "tix": 1630,
+   "cin": 46,
+   "vs": -17.3,
+   "total": 44871269,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-02",
+   "f": "matloub-aaeleyan",
+   "rev": 168417,
+   "tix": 1123,
+   "cin": 52,
+   "vs": -29.3,
+   "total": 80103522,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-02",
+   "f": "crybto",
+   "rev": 89143,
+   "tix": 552,
+   "cin": 18,
+   "vs": -44.3,
+   "total": 3571132,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-02",
+   "f": "naseeb",
+   "rev": 764,
+   "tix": 8,
+   "cin": 2,
+   "vs": 149.7,
+   "total": 4391769,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-03",
+   "f": "hadoota",
+   "rev": 6545144,
+   "tix": 40527,
+   "cin": 73,
+   "vs": -21.9,
+   "total": 167582418,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-03",
+   "f": "leila-bazet-khalis",
+   "rev": 1291636,
+   "tix": 8181,
+   "cin": 67,
+   "vs": -14.2,
+   "total": 10372312,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-03",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 329747,
+   "tix": 2249,
+   "cin": 46,
+   "vs": -12.8,
+   "total": 44871269,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-03",
+   "f": "matloub-aaeleyan",
+   "rev": 314736,
+   "tix": 2120,
+   "cin": 52,
+   "vs": -19.1,
+   "total": 80103522,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-03",
+   "f": "crybto",
+   "rev": 141712,
+   "tix": 889,
+   "cin": 18,
+   "vs": -38.0,
+   "total": 3571132,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-03",
+   "f": "khally-balak-min-nafsak",
+   "rev": 963,
+   "tix": 9,
+   "cin": 1,
+   "vs": 80.0,
+   "total": 90839241,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-03",
+   "f": "naseeb",
+   "rev": 465,
+   "tix": 5,
+   "cin": 2,
+   "vs": -6.6,
+   "total": 4391769,
+   "st": "Now Playing",
+   "src": "cinema-track",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  }
+ ],
+ "flags": [
+  {
+   "id": "cumulative-live",
+   "level": "warn",
+   "msg": "the Total Revenue column is the source current cumulative and is identical on every date page; it does not reconcile with the sum of its own daily rows (30 Nov 153,982,220 in an earlier fetch and in almasryalyoum, 167,582,418 later the same day). Do not publish it as a per-date cumulative."
+  },
+  {
+   "id": "stale-cache",
+   "level": "warn",
+   "msg": "two fetches of ?date=2026-11-30 one minute apart returned different values (total 153,982,220 then 167,582,418; screens 74 then 73). Cache-bust and re-read a 7 day window each run; treat changes as revisions."
+  },
+  {
+   "id": "empty-today",
+   "level": "info",
+   "msg": "?date=2026-12-04 returns 0 rows, so the latest published day is 3 December 2026."
+  },
+  {
+   "id": "corroborated-days",
+   "level": "info",
+   "msg": "2026-12-01 matches a republished table on honaalkaheera.com on all 7 films and the total (4,980,716). 2026-11-30 Hadoota matches almasryalyoum on revenue and tickets."
+  }
+ ],
+ "days": [
+  {
+   "d": "2026-11-30",
+   "published": false,
+   "reason": "اتأكد الفيلم الأول بس (المصري اليوم)، باقي الأفلام من غير مصدر تاني",
+   "total": 5319403,
+   "tickets": 38078,
+   "films": 7,
+   "corr": [
+    "almasryalyoum.com/news/details/4425605"
+   ]
+  },
+  {
+   "d": "2026-12-01",
+   "published": true,
+   "reason": "",
+   "total": 4980716,
+   "tickets": 31555,
+   "films": 7,
+   "corr": [
+    "honaalkaheera.com"
+   ]
+  },
+  {
+   "d": "2026-12-02",
+   "published": false,
+   "reason": "مصدر واحد فقط",
+   "total": 4683420,
+   "tickets": 28818,
+   "films": 6,
+   "corr": []
+  },
+  {
+   "d": "2026-12-03",
+   "published": false,
+   "reason": "مصدر واحد فقط",
+   "total": 8624403,
+   "tickets": 53980,
+   "films": 7,
+   "corr": []
+  }
+ ],
+ "gate": "day published only when per-film numbers match a second published source; otherwise held and listed with its reason"
+}
