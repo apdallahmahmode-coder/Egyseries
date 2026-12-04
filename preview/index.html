@@ -264,7 +264,7 @@ body[data-view="home"] .wrap.home{display:block}
     <div class="seg2" id="fseg"><button data-m="film" class="on">أفلام</button><button data-m="series">مسلسلات</button></div>
     <div class="chip2" id="fonly">ببوستر فقط</div>
     <div style="flex:1"></div>
-    <div class="chip2" id="fsort">الأحدث أولاً</div>
+    <div class="chip2" id="fsort">الأقدم أولاً</div>
   </div>
   <div class="fgrid" id="fgrid"></div>
 </div>
@@ -333,7 +333,7 @@ document.querySelectorAll('[data-back]').forEach(function(e){ e.addEventListener
 document.getElementById('goArch').addEventListener('click',function(){ go('films') });
 
 /* ---------- films archive ---------- */
-var FD={film:null,series:null},fmode='film',fq='',fsort='new',fonly=false,flist=[],fshown=0,FIO=null,FCH=60;
+var FD={film:null,series:null},fmode='film',fq='',fsort='old',fonly=false,flist=[],fshown=0,FIO=null,FCH=60;
 function fload(m,cb){ if(FD[m]){cb();return} fetch((m==='film'?'films':'series')+'.json').then(function(r){return r.json()}).then(function(j){FD[m]=j;cb()}) }
 function fcounts(){ var n=(FD.film?FD.film.length:0)+(FD.series?FD.series.length:0); var p=(FD.film?FD.film.filter(function(x){return x.p}).length:0)+(FD.series?FD.series.filter(function(x){return x.p}).length:0); document.getElementById('fmeta').textContent=n? n.toLocaleString('en-US')+' عمل · '+p.toLocaleString('en-US')+' ببوستر':'' }
 function fapply(){
@@ -377,7 +377,7 @@ function fsheet(i){
 document.getElementById('sheet').addEventListener('click',function(e){ if(e.target.id==='sheet'||e.target.className==='x') this.classList.remove('on') });
 document.getElementById('fseg').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); fmode=b.getAttribute('data-m'); fload(fmode,function(){fcounts();fapply()}) });
 document.getElementById('fonly').addEventListener('click',function(){ fonly=!fonly; this.classList.toggle('on',fonly); fapply() });
-document.getElementById('fsort').addEventListener('click',function(){ fsort= fsort==='new'?'old':(fsort==='old'?'az':'new'); this.textContent= fsort==='new'?'الأحدث أولاً':(fsort==='old'?'الأقدم أولاً':'أبجدي'); fapply() });
+document.getElementById('fsort').addEventListener('click',function(){ fsort= fsort==='old'?'az':(fsort==='az'?'new':'old'); this.textContent= fsort==='old'?'الأقدم أولاً':(fsort==='az'?'أبجدي':'الأحدث أولاً'); fapply() });
 document.getElementById('fq').addEventListener('input',function(){ fq=norm(this.value); fapply() });
 window.addEventListener('scroll',function(){ if(document.body.getAttribute('data-view')!=='films')return; kick(); if(fshown>=flist.length)return; if(window.innerHeight+window.scrollY>document.body.offsetHeight-900) frender() },{passive:true});
 fload('film',function(){ fcounts(); fapply(); fload('series',fcounts) });
