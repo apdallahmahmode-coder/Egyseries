@@ -83,7 +83,7 @@ const KEY="egyseries_v8-v2",PIN_KEY="egyseries_preview_pin";
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("المساحة امتلأت، قلّل حجم البوسترات أو صدّر البيانات.")}}
-const ABASE=window.ABASE||"https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/actors/";const VCODE=10,VURL="https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/latest.json",DURL="https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/data.json";
+const ABASE=window.ABASE||"https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/actors/";const VCODE=11,VURL="https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/latest.json",DURL="https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/data.json";
 function idbGet(){return new Promise(res=>{try{const rq=indexedDB.open("egyseries",1);rq.onupgradeneeded=()=>rq.result.createObjectStore("kv");rq.onsuccess=()=>{const g=rq.result.transaction("kv").objectStore("kv").get("S");g.onsuccess=()=>res(g.result);g.onerror=()=>res(null)};rq.onerror=()=>res(null)}catch(e){res(null)}})}
 function idbSet(v){return new Promise(res=>{try{const rq=indexedDB.open("egyseries",1);rq.onupgradeneeded=()=>rq.result.createObjectStore("kv");rq.onsuccess=()=>{const tx=rq.result.transaction("kv","readwrite");tx.objectStore("kv").put(v,"S");tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)};rq.onerror=()=>res(false)}catch(e){res(false)}})}
 async function load(){
@@ -139,7 +139,7 @@ function home(){
 /* ===== مكتبتي: تقييمات ومراجعات وقائمة مشاهدة (محلي على الجهاز) ===== */
 const MYK="egy_my";
 function myGet(){try{const d=JSON.parse(localStorage.getItem(MYK)||"{}");return{r:d.r||{},w:d.w||{}}}catch(e){return{r:{},w:{}}}}
-function mySave(d){try{localStorage.setItem(MYK,JSON.stringify(d))}catch(e){}}
+function mySave(d){try{localStorage.setItem(MYK,JSON.stringify(d))}catch(e){}if(window.acctOnSave)try{window.acctOnSave(d)}catch(e){}}
 function starsHtml(v,edit){let h=`<span class="stars">`;for(let i=1;i<=5;i++){const f=v>=i?100:v>=i-.5?50:0;h+=`<span class="st">☆<b style="width:${f}%">★</b>${edit?`<u class="l" data-v="${i-.5}"></u><u class="r" data-v="${i}"></u>`:""}</span>`}return h+"</span>"}
 function myBox(id){
   const box=$("#my");if(!box)return;const d=myGet(),r=d.r[id]||{},inW=!!d.w[id];
@@ -155,15 +155,17 @@ let meTab="r";
 function me(){
   const d=myGet(),ix={};S.series.forEach(s=>ix[s.id]=s);
   const rated=Object.entries(d.r).filter(([i,o])=>ix[i]&&o.s).sort((a,b)=>b[1].d-a[1].d),revs=Object.entries(d.r).filter(([i,o])=>ix[i]&&o.t).sort((a,b)=>b[1].d-a[1].d),wl=Object.entries(d.w).filter(([i])=>ix[i]).sort((a,b)=>b[1]-a[1]);
-  const tabs=[["r","تقييماتي",rated.length],["w","قائمة المشاهدة",wl.length],["v","مراجعاتي",revs.length],["b","نسخ احتياطي",""]];
+  const tabs=[["r","تقييماتي",rated.length],["w","قائمة المشاهدة",wl.length],["v","مراجعاتي",revs.length],["b","نسخ احتياطي",""],["a","حسابي",""]];
   let body="";
   const row=(i,o,txt)=>`<div class="rv" data-id="${esc(i)}"><div class="tt"><span>${esc(ix[i].title)} <small style="color:var(--mut)">${esc(ix[i].date||"")}</small></span>${o&&o.s?`<span class="sm">${starsHtml(o.s,false)}</span>`:""}</div>${txt?`<p>${esc(txt)}</p>`:""}</div>`;
   if(meTab==="r")body=rated.map(([i,o])=>row(i,o,"")).join("")||`<p style="color:var(--mut)">لم تقيّم أي عمل بعد.</p>`;
   if(meTab==="w")body=wl.map(([i])=>row(i,d.r[i],"")).join("")||`<p style="color:var(--mut)">القائمة فارغة. اضغط "شاهد لاحقًا" داخل أي عمل.</p>`;
   if(meTab==="v")body=revs.map(([i,o])=>row(i,o,o.t)).join("")||`<p style="color:var(--mut)">لا توجد مراجعات بعد.</p>`;
+  if(meTab==="a")body=`<div id="acct"></div>`;
   if(meTab==="b")body=`<p style="color:var(--mut);line-height:1.9">تقييماتك ومراجعاتك وقائمتك محفوظة على هذا الجهاز فقط ولا تُشارك مع أحد. انسخ النص أدناه لحفظه، ولصقه في جهاز آخر لاستعادته.</p><textarea id="bk" style="min-height:140px;direction:ltr">${esc(JSON.stringify(d))}</textarea><div class="row" style="margin-top:8px"><button class="btn2" id="bkc">نسخ</button><button class="btn2" id="bki">استعادة من النص</button></div><p id="bkm" style="color:var(--mut)"></p>`;
   $("#app").innerHTML=`<a class="back" href="#home">← رجوع</a><h2>مكتبتي</h2><div class="fc">${tabs.map(t=>`<button data-t="${t[0]}" class="${t[0]===meTab?"on":""}">${t[1]}${t[2]!==""?`<i>${t[2]}</i>`:""}</button>`).join("")}</div>${body}`;
   document.querySelectorAll(".fc button").forEach(e=>e.onclick=()=>{meTab=e.dataset.t;me()});
+  if(meTab==="a"&&window.acctMount)window.acctMount();
   document.querySelectorAll(".rv").forEach(e=>e.onclick=()=>location.hash="s-"+e.dataset.id);
   if(meTab==="b"){$("#bkc").onclick=()=>{const a=$("#bk");a.select();try{navigator.clipboard.writeText(a.value)}catch(e){document.execCommand("copy")}$("#bkm").textContent="تم النسخ"};
     $("#bki").onclick=()=>{try{const j=JSON.parse($("#bk").value);if(!j||typeof j!=="object")throw 0;const c=myGet();mySave({r:{...c.r,...(j.r||{})},w:{...c.w,...(j.w||{})}});$("#bkm").textContent="تمت الاستعادة (دمج مع بياناتك الحالية)";setTimeout(me,900)}catch(e){$("#bkm").textContent="النص غير صالح"}}}
@@ -267,6 +269,176 @@ function route(){
 $("#q").oninput=e=>{term=e.target.value;if(location.hash.slice(1)!=="home"&&location.hash!=="")location.hash="home";home()};
 window.onhashchange=route;
 load().then(()=>{route();refresh()});
+</script>
+<script type="module">
+/* ===== الحساب (اختياري): مزامنة التقييمات والمراجعات وقائمة المشاهدة عبر Firebase ===== */
+const CFG={apiKey:"AIzaSyAH-9A-j0xQQP6LeYy6ZA1gB17ButGbfa4",authDomain:"cinemazika.firebaseapp.com",projectId:"cinemazika",storageBucket:"cinemazika.firebasestorage.app",messagingSenderId:"393794597228",appId:"1:393794597228:web:3ff830961363e6d6578349"};
+const FB="https://www.gstatic.com/firebasejs/12.6.0/";
+const K_ON="egy_acct_on",K_MIG="egy_acct_mig_",K_PRE="egy_my_pre_account",K_GUEST="egy_my_guest";
+let A=null,ST={busy:false,msg:"",err:"",sync:"",decide:false};
+const $$=s=>document.querySelector(s);
+const esc2=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function rawSet(d){try{localStorage.setItem("egy_my",JSON.stringify(d))}catch(e){}}
+function mine(){try{return window.myGet()}catch(e){return{r:{},w:{}}}}
+function hasData(d){return Object.keys(d.r||{}).length+Object.keys(d.w||{}).length>0}
+const okId=id=>typeof id==="string"&&id.length>0&&id.length<120&&id.indexOf("/")<0&&id!=="."&&id!=="..";
+function localU(d,id){const r=d.r[id],w=d.w[id];return Math.max(r&&r.d||0,w||0)}
+function toItem(d,id){const r=d.r[id]||null,w=d.w[id]||null;return{r:r?{s:r.s||0,t:r.t||"",d:r.d||0}:null,w:w||null,u:Date.now()}}
+function errText(e){const c=(e&&e.code)||"";const m={"auth/invalid-email":"البريد الإلكتروني غير صحيح.","auth/missing-password":"اكتب كلمة السر.","auth/weak-password":"كلمة السر ضعيفة، استخدم 6 أحرف على الأقل.","auth/email-already-in-use":"هذا البريد مسجل بالفعل، جرّب تسجيل الدخول.","auth/invalid-credential":"البريد أو كلمة السر غير صحيحة.","auth/wrong-password":"البريد أو كلمة السر غير صحيحة.","auth/user-not-found":"البريد أو كلمة السر غير صحيحة.","auth/too-many-requests":"محاولات كثيرة، انتظر قليلًا ثم حاول مرة أخرى.","auth/network-request-failed":"لا يوجد اتصال بالإنترنت.","auth/requires-recent-login":"اكتب كلمة السر لتأكيد الحذف.","permission-denied":"تعذر الحفظ، حاول مرة أخرى."};return m[c]||"حدث خطأ، حاول مرة أخرى."}
+async function load(){
+  if(A)return A;
+  const [app,au,fs]=await Promise.all([import(FB+"firebase-app.js"),import(FB+"firebase-auth.js"),import(FB+"firebase-firestore.js")]);
+  const a=app.initializeApp(CFG);
+  A={au,fs,auth:au.getAuth(a),db:fs.getFirestore(a),user:null,unsub:null,last:null,remote:null};
+  au.onAuthStateChanged(A.auth,onUser);
+  return A;
+}
+function col(){return A.fs.collection(A.db,"users",A.user.uid,"items")}
+function stop(){if(A&&A.unsub){A.unsub();A.unsub=null}A&&(A.remote=null)}
+function onUser(u){
+  stop();A.user=u;ST.decide=false;ST.sync="";
+  if(!u){try{localStorage.removeItem(K_ON)}catch(e){}render();return}
+  try{localStorage.setItem(K_ON,"1")}catch(e){}
+  ST.sync="جارٍ المزامنة…";render();
+  A.unsub=A.fs.onSnapshot(col(),snap=>{
+    const m={};snap.forEach(x=>{m[x.id]=x.data()});A.remote=m;
+    const uid=A.user.uid,done=localStorage.getItem(K_MIG+uid)==="1";
+    if(!done){
+      const d=mine();
+      if(!hasData(d)){try{localStorage.setItem(K_MIG+uid,"1")}catch(e){};applyRemote(false)}
+      else{ST.decide=true;ST.sync="بانتظار قرارك";render()}
+      return;
+    }
+    applyRemote(true);
+  },e=>{ST.sync="غير متصل";render()});
+}
+/* دمج: الأحدث يفوز لكل عمل. up=true يرفع ما هو موجود محليًا فقط أو أحدث */
+function applyRemote(up){
+  const d=mine(),R=A.remote||{},push=[];let ch=false;
+  const ids=[...new Set([...Object.keys(d.r),...Object.keys(d.w),...Object.keys(R)])].filter(okId);
+  ids.forEach(id=>{
+    const rm=R[id],lu=localU(d,id);
+    if(rm&&(rm.u||0)>lu){
+      const r=rm.r&&(rm.r.s||rm.r.t)?rm.r:null,w=rm.w||null;
+      if(JSON.stringify(d.r[id]||null)!==JSON.stringify(r)||(d.w[id]||null)!==w){ch=true}
+      r?d.r[id]={s:r.s||0,t:r.t||"",d:r.d||rm.u}:delete d.r[id];w?d.w[id]=w:delete d.w[id];
+    }else if(up&&lu>0&&(!rm||lu>(rm.u||0)))push.push(id);
+  });
+  if(ch)rawSet(d);
+  A.last=JSON.parse(JSON.stringify(d));
+  if(push.length)pushIds(push,d);
+  ST.sync="تمت المزامنة";render();
+  if(ch)refreshView();
+}
+async function pushIds(ids,d){
+  try{
+    for(let i=0;i<ids.length;i+=400){
+      const b=A.fs.writeBatch(A.db);
+      ids.slice(i,i+400).forEach(id=>b.set(A.fs.doc(A.db,"users",A.user.uid,"items",id),toItem(d,id)));
+      await b.commit();
+    }
+    ST.sync="تمت المزامنة";
+  }catch(e){ST.sync="تعذر الحفظ، سيُعاد لاحقًا"}
+  render();
+}
+/* يُستدعى من mySave بعد كل تعديل محلي */
+window.acctOnSave=function(d){
+  if(!A||!A.user||!A.last||ST.decide||localStorage.getItem(K_MIG+A.user.uid)!=="1")return;
+  const prev=A.last||{r:{},w:{}},ids=[];
+  new Set([...Object.keys(d.r),...Object.keys(d.w),...Object.keys(prev.r),...Object.keys(prev.w)]).forEach(id=>{
+    if(JSON.stringify(d.r[id]||null)!==JSON.stringify(prev.r[id]||null)||(d.w[id]||null)!==(prev.w[id]||null))okId(id)&&ids.push(id);
+  });
+  A.last=JSON.parse(JSON.stringify(d));
+  if(ids.length){ST.sync="جارٍ الحفظ…";render();pushIds(ids,d)}
+};
+function refreshView(){
+  const h=location.hash.slice(1);
+  try{if(h==="me"&&!document.activeElement.matches("input,textarea"))window.me();else if(h.startsWith("s-")&&document.querySelector("#my")&&!document.activeElement.matches("textarea"))window.myBox(h.slice(2))}catch(e){}
+}
+/* ===== الواجهة ===== */
+window.acctMount=function(){render();if(!A&&navigator.onLine!==false)load().then(render).catch(()=>{ST.err="تعذر الاتصال بخدمة الحساب. تأكد من الإنترنت.";render()})};
+window.acctInit=function(){if(localStorage.getItem(K_ON)==="1")load().catch(()=>{})};
+function render(){
+  const el=$$("#acct");if(!el)return;
+  const u=A&&A.user;
+  const msg=(ST.err?`<p style="color:#ff8a80;margin:10px 0">${esc2(ST.err)}</p>`:"")+(ST.msg?`<p style="color:var(--ac);margin:10px 0">${esc2(ST.msg)}</p>`:"");
+  const note=`<p style="color:var(--mut);line-height:1.9;margin-bottom:10px">الحساب اختياري. إن أردت أن تُحفظ تقييماتك ومراجعاتك وقائمة المشاهدة وتظهر على أي جهاز، أنشئ حسابًا. بدون حساب يبقى كل شيء على جهازك كما هو.</p>`;
+  if(!A&&!ST.err){el.innerHTML=note+`<p style="color:var(--mut)">جارٍ التحميل…</p>`;return}
+  if(!A){el.innerHTML=note+msg;return}
+  if(!u){
+    el.innerHTML=note+`<label>البريد الإلكتروني</label><input id="ae" type="email" dir="ltr" autocomplete="email"><label>كلمة السر</label><input id="ap" type="password" dir="ltr" autocomplete="current-password">${msg}
+    <div class="row" style="margin-top:12px"><button class="btn2" id="ain"${ST.busy?" disabled":""}>تسجيل الدخول</button><button class="btn2" id="aup"${ST.busy?" disabled":""}>إنشاء حساب</button><button class="btn2" id="arp"${ST.busy?" disabled":""}>نسيت كلمة السر</button></div>`;
+    $$("#ain").onclick=()=>auth("in");$$("#aup").onclick=()=>auth("up");$$("#arp").onclick=reset;return}
+  let h=`<p style="margin-bottom:6px">مسجّل الدخول: <b dir="ltr">${esc2(u.email)}</b></p><p style="color:var(--mut);margin-bottom:10px">${esc2(ST.sync)}</p>`;
+  if(ST.decide){
+    h+=`<div class="mybox" style="margin:10px 0"><p style="line-height:1.9;margin-bottom:10px">لديك تقييمات أو قائمة مشاهدة محفوظة على هذا الجهاز. هل تريد نقلها إلى هذا الحساب؟ نسخة منها تبقى محفوظة على جهازك في كل الأحوال.</p><div class="row"><button class="btn2 on" id="amv">نقل بياناتي إلى الحساب</button><button class="btn2" id="ask">لا، استخدم بيانات الحساب فقط</button></div></div>`;
+  }
+  h+=`<label>اسم العرض (اختياري)</label><div class="row"><input id="an" style="flex:1" maxlength="30" placeholder="اسم مستعار، لا تكتب اسمك الحقيقي"><button class="btn2" id="ans">حفظ</button></div>${msg}
+  <div class="row" style="margin-top:16px"><button class="btn2" id="aout">تسجيل الخروج</button><button class="btn2" id="adel" style="border-color:#ff8a80;color:#ff8a80">حذف حسابي</button></div><div id="adc"></div>`;
+  el.innerHTML=h;
+  if(ST.decide){$$("#amv").onclick=migrate;$$("#ask").onclick=skipMig}
+  A.fs.getDoc(A.fs.doc(A.db,"users",u.uid)).then(s=>{const i=$$("#an");if(i&&s.exists()&&!i.value)i.value=s.data().nick||""}).catch(()=>{});
+  $$("#ans").onclick=async()=>{try{await A.fs.setDoc(A.fs.doc(A.db,"users",u.uid),{nick:$$("#an").value.trim().slice(0,30),u:Date.now()});ST.msg="تم الحفظ";ST.err=""}catch(e){ST.err=errText(e)}render()};
+  $$("#aout").onclick=signOutAsk;$$("#adel").onclick=delAsk;
+}
+async function auth(kind){
+  const e=$$("#ae").value.trim(),p=$$("#ap").value;ST.err="";ST.msg="";
+  if(!e||!p){ST.err="اكتب البريد وكلمة السر.";render();return}
+  ST.busy=true;render();
+  try{kind==="up"?await A.au.createUserWithEmailAndPassword(A.auth,e,p):await A.au.signInWithEmailAndPassword(A.auth,e,p)}catch(x){ST.err=errText(x)}
+  ST.busy=false;render();
+}
+async function reset(){
+  const e=$$("#ae").value.trim();ST.err="";ST.msg="";
+  if(!e){ST.err="اكتب بريدك أولًا ثم اضغط نسيت كلمة السر.";render();return}
+  try{await A.au.sendPasswordResetEmail(A.auth,e);ST.msg="أُرسل رابط إعادة تعيين كلمة السر إلى بريدك (راجع البريد غير المرغوب أيضًا)."}catch(x){ST.err=errText(x)}render();
+}
+function migrate(){
+  const uid=A.user.uid;
+  try{localStorage.setItem(K_PRE,localStorage.getItem("egy_my")||"{}");localStorage.setItem(K_MIG+uid,"1")}catch(e){}
+  ST.decide=false;applyRemote(true);
+}
+function skipMig(){
+  const uid=A.user.uid;
+  try{localStorage.setItem(K_PRE,localStorage.getItem("egy_my")||"{}");localStorage.setItem(K_GUEST,localStorage.getItem("egy_my")||"{}");localStorage.setItem(K_MIG+uid,"1")}catch(e){}
+  rawSet({r:{},w:{}});ST.decide=false;applyRemote(false);
+}
+function signOutAsk(){
+  const c=$$("#adc");
+  c.innerHTML=`<div class="mybox" style="margin-top:12px"><p style="line-height:1.9;margin-bottom:10px">هل تريد إبقاء نسخة من تقييماتك وقائمتك على هذا الجهاز بعد الخروج؟ اختر "مسحها" إن كان الجهاز مشتركًا مع غيرك.</p><div class="row"><button class="btn2 on" id="ak">إبقاء نسخة</button><button class="btn2" id="ac">مسحها من الجهاز</button><button class="btn2" id="ax">إلغاء</button></div></div>`;
+  const go=async keep=>{
+    const g=localStorage.getItem(K_GUEST);
+    try{await A.au.signOut(A.auth)}catch(e){}
+    try{
+      if(keep){if(g)rawSet(JSON.parse(g))}else rawSet({r:{},w:{}});
+      localStorage.removeItem(K_GUEST);
+    }catch(e){}
+    A.last=null;ST.msg="";ST.err="";render();refreshView();
+  };
+  $$("#ak").onclick=()=>go(true);$$("#ac").onclick=()=>go(false);$$("#ax").onclick=()=>{c.innerHTML=""};
+}
+function delAsk(){
+  const c=$$("#adc");
+  c.innerHTML=`<div class="mybox" style="margin-top:12px"><p style="line-height:1.9;margin-bottom:10px">سيُحذف حسابك وكل ما حُفظ فيه نهائيًا. ما هو محفوظ على جهازك لا يُحذف. اكتب كلمة السر للتأكيد.</p><input id="adp" type="password" dir="ltr" autocomplete="current-password"><div class="row" style="margin-top:10px"><button class="btn2" id="ady" style="border-color:#ff8a80;color:#ff8a80">حذف نهائي</button><button class="btn2" id="adn">إلغاء</button></div></div>`;
+  $$("#adn").onclick=()=>{c.innerHTML=""};
+  $$("#ady").onclick=async()=>{
+    const u=A.user,p=$$("#adp").value;ST.err="";
+    try{
+      if(!p)throw{code:"auth/missing-password"};
+      await A.au.reauthenticateWithCredential(u,A.au.EmailAuthProvider.credential(u.email,p));
+      stop();
+      const s=await A.fs.getDocs(A.fs.collection(A.db,"users",u.uid,"items"));
+      const ids=[];s.forEach(x=>ids.push(x.id));
+      for(let i=0;i<ids.length;i+=400){const b=A.fs.writeBatch(A.db);ids.slice(i,i+400).forEach(id=>b.delete(A.fs.doc(A.db,"users",u.uid,"items",id)));await b.commit()}
+      await A.fs.deleteDoc(A.fs.doc(A.db,"users",u.uid));
+      await A.au.deleteUser(u);
+      try{localStorage.removeItem(K_MIG+u.uid)}catch(e){}
+      ST.msg="تم حذف الحساب.";
+    }catch(x){ST.err=errText(x);ST.sync="";if(A.user)onUser(A.user)}
+    render();
+  };
+}
+window.acctInit();
 </script>
 </body>
 </html>
