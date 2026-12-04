@@ -54,6 +54,8 @@ body{background:var(--bg);color:var(--tx);font-family:Alm,serif;direction:rtl;-w
 .sheetin h2{font-family:AlmX,serif;font-weight:800;font-size:17px;line-height:1.35;margin-bottom:6px}
 .sheetin .line{font-size:12px;color:var(--mut);margin-bottom:3px}
 .sheetin .badge{display:inline-block;font-size:10.5px;color:var(--ac);border:1px solid rgba(232,182,74,.5);border-radius:7px;padding:3px 8px;margin-top:9px}
+.sheetin .desc{font-size:12px;line-height:1.7;color:#d7dbe4;margin-top:11px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.sheetin .cast{font-size:11.5px;color:var(--mut);margin-top:9px;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .sheetin .x{position:absolute;top:12px;left:12px;color:var(--mut);font-size:20px;cursor:pointer}
 </style>
 </head>
@@ -127,7 +129,7 @@ function open(i){
   var x=list[i]; if(!x)return;
   var h='<div class="x">×</div><div class="p">';
   if(x.p)h+='<img src="'+P2+x.p+'.jpg" alt="">'; else h+='<div class="np"><b>'+esc(x.t)+'</b></div>';
-  h+='</div><div class="info"><h2>'+esc(x.t)+'</h2>'+(x.y?'<div class="line">'+x.y+'</div>':'')+'<div class="badge">'+(x.i.charAt(0)==='f'?'فيلم':'مسلسل')+'</div></div>';
+  h+='</div><div class="info"><h2>'+esc(x.t)+'</h2>'+(x.y?'<div class="line">'+x.y+'</div>':'')+'<div class="badge">'+(x.i.charAt(0)==='f'?'فيلم':'مسلسل')+'</div>'+(x.c?'<div class="cast">'+esc(x.c)+'</div>':'')+(x.d?'<div class="desc">'+esc(x.d)+'</div>':'')+'</div>';
   document.getElementById('sheetin').innerHTML=h;
   document.getElementById('sheet').classList.add('on');
 }
