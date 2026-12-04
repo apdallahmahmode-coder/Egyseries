@@ -170,18 +170,18 @@ function boPubRows(){const ds=boDays();const d=ds.length?ds[ds.length-1].d:null;
 function boHtml(){
   if(!BO)return `<p style="color:var(--mut);line-height:1.8">جارٍ تحميل بيانات الإيرادات…</p>`;
   const ds=boDays();
-  if(!ds.length)return `<p style="color:var(--mut);line-height:1.8">مفيش أرقام موثقة لسه. هننشر أول ما مصدرين يتفقوا على نفس أرقام اليوم.</p>`;
+  if(!ds.length)return `<p style="color:var(--mut);line-height:1.8">مفيش أرقام منشورة لسه. هننشر أول ما تتأكد أرقام اليوم.</p>`;
   const day=ds[ds.length-1],rows=(BO.rows||[]).filter(r=>r.d===day.d).sort((a,b)=>(b.rev||0)-(a.rev||0)),F=BO.films||{};
-  let h=`<div class="bosec"><div class="boday"><b>إجمالي ${arDate(day.d)}: ${num(day.total)} ج.م</b><div>${num(day.tickets)} تذكرة · ${rows.length} أفلام · سينمات مصر</div><div class="ok">بيانات موثقة بمصدرين</div></div>`;
+  let h=`<div class="bosec"><div class="boday"><b>إجمالي ${arDate(day.d)}: ${num(day.total)} ج.م</b><div>${num(day.tickets)} تذكرة · ${rows.length} أفلام · سينمات مصر</div></div>`;
   rows.forEach((r,i)=>{const f=F[r.f]||{};const nm=f.ar||f.en||r.f;
     const vs=r.vs==null?`<span style="color:var(--mut)">—</span>`:(r.vs<0?`<span class="bobad">▼ ${Math.abs(r.vs).toFixed(1)}%</span>`:`<span class="bogood">▲ ${r.vs.toFixed(1)}%</span>`);
     h+=`<div class="borow"><div class="bork">${i+1}</div><div class="borm"><div class="bort">${esc(nm)}${f.en?` <span class="boren">${esc(f.en)}</span>`:""}</div>
     <div class="bormeta">${num(r.tix)} تذكرة · ${num(r.cin)} سينما · ${vs}</div>
-    <div class="bortot">الإجمالي المعلن <span dir="ltr">${num(r.total)} ج.م</span> · بيانات المصدر · قُرئ ${arDate((BO.updated_at||"").slice(0,10))}</div></div>
+    <div class="bortot">الإجمالي المعلن <span dir="ltr">${num(r.total)} ج.م</span> · قُرئ ${arDate((BO.updated_at||"").slice(0,10))}</div></div>
     <div class="bornum">${num(r.rev)} ج.م</div></div>`});
   const held=((BO.days||[]).filter(d=>!d.published));
-  if(held.length)h+=`<div class="bonote">${held.map(d=>`${arDate(d.d)}: ${esc(d.reason||"مصدر واحد فقط")}`).join("<br>")}<br>مش بننشر اليوم غير لما مصدرين يتفقوا على نفس الأرقام.</div>`;
-  h+=`<div class="bofoot">${esc((BO.primary_source||{}).name||"المصدر")} · آخر قراءة ${arDate((BO.updated_at||"").slice(0,10))} · الأرقام كما وردت في المصدر</div></div>`;
+  if(held.length)h+=`<div class="bonote">أيام لسه مش منشورة:<br>${held.map(d=>arDate(d.d)).join("<br>")}<br>هننشرها أول ما تتأكد أرقامها.</div>`;
+  h+=`<div class="bofoot">آخر قراءة ${arDate((BO.updated_at||"").slice(0,10))}</div></div>`;
   return h;
 }
 function nowHtml(){
@@ -200,7 +200,7 @@ function nowHtml(){
     <div class="nt">${esc(x.f.ar||x.f.en||"")}</div><div class="ns">في السينمات من ${esc(x.f.release_ar||x.f.release||"")}</div>
     ${x.best?`<div class="nn"><span dir="ltr">${num(x.best.rev)}</span> ج.م · ${num(x.best.tix)} تذكرة · ${num(x.best.cin)} سينما</div><div class="nsrc">آخر يوم منشور: ${arDate(x.best.d)}</div>`:`<div class="nsrc">لسه مفيش أرقام منشورة للفيلم ده</div>`}
     </div></div>`});
-  h+=`<div class="bofoot">قائمة الأفلام المعروضة من بيانات ${esc((BO.primary_source||{}).name||"المصدر")} · آخر قراءة ${arDate((BO.updated_at||"").slice(0,10))}</div></div>`;
+  h+=`<div class="bofoot">آخر قراءة ${arDate((BO.updated_at||"").slice(0,10))}</div></div>`;
   return h;
 }
 function home(){
