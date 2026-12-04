@@ -68,7 +68,8 @@ textarea{min-height:100px}
 .tabs{flex-wrap:wrap;gap:6px}
 .tab{flex:1 1 30%;min-width:0;padding:9px 6px;font-size:12.5px;line-height:1.25;white-space:normal}
 .tab small{font-size:10px;display:inline-block;margin-inline-start:3px}
-.bosec{margin-top:4px}
+.bosec{margin-top:4px;max-width:680px;margin-left:auto;margin-right:auto}
+.nowsec{max-width:680px;margin:0 auto}
 .boday{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .boday b{font-size:15px}
 .boday div{font-size:12px;color:var(--mut);margin-top:3px}
@@ -80,7 +81,7 @@ textarea{min-height:100px}
 .boren{font-size:10px;color:var(--mut);font-weight:400;direction:ltr;display:inline-block}
 .bormeta{font-size:11px;color:var(--mut);margin-top:3px}
 .bortot{font-size:10px;color:var(--mut);margin-top:5px;border-top:1px dashed var(--bd);padding-top:4px}
-.bornum{flex:none;font-size:14px;font-weight:700;text-align:left;direction:ltr;white-space:nowrap}
+.bornum{flex:none;font-size:14px;font-weight:700;text-align:left;direction:rtl;white-space:nowrap}
 .bornum small{font-size:10px;color:var(--mut);font-weight:400;margin-inline-start:3px}
 .bobad{display:inline-block;padding:1px 5px;border-radius:5px;font-size:10px;background:#3a2430;color:#f08a8a}
 .bogood{display:inline-block;padding:1px 5px;border-radius:5px;font-size:10px;background:#233a2c;color:#8ce0a4}
@@ -176,7 +177,7 @@ function boHtml(){
     h+=`<div class="borow"><div class="bork">${i+1}</div><div class="borm"><div class="bort">${esc(nm)}${f.en?` <span class="boren">${esc(f.en)}</span>`:""}</div>
     <div class="bormeta">${num(r.tix)} تذكرة · ${num(r.cin)} سينما · ${vs}</div>
     <div class="bortot">الإجمالي المعلن <span dir="ltr">${num(r.total)} ج.م</span> · بيانات المصدر · قُرئ ${arDate((BO.updated_at||"").slice(0,10))}</div></div>
-    <div class="bornum">${num(r.rev)}<small>ج.م</small></div></div>`});
+    <div class="bornum">${num(r.rev)} ج.م</div></div>`});
   const held=((BO.days||[]).filter(d=>!d.published));
   if(held.length)h+=`<div class="bonote">${held.map(d=>`${arDate(d.d)}: ${esc(d.reason||"مصدر واحد فقط")}`).join("<br>")}<br>مش بننشر اليوم غير لما مصدرين يتفقوا على نفس الأرقام.</div>`;
   h+=`<div class="bofoot">${esc((BO.primary_source||{}).name||"المصدر")} · آخر قراءة ${arDate((BO.updated_at||"").slice(0,10))} · الأرقام كما وردت في المصدر</div></div>`;
@@ -193,12 +194,12 @@ function nowHtml(){
     films.push({k:k,f:f,rev:(best?best.rev:0),best:best,last:rs[rs.length-1]})});
   films.sort((a,b)=>b.rev-a.rev);
   if(!films.length)return `<p style="color:var(--mut)">مفيش أفلام معروضة في البيانات الحالية.</p>`;
-  let h="";
+  let h=`<div class="nowsec">`;
   films.forEach(x=>{h+=`<div class="nc"><div class="ph3">${esc(x.f.ar||x.f.en||"")}</div><div style="flex:1;min-width:0">
     <div class="nt">${esc(x.f.ar||x.f.en||"")}</div><div class="ns">في السينمات من ${esc(x.f.release_ar||x.f.release||"")}</div>
     ${x.best?`<div class="nn"><span dir="ltr">${num(x.best.rev)}</span> ج.م · ${num(x.best.tix)} تذكرة · ${num(x.best.cin)} سينما</div><div class="nsrc">آخر يوم منشور: ${arDate(x.best.d)}</div>`:`<div class="nsrc">لسه مفيش أرقام منشورة للفيلم ده</div>`}
     </div></div>`});
-  h+=`<div class="bofoot">قائمة الأفلام المعروضة من بيانات ${esc((BO.primary_source||{}).name||"المصدر")} · آخر قراءة ${arDate((BO.updated_at||"").slice(0,10))}</div>`;
+  h+=`<div class="bofoot">قائمة الأفلام المعروضة من بيانات ${esc((BO.primary_source||{}).name||"المصدر")} · آخر قراءة ${arDate((BO.updated_at||"").slice(0,10))}</div></div>`;
   return h;
 }
 function home(){
