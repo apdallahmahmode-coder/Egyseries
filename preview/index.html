@@ -588,7 +588,23 @@ document.getElementById('goArch').addEventListener('click',function(){ go('films
 /* ---------- films archive ---------- */
 var FD={film:null,series:null},fmode='all',fq='',fdec=0,fonly=false,flist=[],fshown=0,FIO=null,FCH=60;
 var SLAB={c40:'من 1940',pre:'قبل 1940',new:'الأحدث أولاً'};
-function fload(m,cb){ if(m==='all'){ var k=0,d=function(){ if(++k>=2) cb() }; fload('film',d); fload('series',d); return } if(FD[m]){cb();return} fetch((m==='film'?'films':'series')+'.json').then(function(r){return r.json()}).then(function(j){FD[m]=j;cb()}) }
+/* ---------- poster map: posters.json ---------- */
+/* RULE, not an ordering accident: posters.json is the poster set this app owns, and it
+   outranks every data file. It is applied after films.json and series.json load, and
+   nothing loaded afterwards writes over it - so if the catalogue updater records a poster
+   for a work listed here, this map still decides what the card shows.
+   Missing, unreadable or malformed posters.json changes nothing: PMAP stays null, every
+   work keeps whatever the data files carry, and the page behaves exactly as it did before
+   this file existed. */
+var PMAP=null,PMAPQ=null;
+function pmap(cb){
+  if(PMAPQ){ PMAPQ.then(function(){ cb&&cb() }); return }
+  PMAPQ=fetch('posters.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json() })
+    .then(function(j){ if(j&&typeof j==='object'&&!(j instanceof Array)){ var o={},k,n=0; for(k in j){ if(Object.prototype.hasOwnProperty.call(j,k)&&typeof j[k]==='string'&&j[k].length>4){ o[k]=j[k]; n++ } } if(!n) throw 0; PMAP=o } else throw 0 })
+    .catch(function(){ PMAP=null }).then(function(){ cb&&cb() })
+}
+function papply(m){ if(!PMAP||!FD[m]) return; for(var k=0;k<FD[m].length;k++){ var x=FD[m][k], u=PMAP[x.i]; if(typeof u==='string'){ if(x.u&&x.v===x.u) x.v=u; x.u=u } } }
+function fload(m,cb){ if(m==='all'){ var k=0,d=function(){ if(++k>=2) cb() }; fload('film',d); fload('series',d); return } if(FD[m]){cb();return} fetch((m==='film'?'films':'series')+'.json').then(function(r){return r.json()}).then(function(j){FD[m]=j; pmap(function(){ papply(m); cb() })}) }
 function fcounts(){ var n=(FD.film?FD.film.length:0)+(FD.series?FD.series.length:0); var p=(FD.film?FD.film.filter(function(x){return x.u}).length:0)+(FD.series?FD.series.filter(function(x){return x.u}).length:0); document.getElementById('fmeta').textContent=n? n.toLocaleString('en-US')+' عمل · '+p.toLocaleString('en-US')+' ببوستر':'' }
 var GD={}, GDL=0, fgen='';
 function gload(cb){ if(GDL){cb&&cb();return} fetch('genres.json').then(function(r){return r.json()}).then(function(j){ GD=j||{} }).catch(function(){ GD={} }).then(function(){ GDL=1; gbuild(); cb&&cb() }) }
