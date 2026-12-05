@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أفلام أجنبية</title>
+<style>body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#eaf0f6;color:#1b2733}header{padding:14px 16px;background:#fff;border-bottom:1px solid #d5dee8;font-weight:700}header b{color:#c9a227}
+main{padding:14px;max-width:760px;margin:auto}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px #0001}a{color:#1b5fa8;text-decoration:none}
+h2{margin:0 0 6px}.k{color:#6b7a8a;font-size:13px}.row{margin:8px 0}.chips a{display:inline-block;background:#eef3f9;border-radius:14px;padding:4px 10px;margin:3px}
+img.ph{width:110px;height:140px;object-fit:cover;border-radius:10px;float:left;margin:0 0 8px 12px}.ph0{width:110px;height:140px;border-radius:10px;background:#cfd9e4;float:left;margin:0 0 8px 12px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff}
+.f{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef1f5}</style></head><body>
+<header><b>Egy</b>series · أفلام أجنبية <a href="#/" style="float:left">الرئيسية</a></header><main id="m">...</main>
+<script>
+var D,M=document.getElementById('m');
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function money(n){if(!n)return'غير متاح';n=+n;return '$'+(n>=1e9?(n/1e9).toFixed(2)+' مليار':n>=1e6?(n/1e6).toFixed(1)+' مليون':n.toLocaleString('en'))}
+function yr(d){return d?d.slice(0,4):'—'}
+function pl(l){return (l||[]).map(function(x){return '<a href="#/p/'+x.id+'">'+e(x.name)+'</a>'}).join('')||'—'}
+function list(){M.innerHTML=Object.values(D.films).sort(function(a,b){return b.date<a.date?-1:1}).map(function(f){return '<a href="#/f/'+f.id+'"><div class="card"><h2>'+e(f.title)+'</h2><div class="k">'+e(f.title_en||'')+' · '+yr(f.date)+'</div></div></a>'}).join('')}
+function film(i){var f=D.films[i];if(!f)return list();var co=(f.companies||[]).map(function(x){return e(x.name)}).join('، ')||'—';
+M.innerHTML='<div class="card"><h2>'+e(f.title)+'</h2><div class="k">'+e(f.title_en||'')+'</div><div class="row">تاريخ الصدور: '+e(f.date)+'</div><div class="row">الإيرادات: '+money(f.gross)+'</div><div class="row">الميزانية: '+money(f.budget)+'</div><div class="row">شركات الإنتاج: '+co+'</div></div>'+
+'<div class="card"><div class="k">الإخراج</div><div class="chips">'+pl(f.directors)+'</div><div class="k">التأليف</div><div class="chips">'+pl(f.writers)+'</div><div class="k">الموسيقى التصويرية</div><div class="chips">'+pl(f.composers)+'</div><div class="k">الأبطال</div><div class="chips">'+pl(f.cast)+'</div></div>'}
+function person(i){var p=D.people[i];if(!p)return list();var life=(p.birth?'مواليد '+yr(p.birth):'')+(p.death?' — وفاة '+yr(p.death):'');var R={actor:'تمثيل',director:'إخراج',writer:'تأليف',composer:'موسيقى'};
+var fl=p.filmography.map(function(x){var inl=D.films[x.film];return '<div class="f"><span>'+(inl?'<a href="#/f/'+x.film+'">'+e(x.title)+'</a>':e(x.title))+' <span class="k">'+R[x.role]+'</span></span><span class="k">'+yr(x.date)+'</span></div>'}).join('');
+M.innerHTML='<div class="card">'+(p.photo?'<img class="ph" src="'+p.photo+'">':'<div class="ph0">'+e(p.name.charAt(0))+'</div>')+'<h2>'+e(p.name)+'</h2><div class="k">'+e(p.desc)+'</div><div class="row k">'+life+'</div><div style="clear:both"></div></div><div class="card"><div class="k">الأعمال من الأحدث للأقدم</div>'+fl+'</div>'}
+function route(){var h=location.hash.split('/');if(!D)return;h[1]=='f'?film(h[2]):h[1]=='p'?person(h[2]):list();scrollTo(0,0)}
+fetch('foreign.json').then(function(r){return r.json()}).then(function(j){D=j;route()});addEventListener('hashchange',route);
+</script></body></html>
