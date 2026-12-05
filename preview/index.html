@@ -1515,9 +1515,14 @@ function fxitems(){
   return a;
 }
 
+function fxpost(x,lazy){
+  if(!x||x[6]!==1) return '';
+  var u='foreign/posters/'+esc(x[0])+'.jpg';
+  return lazy?'<img data-src="'+u+'" data-t="'+esc(x[1])+'" alt="" loading="lazy" decoding="async">':'<img src="'+u+'" alt="" loading="lazy">';
+}
 function fxcard(x){
   var y=yl(x[2]);
-  return '<div class="fc" data-fx="'+esc(x[0])+'"><div class="fb">'+ph(x[1],y)+'</div>'+
+  return '<div class="fc" data-fx="'+esc(x[0])+'"><div class="fb">'+(fxpost(x,1)||ph(x[1],y))+'</div>'+
          '<div class="t" dir="ltr" style="unicode-bidi:isolate">'+esc(x[1])+'</div>'+
          '<div class="y">'+esc(y||'')+'</div></div>';
 }
@@ -1601,7 +1606,7 @@ function fxwork(id,keep){
     if(!f){ host.innerHTML='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>العمل</h1></div><div class="wempty">مش لاقيين العمل ده.</div>'; return }
     var isS=f.k==='series';
     var h='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
-    h+='<div class="wph">'+(f.im?'<div class="wpcol"><div class="wpost"><img src="foreign/img/'+esc(id)+'.jpg" alt=""></div></div>':'')+'<div class="whead"><h1 dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>'+
+    h+='<div class="wph">'+(f.po?'<div class="wpcol"><div class="wpost"><img src="foreign/'+esc(f.po)+'" alt=""></div></div>':'')+'<div class="whead"><h1 dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>'+
        '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div>'+ctyrow(id)+'</div></div>';
     var facts='';
     if(f.d) facts+='<div class="wrow"><span>'+(isS?'تاريخ العرض':'تاريخ الصدور')+'</span><b dir="ltr">'+esc(f.d)+'</b></div>';
@@ -1654,7 +1659,7 @@ function fxrail(){
     var a=FX.idx.films.slice().sort(function(p,q){ return (q[2]||0)-(p[2]||0) }).slice(0,12), h='';
     for(var i=0;i<a.length;i++){
       var x=a[i];
-      h+='<div class="nwc" data-fx="'+esc(x[0])+'"><div class="nwf">'+ph(x[1],x[2])+'</div><div class="nwt" dir="ltr" style="unicode-bidi:isolate">'+esc(x[1])+'</div></div>';
+      h+='<div class="nwc" data-fx="'+esc(x[0])+'"><div class="nwf">'+(fxpost(x)||ph(x[1],x[2]))+'</div><div class="nwt" dir="ltr" style="unicode-bidi:isolate">'+esc(x[1])+'</div></div>';
     }
     host.innerHTML=h; host.style.display='flex'; rh.style.display='flex';
   });
@@ -1703,7 +1708,7 @@ function fxhits(){
   var n=a.length;
   a=a.sort(function(p,q){ return (q[2]||0)-(p[2]||0) }).slice(0,8);
   var h='<div class="fxhh"><h2>في الأجنبي <span>'+n+'</span></h2></div><div class="fxhr">';
-  for(var i=0;i<a.length;i++) h+='<div class="nwc" data-fx="'+esc(a[i][0])+'"><div class="nwf">'+ph(a[i][1],a[i][2])+'</div><div class="nwt" dir="ltr" style="unicode-bidi:isolate">'+esc(a[i][1])+'</div></div>';
+  for(var i=0;i<a.length;i++) h+='<div class="nwc" data-fx="'+esc(a[i][0])+'"><div class="nwf">'+(fxpost(a[i])||ph(a[i][1],a[i][2]))+'</div><div class="nwt" dir="ltr" style="unicode-bidi:isolate">'+esc(a[i][1])+'</div></div>';
   h+='</div>';
   host.innerHTML=h; host.style.display='block';
   try{ if(!flist.length){ var fm=document.getElementById('fmeta'); if(fm) fm.textContent='مفيش نتائج في الأعمال المصرية' } }catch(e){}
