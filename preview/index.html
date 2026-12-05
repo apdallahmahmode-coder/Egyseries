@@ -603,7 +603,7 @@ try{ UST=JSON.parse(localStorage.getItem('cz_user_v1')||'{}') }catch(e){ UST={} 
 function rec(id){ return UST[id]||(UST[id]={}) }
 function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function ph(t,y){ return '<div class="np2"><b>'+esc(t||'')+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+'</div>' }
+function ph(t,y){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<div class="np2"><b'+(lat?' dir="ltr" style="unicode-bidi:isolate"':'')+'>'+esc(s)+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+'</div>' }
 function norm(s){return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
 function go(v){ document.body.setAttribute('data-view',v); if(v==='account'){ try{ libGo() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
@@ -1329,6 +1329,7 @@ function fxgrid(reset){
   host.innerHTML=h;
   FX.page=Math.floor((n-1)/FXPER);
   var fm=document.getElementById('fmeta'); if(fm) fm.textContent=a.length.toLocaleString('en-US')+' عمل أجنبي';
+  try{ fxsync() }catch(e){}
   kick();
 }
 
@@ -1341,10 +1342,17 @@ function fxmore(){
   host.insertAdjacentHTML('beforeend',h);
 }
 
+function fxsync(){
+  var c=document.getElementById('fxchip'); if(c) c.classList.toggle('on',!!FX.open);
+  var a=document.querySelector('#fseg button[data-m="all"]');
+  if(a&&FX.open) a.classList.remove('on');
+  if(!FX.open){ var m=(typeof fmode!=='undefined')?fmode:'all'; var b=document.querySelector('#fseg button[data-m="'+m+'"]'); if(b) b.classList.add('on') }
+}
+
 function fxopen(on){
   FX.open=!!on;
   document.body.classList.toggle('fx',FX.open);
-  var c=document.getElementById('fxchip'); if(c) c.classList.toggle('on',FX.open);
+  fxsync();
   var q=document.getElementById('fq'); if(q) q.setAttribute('placeholder',FX.open?'ابحث في الأفلام والمسلسلات الأجنبية':'ابحث في الأفلام والمسلسلات');
   if(FX.open) fxhitsClear();
   if(FX.open){ fxload(function(){ fapply() }) } else { fapply() }
