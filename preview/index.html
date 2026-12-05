@@ -1022,7 +1022,12 @@ function aidx(){
     }
   }
   for(var k in AIDX){ if(!AIDX.hasOwnProperty(k)) continue;
-    AIDX[k].w.sort(function(a,b){ return (a.y||9999)-(b.y||9999) || String(a.t).localeCompare(String(b.t),'ar') }) }
+    AIDX[k].w.sort(function(a,b){
+      var ay=parseInt(a.y,10)||0, by=parseInt(b.y,10)||0;
+      if(!ay && !by) return String(a.t).localeCompare(String(b.t),'ar');
+      if(!ay) return 1;
+      if(!by) return -1;
+      return (by-ay) || String(a.t).localeCompare(String(b.t),'ar') }) }
   return AIDX;
 }
 function artxLoad(cb){
