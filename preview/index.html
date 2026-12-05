@@ -400,6 +400,7 @@ body[data-view="person"] .wrap.home{display:none}
 .apic{flex:0 0 96px;width:96px;height:96px;border-radius:16px;overflow:hidden;background:#1b1b1f;position:relative;display:flex;align-items:center;justify-content:center}
 .apic img{width:100%;height:100%;object-fit:cover;display:block}
 .apic i{position:absolute;inset-inline:0;bottom:0;font:400 7.5px Alm,sans-serif;color:#cfc7b8;background:rgba(0,0,0,.55);padding:2px 3px;font-style:normal;text-align:center}
+.apic .apfb{display:none;font:800 34px AlmX,sans-serif;color:#e8c274}
 .apic.ph{background:linear-gradient(158deg,#2b3346,#12151d);border:1px solid rgba(58,67,88,.9)}
 .apic.ph span{font:800 34px AlmX,sans-serif;color:#e8c274}
 .apcol{min-width:0;flex:1}
@@ -934,37 +935,6 @@ function castlinks(cast){ var parts=String(cast||'').split(/[،,]/); var out=[];
   for(var i=0;i<parts.length;i++){ var nm=parts[i].trim(); if(!nm) continue;
     out.push('<a class="cp" data-wgo-p="'+esc(nm)+'">'+esc(nm)+'</a>') }
   return out.join('، ') }
-function pindex(){ if(PIDX) return PIDX; PIDX={};
-  var all=(FD.film||[]).concat(FD.series||[]);
-  for(var i=0;i<all.length;i++){ var w=all[i]; var cs=String(w.c||'').split(/[،,]/); var seen={};
-    for(var k=0;k<cs.length;k++){ var nm=cs[k].trim(); if(!nm) continue; var key=pnorm(nm); if(!key||seen[key]) continue; seen[key]=1;
-      var e=PIDX[key]; if(!e){ e=PIDX[key]={n:nm,ids:[]} } e.ids.push(w.i) } }
-  return PIDX }
-function psinger(key){ try{ if(!SD||!SD.singers) return null; for(var i=0;i<SD.singers.length;i++){ if(pnorm(SD.singers[i].name)===key) return SD.singers[i] } }catch(e){} return null }
-function pdraw(key){
-  var ix=pindex(), e=ix[key], host=document.getElementById('personView');
-  var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل الفنان</h1></div>';
-  if(!e){ host.innerHTML=h+'<div class="wempty">مش لاقيين الفنان ده.</div>'; go('person'); return }
-  var sg=psinger(key);
-  h+='<div class="pshd"><div class="pavt">'+esc(e.n.charAt(0))+'</div><div class="pcol"><div class="pnm">'+esc(e.n)+'</div><div class="pcnt">'+e.ids.length+' عمل</div>'+(sg?'<div class="pgoto" data-psing="'+esc(sg.i)+'">صفحة المطرب ←</div>':'')+'</div></div>';
-  h+='<div class="pgrid">';
-  for(var i=0;i<e.ids.length;i++){ var hit=wfind(e.ids[i]); if(!hit) continue; var w=hit.w; var src=w.u||w.v||null;
-    var meta=esc(String(w.y||''))+(w.k==='film'?' · فيلم':' · مسلسل');
-    var lbl=src?('<div class="pt">'+esc(w.t)+'</div><div class="py">'+meta+'</div>'):('<div class="py">'+meta+'</div>');
-    h+='<div class="pcard" data-wgo="'+esc(w.i)+'"><div class="pth">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy">':ph(w.t))+'</div>'+lbl+'</div>' }
-  h+='</div>'; host.innerHTML=h;
-}
-function popen(name,push){ var key=pnorm(name); var v=document.body.getAttribute('data-view');
-  if(v&&v!=='person'&&v!=='work') WPREV=v;
-  pdraw(key); go('person'); window.scrollTo(0,0);
-  if(push!==false){ try{ history.pushState({p:key},'','#/a/'+encodeURIComponent(key)) }catch(e){} } }
-function proute(){ var m=location.hash.match(/^#\/a\/(.+)$/); if(!m) return false; popen(decodeURIComponent(m[1]),false); return true }
-document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('[data-wgo-p]'); if(a){ popen(a.getAttribute('data-wgo-p'),true); return }
-  var s=e.target.closest&&e.target.closest('[data-psing]'); if(s){ var id=s.getAttribute('data-psing'); var sg=null;
-    try{ for(var i=0;i<SD.singers.length;i++){ if(SD.singers[i].i===id){ sg=SD.singers[i]; break } } }catch(err){}
-    if(sg){ try{ singerPage(sg); go('singer') }catch(err){} } return }
-});
 window.addEventListener('popstate',function(){ proute() });
 function paintBtn(b){
   var id=b.getAttribute('data-id'); if(!id) return; var r=rec(id), k=b.getAttribute('data-qact');
@@ -1059,7 +1029,7 @@ function artxLoad(cb){
 }
 function apic(key,e){
   var x=(ARTX&&ARTX[key])||null;
-  if(x&&x.photo) return '<div class="apic"><img src="'+esc(x.photo)+'" alt="">'+(x.credit?'<i>'+esc(x.credit)+'</i>':'')+'</div>';
+  if(x&&x.photo) return '<div class="apic"><img src="'+esc(x.photo)+'" alt="" onerror="this.style.display=\'none\';var f=this.parentNode.querySelector(\'.apfb\');if(f)f.style.display=\'block\'"><span class="apfb">'+esc((e.n||'?').charAt(0))+'</span>'+(x.credit?'<i>'+esc(x.credit)+'</i>':'')+'</div>';
   return '<div class="apic ph"><span>'+esc((e.n||'?').charAt(0))+'</span></div>';
 }
 function arows(list){
@@ -1082,7 +1052,7 @@ function pdraw(key){
   h+='<div class="aphd">'+apic(key,e)+'<div class="apcol"><div class="apnm">'+esc(e.n)+'</div>'
     +'<div class="apcnt">'+e.w.length+' عمل</div>'
     +'<div class="apmed">'+(cin.length?'سينما '+cin.length:'')+(cin.length&&tv.length?' · ':'')+(tv.length?'تلفزيون '+tv.length:'')+(th.length?' · مسرح '+th.length:'')+'</div>'
-    +(sg?'<div class="pgoto" data-psing="'+esc(sg.i)+'">صفحة المطرب ←</div>':'')+'</div></div>';
+    +(sg&&sg.albums?'<div class="pgoto" data-psing="'+esc(sg.id)+'">صفحة المطرب ←</div>':'')+'</div></div>';
   if(x&&x.bio) h+='<div class="abio">'+esc(x.bio)+'</div>';
   else h+='<div class="abio empty" id="abioEmpty"></div>';
   if(cin.length) h+='<div class="agrp"><div class="agh"><h2>سينما</h2><span class="agc">'+cin.length+'</span></div>'+arows(cin)+'</div>';
@@ -1100,6 +1070,37 @@ function popen(name,push){
   else draw();
   if(push!==false){ try{ history.pushState({p:key},'',  '#/a/'+encodeURIComponent(key)) }catch(e){} }
 }
+
+/* singer cross-link: artist keys are compact (no spaces), so compare compacted */
+function psinger(key){
+  var kk=String(key||'').replace(/\s+/g,'');
+  try{ if(!SD||!SD.singers) return null;
+    for(var i=0;i<SD.singers.length;i++){ if(pnorm(SD.singers[i].name).replace(/\s+/g,'')===kk) return SD.singers[i] } }catch(e){}
+  return null;
+}
+
+/* singer link from the artist page: SD singers are keyed by .id (work.js looked for .i) */
+document.addEventListener('click',function(e){
+  var s=e.target.closest&&e.target.closest('[data-psing]'); if(!s) return;
+  var id=s.getAttribute('data-psing'); if(!id||id==='undefined') return;
+  var sg=null; try{ (SD&&SD.singers||[]).forEach(function(x){ if(x.id===id) sg=x }) }catch(err){}
+  if(!sg||!sg.albums||!sg.albums.length) return;
+  e.preventDefault();
+  singerPage(sg); go('singer');
+});
+
+function proute(){ var m=location.hash.match(/^#\/a\/(.+)$/); if(!m) return false; popen(decodeURIComponent(m[1]),false); return true }
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('[data-wgo-p]'); if(a){ e.preventDefault(); popen(a.getAttribute('data-wgo-p'),true); return }
+});
+
+/* deep link #/a/<key>: the catalogue fetch finishes after boot and can flip the view back */
+function deepRetry(n){
+  if(!/^#\/a\//.test(location.hash)) return;
+  if(document.body.getAttribute('data-view')!=='person'){ try{ proute() }catch(e){} }
+  if(n<6) setTimeout(function(){ deepRetry(n+1) },500);
+}
+window.addEventListener('load',function(){ setTimeout(function(){ deepRetry(0) },300) });
 
 </script>
 </body></html>
