@@ -1055,12 +1055,21 @@ function adate(v){
   return y;
 }
 function nb(s){ return String(s).replace(/ /g,'\u00A0') }
+function afem(x){
+  if(!x) return false;
+  var g=String(x.g||'');
+  if(g==='f') return true;
+  if(g==='m') return false;
+  return /[ةاء]$/.test(String(x.name||'').trim());
+}
 function ameta(x){
   if(!x) return '';
-  var p=[];
-  var nat=String(x.nationality||'').trim(); if(nat) p.push(nb(nat));
+  var p=[], f=afem(x);
+  var nat=String(x.nationality||'').trim();
+  if(f && /ي$/.test(nat)) nat=nat.slice(0,-1)+'ية';
+  if(nat) p.push(nb(nat));
   var b=adate(x.birth); if(b) p.push(nb('مواليد '+b));
-  var d=adate(x.death); if(d) p.push(nb('توفي '+d));
+  var d=adate(x.death); if(d) p.push(nb((f?'توفيت ':'توفي ')+d));
   return p.join(' · ');
 }
 function apic(key,e){
@@ -1094,7 +1103,7 @@ function pdraw(key){
     +(mt?'<div class="apmeta">'+esc(mt)+'</div>':'')
     +'<div class="apcnt">'+shown+' عمل</div>'
     +'<div class="apmed">'+(cin.length?'سينما '+cin.length:'')+(cin.length&&tv.length?' · ':'')+(tv.length?'تلفزيون '+tv.length:'')+(th.length?' · مسرح '+th.length:'')+'</div>'
-    +(sg&&sg.albums?'<div class="pgoto" data-psing="'+esc(sg.id)+'">صفحة المطرب ←</div>':'')+'</div></div>';
+    +(sg&&sg.albums?'<div class="pgoto" data-psing="'+esc(sg.id)+'">'+(afem(x)?'صفحة المطربة':'صفحة المطرب')+' ←</div>':'')+'</div></div>';
   if(bio) h+='<div class="abio">'+esc(bio)+'</div>';
   if(cin.length) h+='<div class="agrp"><div class="agh"><h2>سينما</h2><span class="agc">'+cin.length+'</span></div>'+arows(cin)+'</div>';
   if(tv.length) h+='<div class="agrp"><div class="agh"><h2>تلفزيون</h2><span class="agc">'+tv.length+'</span></div>'+arows(tv)+'</div>';
