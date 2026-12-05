@@ -465,7 +465,7 @@ body[data-view="person"] .wrap.home{display:none}
   <div class="lsts"><div class="lcard" data-lst="1940"><div class="ln">الأربعينات</div><div class="lc">321 عمل</div></div><div class="lcard" data-lst="1950"><div class="ln">الخمسينات</div><div class="lc">526 عمل</div></div><div class="lcard" data-lst="1960"><div class="ln">الستينات</div><div class="lc">599 عمل</div></div><div class="lcard" data-lst="1970"><div class="ln">السبعينات</div><div class="lc">819 عمل</div></div><div class="lcard" data-lst="1980"><div class="ln">الثمانينات</div><div class="lc">1,255 عمل</div></div><div class="lcard" data-lst="1990"><div class="ln">التسعينات</div><div class="lc">1,106 عمل</div></div></div>
   <div class="rh an3"><h2>من الأرشيف</h2><a class="allb" id="goArch">الكل<svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></a></div>
   <div class="archtiles">
-    <div class="at atf" data-go="films"><div class="clg"><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n203.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n207.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n208.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n209.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n304.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n507.jpg)"></i></div><div class="ftx"><div class="n">الأفلام والمسلسلات</div><div class="s">8,538 عمل · 2,686 ببوستر</div></div></div>
+    <div class="at atf" data-go="films"><div class="clg"><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n203.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n207.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n208.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n209.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n304.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n507.jpg)"></i></div><div class="ftx"><div class="n">الأفلام والمسلسلات</div><div class="s">8,538 عمل · 2,845 ببوستر</div></div></div>
     <div class="at ats" data-go="singers"><div class="clg"><i style="background-image:url(sg/cz_singer_91fc351f79b9.jpg)"></i><i style="background-image:url(sg/cz_singer_74f231899bcd.jpg)"></i><i style="background-image:url(sg/cz_singer_f22c635e1d57.jpg)"></i><i style="background-image:url(sg/cz_singer_e176419ee653.jpg)"></i><i style="background-image:url(sg/cz_singer_f2481a7f9b00.jpg)"></i><i style="background-image:url(sg/cz_singer_d1f74b90b16f.jpg)"></i></div><div class="ftx"><div class="n">الموسيقى</div><div class="s">259 مطرب · 19,855 أغنية</div></div></div>
   </div>
 </div>
@@ -628,9 +628,11 @@ function kick(){
   for(var i=0;i<imgs.length;i++){ var im=imgs[i]; if(im.dataset.done) continue; if(im.getBoundingClientRect().top<lim) loadone(im) }
 }
 function loadone(im){
-  im.dataset.done='1'; im.src=im.dataset.src;
+  im.dataset.done='1';
   im.onload=function(){ this.classList.add('in') };
   im.onerror=function(){ var p=this.parentNode; var t=this.getAttribute('data-t'); this.remove(); var d=document.createElement('div'); d.className='np2'; d.innerHTML='<b>'+esc(t||'')+'</b>'; p.appendChild(d) };
+  im.src=im.dataset.src;
+  if(im.complete && im.naturalWidth>0) im.classList.add('in');
 }
 document.getElementById('fgrid').addEventListener('click',function(e){ var c=e.target.closest('.fc'); if(c) fsheet(+c.getAttribute('data-k')) });
 function fsheet(i){ var x=flist[i]; if(!x)return; wopen(x.i,true) }
