@@ -399,7 +399,8 @@ body[data-view="person"] .wrap.home{display:none}
 .aphd{display:flex;gap:14px;align-items:center;margin:6px 0 14px}
 .apic{flex:0 0 96px;width:96px;height:96px;border-radius:16px;overflow:hidden;background:#1b1b1f;position:relative;display:flex;align-items:center;justify-content:center}
 .apic img{width:100%;height:100%;object-fit:cover;display:block}
-.apic i{position:absolute;inset-inline:0;bottom:0;font:400 7.5px Alm,sans-serif;color:#cfc7b8;background:rgba(0,0,0,.55);padding:2px 3px;font-style:normal;text-align:center}
+.apfig{flex:0 0 96px;width:96px}
+.apcr{font:400 9.5px/1.5 Alm,sans-serif;color:#948d80;margin-top:5px;text-align:center;word-break:break-word}
 .apic .apfb{display:none;font:800 34px AlmX,sans-serif;color:#e8c274}
 .apic.ph{background:linear-gradient(158deg,#2b3346,#12151d);border:1px solid rgba(58,67,88,.9)}
 .apic.ph span{font:800 34px AlmX,sans-serif;color:#e8c274}
@@ -1064,8 +1065,11 @@ function ameta(x){
 }
 function apic(key,e){
   var x=axrec(key);
-  if(x&&x.photo) return '<div class="apic"><img src="'+esc(x.photo)+'" alt="" onerror="this.style.display=\'none\';var f=this.parentNode.querySelector(\'.apfb\');if(f)f.style.display=\'block\'"><span class="apfb">'+esc((e.n||'?').charAt(0))+'</span>'+(x.credit?'<i>'+esc(x.credit)+'</i>':'')+'</div>';
-  return '<div class="apic ph"><span>'+esc((e.n||'?').charAt(0))+'</span></div>';
+  if(x&&x.photo){
+    var cr=(x.credit&&String(x.credit).trim())?'<div class="apcr">'+esc(String(x.credit).trim())+'</div>':'';
+    return '<div class="apfig"><div class="apic"><img src="'+esc(x.photo)+'" alt="" onerror="this.style.display=\'none\';var f=this.parentNode.querySelector(\'.apfb\');if(f)f.style.display=\'block\'"><span class="apfb">'+esc((e.n||'?').charAt(0))+'</span></div>'+cr+'</div>';
+  }
+  return '<div class="apfig"><div class="apic ph"><span>'+esc((e.n||'?').charAt(0))+'</span></div></div>';
 }
 function arows(list){
   var h='';
