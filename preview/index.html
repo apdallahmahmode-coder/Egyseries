@@ -321,6 +321,27 @@ else {
 <script>
 var UST={};
 try{ UST=JSON.parse(localStorage.getItem('cz_user_v1')||'{}') }catch(e){ UST={} }
+/* one-time carry of the old app library (egy_my: {r:{id:{s,t,d}}, w:{id:ts}}) into cz_user_v1 */
+(function(){ try{
+  if(localStorage.getItem('cz_mig1')==='1') return;
+  var raw=localStorage.getItem('egy_my'); if(raw===null) return;
+  var old={}; try{ old=JSON.parse(raw)||{} }catch(e){ return }
+  var r=old.r||{}, w=old.w||{}, id;
+  for(id in r){ if(!Object.prototype.hasOwnProperty.call(r,id)) continue;
+    var o=r[id]||{}, c=UST[id]||{}, s=(typeof o.s==='number')?o.s:0, d=(typeof o.d==='number')?o.d:0;
+    var rec2={ r:(c.r||0)||s, l:!!c.l, w:!!c.w, ts:Math.max(c.ts||0,d) };
+    if(o.t && !c.t) rec2.t=o.t;
+    UST[id]=rec2;
+  }
+  for(id in w){ if(!Object.prototype.hasOwnProperty.call(w,id)) continue;
+    var c2=UST[id]||{}, t2=(typeof w[id]==='number')?w[id]:0;
+    var rec3={ r:c2.r||0, l:!!c2.l, w:true, ts:Math.max(c2.ts||0,t2) };
+    if(c2.t) rec3.t=c2.t;
+    UST[id]=rec3;
+  }
+  localStorage.setItem('cz_user_v1',JSON.stringify(UST));
+  localStorage.setItem('cz_mig1','1');
+}catch(e){} })();
 function rec(id){ return UST[id]||(UST[id]={}) }
 function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} }
 var P1='https://media0110.elcinema.com/uploads/_150x200_',P2='https://media0110.elcinema.com/uploads/_315x420_';
