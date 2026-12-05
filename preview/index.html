@@ -405,6 +405,7 @@ body[data-view="person"] .wrap.home{display:none}
 .apic.ph span{font:800 34px AlmX,sans-serif;color:#e8c274}
 .apcol{min-width:0;flex:1}
 .apnm{font:800 20px AlmX,sans-serif;color:#f4efe4;line-height:1.3}
+.apmeta{font:400 12px Alm,sans-serif;color:#a49c90;margin-top:4px;line-height:1.5}
 .apcnt{font:700 13px Alm,sans-serif;color:#e8c274;margin-top:4px}
 .apmed{font:400 12px Alm,sans-serif;color:#a49c90;margin-top:3px}
 .abio{font:400 13px Alm,sans-serif;color:#d6cfc2;line-height:1.8;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:11px 13px;margin:0 0 14px}
@@ -1025,10 +1026,44 @@ function aidx(){
 }
 function artxLoad(cb){
   if(ARTXDONE) return cb();
-  fetch('artists_extra.json').then(function(r){ return r.ok?r.json():null }).then(function(j){ ARTX=j||{}; ARTXDONE=true; cb() }).catch(function(){ ARTX={}; ARTXDONE=true; cb() });
+  fetch('artists_extra.json').then(function(r){ return r.ok?r.json():null }).then(function(j){ ARTX=(j&&typeof j==='object'&&!(j instanceof Array))?j:{}; ARTXN=null; ARTXDONE=true; cb() }).catch(function(){ ARTX={}; ARTXN=null; ARTXDONE=true; cb() });
+}
+var ARTXN=null;
+function artxNorm(){
+  if(ARTXN) return ARTXN;
+  ARTXN={};
+  for(var k in ARTX){ if(!ARTX.hasOwnProperty(k)) continue;
+    var nk=pnorm(k).replace(/\s+/g,''); if(nk && !ARTXN[nk]) ARTXN[nk]=ARTX[k] }
+  return ARTXN;
+}
+function axrec(key){
+  var x=(ARTX&&ARTX[key])||null;
+  if(!x){ try{ x=artxNorm()[key]||null }catch(e){} }
+  if(!x || typeof x!=='object' || x instanceof Array) return null;
+  return x;
+}
+var ARMO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function adate(v){
+  var s=(v===null||v===undefined)?'':String(v).trim();
+  if(!s) return '';
+  var m=s.match(/^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?$/);
+  if(!m) return s;
+  var y=m[1], mo=m[2]?parseInt(m[2],10):0, d=m[3]?parseInt(m[3],10):0;
+  if(mo>=1&&mo<=12&&d>=1&&d<=31) return d+' '+ARMO[mo-1]+' '+y;
+  if(mo>=1&&mo<=12) return ARMO[mo-1]+' '+y;
+  return y;
+}
+function nb(s){ return String(s).replace(/ /g,'\u00A0') }
+function ameta(x){
+  if(!x) return '';
+  var p=[];
+  var nat=String(x.nationality||'').trim(); if(nat) p.push(nb(nat));
+  var b=adate(x.birth); if(b) p.push(nb('مواليد '+b));
+  var d=adate(x.death); if(d) p.push(nb('توفي '+d));
+  return p.join(' · ');
 }
 function apic(key,e){
-  var x=(ARTX&&ARTX[key])||null;
+  var x=axrec(key);
   if(x&&x.photo) return '<div class="apic"><img src="'+esc(x.photo)+'" alt="" onerror="this.style.display=\'none\';var f=this.parentNode.querySelector(\'.apfb\');if(f)f.style.display=\'block\'"><span class="apfb">'+esc((e.n||'?').charAt(0))+'</span>'+(x.credit?'<i>'+esc(x.credit)+'</i>':'')+'</div>';
   return '<div class="apic ph"><span>'+esc((e.n||'?').charAt(0))+'</span></div>';
 }
@@ -1048,13 +1083,13 @@ function pdraw(key){
   for(var i=0;i<e.w.length;i++){ var r=e.w[i];
     if(r.m==='cinema') cin.push(r); else if(r.m==='tv') tv.push(r); else if(r.m==='theatre') th.push(r) }
   var sg=psinger(key);
-  var x=(ARTX&&ARTX[key])||null;
+  var x=axrec(key), mt=ameta(x), bio=(x&&x.bio)?String(x.bio).trim():'';
   h+='<div class="aphd">'+apic(key,e)+'<div class="apcol"><div class="apnm">'+esc(e.n)+'</div>'
+    +(mt?'<div class="apmeta">'+esc(mt)+'</div>':'')
     +'<div class="apcnt">'+e.w.length+' عمل</div>'
     +'<div class="apmed">'+(cin.length?'سينما '+cin.length:'')+(cin.length&&tv.length?' · ':'')+(tv.length?'تلفزيون '+tv.length:'')+(th.length?' · مسرح '+th.length:'')+'</div>'
     +(sg&&sg.albums?'<div class="pgoto" data-psing="'+esc(sg.id)+'">صفحة المطرب ←</div>':'')+'</div></div>';
-  if(x&&x.bio) h+='<div class="abio">'+esc(x.bio)+'</div>';
-  else h+='<div class="abio empty" id="abioEmpty"></div>';
+  if(bio) h+='<div class="abio">'+esc(bio)+'</div>';
   if(cin.length) h+='<div class="agrp"><div class="agh"><h2>سينما</h2><span class="agc">'+cin.length+'</span></div>'+arows(cin)+'</div>';
   if(tv.length) h+='<div class="agrp"><div class="agh"><h2>تلفزيون</h2><span class="agc">'+tv.length+'</span></div>'+arows(tv)+'</div>';
   if(th.length) h+='<div class="agrp"><div class="agh"><h2>مسرح</h2><span class="agc">'+th.length+'</span></div>'+arows(th)+'</div>';
