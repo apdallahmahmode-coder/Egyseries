@@ -258,6 +258,10 @@ body[data-view="work"] .wrap.home{display:none}
 .wph{display:flex;gap:14px;align-items:flex-start;margin-top:2px}
 .wpost{position:relative;width:116px;flex:0 0 116px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:#232b3b;border:1px solid rgba(58,67,88,.9);box-shadow:0 10px 26px rgba(0,0,0,.34)}
 .wpost img{width:100%;height:100%;object-fit:cover;display:block}
+.wpcol{flex:0 0 116px;display:flex;flex-direction:column;gap:8px}
+.wpcol .wpost{flex:0 0 auto;width:116px}
+.wyt{display:flex;align-items:center;justify-content:center;gap:4px;background:rgba(232,182,74,.13);border:1px solid rgba(232,182,74,.5);color:var(--ac);border-radius:9px;padding:8px 4px;font-size:10.5px;font-weight:700;text-decoration:none;line-height:1.2;text-align:center;font-family:inherit}
+.wyt svg{width:13px;height:13px;fill:currentColor;flex:0 0 13px}
 .whead{flex:1;min-width:0;padding-top:2px}
 .whead h1{font-family:AlmX,serif;font-weight:800;font-size:19px;line-height:1.4;margin:0}
 .wmeta{font-size:11.5px;color:var(--mut);margin-top:8px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
@@ -740,7 +744,7 @@ function wdraw(hit){
   var src=node.u||node.v||w.u||w.v||null;
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
   if(p) h+='<div class="wparent" data-wgo="'+esc(w.i)+'">← '+esc(w.t)+'</div>';
-  h+='<div class="wph"><div class="wpost">'+(src?'<img src="'+esc(src)+'" alt="">':ph(t))+'</div><div class="whead"><h1>'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+'</div></div></div>';
+  h+='<div class="wph"><div class="wpcol"><div class="wpost">'+(src?'<img src="'+esc(src)+'" alt="">':ph(t))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1>'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+'</div></div></div>';
   if(cast) h+='<div class="wsec"><h2>البطولة</h2><div class="wcast">'+esc(cast)+'</div></div>';
   if(desc) h+='<div class="wsec"><h2>القصة</h2><div class="wdesc">'+esc(desc)+'</div></div>';
   var ps=(w.parts||[]).filter(function(q){ return q.i!==w.i });
