@@ -134,9 +134,9 @@ body.mid .spW i{width:52px;animation:none}
 .nc .band .t{margin-bottom:3px}
 .views{display:block}
 .view{display:none}
-body[data-view="films"] .view.films,body[data-view="singers"] .view.singers,body[data-view="account"] .view.account,body[data-view="singer"] .view.singer{display:block}
+body[data-view="films"] .view.films,body[data-view="singers"] .view.singers,body[data-view="account"] .view.account,body[data-view="singer"] .view.singer,body[data-view="box"] .view.box{display:block}
 body[data-view="home"] .wrap.home{display:block}
-body[data-view="films"] .wrap.home,body[data-view="singers"] .wrap.home,body[data-view="account"] .wrap.home,body[data-view="singer"] .wrap.home{display:none}
+body[data-view="films"] .wrap.home,body[data-view="singers"] .wrap.home,body[data-view="account"] .wrap.home,body[data-view="singer"] .wrap.home,body[data-view="box"] .wrap.home{display:none}
 body[data-view="home"] .wrap.home{display:block}
 .wrap.home{display:block}
 .archhd{display:flex;align-items:center;gap:10px;padding:8px 0 14px}
@@ -460,6 +460,40 @@ body.fx #fonly,body.fx #fdch,body.fx #fgch{display:none!important}
 .fxhr::-webkit-scrollbar{display:none}
 .fxhr .nwc{flex:0 0 112px}
 .fxhr .nwf{height:150px}
+/* ---------- شباك التذاكر inside the app ---------- */
+.at.atb{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.at.atb .bdot{width:34px;height:34px;flex:none;border-radius:11px;background:#233a2c;display:flex;align-items:center;justify-content:center}
+.at.atb .bdot svg{width:19px;height:19px;fill:none;stroke:#8ce0a4;stroke-width:2}
+
+.bosec{margin-top:4px}
+.bonow{display:block}
+.boday{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.boday b{font-size:14px;line-height:1.5;display:block}
+.boday div{font-size:11.5px;color:var(--mut);margin-top:3px}
+.borow{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px}
+.bork{flex:none;width:22px;height:22px;border-radius:6px;background:var(--ac);color:#12161f;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.borm{flex:1;min-width:0}
+.bort{font-size:13.5px;font-weight:700;line-height:1.4}
+.boren{font-size:10px;color:var(--mut);font-weight:400;direction:ltr;display:inline-block;unicode-bidi:isolate}
+.bormeta{font-size:11px;color:var(--mut);margin-top:3px}
+.bortot{font-size:10px;color:var(--mut);margin-top:5px;border-top:1px dashed var(--bd);padding-top:4px}
+.bornum{flex:none;font-size:13.5px;font-weight:700;text-align:left;direction:rtl;white-space:nowrap}
+.bobad{display:inline-block;padding:1px 5px;border-radius:5px;font-size:10px;background:#3a2430;color:#f08a8a}
+.bogood{display:inline-block;padding:1px 5px;border-radius:5px;font-size:10px;background:#233a2c;color:#8ce0a4}
+.bonote{background:#2a2418;border:1px solid #6b5620;border-radius:12px;padding:10px 12px;font-size:11px;color:#e8d9b0;line-height:1.7;margin:12px 0}
+.bofoot{font-size:10px;color:var(--mut);text-align:center;margin:10px 0 4px;line-height:1.7}
+.bonc{display:flex;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:10px;align-items:center;min-width:0}
+.bonc .boph{width:52px;height:78px;flex:none;border-radius:8px;background:#fff;color:#000;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;line-height:1.25;overflow:hidden}
+.bonc .bont{font-size:13.5px;font-weight:700;line-height:1.35}
+.bonc .bons{font-size:10.5px;color:var(--mut);margin:2px 0 5px}
+.bonc .bonn{font-size:12.5px}
+.bonc .bonsrc{font-size:10px;color:var(--mut);margin-top:4px}
+.bonow .bonc{margin-bottom:8px}
+
+.bowatch{display:flex;align-items:center;gap:9px;margin-top:12px;background:#c8a45e;color:#12161f;border-radius:12px;padding:11px 14px;font:800 13.5px Alm,sans-serif;cursor:pointer;text-decoration:none}
+.bowatch svg{width:20px;height:20px;fill:#12161f;flex:none}
+.bowatch span{flex:1}
+.bowatchs{font:600 10.5px Alm,sans-serif;color:var(--mut);margin-top:6px}
 
 </style></head>
 <body data-view="home">
@@ -505,6 +539,7 @@ body.fx #fonly,body.fx #fdch,body.fx #fgch{display:none!important}
   <div class="archtiles">
     <div class="at atf" data-go="films"><div class="clg"><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n203.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n207.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n208.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n209.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n304.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n507.jpg)"></i></div><div class="ftx"><div class="n">الأفلام والمسلسلات</div><div class="s">8,538 عمل · 2,845 ببوستر</div></div></div>
     <div class="at ats" data-go="singers"><div class="clg"><i style="background-image:url(sg/cz_singer_91fc351f79b9.jpg)"></i><i style="background-image:url(sg/cz_singer_74f231899bcd.jpg)"></i><i style="background-image:url(sg/cz_singer_f22c635e1d57.jpg)"></i><i style="background-image:url(sg/cz_singer_e176419ee653.jpg)"></i><i style="background-image:url(sg/cz_singer_f2481a7f9b00.jpg)"></i><i style="background-image:url(sg/cz_singer_d1f74b90b16f.jpg)"></i></div><div class="ftx"><div class="n">الموسيقى</div><div class="s">259 مطرب · 19,855 أغنية</div></div></div>
+    <div class="at atb" data-go="box" id="bobox"><div class="bdot"><svg viewBox="0 0 24 24"><path d="M3 8.5h18M6 8.5V19h12V8.5M9 8.5V5h6v3.5"/></svg></div><div class="ftx"><div class="n">شباك التذاكر</div><div class="s">الإيرادات · في السينما دلوقتي</div></div></div>
   </div>
 </div>
 
@@ -529,6 +564,12 @@ body.fx #fonly,body.fx #fdch,body.fx #fgch{display:none!important}
   <div class="ctrls"><div class="seg2" id="mseg"><button data-m="singers" class="on">مطربون</button><button data-m="songs">أغاني</button></div><div style="flex:1"></div></div>
   <div class="sgrid" id="sgrid"></div>
   <div class="songl" id="sglist" style="display:none"></div>
+</div>
+
+<div class="wrap view box">
+  <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>شباك التذاكر</h1><div class="meta" id="bmeta"></div></div>
+  <div class="ctrls"><div class="seg2" id="bseg"><button data-b="bo" class="on">الإيرادات</button><button data-b="now">في السينما دلوقتي</button></div><div style="flex:1"></div></div>
+  <div id="bobody"></div>
 </div>
 
 <div class="wrap view singer" id="singerView"></div>
@@ -606,7 +647,7 @@ function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replac
 function ph(t,y){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<div class="np2"><b'+(lat?' dir="ltr" style="unicode-bidi:isolate"':'')+'>'+esc(s)+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+'</div>' }
 function norm(s){return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-function go(v){ document.body.setAttribute('data-view',v); if(v==='account'){ try{ libGo() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
+function go(v){ document.body.setAttribute('data-view',v); if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
 document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('click',function(){
   var t=n.getAttribute('data-tab'); if(t==='search'){ go('films'); setTimeout(function(){document.getElementById('fq').focus()},60); return } go(t) }) });
 document.querySelectorAll('[data-go]').forEach(function(e){ e.addEventListener('click',function(){ go(e.getAttribute('data-go')) }) });
@@ -1500,6 +1541,93 @@ function fxhits(){
   host.innerHTML=h; host.style.display='block';
   try{ if(!flist.length){ var fm=document.getElementById('fmeta'); if(fm) fm.textContent='مفيش نتائج في الأعمال المصرية' } }catch(e){}
 }
+/* ---------- شباك التذاكر (يقرأ boxoffice.json) ---------- */
+var BO=null,BOTRY=false,BOMODE='bo';
+function boNum(n){ return n==null?'—':Number(n).toLocaleString('en-US') }
+var BOARM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function boDate(s){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));
+  if(!m) return esc(String(s||''));
+  return (+m[3])+' '+BOARM[+m[2]-1]+' '+m[1];
+}
+function boLoad(){
+  if(BOTRY) return Promise.resolve(BO);
+  BOTRY=true;
+  try{ var c=JSON.parse(localStorage.getItem('egy_bo')||'null'); if(c&&c.rows) BO=c }catch(e){}
+  return fetch('../boxoffice.json?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw 0; return r.json() })
+    .catch(function(){ return fetch('https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/boxoffice.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json() }) })
+    .then(function(j){ if(!j||!j.rows) throw 0; BO=j; try{ localStorage.setItem('egy_bo',JSON.stringify(j)) }catch(e){} return j })
+    .catch(function(){ return BO });
+}
+/* only published days count. An unpublished day never shows a figure. */
+function boDays(){ return ((BO&&BO.days)||[]).filter(function(d){ return d.published }).sort(function(a,b){ return a.d<b.d?-1:1 }) }
+function boPub(){
+  var ds=boDays(), d=ds.length?ds[ds.length-1].d:null;
+  return {d:d,rows:d?((BO.rows||[]).filter(function(r){ return r.d===d })):[]};
+}
+function boRender(){
+  var host=document.getElementById('bobody'); if(!host) return;
+  if(!BO){ host.innerHTML='<div class="wempty">بيتحمّل…</div>'; return }
+  host.innerHTML=(BOMODE==='now')?boNowHtml():boRevHtml();
+  var m=document.getElementById('bmeta');
+  if(m){ var ds=boDays(); m.textContent=ds.length?(ds.length+' يوم منشور · آخر يوم '+boDate(ds[ds.length-1].d)):'مفيش أرقام منشورة' }
+}
+function boRevHtml(){
+  var ds=boDays();
+  if(!ds.length) return '<div class="wempty">مفيش أرقام منشورة لسه. هننشر أول ما تتأكد أرقام اليوم.</div>';
+  var day=ds[ds.length-1], F=(BO.films||{});
+  var rows=(BO.rows||[]).filter(function(r){ return r.d===day.d }).sort(function(a,b){ return (b.rev||0)-(a.rev||0) });
+  var h='<div class="bosec"><div class="boday"><b>إجمالي '+boDate(day.d)+': '+boNum(day.total)+' ج.م</b><div>'+boNum(day.tickets)+' تذكرة · '+rows.length+' أفلام · سينمات مصر</div></div>';
+  rows.forEach(function(r,i){
+    var f=F[r.f]||{}, nm=f.ar||f.en||r.f;
+    var vs=(r.vs==null)?'<span>—</span>':(r.vs<0?('<span class="bobad">▼ '+Math.abs(r.vs).toFixed(1)+'%</span>'):('<span class="bogood">▲ '+r.vs.toFixed(1)+'%</span>'));
+    h+='<div class="borow"><div class="bork">'+(i+1)+'</div><div class="borm">'+
+       '<div class="bort">'+esc(nm)+(f.en?' <span class="boren">'+esc(f.en)+'</span>':'')+'</div>'+
+       '<div class="bormeta">'+boNum(r.tix)+' تذكرة · '+boNum(r.cin)+' سينما · '+vs+'</div>'+
+       '<div class="bortot">الإجمالي المعلن <span dir="ltr">'+boNum(r.total)+' ج.م</span></div></div>'+
+       '<div class="bornum">'+boNum(r.rev)+' ج.م</div></div>';
+  });
+  var held=((BO.days||[]).filter(function(d){ return !d.published }));
+  if(held.length) h+='<div class="bonote">أيام لسه مش منشورة:<br>'+held.map(function(d){ return boDate(d.d) }).join('<br>')+'<br>هننشرها أول ما تتأكد أرقامها.</div>';
+  h+='<div class="bofoot">آخر قراءة '+boDate(String(BO.updated_at||'').slice(0,10))+'</div></div>';
+  return h;
+}
+function boNowHtml(){
+  var F=(BO.films||{}), all=(BO.rows||[]), pub=boPub();
+  var ds=[]; all.forEach(function(r){ if(ds.indexOf(r.d)<0) ds.push(r.d) }); ds.sort();
+  var last3=ds.slice(-3), films=[];
+  Object.keys(F).forEach(function(k){
+    var f=F[k]; if((f.status||'')!=='now') return;
+    var rs=all.filter(function(r){ return r.f===k });
+    var recent=rs.filter(function(r){ return last3.indexOf(r.d)>=0 });
+    if(!recent.length) return;
+    var best=pub.rows.filter(function(r){ return r.f===k })[0];
+    films.push({k:k,f:f,best:best,rev:best?best.rev:0});
+  });
+  films.sort(function(a,b){ return b.rev-a.rev });
+  if(!films.length) return '<div class="wempty">مفيش أفلام معروضة في البيانات الحالية.</div>';
+  var h='<div class="bonow">';
+  films.forEach(function(x){
+    h+='<div class="bonc"><div class="boph">'+esc(x.f.ar||x.f.en||'')+'</div><div style="flex:1;min-width:0">'+
+       '<div class="bont">'+esc(x.f.ar||x.f.en||'')+'</div>'+
+       '<div class="bons">في السينمات من '+esc(x.f.release_ar||x.f.release||'')+'</div>'+
+       (x.best?('<div class="bonn"><span dir="ltr">'+boNum(x.best.rev)+'</span> ج.م · '+boNum(x.best.tix)+' تذكرة · '+boNum(x.best.cin)+' سينما</div><div class="bonsrc">آخر يوم منشور: '+boDate(x.best.d)+'</div>'):'<div class="bonsrc">لسه مفيش أرقام منشورة للفيلم ده</div>')+
+       '</div></div>';
+  });
+  h+='<div class="bofoot">آخر قراءة '+boDate(String(BO.updated_at||'').slice(0,10))+'</div></div>';
+  return h;
+}
+(function(){
+  var seg=document.getElementById('bseg');
+  if(seg) seg.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button[data-b]'); if(!b) return;
+    BOMODE=b.getAttribute('data-b');
+    [].forEach.call(seg.querySelectorAll('button'),function(x){ x.classList.toggle('on',x===b) });
+    boRender();
+  });
+  setTimeout(function(){ boLoad().then(function(){ var v=document.body.getAttribute('data-view'); if(v==='box') boRender() }) },1200);
+})();
 
 </script>
 </body></html>
