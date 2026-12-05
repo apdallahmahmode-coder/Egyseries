@@ -458,7 +458,7 @@ body[data-view="person"] .wrap.home{display:none}
   <div class="lsts"><div class="lcard" data-lst="1940"><div class="ln">الأربعينات</div><div class="lc">321 عمل</div></div><div class="lcard" data-lst="1950"><div class="ln">الخمسينات</div><div class="lc">526 عمل</div></div><div class="lcard" data-lst="1960"><div class="ln">الستينات</div><div class="lc">599 عمل</div></div><div class="lcard" data-lst="1970"><div class="ln">السبعينات</div><div class="lc">819 عمل</div></div><div class="lcard" data-lst="1980"><div class="ln">الثمانينات</div><div class="lc">1,255 عمل</div></div><div class="lcard" data-lst="1990"><div class="ln">التسعينات</div><div class="lc">1,106 عمل</div></div></div>
   <div class="rh an3"><h2>من الأرشيف</h2><a class="allb" id="goArch">الكل<svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></a></div>
   <div class="archtiles">
-    <div class="at atf" data-go="films"><div class="clg"><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n203.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n207.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n208.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n209.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n304.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n507.jpg)"></i></div><div class="ftx"><div class="n">الأفلام والمسلسلات</div><div class="s">8,538 عمل · 1,442 ببوستر</div></div></div>
+    <div class="at atf" data-go="films"><div class="clg"><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n203.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n207.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n208.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n209.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n304.jpg)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n507.jpg)"></i></div><div class="ftx"><div class="n">الأفلام والمسلسلات</div><div class="s">8,538 عمل · 1,444 ببوستر</div></div></div>
     <div class="at ats" data-go="singers"><div class="clg"><i style="background-image:url(sg/cz_singer_91fc351f79b9.jpg)"></i><i style="background-image:url(sg/cz_singer_74f231899bcd.jpg)"></i><i style="background-image:url(sg/cz_singer_f22c635e1d57.jpg)"></i><i style="background-image:url(sg/cz_singer_e176419ee653.jpg)"></i><i style="background-image:url(sg/cz_singer_f2481a7f9b00.jpg)"></i><i style="background-image:url(sg/cz_singer_d1f74b90b16f.jpg)"></i></div><div class="ftx"><div class="n">الموسيقى</div><div class="s">259 مطرب · 19,855 أغنية</div></div></div>
   </div>
 </div>
@@ -571,11 +571,20 @@ var FD={film:null,series:null},fmode='all',fq='',fdec=0,fonly=false,flist=[],fsh
 var SLAB={c40:'من 1940',pre:'قبل 1940',new:'الأحدث أولاً'};
 function fload(m,cb){ if(m==='all'){ var k=0,d=function(){ if(++k>=2) cb() }; fload('film',d); fload('series',d); return } if(FD[m]){cb();return} fetch((m==='film'?'films':'series')+'.json').then(function(r){return r.json()}).then(function(j){FD[m]=j;cb()}) }
 function fcounts(){ var n=(FD.film?FD.film.length:0)+(FD.series?FD.series.length:0); var p=(FD.film?FD.film.filter(function(x){return x.u}).length:0)+(FD.series?FD.series.filter(function(x){return x.u}).length:0); document.getElementById('fmeta').textContent=n? n.toLocaleString('en-US')+' عمل · '+p.toLocaleString('en-US')+' ببوستر':'' }
+function fnum(v){ var n=parseInt(v,10); return isNaN(n)?null:n }
+function fcmp(a,b){
+  if(!!a.u!==!!b.u) return a.u?-1:1;
+  var ay=fnum(a.y), by=fnum(b.y);
+  if(ay===null&&by===null) return String(a.t).localeCompare(String(b.t),'ar');
+  if(ay===null) return 1;
+  if(by===null) return -1;
+  return by-ay;
+}
 function fapply(){
   var base=(fmode==='all')?((FD.film||[]).concat(FD.series||[])):(FD[fmode]||[]);
   flist=base.filter(function(x){ if(fonly&&!x.u)return false; if(fq&&norm(x.t).indexOf(fq)<0)return false; return true });
-  if(fdec){ flist=flist.filter(function(x){ return x.y && x.y>=fdec && x.y<fdec+10 }); flist.sort(function(a,b){ if(!!a.u!==!!b.u) return a.u?-1:1; return (a.y||0)-(b.y||0) }) }
-  else { flist.sort(function(a,b){ if(!!a.u!==!!b.u) return a.u?-1:1; return (b.y||-1)-(a.y||-1) }) }
+  if(fdec){ flist=flist.filter(function(x){ var n=fnum(x.y); return n!==null && n>=fdec && n<fdec+10 }) }
+  flist.sort(fcmp);
   fshown=0; document.getElementById('fgrid').innerHTML=''; frender();
   var fm=document.getElementById('fmeta'); if(fm) fm.textContent=flist.length.toLocaleString('en-US')+' عمل';
 }
