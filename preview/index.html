@@ -599,6 +599,27 @@ body.fx #fonly,body.fx #fdch,body.fx #fgch{display:none!important}
 .wctyrow:empty{display:none}
 .ctyb{font-family:Alm,serif;font-size:12px;color:#e8c274;background:rgba(232,194,116,.09);border:1px solid rgba(232,194,116,.45);padding:6px 11px;border-radius:999px;cursor:pointer}
 .ctyb:active{background:rgba(232,194,116,.22)}
+.wtab{display:flex;margin:16px 0 2px;border-bottom:1px solid rgba(58,67,88,.9);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.wtab::-webkit-scrollbar{display:none}
+.wtab button{flex:0 0 auto;font-family:Alm,serif;font-size:13.5px;color:var(--mut);background:none;border:0;padding:11px 2px 12px;margin-inline-end:22px;cursor:pointer;position:relative;white-space:nowrap}
+.wtab button.on{color:var(--tx);font-weight:700}
+.wtab button.on:after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;border-radius:2px;background:var(--ac)}
+.wtp{padding-top:4px}
+.wcrl{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);text-decoration:none}
+.wtp .wcrl:last-child{border-bottom:0}
+.wcp{position:relative;width:46px;height:46px;flex:0 0 auto;border-radius:13px;overflow:hidden;background:linear-gradient(160deg,#2f3850 0%,#1b2130 70%);display:flex;align-items:center;justify-content:center;font-family:AlmX,serif;font-weight:800;font-size:17px;color:#e8c274}
+.wcp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wcp i{font-style:normal}
+.wcn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wcn b{font-family:Alm,serif;font-weight:600;font-size:13.5px;color:var(--tx);line-height:1.45}
+.wcn i{font-style:normal;font-size:11.5px;color:var(--mut)}
+.wcc{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+.wnote{font-size:12px;color:var(--mut);padding:12px 0;line-height:1.7}
+.wrowc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px solid rgba(58,67,88,.5);font:600 13.5px Alm,sans-serif;color:#c9d2e0}
+.wrowc>span{color:#8f9bb0;flex:none}
+.wrowc .wctyrow{margin-top:0}
+.wgch{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0}
+.wgch .gp{margin-inline-start:0;padding:5px 11px;font-size:12px}
 </style></head>
 <body data-view="home">
 <div class="sp" id="sp"><div class="spL"></div><div class="spR"></div><div class="spW"><b>سينمازيكا</b><i></i></div></div>
@@ -1214,6 +1235,57 @@ function windex(){ if(WIDX) return WIDX; WIDX={};
   return WIDX }
 function wfind(id){ if(!id) return null; var ix=windex(); return ix[id]||null }
 function epl(d){ if(!d) return 0; var m=String(d).match(/(\d{1,4})\s*حلق/); return m?parseInt(m[1],10):0 }
+/* ---------- تبويبات صفحة العمل: الكاست / خلف الكاميرا / التصنيف ---------- */
+var FPP=null,FPPD=false,FPPB=false,APBOOT=false;
+function fpload(cb){
+  if(FPPD){ cb&&cb(); return }
+  fetch('foreign/people.json').then(function(r){ return r.ok?r.json():[] })
+    .then(function(j){ FPP={}; (j||[]).forEach(function(id){ FPP[id]=1 }); FPPD=true; cb&&cb() })
+    .catch(function(){ FPP={}; FPPD=true; cb&&cb() });
+}
+function cinit(n){ var s=String(n||'').trim(); return s?s.charAt(0):'؟' }
+function wtabbar(){ return '<div class="wtab" id="wtab"><button data-wt="cast" class="on">الكاست</button><button data-wt="crew">خلف الكاميرا</button><button data-wt="gen">التصنيف</button></div>' }
+function wpanel(k,body){ return '<div class="wtp" data-wtp="'+k+'"'+(k==='cast'?'':' style="display:none"')+'>'+body+'</div>' }
+function wnote(t){ return '<div class="wnote">'+t+'</div>' }
+var WCHEV='<svg class="wcc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+function wcastE(cast){
+  var parts=String(cast||'').split(/[،,]/),out='';
+  for(var i=0;i<parts.length;i++){ var nm=parts[i].trim(); if(!nm) continue;
+    out+='<a class="wcrl" data-wgo-p="'+esc(nm)+'"><span class="wcp" data-pn="'+esc(nm)+'"><i>'+esc(cinit(nm))+'</i></span><span class="wcn"><b>'+esc(nm)+'</b></span>'+WCHEV+'</a>' }
+  return out;
+}
+function wcastF(list){
+  var out='';
+  for(var i=0;i<list.length;i++){ var e=list[i]; if(!e||!e[1]) continue;
+    out+='<a class="wcrl" data-fxp="'+esc(e[0])+'"><span class="wcp" data-pq="'+esc(e[0])+'"><i>'+esc(cinit(e[1]))+'</i></span><span class="wcn"><b dir="ltr" style="unicode-bidi:isolate;text-align:start">'+esc(e[1])+'</b></span>'+WCHEV+'</a>' }
+  return out;
+}
+function apaint(){
+  if(!window.ARTXDONE){ if(!APBOOT){ APBOOT=true; try{ artxLoad(function(){ apaint() }) }catch(e){} } return }
+  var els=document.querySelectorAll('#workView .wcp[data-pn]');
+  for(var i=0;i<els.length;i++){ var el=els[i]; if(el.getAttribute('data-p')==='1') continue;
+    el.setAttribute('data-p','1');
+    var x=null; try{ x=axrec(pnorm(el.getAttribute('data-pn')).replace(/\s+/g,'')) }catch(e){}
+    if(x&&x.photo){ var im=document.createElement('img'); im.src=x.photo; im.alt=''; im.loading='lazy'; im.onerror=function(){ this.remove() }; el.appendChild(im) }
+  }
+}
+function fpaint(){
+  if(!FPPD){ if(!FPPB){ FPPB=true; try{ fpload(function(){ fpaint() }) }catch(e){} } return }
+  var els=document.querySelectorAll('#workView .wcp[data-pq]');
+  for(var i=0;i<els.length;i++){ var el=els[i]; if(el.getAttribute('data-p')==='1') continue;
+    el.setAttribute('data-p','1'); var q=el.getAttribute('data-pq');
+    if(FPP&&FPP[q]){ var im=document.createElement('img'); im.src='foreign/img/'+q+'.jpg'; im.alt=''; im.loading='lazy'; im.onerror=function(){ this.remove() }; el.appendChild(im) }
+  }
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#wtab [data-wt]'); if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  var k=b.getAttribute('data-wt'), bs=b.parentNode.querySelectorAll('button');
+  for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i]===b);
+  var ps=document.querySelectorAll('#workView .wtp');
+  for(var i=0;i<ps.length;i++) ps[i].style.display=(ps[i].getAttribute('data-wtp')===k?'':'none');
+},true);
+
 function wdraw(hit){
   var w=hit.w,p=hit.p,node=p||w,host=document.getElementById('workView');
   var t=node.t||w.t,y=node.y||'',cast=node.c||'',desc=node.d||'';
@@ -1222,15 +1294,17 @@ function wdraw(hit){
   var gg=((window.GD||{})[w.i]||[]);
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
   if(p) h+='<div class="wparent" data-wgo="'+esc(w.i)+'">← '+esc(w.t)+'</div>';
-  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost">'+(src?'<img src="'+esc(src)+'" alt="">':ph(t,y))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1>'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+gg.map(function(g){return '<span class="gp">'+esc(g)+'</span>'}).join('')+'</div>'+ctyrow(w.i)+'</div></div>';
-  if(cast) h+='<div class="wsec"><h2>البطولة</h2><div class="wcast">'+castlinks(cast)+'</div></div>';
+  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost">'+(src?'<img src="'+esc(src)+'" alt="">':ph(t,y))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1>'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+'</div></div></div>';
+  h+=wtabbar();
+  h+=wpanel('cast', cast? wcastE(cast) : wnote('مفيش بيانات بطولة مسجّلة للعمل ده.'));
+  h+=wpanel('crew', '<div class="wrowc"><span>بلد الإنتاج</span>'+ctyrow(w.i)+'</div>'+wnote('طاقم العمل مش مسجّل في الكتالوج.'));
+  h+=wpanel('gen', gg.length? '<div class="wgch">'+gg.map(function(g){return '<span class="gp">'+esc(g)+'</span>'}).join('')+'</div>' : wnote('مفيش تصنيفات مسجّلة للعمل ده.'));
   if(desc) h+='<div class="wsec"><h2>القصة</h2><div class="wdesc">'+esc(desc)+'</div></div>';
   var ps=(w.parts||[]).filter(function(q){ return q.i!==w.i });
   if(ps.length){ h+='<div class="wsec"><h2>الأجزاء ('+ps.length+')</h2>';
     ps.forEach(function(q,i){ h+='<div class="wpart" data-wgo="'+esc(q.i)+'"><span class="pn">'+(q.n||(i+1))+'</span><span class="pt">'+esc(q.t)+'</span><span class="py">'+esc(String(q.y||''))+'</span></div>' });
     h+='</div>'; }
-  if(!cast&&!desc&&!ps.length) h+='<div class="wsec"><div class="wempty">مفيش تفاصيل إضافية للعمل ده لسه.</div></div>';
-  host.innerHTML=h; try{ ctypaint() }catch(e){}
+  host.innerHTML=h; try{ ctypaint(); apaint(); fpaint() }catch(e){}
 }
 function wmiss(id){
   var host=document.getElementById('workView');
@@ -1607,20 +1681,22 @@ function fxwork(id,keep){
     var isS=f.k==='series';
     var h='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
     h+='<div class="wph">'+(f.po?'<div class="wpcol"><div class="wpost"><img src="foreign/'+esc(f.po)+'" alt=""></div></div>':'')+'<div class="whead"><h1 dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>'+
-       '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div>'+ctyrow(id)+'</div></div>';
+       '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div></div></div>';
+    h+=wtabbar();
+    h+=wpanel('cast', (f.cast&&f.cast.length)? wcastF(f.cast) : wnote('مفيش بيانات بطولة مسجّلة للعمل ده.'));
+    var crewF='<div class="wrowc"><span>بلد الإنتاج</span>'+ctyrow(id)+'</div>';
+    if(f.dir&&f.dir.length) crewF+='<div class="wrow"><span>الإخراج</span><b>'+fxpeople(f.dir)+'</b></div>';
+    if(f.wr&&f.wr.length) crewF+='<div class="wrow"><span>التأليف</span><b>'+fxpeople(f.wr)+'</b></div>';
+    if(f.mu&&f.mu.length) crewF+='<div class="wrow"><span>الموسيقى</span><b>'+fxpeople(f.mu)+'</b></div>';
+    if(f.co&&f.co.length) crewF+='<div class="wrow"><span>شركة الإنتاج</span><b>'+esc(f.co.join('، '))+'</b></div>';
+    h+=wpanel('crew', crewF);
+    h+=wpanel('gen', wnote('مفيش تصنيفات مسجّلة للعمل ده.'));
     var facts='';
     if(f.d) facts+='<div class="wrow"><span>'+(isS?'تاريخ العرض':'تاريخ الصدور')+'</span><b dir="ltr">'+esc(f.d)+'</b></div>';
     if(!isS&&f.g) facts+='<div class="wrow"><span>الإيرادات</span><b dir="ltr">'+fxmoney(f.g)+'</b></div>';
     if(!isS&&f.b) facts+='<div class="wrow"><span>الميزانية</span><b dir="ltr">'+fxmoney(f.b)+'</b></div>';
-    if(f.co&&f.co.length) facts+='<div class="wrow"><span>الإنتاج</span><b>'+esc(f.co.join('، '))+'</b></div>';
     if(facts) h+='<div class="wsec"><h2>بيانات</h2>'+facts+'</div>';
-    if(f.cast&&f.cast.length) h+='<div class="wsec"><h2>البطولة</h2><div class="wcast">'+fxpeople(f.cast)+'</div></div>';
-    var crew='';
-    if(f.dir&&f.dir.length) crew+='<div class="wrow"><span>الإخراج</span><b>'+fxpeople(f.dir)+'</b></div>';
-    if(f.wr&&f.wr.length) crew+='<div class="wrow"><span>التأليف</span><b>'+fxpeople(f.wr)+'</b></div>';
-    if(f.mu&&f.mu.length) crew+='<div class="wrow"><span>الموسيقى</span><b>'+fxpeople(f.mu)+'</b></div>';
-    if(crew) h+='<div class="wsec"><h2>صنّاع العمل</h2>'+crew+'</div>';
-    host.innerHTML=h; try{ ctypaint() }catch(e){}
+    host.innerHTML=h; try{ ctypaint(); apaint(); fpaint() }catch(e){}
   });
 }
 
