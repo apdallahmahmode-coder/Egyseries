@@ -1058,6 +1058,31 @@ window.addEventListener('scroll',function(){
   if(window.innerHeight+window.scrollY>document.body.offsetHeight-700) svRender();
 },{passive:true});
 
+function sAr(a){
+  var m=String(a||'').match(/[\u0600-\u06FF][\u0600-\u06FF\s\u00A0\u064B-\u0652\u0640'’,.\-]*/);
+  if(!m) return '';
+  return m[0].replace(/[\s\u00A0]+/g,' ').replace(/^[\s\u00A0,.'’\-]+/,'').replace(/[\s\u00A0,.'’\-]+$/,'').trim();
+}
+function sLat(a){
+  var m=String(a||'').match(/[A-Za-z][A-Za-z0-9_.\-'&]*(?:[\s\u00A0]+[A-Za-z0-9_.\-'&]+)*/);
+  return m?m[0].replace(/[\s\u00A0]+/g,' ').trim():'';
+}
+function sDisp(a){
+  var s=String(a||'').trim();
+  if(!/[\u0600-\u06FF]/.test(s)) return s;
+  var ar=sAr(s);
+  return ar||s;
+}
+function sEnOf(e,a){
+  var s=String(e||'').trim(), n=String(a||'').trim();
+  var lat=sLat(n);
+  if(!s || s===n) s=(lat && lat!==n)?lat:'';
+  if(!s) return '';
+  if(/^cz_/.test(s)) return '';
+  if(/[\u0600-\u06FF]/.test(s)) return '';
+  if(/^[^\s]+$/.test(s) && /[_.]/.test(s)) return '';
+  return s;
+}
 fetch('songs.json').then(function(r){return r.json()}).then(function(j){
   SD={singers:j.singers.map(function(s){
     var ss=(s.s||[]).map(function(r){ return [r[0], r[1], r[3]] });
@@ -1065,7 +1090,8 @@ fetch('songs.json').then(function(r){return r.json()}).then(function(j){
     (s.al||[]).forEach(function(a){ al.push({title:a[1],year:a[4],tracks:(a[5]||[]).map(function(i){
       return [ (ss[i]&&ss[i][1])||'', (ss[i]&&ss[i][2])||0, i, (ss[i]&&ss[i][0])||'' ]
     })}) });
-    return {id:s.i,name:s.a,en:s.e,year:s.y,initial:initialOf(s.a,s.e),n:ss.length,albums:al,s:ss,pic:!!(window.__PICS[s.i]||s.p)}
+    var nm=sDisp(s.a), en=sEnOf(s.e,s.a);
+    return {id:s.i,name:nm,en:en,year:s.y,initial:initialOf(nm,en),n:ss.length,albums:al,s:ss,pic:!!(window.__PICS[s.i]||s.p)}
   })};
   srender();
   document.getElementById('smeta').textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة';
