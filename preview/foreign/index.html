@@ -1,26 +1,37 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أفلام أجنبية</title>
-<style>body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#eaf0f6;color:#1b2733}header{padding:14px 16px;background:#fff;border-bottom:1px solid #d5dee8;font-weight:700}header b{color:#c9a227}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أفلام ومسلسلات أجنبية</title>
+<style>body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#eaf0f6;color:#1b2733}header{padding:14px 16px;background:#fff;border-bottom:1px solid #d5dee8;font-weight:700;position:sticky;top:0;z-index:2}header b{color:#c9a227}
 main{padding:14px;max-width:760px;margin:auto}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px #0001}a{color:#1b5fa8;text-decoration:none}
 h2{margin:0 0 6px}.k{color:#6b7a8a;font-size:13px}.row{margin:8px 0}.chips a{display:inline-block;background:#eef3f9;border-radius:14px;padding:4px 10px;margin:3px}
-img.ph{width:110px;height:140px;object-fit:cover;border-radius:10px;float:left;margin:0 0 8px 12px}.ph0{width:110px;height:140px;border-radius:10px;background:#cfd9e4;float:left;margin:0 0 8px 12px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff}
-.f{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef1f5}.tc{height:150px;border-radius:10px;margin:0 0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f3e3a6;padding:10px;font-family:Georgia,serif;direction:ltr}.tc.big{height:230px}.tc b{font-size:20px;line-height:1.2}.tc.big b{font-size:26px}.tc span{font-size:13px;letter-spacing:3px;margin:4px 0;color:#d8c27a}.tc{width:100%;box-sizing:border-box}.tc b,.tc span{display:block;width:100%;text-align:center}.tc i{display:block;width:44px;height:2px;background:#c9a227;margin:10px auto 0}svg.ph{width:110px;height:140px;float:left;margin:0 0 8px 12px}.chips a.np{opacity:.8}.card>.tc:last-child{margin-bottom:0}</style></head><body>
-<header><b>Egy</b>series · أفلام أجنبية <a href="#/" style="float:left">الرئيسية</a></header><main id="m">...</main>
+img.ph,svg.ph{width:110px;height:140px;border-radius:10px;float:left;margin:0 0 8px 12px;object-fit:cover}
+.f{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef1f5}
+.tc{height:150px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f3e3a6;padding:10px;font-family:Georgia,serif;direction:ltr;width:100%;box-sizing:border-box}.tc.big{height:230px;margin-bottom:10px}.tc b{display:block;width:100%;font-size:20px;line-height:1.2}.tc.big b{font-size:26px}.tc span{display:block;font-size:13px;letter-spacing:3px;margin:4px 0;color:#d8c27a}.tc i{display:block;width:44px;height:2px;background:#c9a227;margin:10px auto 0}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs a{flex:1;text-align:center;background:#fff;border-radius:10px;padding:9px;color:#1b2733}.tabs a.on{background:#1b5fa8;color:#fff}
+input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #d5dee8;font-size:16px;margin-bottom:10px;font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0;padding:8px}.grid .tc{height:120px}.grid .tc b{font-size:15px}.more{display:block;text-align:center;background:#fff;border-radius:10px;padding:12px;margin:10px 0}.sm{font-size:12px;color:#6b7a8a;margin-top:4px;direction:ltr;text-align:left}</style></head><body>
+<header><b>Egy</b>series · أفلام ومسلسلات أجنبية <a href="#/" style="float:left">الرئيسية</a></header><main id="m">...</main>
 <script>
-var D,M=document.getElementById('m'),AR={};
-function sub(f){return AR[f.id]?'<div class="k" dir="rtl">'+e(AR[f.id])+'</div>':''}
-function card(f,big){var h=0,s=f.title;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return '<div class="tc'+(big?' big':'')+'" style="background:linear-gradient(160deg,hsl('+h+',38%,30%),hsl('+((h+40)%360)+',45%,16%))"><b>'+e(f.title)+'</b><span>'+yr(f.date)+'</span><i></i></div>'}
-function sil(){return '<svg class="ph" viewBox="0 0 110 140"><rect width="110" height="140" rx="10" fill="#dbe4ee"/><circle cx="55" cy="54" r="22" fill="#b4c3d3"/><path d="M13 140c0-30 18-48 42-48s42 18 42 48z" fill="#b4c3d3"/></svg>'}
+var M=document.getElementById('m'),IDX,SRCH,AR={},FC={},PC={},TAB='all',PAGE=1,Q='';
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function J(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function money(n){if(!n)return'غير متاح';n=+n;return '$'+(n>=1e9?(n/1e9).toFixed(2)+' مليار':n>=1e6?(n/1e6).toFixed(1)+' مليون':n.toLocaleString('en'))}
-function yr(d){return d?d.slice(0,4):'—'}
-function pl(l){return (l||[]).map(function(x){return '<a href="#/p/'+x.id+'">'+e(x.name)+'</a>'}).join('')||'—'}
-function list(){M.innerHTML=Object.values(D.films).sort(function(a,b){return b.date<a.date?-1:1}).map(function(f){return '<a href="#/f/'+f.id+'"><div class="card">'+card(f)+'</div></a>'}).join('')}
-function film(i){var f=D.films[i];if(!f)return list();var co=(f.companies||[]).map(function(x){return e(x.name)}).join('، ')||'—';
-M.innerHTML='<div class="card">'+card(f,1)+sub(f)+'<div class="row">تاريخ الصدور: '+e(f.date)+'</div><div class="row">الإيرادات: '+money(f.gross)+'</div><div class="row">الميزانية: '+money(f.budget)+'</div><div class="row">شركات الإنتاج: '+co+'</div></div>'+
-'<div class="card"><div class="k">الإخراج</div><div class="chips">'+pl(f.directors)+'</div><div class="k">التأليف</div><div class="chips">'+pl(f.writers)+'</div><div class="k">الموسيقى التصويرية</div><div class="chips">'+pl(f.composers)+'</div><div class="k">الأبطال</div><div class="chips">'+pl(f.cast)+'</div></div>'}
-function person(i){var p=D.people[i];if(!p)return list();var life=(p.birth?'مواليد '+yr(p.birth):'')+(p.death?' — وفاة '+yr(p.death):'');var R={actor:'تمثيل',director:'إخراج',writer:'تأليف',composer:'موسيقى'};
-var G={},O=[];p.filmography.forEach(function(x){if(!G[x.film]){G[x.film]={film:x.film,title:x.title,date:x.date,rs:[]};O.push(G[x.film])}G[x.film].rs.push(R[x.role])});var fl=O.map(function(x){var inl=D.films[x.film];return '<div class="f"><span>'+(inl?'<a href="#/f/'+x.film+'">'+e(x.title)+'</a>':e(x.title))+' <span class="k">'+x.rs.join('، ')+'</span></span><span class="k">'+yr(x.date)+'</span></div>'}).join('');
-M.innerHTML='<div class="card">'+(p.photo?'<img class="ph" src="'+p.photo+'">':sil())+'<h2>'+e(p.name)+'</h2><div class="row k">'+life+'</div><div style="clear:both"></div></div><div class="card"><div class="k">الأعمال من الأحدث للأقدم</div>'+fl+'</div>'}
-function route(){var h=location.hash.split('/');if(!D)return;h[1]=='f'?film(h[2]):h[1]=='p'?person(h[2]):list();scrollTo(0,0)}
-fetch('titles_ar_override.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}).then(function(j){AR=j});fetch('foreign.json').then(function(r){return r.json()}).then(function(j){D=j;route()});addEventListener('hashchange',route);
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+function card(t,y,big){var h=hue(t);return '<div class="tc'+(big?' big':'')+'" style="background:linear-gradient(160deg,hsl('+h+',38%,30%),hsl('+((h+40)%360)+',45%,16%))"><b>'+e(t)+'</b><span>'+(y||'')+'</span><i></i></div>'}
+function sil(){return '<svg class="ph" viewBox="0 0 110 140"><rect width="110" height="140" rx="10" fill="#dbe4ee"/><circle cx="55" cy="54" r="22" fill="#b4c3d3"/><path d="M13 140c0-30 18-48 42-48s42 18 42 48z" fill="#b4c3d3"/></svg>'}
+function pl(l){return (l||[]).map(function(x){return '<a href="#/p/'+x[0]+'">'+e(x[1])+'</a>'}).join('')||'—'}
+function shard(kind,id){var n=parseInt(id.slice(1))%(kind=='f'?IDX.nf:IDX.np),C=kind=='f'?FC:PC;if(C[n])return Promise.resolve(C[n][id]);return J(kind+'/'+n+'.json').then(function(j){C[n]=j;return j[id]})}
+function list(){var a=IDX.films.filter(function(x){return TAB=='all'||x[3]==TAB}),n=PAGE*40,t=function(k,l){return '<a href="#/t/'+k+'" class="'+(TAB==k?'on':'')+'">'+l+'</a>'};
+var h='<div class="tabs">'+t('all','الكل')+t('film','أفلام')+t('series','مسلسلات')+'</div><input id="q" placeholder="ابحث عن فنان" autocomplete="off"><div id="res"></div><div class="grid">'+a.slice(0,n).map(function(x){return '<a href="#/f/'+x[0]+'"><div class="card">'+card(x[1],x[2])+'</div></a>'}).join('')+'</div>';
+if(a.length>n)h+='<a class="more" href="#/more">عرض المزيد</a>';M.innerHTML=h;var q=document.getElementById('q');q.value=Q;q.oninput=function(){Q=q.value;doSearch()};doSearch()}
+function doSearch(){var r=document.getElementById('res');if(!r)return;var s=Q.trim().toLowerCase();if(s.length<2){r.innerHTML='';return}
+function go(){var o=SRCH.filter(function(x){return x[1].toLowerCase().indexOf(s)>=0}).slice(0,15);r.innerHTML=o.map(function(x){return '<a href="#/p/'+x[0]+'"><div class="card" style="padding:10px">'+e(x[1])+'</div></a>'}).join('')||'<div class="k">لا نتائج</div>'}
+if(SRCH)go();else J('search.json').then(function(j){SRCH=j;go()})}
+function film(id){shard('f',id).then(function(f){if(!f)return list();var co=(f.co||[]).map(e).join('، ')||'—',s=f.k=='series';
+M.innerHTML='<div class="card">'+card(f.t,f.y||'',1)+(AR[id]?'<div class="k" dir="rtl">'+e(AR[id])+'</div>':'')+'<div class="row">'+(s?'تاريخ العرض: ':'تاريخ الصدور: ')+e(f.d||'—')+'</div>'+(s?'':'<div class="row">الإيرادات: '+money(f.g)+'</div><div class="row">الميزانية: '+money(f.b)+'</div>')+'<div class="row">شركات الإنتاج: '+co+'</div></div><div class="card"><div class="k">الإخراج</div><div class="chips">'+pl(f.dir)+'</div><div class="k">التأليف</div><div class="chips">'+pl(f.wr)+'</div><div class="k">الموسيقى التصويرية</div><div class="chips">'+pl(f.mu)+'</div><div class="k">الأبطال</div><div class="chips">'+pl(f.cast)+'</div></div>'}).catch(list)}
+var RN={a:'تمثيل',d:'إخراج',w:'تأليف',m:'موسيقى'};
+function person(id){shard('p',id).then(function(p){if(!p)return list();var life=(p.b?'مواليد '+p.b.slice(0,4):'')+(p.dd?' — وفاة '+p.dd.slice(0,4):'');
+var fl=p.fl.map(function(x){return '<div class="f"><span><a href="#/f/'+x[0]+'">'+e(x[1])+'</a> <span class="k">'+x[3].split('').map(function(c){return RN[c]}).join('، ')+(x[4]=='series'?' · مسلسل':'')+'</span></span><span class="k">'+(x[2]||'—')+'</span></div>'}).join('');
+M.innerHTML='<div class="card">'+(p.ph?'<img class="ph" src="img/'+id+'.jpg" loading="lazy">':sil())+'<h2 dir="ltr" style="text-align:right">'+e(p.n)+'</h2><div class="row k">'+life+'</div><div style="clear:both"></div></div><div class="card"><div class="k">الأعمال من الأحدث للأقدم</div>'+fl+'</div>'}).catch(list)}
+function route(){if(!IDX)return;var h=location.hash.split('/');if(h[1]=='f')film(h[2]);else if(h[1]=='p')person(h[2]);else{if(h[1]=='t'){TAB=h[2];PAGE=1}else if(h[1]=='more'){PAGE++;location.replace('#/')+0;return}list()};scrollTo(0,0)}
+J('titles_ar_override.json').catch(function(){return{}}).then(function(j){AR=j});
+J('index.json').then(function(j){IDX=j;route()});addEventListener('hashchange',route);
 </script></body></html>
