@@ -748,7 +748,7 @@ function rec(id){ return UST[id]||(UST[id]={}) }
 function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ph(t,y){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<div class="np2"><div class="npi2"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div><b'+(lat?' dir="ltr" style="unicode-bidi:isolate"':'')+'>'+esc(s)+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+'</div>' }
-function yl(y){ var n=parseInt(y,10); return (!isNaN(n)&&n>2026)?'قريبا':(y||'') }
+function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; return (y==null?'':String(y)) }
 function norm(s){return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
 function go(v){ document.body.setAttribute('data-view',v); if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
@@ -1215,7 +1215,7 @@ function castlinks(cast){ var parts=String(cast||'').split(/[،,]/); var out=[];
 window.addEventListener('popstate',function(){ proute() });
 function paintBtn(b){
   var id=b.getAttribute('data-id'); if(!id) return; var r=rec(id), k=b.getAttribute('data-qact');
-  if(k==='rate'){ b.classList.toggle('on',!!r.r); b.innerHTML='★'+(r.r?'<i>'+r.r+'</i>':'') }
+  if(k==='rate'){ b.classList.toggle('on',!!r.r); b.innerHTML=(b.classList.contains('b3star')?('★'+(r.r?' <i>'+r.r+'</i>':'')+' قيّم'):('★'+(r.r?'<i>'+r.r+'</i>':''))) }
   else if(k==='watched') b.classList.toggle('on',!!r.h);
   else if(k==='love') b.classList.toggle('on',!!r.l);
   else if(k==='list') b.classList.toggle('on',!!r.w);
