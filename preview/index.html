@@ -1065,7 +1065,7 @@ fetch('songs.json').then(function(r){return r.json()}).then(function(j){
     (s.al||[]).forEach(function(a){ al.push({title:a[1],year:a[4],tracks:(a[5]||[]).map(function(i){
       return [ (ss[i]&&ss[i][1])||'', (ss[i]&&ss[i][2])||0, i, (ss[i]&&ss[i][0])||'' ]
     })}) });
-    return {id:s.i,name:s.a,en:s.e,year:s.y,initial:initialOf(s.a,s.e),n:ss.length,albums:al,s:ss,pic:!!window.__PICS[s.i]}
+    return {id:s.i,name:s.a,en:s.e,year:s.y,initial:initialOf(s.a,s.e),n:ss.length,albums:al,s:ss,pic:!!(window.__PICS[s.i]||s.p)}
   })};
   srender();
   document.getElementById('smeta').textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة';
