@@ -826,8 +826,9 @@ function pdraw(key){
   h+='<div class="pshd"><div class="pavt">'+esc(e.n.charAt(0))+'</div><div class="pcol"><div class="pnm">'+esc(e.n)+'</div><div class="pcnt">'+e.ids.length+' عمل</div>'+(sg?'<div class="pgoto" data-psing="'+esc(sg.i)+'">صفحة المطرب ←</div>':'')+'</div></div>';
   h+='<div class="pgrid">';
   for(var i=0;i<e.ids.length;i++){ var hit=wfind(e.ids[i]); if(!hit) continue; var w=hit.w; var src=w.u||w.v||null;
-    var lbl=src?('<div class="pt">'+esc(w.t)+'</div><div class="py">'+esc(String(w.y||''))+(w.k==='film'?' · فيلم':' · مسلسل')+'</div>'):'<div class="pt"></div><div class="py"></div>';
-    h+='<div class="pcard" data-wgo="'+esc(w.i)+'"><div class="pth">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy">':ph(w.t,w.y))+'</div>'+lbl+'</div>' }
+    var meta=esc(String(w.y||''))+(w.k==='film'?' · فيلم':' · مسلسل');
+    var lbl=src?('<div class="pt">'+esc(w.t)+'</div><div class="py">'+meta+'</div>'):('<div class="py">'+meta+'</div>');
+    h+='<div class="pcard" data-wgo="'+esc(w.i)+'"><div class="pth">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy">':ph(w.t))+'</div>'+lbl+'</div>' }
   h+='</div>'; host.innerHTML=h;
 }
 function popen(name,push){ var key=pnorm(name); var v=document.body.getAttribute('data-view');
