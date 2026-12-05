@@ -1066,8 +1066,7 @@ function ameta(x){
 function apic(key,e){
   var x=axrec(key);
   if(x&&x.photo){
-    var cr=(x.credit&&String(x.credit).trim())?'<div class="apcr">'+esc(String(x.credit).trim())+'</div>':'';
-    return '<div class="apfig"><div class="apic"><img src="'+esc(x.photo)+'" alt="" onerror="this.style.display=\'none\';var f=this.parentNode.querySelector(\'.apfb\');if(f)f.style.display=\'block\'"><span class="apfb">'+esc((e.n||'?').charAt(0))+'</span></div>'+cr+'</div>';
+    return '<div class="apfig"><div class="apic"><img src="'+esc(x.photo)+'" alt="" onerror="this.style.display=\'none\';var f=this.parentNode.querySelector(\'.apfb\');if(f)f.style.display=\'block\'"><span class="apfb">'+esc((e.n||'?').charAt(0))+'</span></div></div>';
   }
   return '<div class="apfig"><div class="apic ph"><span>'+esc((e.n||'?').charAt(0))+'</span></div></div>';
 }
@@ -1083,14 +1082,17 @@ function pdraw(key){
   var ix=aidx(), e=ix[key], host=document.getElementById('personView');
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
   if(!e){ host.innerHTML=h+'<div class="wempty">مش لاقيين الفنان ده.</div>'; go('person'); return }
-  var cin=[], tv=[], th=[];
+  var x=axrec(key), mt=ameta(x), bio=(x&&x.bio)?String(x.bio).trim():'';
+  var cin=[], tv=[], th=[], shown=0, dy=0;
+  if(x&&x.death){ var dm=String(x.death).match(/^(\d{4})/); if(dm) dy=parseInt(dm[1],10) }
   for(var i=0;i<e.w.length;i++){ var r=e.w[i];
+    if(dy && r.y && r.y>dy+2) continue;   /* wrong-person guard: work dated >2y after death */
+    shown++;
     if(r.m==='cinema') cin.push(r); else if(r.m==='tv') tv.push(r); else if(r.m==='theatre') th.push(r) }
   var sg=psinger(key);
-  var x=axrec(key), mt=ameta(x), bio=(x&&x.bio)?String(x.bio).trim():'';
   h+='<div class="aphd">'+apic(key,e)+'<div class="apcol"><div class="apnm">'+esc(e.n)+'</div>'
     +(mt?'<div class="apmeta">'+esc(mt)+'</div>':'')
-    +'<div class="apcnt">'+e.w.length+' عمل</div>'
+    +'<div class="apcnt">'+shown+' عمل</div>'
     +'<div class="apmed">'+(cin.length?'سينما '+cin.length:'')+(cin.length&&tv.length?' · ':'')+(tv.length?'تلفزيون '+tv.length:'')+(th.length?' · مسرح '+th.length:'')+'</div>'
     +(sg&&sg.albums?'<div class="pgoto" data-psing="'+esc(sg.id)+'">صفحة المطرب ←</div>':'')+'</div></div>';
   if(bio) h+='<div class="abio">'+esc(bio)+'</div>';
