@@ -771,14 +771,14 @@ var SLAB={c40:'من 1940',pre:'قبل 1940',new:'الأحدث أولاً'};
    Missing, unreadable or malformed posters.json changes nothing: PMAP stays null, every
    work keeps whatever the data files carry, and the page behaves exactly as it did before
    this file existed. */
-var PMAP=null,PMAPQ=null;
+var PMAP=null,PMAPQ=null,PRM=null;
 function pmap(cb){
   if(PMAPQ){ PMAPQ.then(function(){ cb&&cb() }); return }
   PMAPQ=fetch('posters.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json() })
     .then(function(j){ if(j&&typeof j==='object'&&!(j instanceof Array)){ var o={},k,n=0; for(k in j){ if(Object.prototype.hasOwnProperty.call(j,k)&&typeof j[k]==='string'&&j[k].length>4){ o[k]=j[k]; n++ } } if(!n) throw 0; PMAP=o } else throw 0 })
-    .catch(function(){ PMAP=null }).then(function(){ cb&&cb() })
+    .catch(function(){ PMAP=null }).then(function(){ return fetch('posters_removed.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():[] }).then(function(j){ if(j instanceof Array){ PRM={}; for(var q=0;q<j.length;q++) PRM[j[q]]=1 } }).catch(function(){}) }).then(function(){ cb&&cb() })
 }
-function papply(m){ if(!PMAP||!FD[m]) return; for(var k=0;k<FD[m].length;k++){ var x=FD[m][k], u=PMAP[x.i]; if(typeof u==='string'){ if(x.u&&x.v===x.u) x.v=u; x.u=u } } }
+function papply(m){ if(!FD[m]) return; for(var k=0;k<FD[m].length;k++){ var x=FD[m][k]; if(PRM&&PRM[x.i]){ x.u=''; x.v=''; continue } if(!PMAP) continue; var u=PMAP[x.i]; if(typeof u==='string'){ if(x.u&&x.v===x.u) x.v=u; x.u=u } } }
 function fload(m,cb){ if(m==='all'){ var k=0,d=function(){ if(++k>=2) cb() }; fload('film',d); fload('series',d); return } if(FD[m]){cb();return} fetch((m==='film'?'films':'series')+'.json').then(function(r){return r.json()}).then(function(j){FD[m]=j; pmap(function(){ papply(m); cb() })}) }
 function fcounts(){ var n=(FD.film?FD.film.length:0)+(FD.series?FD.series.length:0); var p=(FD.film?FD.film.filter(function(x){return x.u}).length:0)+(FD.series?FD.series.filter(function(x){return x.u}).length:0); document.getElementById('fmeta').textContent=n? n.toLocaleString('en-US')+' عمل · '+p.toLocaleString('en-US')+' ببوستر':'' }
 var GD={}, GDL=0, fgen='';
