@@ -562,7 +562,6 @@ try{ UST=JSON.parse(localStorage.getItem('cz_user_v1')||'{}') }catch(e){ UST={} 
 }catch(e){} })();
 function rec(id){ return UST[id]||(UST[id]={}) }
 function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} }
-var P1='https://media0110.elcinema.com/uploads/_150x200_',P2='https://media0110.elcinema.com/uploads/_315x420_';
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ph(t,y){ return '<div class="np2"><b>'+esc(t||'')+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+'</div>' }
 function norm(s){return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
@@ -781,8 +780,8 @@ function marksHTML(r){
 }
 function libResolve(id){
   var F=FD.film||[], S2=FD.series||[], i, o;
-  for(i=0;i<F.length;i++) if(F[i].i===id) return {k:'film',id:id,x:F[i],img:F[i].p?P1+F[i].p+'.jpg':null};
-  for(i=0;i<S2.length;i++) if(S2[i].i===id) return {k:'series',id:id,x:S2[i],img:S2[i].p?P1+S2[i].p+'.jpg':null};
+  for(i=0;i<F.length;i++) if(F[i].i===id) return {k:'film',id:id,x:F[i],img:null};
+  for(i=0;i<S2.length;i++) if(S2[i].i===id) return {k:'series',id:id,x:S2[i],img:null};
   o=OLDMAP[id];
   if(o) return {k:'old',id:id,x:{i:'f',t:o[0],y:o[1]},img:o[2]};
   var si=sidx()[id];
