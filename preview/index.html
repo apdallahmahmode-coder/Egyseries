@@ -295,6 +295,9 @@ body[data-view="person"] .wrap.home{display:none}
 .pcard .py{font-size:10px;color:var(--mut);margin-top:2px}
 .wcast .cp{color:#e9edf6;text-decoration:none;border-bottom:1px dotted rgba(232,182,74,.55);cursor:pointer}
 
+.pcard .pt:empty{min-height:2.7em}
+.pcard .py:empty{min-height:1.5em}
+
 </style></head>
 <body data-view="home">
 <div class="sp" id="sp"><div class="spL"></div><div class="spR"></div><div class="spW"><b>سينمازيكا</b><i></i></div></div>
@@ -823,7 +826,8 @@ function pdraw(key){
   h+='<div class="pshd"><div class="pavt">'+esc(e.n.charAt(0))+'</div><div class="pcol"><div class="pnm">'+esc(e.n)+'</div><div class="pcnt">'+e.ids.length+' عمل</div>'+(sg?'<div class="pgoto" data-psing="'+esc(sg.i)+'">صفحة المطرب ←</div>':'')+'</div></div>';
   h+='<div class="pgrid">';
   for(var i=0;i<e.ids.length;i++){ var hit=wfind(e.ids[i]); if(!hit) continue; var w=hit.w; var src=w.u||w.v||null;
-    h+='<div class="pcard" data-wgo="'+esc(w.i)+'"><div class="pth">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy">':ph(w.t,w.y))+'</div><div class="pt">'+esc(w.t)+'</div><div class="py">'+esc(String(w.y||''))+(w.k==='film'?' · فيلم':' · مسلسل')+'</div></div>' }
+    var lbl=src?('<div class="pt">'+esc(w.t)+'</div><div class="py">'+esc(String(w.y||''))+(w.k==='film'?' · فيلم':' · مسلسل')+'</div>'):'<div class="pt"></div><div class="py"></div>';
+    h+='<div class="pcard" data-wgo="'+esc(w.i)+'"><div class="pth">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy">':ph(w.t,w.y))+'</div>'+lbl+'</div>' }
   h+='</div>'; host.innerHTML=h;
 }
 function popen(name,push){ var key=pnorm(name); var v=document.body.getAttribute('data-view');
