@@ -595,6 +595,10 @@ body.fx #fonly,body.fx #fdch,body.fx #fgch{display:none!important}
 .qtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}.qt{background:linear-gradient(160deg,#2c3650,#232b3e);border:1px solid rgba(232,182,74,.45);border-radius:16px;padding:14px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0}.qt:active{transform:scale(.98)}.qt .qi{width:36px;height:36px;border-radius:12px;background:rgba(232,182,74,.16);display:flex;align-items:center;justify-content:center;margin-bottom:6px}.qt .qi svg{width:21px;height:21px;fill:none;stroke:#e8b64a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.qt .qn{font-weight:800;font-size:15px;color:#fff}.qt .qs{font-size:11.5px;color:var(--mut)}
 .fc.land{grid-column:1/-1}.fc.land .fb{aspect-ratio:16/9;border-radius:14px}.fc.land .fb img{object-fit:contain;background:#0f1219}.fc.land .t{font-size:14.5px;margin-top:10px}
 .wph.wland{flex-direction:column;align-items:stretch;gap:12px}.wph.wland .wpcol{flex:0 0 auto;width:100%}.wph.wland .wpcol .wpost{width:100%;aspect-ratio:16/9;flex:0 0 auto}.wph.wland .wpost img{object-fit:contain;background:#0f1219}.wph.wland .wyt{align-self:flex-start}
+.wctyrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wctyrow:empty{display:none}
+.ctyb{font-family:Alm,serif;font-size:12px;color:#e8c274;background:rgba(232,194,116,.09);border:1px solid rgba(232,194,116,.45);padding:6px 11px;border-radius:999px;cursor:pointer}
+.ctyb:active{background:rgba(232,194,116,.22)}
 </style></head>
 <body data-view="home">
 <div class="sp" id="sp"><div class="spL"></div><div class="spR"></div><div class="spW"><b>سينمازيكا</b><i></i></div></div>
@@ -650,6 +654,7 @@ body.fx #fonly,body.fx #fdch,body.fx #fgch{display:none!important}
     <div class="seg2" id="fseg"><button data-m="all" class="on">الكل</button><button data-m="film">أفلام</button><button data-m="series">مسلسلات</button><button data-m="tv">سهرات وأفلام تلفزيونية</button></div>
     <div class="chip2" id="fonly">ببوستر فقط</div>
     <div class="chip2" id="fxchip">أجنبي</div>
+    <div class="chip2" id="fctychip" style="display:none"></div>
     <div style="flex:1"></div>
     <div class="dch" id="fdch"><button data-d="0" class="on">كل السنوات</button><button data-d="1940">الأربعينات</button><button data-d="1950">الخمسينات</button><button data-d="1960">الستينات</button><button data-d="1970">السبعينات</button><button data-d="1980">الثمانينات</button><button data-d="1990">التسعينات</button><button data-d="2000">2000</button><button data-d="2010">2010</button></div>
     <div class="gch" id="fgch"></div>
@@ -805,17 +810,62 @@ function fcmp(a,b){
   if(by===null) return -1;
   return by-ay;
 }
+/* ---------- بلد الإنتاج ---------- */
+var CT=null,CN=[],fcty=null;
+function cload(){
+  if(CT) return Promise.resolve(CT);
+  return fetch('countries.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json() })
+    .then(function(j){ CN=(j&&j.n)||[]; CT=(j&&j.m)||{}; try{ ctypaint() }catch(e){}; return CT })
+    .catch(function(){ CT={}; return CT });
+}
+function cnames(id){ if(!CT) return []; var a=CT[id]||[],r=[]; for(var i=0;i<a.length;i++){ if(CN[a[i]]) r.push(CN[a[i]]) } return r }
+function hasC(id,n){ if(!CT) return false; var a=CT[id]||[]; for(var i=0;i<a.length;i++){ if(CN[a[i]]===n) return true } return false }
+function ctyrow(id){ return '<div class="wctyrow" data-cid="'+esc(id)+'"></div>' }
+function ctypaint(){
+  var rows=document.querySelectorAll('.wctyrow[data-cid]');
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i]; if(r.getAttribute('data-p')==='1') continue;
+    var c=cnames(r.getAttribute('data-cid')); if(!c.length) continue;
+    r.setAttribute('data-p','1'); var s='';
+    for(var j=0;j<c.length;j++) s+='<button class="ctyb" data-cty="'+esc(c[j])+'">'+esc(c[j])+'</button>';
+    r.innerHTML=s;
+  }
+}
+function ctysync(){
+  var b=document.getElementById('fctychip'); if(!b) return;
+  if(fcty){ b.style.display=''; b.className='chip2 on'; b.textContent='بلد الإنتاج: '+fcty+' ✕' }
+  else { b.style.display='none'; b.className='chip2'; b.textContent='' }
+}
+function ctyset(n){
+  fcty=n||null;
+  var foreign=!!fcty&&fcty!=='مصر';
+  ctysync();
+  try{ go('films') }catch(e){}
+  try{ fxopen(foreign) }catch(e){ try{ fapply() }catch(_){} }
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var b=(t&&t.closest)?t.closest('[data-cty]'):null;
+  if(b){ e.preventDefault(); e.stopPropagation(); ctyset(b.getAttribute('data-cty')); return }
+  var c=(t&&t.closest)?t.closest('#fctychip'):null;
+  if(c){ e.preventDefault(); e.stopPropagation(); ctyset(null) }
+},true);
+try{ cload() }catch(e){}
+
 function fapply(){
   if(window.FX&&FX.open){ fxgrid(1); return }
   var base=(fmode==='all'||fmode==='sahra'||fmode==='tv')?((FD.film||[]).concat(FD.series||[])):(FD[fmode]||[]);
   if(fmode==='tv') base=base.filter(function(x){ return !!x.ty }); else if(fmode==='film'||fmode==='series') base=base.filter(function(x){ return !x.ty });
   flist=base.filter(function(x){ if(fonly&&!x.u)return false; if(fq&&norm(x.t).indexOf(fq)<0)return false; return true });
+  if(fcty) flist=flist.filter(function(x){ return hasC(x.i,fcty) });
   if(fgen){ flist=flist.filter(function(x){ var g=GD[x.i]; return !!(g&&g.indexOf(fgen)>=0) }) }
   if(fdec){ flist=flist.filter(function(x){ var n=fnum(x.y); return n!==null && n>=fdec && n<fdec+10 }) }
   flist.sort(fcmp);
   if(fmode==='tv'){ flist=flist.filter(function(x){ return x.ty==='sahra' }).concat(flist.filter(function(x){ return x.ty!=='sahra' })) }
   fshown=0; document.getElementById('fgrid').innerHTML=''; frender();
   var fm=document.getElementById('fmeta'); if(fm) fm.textContent=flist.length.toLocaleString('en-US')+' عمل';
+  try{ ctysync() }catch(e){}
   try{ if(window.FX&&!FX.open) fxhits() }catch(e){}
 }
 function frender(){
@@ -1172,7 +1222,7 @@ function wdraw(hit){
   var gg=((window.GD||{})[w.i]||[]);
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
   if(p) h+='<div class="wparent" data-wgo="'+esc(w.i)+'">← '+esc(w.t)+'</div>';
-  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost">'+(src?'<img src="'+esc(src)+'" alt="">':ph(t,y))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1>'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+gg.map(function(g){return '<span class="gp">'+esc(g)+'</span>'}).join('')+'</div></div></div>';
+  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost">'+(src?'<img src="'+esc(src)+'" alt="">':ph(t,y))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1>'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+gg.map(function(g){return '<span class="gp">'+esc(g)+'</span>'}).join('')+'</div>'+ctyrow(w.i)+'</div></div>';
   if(cast) h+='<div class="wsec"><h2>البطولة</h2><div class="wcast">'+castlinks(cast)+'</div></div>';
   if(desc) h+='<div class="wsec"><h2>القصة</h2><div class="wdesc">'+esc(desc)+'</div></div>';
   var ps=(w.parts||[]).filter(function(q){ return q.i!==w.i });
@@ -1180,7 +1230,7 @@ function wdraw(hit){
     ps.forEach(function(q,i){ h+='<div class="wpart" data-wgo="'+esc(q.i)+'"><span class="pn">'+(q.n||(i+1))+'</span><span class="pt">'+esc(q.t)+'</span><span class="py">'+esc(String(q.y||''))+'</span></div>' });
     h+='</div>'; }
   if(!cast&&!desc&&!ps.length) h+='<div class="wsec"><div class="wempty">مفيش تفاصيل إضافية للعمل ده لسه.</div></div>';
-  host.innerHTML=h;
+  host.innerHTML=h; try{ ctypaint() }catch(e){}
 }
 function wmiss(id){
   var host=document.getElementById('workView');
@@ -1458,6 +1508,7 @@ function fxload(cb){
 
 function fxitems(){
   var a=(FX.idx?FX.idx.films:[]).filter(function(x){ return fmode==='all'||x[3]===fmode });
+  if(fcty) a=a.filter(function(x){ return hasC(x[0],fcty) });
   a=a.slice().sort(function(p,q){ var py=p[2]||0, qy=q[2]||0; if(qy!==py) return qy-py; return String(p[1]).localeCompare(String(q[1]),'en') });
   var s=fxq().toLowerCase();
   if(s) a=a.filter(function(x){ return String(x[1]||'').toLowerCase().indexOf(s)>=0 });
@@ -1485,6 +1536,7 @@ function fxgrid(reset){
   host.innerHTML=h;
   FX.page=Math.floor((n-1)/FXPER);
   var fm=document.getElementById('fmeta'); if(fm) fm.textContent=a.length.toLocaleString('en-US')+' عمل أجنبي';
+  try{ ctysync() }catch(e){}
   try{ fxsync() }catch(e){}
   kick();
 }
@@ -1550,7 +1602,7 @@ function fxwork(id,keep){
     var isS=f.k==='series';
     var h='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
     h+='<div class="wph">'+(f.im?'<div class="wpcol"><div class="wpost"><img src="foreign/img/'+esc(id)+'.jpg" alt=""></div></div>':'')+'<div class="whead"><h1 dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>'+
-       '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div></div></div>';
+       '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div>'+ctyrow(id)+'</div></div>';
     var facts='';
     if(f.d) facts+='<div class="wrow"><span>'+(isS?'تاريخ العرض':'تاريخ الصدور')+'</span><b dir="ltr">'+esc(f.d)+'</b></div>';
     if(!isS&&f.g) facts+='<div class="wrow"><span>الإيرادات</span><b dir="ltr">'+fxmoney(f.g)+'</b></div>';
@@ -1563,7 +1615,7 @@ function fxwork(id,keep){
     if(f.wr&&f.wr.length) crew+='<div class="wrow"><span>التأليف</span><b>'+fxpeople(f.wr)+'</b></div>';
     if(f.mu&&f.mu.length) crew+='<div class="wrow"><span>الموسيقى</span><b>'+fxpeople(f.mu)+'</b></div>';
     if(crew) h+='<div class="wsec"><h2>صنّاع العمل</h2>'+crew+'</div>';
-    host.innerHTML=h;
+    host.innerHTML=h; try{ ctypaint() }catch(e){}
   });
 }
 
