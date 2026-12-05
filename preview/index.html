@@ -118,7 +118,9 @@ body.mid .spW i{width:52px;animation:none}
 
 
 .nc .band .d,.nc.np .ft .d{color:rgba(196,202,214,.82);font-weight:400}
+.nav{background:#1b1f2a;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 -10px 28px rgba(8,10,16,.6)}
 .noSongs{padding:26px 4px;text-align:center;color:var(--mut);font-size:13px}
+.sc2.m0 .m{color:rgba(150,157,172,.75);font-size:9px}
 .nc .band .t{margin-bottom:3px}
 .views{display:block}
 .view{display:none}
@@ -452,7 +454,7 @@ function srender(){
   var arr=SD.singers.filter(function(x){ return !q || norm(x.name).indexOf(q)>=0 || norm(x.en).indexOf(q)>=0 });
   arr.sort(function(a,b){ return b.n-a.n });
   arr.forEach(function(x,i){
-    out.push('<div class="sc2" data-i="'+i+'">'+pic(x,'sb')+'<div class="t">'+esc(x.name)+'</div><div class="m">'+x.n+' أغنية</div></div>');
+    out.push('<div class="sc2'+(x.n?'':' m0')+'" data-i="'+i+'">'+pic(x,'sb')+'<div class="t">'+esc(x.name)+'</div><div class="m">'+(x.n?x.n+' أغنية':'لسه من غير أغاني')+'</div></div>');
   });
   g.innerHTML=out.join(''); g.setAttribute('data-list',JSON.stringify(arr.map(function(x){return x.id})));
   window._sarr=arr;
@@ -500,7 +502,7 @@ function singerPage(x){
     entries=entries.concat(orph);
   }
   SV.entries=entries; SV.shown=0;
-  var chips='<div class="chips"><div class="chip3 on">'+x.n+' أغنية</div>'+(x.albums.length?'<div class="chip3">'+x.albums.length+' ألبوم</div>':'')+(x.year?'<div class="chip3">'+x.year+'</div>':'')+'</div>';
+  var chips='<div class="chips"><div class="chip3 on">'+(x.n?x.n+' أغنية':'لسه من غير أغاني')+'</div>'+(x.albums.length?'<div class="chip3">'+x.albums.length+' ألبوم</div>':'')+(x.year?'<div class="chip3">'+x.year+'</div>':'')+'</div>';
   document.getElementById('singerView').innerHTML='<div class="archhd"><div class="backb" data-back2><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>'+esc(x.name)+'</h1></div>'
     +'<div class="shd">'+pic(x,'bigp')+'<div><div class="nm">'+esc(x.name)+'</div><div class="en">'+esc(x.en)+'</div>'+chips+'</div></div>'
     +'<div class="songl" id="songlist"></div>'+((x.n===0)?'<div class="noSongs">مفيش أغاني متاحة لسه</div>':'')+'<div class="moreb" id="moreS" style="display:none"><button id="moreSb">المزيد</button></div>';
