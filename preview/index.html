@@ -614,7 +614,7 @@ function frender(){
   for(var i=fshown;i<end;i++){
     var x=flist[i], c=document.createElement('div'); c.className='fc'; c.setAttribute('data-k',i);
     var b='<div class="fb">'+(x.u?'<img data-src="'+x.u+'" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">':ph(x.t,x.y))+'</div>';
-    b+='<div class="t">'+esc(x.t)+'</div><div class="y">'+(x.y||'')+'</div>'; var gt=gtext(x.i); if(gt) b+='<div class="gn">'+esc(gt)+'</div>';
+    if(x.u) b+='<div class="t">'+esc(x.t)+'</div><div class="y">'+(x.y||'')+'</div>'; var gt=gtext(x.i); if(gt) b+='<div class="gn">'+esc(gt)+'</div>';
     b+='<div class="qa" data-id="'+esc(x.i)+'"><button data-qact="watched" data-id="'+esc(x.i)+'" aria-label="شاهدته">✓</button><button data-qact="rate" data-id="'+esc(x.i)+'" aria-label="قيّم">★</button><button data-qact="love" data-id="'+esc(x.i)+'" aria-label="أحببته">♥</button><button data-qact="list" data-id="'+esc(x.i)+'" aria-label="أضف لقائمتي">＋</button></div>';
     c.innerHTML=b; f.appendChild(c);
   }
