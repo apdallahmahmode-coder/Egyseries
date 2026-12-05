@@ -593,6 +593,8 @@ body.fx #fonly,body.fx #fdch,body.fx #fgch{display:none!important}
 .artone .aend{font-size:10.5px;color:var(--mut);text-align:center;margin:18px 0 6px}
 
 .qtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}.qt{background:linear-gradient(160deg,#2c3650,#232b3e);border:1px solid rgba(232,182,74,.45);border-radius:16px;padding:14px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0}.qt:active{transform:scale(.98)}.qt .qi{width:36px;height:36px;border-radius:12px;background:rgba(232,182,74,.16);display:flex;align-items:center;justify-content:center;margin-bottom:6px}.qt .qi svg{width:21px;height:21px;fill:none;stroke:#e8b64a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.qt .qn{font-weight:800;font-size:15px;color:#fff}.qt .qs{font-size:11.5px;color:var(--mut)}
+.fc.land{grid-column:1/-1}.fc.land .fb{aspect-ratio:16/9;border-radius:14px}.fc.land .fb img{object-fit:contain;background:#0f1219}.fc.land .t{font-size:14.5px;margin-top:10px}
+.wph.wland{flex-direction:column;align-items:stretch;gap:12px}.wph.wland .wpcol{flex:0 0 auto;width:100%}.wph.wland .wpcol .wpost{width:100%;aspect-ratio:16/9;flex:0 0 auto}.wph.wland .wpost img{object-fit:contain;background:#0f1219}.wph.wland .wyt{align-self:flex-start}
 </style></head>
 <body data-view="home">
 <div class="sp" id="sp"><div class="spL"></div><div class="spR"></div><div class="spW"><b>سينمازيكا</b><i></i></div></div>
@@ -645,7 +647,7 @@ body.fx #fonly,body.fx #fdch,body.fx #fgch{display:none!important}
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الأعمال</h1><div class="meta" id="fmeta"></div></div>
   <div class="srch2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="fq" type="search" placeholder="ابحث في الأفلام والمسلسلات" autocomplete="off"></div>
   <div class="ctrls">
-    <div class="seg2" id="fseg"><button data-m="all" class="on">الكل</button><button data-m="film">أفلام</button><button data-m="series">مسلسلات</button><button data-m="sahra">سهرات تلفزيونية</button><button data-m="tv">أعمال تلفزيونية</button></div>
+    <div class="seg2" id="fseg"><button data-m="all" class="on">الكل</button><button data-m="film">أفلام</button><button data-m="series">مسلسلات</button><button data-m="tv">سهرات وأفلام تلفزيونية</button></div>
     <div class="chip2" id="fonly">ببوستر فقط</div>
     <div class="chip2" id="fxchip">أجنبي</div>
     <div style="flex:1"></div>
@@ -806,11 +808,12 @@ function fcmp(a,b){
 function fapply(){
   if(window.FX&&FX.open){ fxgrid(1); return }
   var base=(fmode==='all'||fmode==='sahra'||fmode==='tv')?((FD.film||[]).concat(FD.series||[])):(FD[fmode]||[]);
-  if(fmode==='sahra'||fmode==='tv') base=base.filter(function(x){ return x.ty===fmode }); else if(fmode==='film'||fmode==='series') base=base.filter(function(x){ return !x.ty });
+  if(fmode==='tv') base=base.filter(function(x){ return !!x.ty }); else if(fmode==='film'||fmode==='series') base=base.filter(function(x){ return !x.ty });
   flist=base.filter(function(x){ if(fonly&&!x.u)return false; if(fq&&norm(x.t).indexOf(fq)<0)return false; return true });
   if(fgen){ flist=flist.filter(function(x){ var g=GD[x.i]; return !!(g&&g.indexOf(fgen)>=0) }) }
   if(fdec){ flist=flist.filter(function(x){ var n=fnum(x.y); return n!==null && n>=fdec && n<fdec+10 }) }
   flist.sort(fcmp);
+  if(fmode==='tv'){ flist=flist.filter(function(x){ return x.ty==='sahra' }).concat(flist.filter(function(x){ return x.ty!=='sahra' })) }
   fshown=0; document.getElementById('fgrid').innerHTML=''; frender();
   var fm=document.getElementById('fmeta'); if(fm) fm.textContent=flist.length.toLocaleString('en-US')+' عمل';
   try{ if(window.FX&&!FX.open) fxhits() }catch(e){}
@@ -818,7 +821,7 @@ function fapply(){
 function frender(){
   var g=document.getElementById('fgrid'), end=Math.min(fshown+FCH,flist.length), f=document.createDocumentFragment();
   for(var i=fshown;i<end;i++){
-    var x=flist[i], c=document.createElement('div'); c.className='fc'; c.setAttribute('data-k',i);
+    var x=flist[i], c=document.createElement('div'); c.className='fc'+(x.ty==='sahra'?' land':''); c.setAttribute('data-k',i);
     var b='<div class="fb">'+(x.u?'<img data-src="'+x.u+'" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">':ph(x.t,yl(x.y)))+'</div>';
     b+='<div class="t">'+esc(x.t)+'</div>';
     var rr=0; try{ rr=(rec(x.i)||{}).r||0 }catch(e){}
@@ -880,7 +883,7 @@ document.getElementById('fgrid').addEventListener('click',function(e){ var c=e.t
 function fsheet(i){ var x=flist[i]; if(!x)return; wopen(x.i,true) }
 function sheetFor(x){
   var h='<div class="x">×</div><div class="p">'+(x.pfull?'<img src="'+x.pfull+'" alt="">':(x.v?'<img src="'+x.v+'" alt="">':ph(x.t,x.y)))+'</div>';
-  h+='<div class="info"><h2>'+esc(x.t)+'</h2>'+(x.y?'<div class="line">'+x.y+'</div>':'')+'<div class="badge">'+(x.ty==='sahra'?'سهرة تلفزيونية':(x.ty==='tv'?'عمل تلفزيوني':(x.i.charAt(0)==='f'?'فيلم':'مسلسل')))+'</div>';
+  h+='<div class="info"><h2>'+esc(x.t)+'</h2>'+(x.y?'<div class="line">'+x.y+'</div>':'')+'<div class="badge">'+(x.ty?'سهرات وأفلام تلفزيونية':(x.i.charAt(0)==='f'?'فيلم':'مسلسل'))+'</div>';
   h+=(x.c?'<div class="cast">'+esc(x.c)+'</div>':'')+(x.d?'<div class="desc">'+esc(x.d)+'</div>':'')+'</div>';
   document.getElementById('sheetin').innerHTML=h;
   document.getElementById('sheet').classList.add('on');
@@ -1164,12 +1167,12 @@ function epl(d){ if(!d) return 0; var m=String(d).match(/(\d{1,4})\s*حلق/); r
 function wdraw(hit){
   var w=hit.w,p=hit.p,node=p||w,host=document.getElementById('workView');
   var t=node.t||w.t,y=node.y||'',cast=node.c||'',desc=node.d||'';
-  var kind=w.ty==='sahra'?'سهرة تلفزيونية':(w.ty==='tv'?'عمل تلفزيوني':((w.k==='film')?'فيلم':'مسلسل')),eps=(node.e||epl(node.d||desc)||w.e||epl(w.d)||0);
+  var kind=w.ty?'سهرات وأفلام تلفزيونية':((w.k==='film')?'فيلم':'مسلسل'),eps=(node.e||epl(node.d||desc)||w.e||epl(w.d)||0);
   var src=node.u||node.v||w.u||w.v||null;
   var gg=((window.GD||{})[w.i]||[]);
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
   if(p) h+='<div class="wparent" data-wgo="'+esc(w.i)+'">← '+esc(w.t)+'</div>';
-  h+='<div class="wph"><div class="wpcol"><div class="wpost">'+(src?'<img src="'+esc(src)+'" alt="">':ph(t,y))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1>'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+gg.map(function(g){return '<span class="gp">'+esc(g)+'</span>'}).join('')+'</div></div></div>';
+  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost">'+(src?'<img src="'+esc(src)+'" alt="">':ph(t,y))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1>'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+gg.map(function(g){return '<span class="gp">'+esc(g)+'</span>'}).join('')+'</div></div></div>';
   if(cast) h+='<div class="wsec"><h2>البطولة</h2><div class="wcast">'+castlinks(cast)+'</div></div>';
   if(desc) h+='<div class="wsec"><h2>القصة</h2><div class="wdesc">'+esc(desc)+'</div></div>';
   var ps=(w.parts||[]).filter(function(q){ return q.i!==w.i });
