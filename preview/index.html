@@ -1041,7 +1041,7 @@ function clasPool(){
   var out=[], seen={};
   function add(l){ for(var i=0;i<(l||[]).length;i++){ var x=l[i]; if(!x||!x.yt) continue; if(!(x.k==='series'||x.ty)) continue; if(seen[x.i]) continue; seen[x.i]=1; out.push(x) } }
   add(FD.series); add(FD.film);
-  out=out.filter(function(x){ var y=fnum(x.y); return y===null||y<=2021 });   /* الجديد مش كلاسيك */
+  out=out.filter(function(x){ var y=fnum(x.y); return y===null||y<=2005 });   /* الكلاسيكيات لحد ٢٠٠٥ */
   out.sort(function(a,b){ var ya=fnum(a.y), yb=fnum(b.y); ya=ya===null?-1:ya; yb=yb===null?-1:yb; if(yb!==ya) return yb-ya; return String(a.t||'').localeCompare(String(b.t||''),'ar') });
   CLP=out; return out;
 }
