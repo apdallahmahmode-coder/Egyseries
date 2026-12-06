@@ -780,6 +780,8 @@ body.fx #fxsrt{display:flex}
 
 <div class="wrap view account">
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>حسابي</h1><div class="meta" id="ameta"></div></div>
+  <div id="czAcct"></div>
+  <div id="profhead"></div>
   <div id="libfilms"></div>
   <div id="libsongs"></div>
 </div>
@@ -795,6 +797,8 @@ body.fx #fxsrt{display:flex}
 <div class="wrap view person" id="personView"></div>
 
 <div class="sheet" id="sheet"><div class="sheetin" id="sheetin"></div></div>
+
+<div class="wrap view user" id="userView"></div>
 
 <nav class="nav">
   <div class="nv" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 10.6 12 3.2l9 7.4"></path><path d="M5.6 9.6V20h12.8V9.6"></path><path d="M10 20v-5.2h4V20"></path></svg><span>الرئيسية</span></div>
@@ -2760,4 +2764,5 @@ var ARPREV='home';
 
 document.addEventListener('click',function(e){var q=e.target.closest&&e.target.closest('.qt[data-bm]'); if(!q) return; var m=q.getAttribute('data-bm'); setTimeout(function(){ var b=document.querySelector('#bseg button[data-b="'+m+'"]'); if(b) b.click() },60) });
 </script>
+<script type="module" src="social.js"></script>
 </body></html>
