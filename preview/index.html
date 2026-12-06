@@ -677,6 +677,21 @@ body.fx #fxsrt{display:flex}
 .arct{font:600 11.5px Alm,sans-serif;color:#f1ece2;margin-top:6px;line-height:1.35;max-height:2.7em;overflow:hidden}
 .arcy{font:400 10.5px Alm,sans-serif;color:#a49c90;margin-top:2px}
 .arm{color:#c8a45e;margin-right:6px}
+
+.sfilters{display:flex;gap:7px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.sfilters::-webkit-scrollbar{display:none}
+.sfilters button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 12px;font:700 11.5px Alm,sans-serif;cursor:pointer}
+.sfilters button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
+.songsheet .sh2{font-family:AlmX,serif;font-weight:800;font-size:17px;line-height:1.35;margin:0 0 4px}
+.songsheet .sline{font-size:12px;color:var(--mut);margin-bottom:2px}
+.songsheet .srel{display:inline-block;font-size:10.5px;color:var(--ac);border:1px solid rgba(232,182,74,.5);border-radius:7px;padding:3px 8px;margin:8px 0 2px}
+.songsheet .scr{margin-top:12px;border-top:1px solid rgba(58,67,88,.7);padding-top:11px}
+.songsheet .scr .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font:600 12.5px Alm,sans-serif}
+.songsheet .scr .row span{color:#8f9bb0;flex:none}
+.songsheet .scr .row b{color:#e8edf5;font-weight:700;text-align:left}
+.songsheet .sempty{margin-top:12px;border-top:1px solid rgba(58,67,88,.7);padding-top:11px;font:600 12px Alm,sans-serif;color:#7d8899;line-height:1.8}
+.songsheet .sctl{display:flex;align-items:center;gap:10px;margin-top:14px}
+.songsheet .rv{width:100%;margin-top:12px;background:#1b2230;border:1px solid var(--bd);border-radius:10px;color:#e8edf5;font:600 12px Alm,sans-serif;padding:9px 11px}
 </style></head>
 <body data-view="home">
 <div class="sp" id="sp"><div class="spL"></div><div class="spR"></div><div class="spW"><b>سينمازيكا</b><i></i></div></div>
@@ -1371,6 +1386,90 @@ function songHTML(e){
   return '<div class="l1"><div class="t">'+esc(tt)+'</div><div class="d">'+mmss(e.d)+'</div></div>'+sub+cr
        + '<div class="ctl">'+st+heard+'<div class="spacer2"></div>'+like+later+'</div>'+rev;
 }
+var SFILT='all', SVREL={};
+function sRelMap(x){
+  var m={}, inAlb={};
+  (x.albums||[]).forEach(function(a){ (a.tracks||[]).forEach(function(t){ inAlb[t[2]]=1 }) });
+  for(var i=0;i<x.s.length;i++){
+    var b=(x.s[i][4]||[]);
+    m[i]= inAlb[i] ? 'album' : 'single';
+  }
+  return m;
+}
+function sFilter(entries){
+  if(!SFILT||SFILT==='all') return entries;
+  var out=[], cur=null;
+  for(var i=0;i<entries.length;i++){
+    var e=entries[i];
+    if(e.h){ cur={h:1,title:e.title,year:e.year,n:0,orph:e.orph}; out.push(cur); continue }
+    if(e.rel!==SFILT) continue;
+    if(cur) cur.n++;
+    out.push(e);
+  }
+  var res=[];
+  for(var j=0;j<out.length;j++){ if(out[j].h){ if(out[j].n>0) res.push(out[j]) } else res.push(out[j]) }
+  return res;
+}
+function sCounts(){
+  var c={album:0,single:0};
+  for(var k in SVREL){ if(SVREL.hasOwnProperty(k)) c[SVREL[k]]=(c[SVREL[k]]||0)+1 }
+  return c;
+}
+function sChips(){
+  var c=sCounts(), out=[['all','الكل']];
+  if(c.album) out.push(['album','ألبوم']);
+  if(c.single) out.push(['single','سينجل']);
+  return out.map(function(q){ return '<button data-sf="'+q[0]+'"'+(SFILT===q[0]?' class="on"':'')+'>'+q[1]+'</button>' }).join('');
+}
+function sRepaint(){
+  var host=document.getElementById('songlist'); if(!host||!SCUR) return;
+  SV.entries=sFilter(sBuild(SCUR)); SV.shown=0; host.innerHTML=''; svRender();
+}
+function songSheet(id){
+  if(!SCUR) return;
+  var x=SCUR, i=-1;
+  for(var k=0;k<x.s.length;k++){ if(x.s[k][0]===id){ i=k; break } }
+  if(i<0) return;
+  var e=sRow(x,i,0), r=rec(id);
+  var alb=null;
+  (x.albums||[]).forEach(function(a){ (a.tracks||[]).forEach(function(t){ if(t[2]===i) alb=a }) });
+  var rel=e.rel||'';
+  var relTxt= rel==='album'?'ألبوم': rel==='single'?'سينجل': rel==='live'?'تسجيل حي': 'عمل';
+  var tt=e.ar||e.t, sub=(e.ar&&e.t&&e.ar!==e.t)?e.t:'';
+  var meta=relTxt;
+  if(alb&&alb.title) meta+=' · '+alb.title+(alb.year?' ('+alb.year+')':'');
+  else if(e.year) meta+=' · '+e.year;
+  var cr=e.cr&&typeof e.cr==='object'?e.cr:null, bits='';
+  if(cr){
+    if(cr.au) bits+='<div class="row"><span>كلمات</span><b>'+esc(cr.au)+'</b></div>';
+    if(cr.co) bits+='<div class="row"><span>ألحان</span><b>'+esc(cr.co)+'</b></div>';
+    if(cr.ar) bits+='<div class="row"><span>توزيع</span><b>'+esc(cr.ar)+'</b></div>';
+    if(cr.pc) bits+='<div class="row"><span>شركة الإنتاج</span><b>'+esc(cr.pc)+'</b></div>';
+  }
+  var credits = bits ? '<div class="scr">'+bits+'</div>'
+    : '<div class="sempty">لسه مفيش بيانات حقوق مسجّلة للأغنية دي: المؤلف والملحن والموزع وشركة الإنتاج بتتضاف أول ما تبقى متاحة من المصدر.</div>';
+  var st='<div class="st" data-st="'+id+'"><span class="stb">★★★★★</span><span class="stf" style="width:'+((r.r||0)/5*100)+'%">★★★★★</span></div>';
+  var heard='<button class="ib hb'+(r.p?' on':'')+'" data-heard="'+id+'"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>تم الاستماع</button>';
+  var like='<button class="ib'+(r.l?' on':'')+'" data-like="'+id+'"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.6-7.4-9.4a4.2 4.2 0 0 1 7.4-2.6 4.2 4.2 0 0 1 7.4 2.6c0 4.8-7.4 9.4-7.4 9.4z"/></svg></button>';
+  var later='<button class="ib'+(r.w?' on':'')+'" data-later="'+id+'"><svg viewBox="0 0 24 24"><path d="M6.5 4h11v16.4l-5.5-3.7-5.5 3.7z"/></svg></button>';
+  var h='<div class="x">×</div><div class="songsheet"><div class="sh2">'+esc(tt)+'</div>'
+    +(sub?'<div class="sline" dir="ltr" style="text-align:right;unicode-bidi:isolate">'+esc(sub)+'</div>':'')
+    +'<div class="sline">'+esc(x.name||'')+'</div>'
+    +'<div class="srel">'+esc(meta)+'</div>'
+    +(e.d?'<div class="sline">'+mmss(e.d)+'</div>':'')
+    +credits
+    +'<div class="sctl">'+st+heard+like+later+'</div>'
+    +'<input class="rv" type="text" data-rv="'+id+'" value="'+ea(r.rv||'')+'" placeholder="اكتب مراجعتك عن الأغنية" maxlength="400" autocomplete="off">'
+    +'</div>';
+  document.getElementById('sheetin').innerHTML=h;
+  document.getElementById('sheet').classList.add('on');
+}
+document.addEventListener('click',function(e){
+  var row=e.target.closest&&e.target.closest('[data-song]');
+  if(!row) return;
+  if(e.target.closest('.ctl')||e.target.closest('.st')||e.target.closest('input')||e.target.closest('button')) return;
+  songSheet(row.getAttribute('data-song'));
+});
 function svRender(){
   var host=document.getElementById('songlist'); if(!host) return;
   var end=Math.min(SV.shown+SV.chunk,SV.entries.length), f=document.createDocumentFragment();
@@ -1385,7 +1484,7 @@ function svRender(){
   if(m) m.style.display= SV.shown<SV.entries.length ? 'flex' : 'none';
 }
 var SSORT='alb', SCUR=null, RVD=null;
-function sRow(x,i,year){ var s=x.s[i]||[]; return {t:s[1]||'', d:s[2]||0, id:s[0]||'', ar:s[3]||'', base:s[4]||0, cr:s[5]||null, year:year||0} }
+function sRow(x,i,year){ var s=x.s[i]||[]; return {t:s[1]||'', d:s[2]||0, id:s[0]||'', ar:s[3]||'', base:s[4]||0, cr:s[5]||null, year:year||0, rel:SVREL[i]||''} }
 function sPop(e){ var r=rec(e.id); return (e.base||0)+(r.ls||0) }
 function sYears(x){
   var m={};
@@ -1427,15 +1526,21 @@ function sPaintSorts(){
 }
 function singerPage(x){
   SCUR=x;
-  SV.entries=sBuild(x); SV.shown=0;
+  SVREL=sRelMap(x);
+  SV.entries=sFilter(sBuild(x)); SV.shown=0;
   var chips='<div class="chips"><div class="chip3 on">'+(x.n?x.n+' أغنية':'لسه من غير أغاني')+'</div>'+(x.albums.length?'<div class="chip3">'+x.albums.length+' ألبوم</div>':'')+(x.year?'<div class="chip3">'+x.year+'</div>':'')+'</div>';
   var sorts='<div class="sorts">'+[['alb','الألبومات'],['new','الأحدث'],['old','الأقدم'],['pop','الأكثر استماعًا']].map(function(q){ return '<button data-sort="'+q[0]+'"'+(SSORT===q[0]?' class="on"':'')+'>'+q[1]+'</button>' }).join('')+'</div>';
   document.getElementById('singerView').innerHTML='<div class="archhd"><div class="backb" data-back2><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>'+esc(x.name)+'</h1></div>'
     +'<div class="shd">'+pic(x,'bigp')+'<div><div class="nm">'+esc(x.name)+'</div><div class="en">'+esc(x.en)+'</div>'+chips+'</div></div>'
     +sorts
+    +'<div class="sfilters" id="sfilt">'+sChips()+'</div>'
     +'<div class="songl" id="songlist"></div>'+((x.n===0)?'<div class="noSongs">مفيش أغاني متاحة لسه</div>':'')+'<div class="moreb" id="moreS" style="display:none"><button id="moreSb">المزيد</button></div>';
   document.querySelector('[data-back2]').addEventListener('click',function(){ go('singers') });
   document.getElementById('moreSb').addEventListener('click',svRender);
+  var sf=document.getElementById('sfilt');
+  if(sf) sf.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(q){ q.classList.remove('on') }); b.classList.add('on');
+    SFILT=b.getAttribute('data-sf'); sRepaint(); });
   svRender();
   go('singer');
 }
@@ -1458,7 +1563,7 @@ document.addEventListener('click',function(e){
   var hd=t.closest&&t.closest('[data-heard]');
   if(hd){ var ih=hd.getAttribute('data-heard'); var rh=rec(ih); var onh=!rh.p; setRec(ih,'p',onh); setRec(ih,'ls',Math.max(0,(rh.ls||0)+(onh?1:-1))); hd.classList.toggle('on',onh); return }
   var so=t.closest&&t.closest('[data-sort]');
-  if(so&&SCUR){ SSORT=so.getAttribute('data-sort'); sPaintSorts(); SV.entries=sBuild(SCUR); SV.shown=0; var hh=document.getElementById('songlist'); if(hh) hh.innerHTML=''; svRender(); return }
+  if(so&&SCUR){ SSORT=so.getAttribute('data-sort'); sPaintSorts(); SV.entries=sFilter(sBuild(SCUR)); SV.shown=0; var hh=document.getElementById('songlist'); if(hh) hh.innerHTML=''; svRender(); return }
   var lt=t.closest&&t.closest('[data-later]');
   if(lt){ var i3=lt.getAttribute('data-later'); var v3=!rec(i3).w; setRec(i3,'w',v3); lt.classList.toggle('on',v3); return }
 });
