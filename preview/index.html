@@ -655,6 +655,13 @@ body.fx #fxsrt{display:flex}
 #fxsrt button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 12px;font:700 11.5px Alm,sans-serif;cursor:pointer}
 #fxsrt button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
 .fc .fxgn{font-size:10px;color:#8b93a7;margin-top:2px;direction:rtl;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---------- إجمالي إيرادات الفيلم ---------- */
+.fc .rev{font:700 11px Alm,sans-serif;color:var(--ac);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc .revas{font:600 9.5px Alm,sans-serif;color:#7f8798;margin-top:1px}
+.nwc .rev{font:700 10px Alm,sans-serif;color:var(--ac);margin-top:2px}
+.wrev{margin-top:10px;background:rgba(232,182,74,.10);border:1px solid rgba(232,182,74,.4);border-radius:11px;padding:9px 12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.wrev b{font:800 15px AlmX,serif;color:var(--ac)}
+.wrev span{font:600 11px Alm,sans-serif;color:var(--mut)}
 </style></head>
 <body data-view="home">
 <div class="sp" id="sp"><div class="spL"></div><div class="spR"></div><div class="spW"><b>سينمازيكا</b><i></i></div></div>
@@ -937,7 +944,7 @@ function frender(){
     var b='<div class="fb">'+(x.u?'<img data-src="'+x.u+'" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">':ph(x.t,yl(x.y)))+'</div>';
     b+='<div class="t">'+esc(x.t)+'</div>';
     var rr=0; try{ rr=(rec(x.i)||{}).r||0 }catch(e){}
-    b+='<div class="y">'+esc(yl(x.y))+'</div>'+(rr?'<div class="rtg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>'+rr+'</div>':'');
+    b+='<div class="y">'+esc(yl(x.y))+'</div>'+ftLine(x.i)+(rr?'<div class="rtg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>'+rr+'</div>':'');
     var gt=gtext(x.i); if(gt) b+='<div class="gn">'+esc(gt)+'</div>';
     b+='<div class="qa" data-id="'+esc(x.i)+'"><button data-qact="watched" data-id="'+esc(x.i)+'" aria-label="شاهدته">✓</button><button data-qact="list" data-id="'+esc(x.i)+'" aria-label="أضف لقائمتي">＋</button></div>';
     c.innerHTML=b; f.appendChild(c);
@@ -949,6 +956,23 @@ function frender(){
 
 /* ---------- أحدث الإضافات: reads preview/recent.json ([{i,d}]), joins the catalogue ---------- */
 var NR=null;
+var FT=null, FTL=0;
+function ftLoad(cb){
+  if(FT){ cb&&cb(); return }
+  if(FTL){ if(cb) setTimeout(cb,300); return }
+  FTL=1;
+  fetch('film_totals.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ FT=(j&&typeof j==='object')?j:{}; cb&&cb() }).catch(function(){ FT={}; cb&&cb() });
+}
+function ftRev(id){
+  if(!FT) return null;
+  var v=FT[id]; if(!v||!v[0]) return null;
+  return v;
+}
+function ftLine(id,cls){
+  var v=ftRev(id); if(!v) return '';
+  return '<div class="'+(cls||'rev')+'">إجمالي الإيرادات '+v[0].toLocaleString('en-US')+' جنيه</div>'
+       + (v[1]?'<div class="revas">حتى '+esc(v[1])+'</div>':'');
+}
 function nload(){
   return fetch('recent.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json() })
     .then(function(j){ NR=(j&&j.length)?j:null; nbuild(); return NR }).catch(function(){ NR=null; nbuild(); return null });
@@ -979,7 +1003,7 @@ function nbuild(){
     var ic='<div class="npi"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div>';
     h+='<div class="nwc" data-fid="'+esc(x.i)+'"><div class="nwf">'+
        (x.u?'<img src="'+x.u+'" alt="" loading="lazy" decoding="async">':ic)+
-       '</div>'+(x.u?'':'<div class="nwt">'+esc(x.t||'')+'</div>')+'<div class="nwg">'+esc(gt||'')+'</div></div>';
+       '</div>'+(x.u?'':'<div class="nwt">'+esc(x.t||'')+'</div>')+'<div class="nwg">'+esc(gt||'')+'</div>'+ftLine(x.i,'rev')+'</div>';
   }
   host.innerHTML=h; host.style.display='flex'; rh.style.display='flex';
 }
@@ -1059,7 +1083,7 @@ document.getElementById('fgrid').addEventListener('click',function(e){ var c=e.t
 function fsheet(i){ var x=flist[i]; if(!x)return; wopen(x.i,true) }
 function sheetFor(x){
   var h='<div class="x">×</div><div class="p">'+(x.pfull?'<img src="'+x.pfull+'" alt="">':(x.v?'<img src="'+x.v+'" alt="">':ph(x.t,x.y)))+'</div>';
-  h+='<div class="info"><h2>'+esc(x.t)+'</h2>'+(x.y?'<div class="line">'+x.y+'</div>':'')+'<div class="badge">'+(x.ty?'سهرات وأفلام تلفزيونية':(x.i.charAt(0)==='f'?'فيلم':'مسلسل'))+'</div>';
+  h+='<div class="info"><h2>'+esc(x.t)+'</h2>'+(x.y?'<div class="line">'+x.y+'</div>':'')+((function(){ var v=(typeof ftRev==='function')?ftRev(x.i):null; return v?('<div class="wrev"><b>'+v[0].toLocaleString('en-US')+' جنيه</b><span>إجمالي الإيرادات'+(v[1]?' حتى '+esc(v[1]):'')+'</span></div>'):'' })())+'<div class="badge">'+(x.ty?'سهرات وأفلام تلفزيونية':(x.i.charAt(0)==='f'?'فيلم':'مسلسل'))+'</div>';
   h+=(x.c?'<div class="cast">'+esc(x.c)+'</div>':'')+(x.d?'<div class="desc">'+esc(x.d)+'</div>':'')+'</div>';
   document.getElementById('sheetin').innerHTML=h;
   document.getElementById('sheet').classList.add('on');
@@ -1072,7 +1096,7 @@ document.getElementById('fonly').addEventListener('click',function(){ fonly=!fon
 
 document.getElementById('fq').addEventListener('input',function(){ fq=norm(this.value); fapply() });
 window.addEventListener('scroll',function(){ if(document.body.getAttribute('data-view')!=='films')return; kick(); if(fshown>=flist.length)return; if(window.innerHeight+window.scrollY>document.body.offsetHeight-900) frender() },{passive:true});
-fload('film',function(){ fcounts(); fapply(); fload('series',function(){ fcounts(); gbuild(); nload(); try{ heroPick(); clasBuild(); }catch(e){} if(!wroute()) proute() }) });
+fload('film',function(){ fcounts(); fapply(); fload('series',function(){ fcounts(); gbuild(); nload(); try{ heroPick(); clasBuild(); }catch(e){} try{ ftLoad(function(){ if(document.body.getAttribute('data-view')==='films') fapply(); try{ nbuild() }catch(e){} }) }catch(e){} if(!wroute()) proute() }) });
 gload(function(){ gbuild(); if(document.body.getAttribute('data-view')==='films') fapply() });
 
 /* ---------- singers ---------- */
