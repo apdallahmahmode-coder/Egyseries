@@ -759,7 +759,7 @@ async function paintUser(uid) {
     h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc" dir="ltr">' + arr.length + " / " + FAVMAX + "</div></div>";
     h += '<div class="fvr">' + cells.join("") + "</div></div>";
   });
-  h += '<div class="urev"><div class="fvh"><div class="fvt">مراجعات</div><div class="fvc" dir="ltr">' + revs.length + "</div></div>";
+  h += '<div class="urev"><div class="fvh"><div class="fvt">مراجعاته</div><div class="fvc" dir="ltr">' + revs.length + "</div></div>";
   if (!revs.length) h += '<div class="czrq">لسه مفيش مراجعات مكتوبة.</div>';
   else revs.forEach(r => {
     const ttl = workTitle(r.workId, r.kind);
