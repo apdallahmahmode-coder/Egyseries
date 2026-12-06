@@ -977,7 +977,7 @@ function pic(x,cls,big){
   return '<div class="'+cls+' ph"><span class="l">'+esc(x.initial)+'</span></div>';
 }
 var LATIN_INITIALS={'Tul8te':'T','Uzu':'U','Dizzy DROS':'D','Siilawy':'S','Ahmed Figo':'F','Massari':'M','Bosaina':'B','Zeyne':'Z'};
-function initialOf(n,en){ if(en&&LATIN_INITIALS[en]) return LATIN_INITIALS[en]; n=(n||'').trim(); n=n.replace(/^(الشابة|الشاب|الشيخ|الشيخة|الأستاذ)\s+/,''); n=n.replace(/^(ال|أبو|ابو)\s+/,''); if(!n) return '؟'; var AL='أإآٱا'; var i=0; while(i<n.length && AL.indexOf(n.charAt(i))>=0) i++; while(i<n.length && /\s/.test(n.charAt(i))) i++; return i<n.length ? n.charAt(i) : n.charAt(0) }
+function initialOf(n,en){ if(en&&LATIN_INITIALS[en]) return LATIN_INITIALS[en]; n=(n||'').trim(); n=n.replace(/^(الشابة|الشاب|الشيخ|الشيخة|الأستاذ)\s+/,''); n=n.replace(/^(ال|أبو|ابو)\s+/,''); if(!n) return '؟'; var AL='أإآٱا'; var i=0; while(i<n.length && AL.indexOf(n.charAt(i))>=0) i++; while(i<n.length && /\s/.test(n.charAt(i))) i++; var ch=i<n.length ? n.charAt(i) : n.charAt(0); return /[a-z]/.test(ch) ? ch.toUpperCase() : ch }
 function srender(){
   var q=norm(document.getElementById('sq').value), g=document.getElementById('sgrid'), out=[];
   var arr=SD.singers.filter(function(x){ return !q || norm(x.name).indexOf(q)>=0 || norm(x.en).indexOf(q)>=0 });
