@@ -27,7 +27,8 @@ const LSK_ON = "cz_acct_on";
 const PHOTO_MAX = 40000;
 
 const PROF = { photo: null, av: 0, favs: { film: [], series: [], song: [] } };
-const S = { au: null, db: null, user: null, nick: "", pub: null, err: "", msg: "", busy: false };
+const S = { au: null, db: null, user: null, nick: "", pub: null, err: "", msg: "", busy: false, delAsk: false, gone: false };
+const WIPED = "cz_wiped";
 
 let FB = null;
 let fbP = null;
@@ -164,6 +165,15 @@ body[data-view="user"] .wrap.home{display:none}
 .urev .uwt{font-family:AlmX,serif;font-weight:800;font-size:12.5px;cursor:pointer}
 .urev .uws{font-size:10.5px;color:var(--mut);margin-top:2px}
 .urev .uwx{font-size:12px;line-height:1.8;color:#dfe4ee;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+
+.delz{margin-top:16px;border-top:1px solid rgba(58,67,88,.65);padding-top:13px}
+.delz .dzh{font-family:AlmX,serif;font-weight:800;font-size:13.5px;color:#ff8a80;margin-bottom:6px}
+.delz p.ln{font-size:11px;color:var(--mut);line-height:1.9;margin:0 0 10px}
+.delz .dbtn{font-family:Alm,serif;font-size:12.5px;font-weight:700;color:#ff8a80;background:rgba(255,138,128,.08);border:1px solid rgba(255,138,128,.45);border-radius:11px;padding:9px 14px;cursor:pointer}
+.delz .dbtn.go{color:#0d1018;background:#ff8a80;border-color:#ff8a80}
+.delz .dbtn.no{color:var(--tx);background:#1b2230;border-color:var(--bd)}
+.delz .dbtn[disabled]{opacity:.5}
+.delz .drow{display:flex;gap:8px;flex-wrap:wrap}
 `;
 
 function injectCSS() {
@@ -200,13 +210,14 @@ function profilePayload() {
 /* account write: debounced, merge so nothing else in the document is lost */
 function saveProfile(extra) {
   profSaveLocal();
-  if (!S.user || !S.db) return;
+  if (!S.user || !S.db || S.gone) return;
   clearTimeout(saveT);
   const payload = Object.assign(profilePayload(), extra || {});
   saveT = setTimeout(async () => {
     try {
       const { doc, setDoc } = await fb();
       await setDoc(doc(S.db, "users", S.user.uid), payload, { merge: true });
+      unwiped();
     } catch (e) {
       toast("مقدرناش نحفظ في حسابك، حاول تاني");
     }
@@ -245,6 +256,7 @@ async function onUser(u) {
     return;
   }
   try { localStorage.setItem(LSK_ON, "1"); } catch (e) {}
+  S.gone = false; S.delAsk = false;
   try {
     const { doc, getDoc } = await fb();
     const snap = await getDoc(doc(S.db, "users", u.uid));
@@ -260,7 +272,7 @@ async function onUser(u) {
     if (d.photo) PROF.photo = d.photo;
     if (typeof d.av === "number" && d.av >= 0 && d.av < AVN) PROF.av = d.av;
     profSaveLocal();
-    if (missing) saveProfile({});
+    if (missing && !wasWiped(u.uid)) saveProfile({});
   } catch (e) {}
   renderAcct();
   profRender();
@@ -329,6 +341,13 @@ function renderAcct() {
   h += '<label>الاسم اللي هيظهر مع مراجعاتك</label>';
   h += '<input id="czNick" maxlength="30" value="' + ea(S.nick) + '" placeholder="اسم مستعار، ما تكتبش اسمك الحقيقي">';
   h += '<div class="row"><button class="btn2 on" id="czNickSave">حفظ الاسم</button><button class="btn2" id="czOut">تسجيل الخروج</button></div>';
+  h += '<div class="delz"><div class="dzh">امسح بياناتي</div><p class="ln">هيمسح نهائيًا: مراجعاتك كلها، واسمك وصورتك ومفضلتك من السيرفر، وحسابك نفسه (البريد). مش هينفع نرجّعهم. المفضلة اللي على الجهاز ده بس هي اللي هتفضل.</p>';
+  if (S.delAsk) {
+    h += '<div class="drow"><button class="dbtn go" id="czDelGo">أيوة، امسح كل حاجة</button><button class="dbtn no" id="czDelNo">لا، خلاص</button></div>';
+  } else {
+    h += '<button class="dbtn" id="czDel">امسح بياناتي</button>';
+  }
+  h += '</div>';
   if (S.err) h += '<div class="err">' + ea(S.err) + '</div>';
   if (S.msg) h += '<div class="ok">' + ea(S.msg) + '</div>';
   h += '</div>';
@@ -344,14 +363,79 @@ function renderAcct() {
   $("#czOut").onclick = async () => {
     try { const au = await fb(); await au.signOut(S.au); } catch (e) {}
   };
+  const del = $("#czDel");
+  if (del) del.onclick = () => { S.delAsk = true; S.err = ""; S.msg = ""; renderAcct(); };
+  const delNo = $("#czDelNo");
+  if (delNo) delNo.onclick = () => { S.delAsk = false; renderAcct(); };
+  const delGo = $("#czDelGo");
+  if (delGo) delGo.onclick = () => deleteMyData();
+}
+
+/* حذف بيانات صاحب الحساب: المراجعات، ثم ملفه العام، ثم الحساب نفسه */
+async function deleteMyData() {
+  const uid = S.user && S.user.uid;
+  if (!uid || S.busy) return;
+  S.busy = true; S.err = ""; S.msg = "";
+  const btn = $("#czDelGo");
+  if (btn) { btn.disabled = true; btn.textContent = "بنمسح…"; }
+  try {
+    const { collection, query, where, limit, getDocs, deleteDoc, doc } = await fb();
+    /* 1) المراجعات المنشورة، على دفعات */
+    for (let i = 0; i < 40; i++) {
+      const snap = await getDocs(query(collection(S.db, "reviews"), where("uid", "==", uid), limit(50)));
+      if (!snap.size) break;
+      const refs = [];
+      snap.forEach(d => refs.push(d.ref));
+      for (const r of refs) await deleteDoc(r);
+      if (snap.size < 50) break;
+    }
+    /* 2) التقييمات وقائمة المشاهدة الخاصة */
+    try {
+      const its = await getDocs(collection(S.db, "users", uid, "items"));
+      const refs = [];
+      its.forEach(d => refs.push(d.ref));
+      for (const r of refs) await deleteDoc(r);
+    } catch (e) {}
+    /* 3) الملف العام: الاسم والصورة والمفضلة */
+    await deleteDoc(doc(S.db, "users", uid));
+  } catch (e) {
+    S.busy = false; S.delAsk = false;
+    S.err = "مقدرناش نمسح كل حاجة، جرّب تاني بعد شوية.";
+    renderAcct();
+    return;
+  }
+  /* نمنع أي حفظ مؤجل أو إصلاح تلقائي إنه يرجّع الملف بعد المسح */
+  S.gone = true;
+  clearTimeout(saveT); clearTimeout(revT);
+  try { localStorage.setItem(WIPED, uid); } catch (e) {}
+  let loginGone = false;
+  try {
+    const au = await fb();
+    if (S.au && S.au.currentUser) { await au.deleteUser(S.au.currentUser); loginGone = true; }
+  } catch (e) {}
+  if (!loginGone) { try { const au = await fb(); await au.signOut(S.au); } catch (e) {} }
+  S.busy = false; S.delAsk = false;
+  S.err = "";
+  S.msg = loginGone
+    ? "اتمسح حسابك وكل بياناتك. لو عايز ترجع، اعمل حساب جديد."
+    : "اتمسحت مراجعاتك واسمك وصورتك ومفضلتك من السيرفر. الحساب نفسه (البريد) لسه موجود: سجّل دخول تاني واضغط «امسح بياناتي» تاني عشان يتمسح.";
+  renderAcct();
+}
+
+function wasWiped(uid) {
+  try { return localStorage.getItem(WIPED) === uid; } catch (e) { return false; }
+}
+function unwiped() {
+  try { localStorage.removeItem(WIPED); } catch (e) {}
 }
 
 async function saveProfileNow(extra) {
   profSaveLocal();
-  if (!S.user || !S.db) return;
+  if (!S.user || !S.db || S.gone) return;
   try {
     const { doc, setDoc } = await fb();
     await setDoc(doc(S.db, "users", S.user.uid), Object.assign(profilePayload(), extra || {}), { merge: true });
+    unwiped();
   } catch (e) { toast("مقدرناش نحفظ في حسابك"); }
 }
 
