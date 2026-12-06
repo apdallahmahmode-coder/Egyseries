@@ -1422,7 +1422,7 @@ function openOld(pid){
 }
 (function(){
   var home=document.querySelector('.wrap.home'); if(!home) return;
-  home.addEventListener('click',function(e){
+  document.addEventListener('click',function(e){
     var wl=e.target.closest&&e.target.closest('[data-wl]');
     if(wl){ var id=wl.getAttribute('data-wl'); if(id){ setRec(id,'w',!rec(id).w); wl.textContent=rec(id).w?'✓ في قائمتي':'＋ قائمتي' } return }
     var b=e.target.closest&&e.target.closest('[data-fid],[data-old]');
