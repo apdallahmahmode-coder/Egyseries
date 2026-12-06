@@ -644,6 +644,17 @@ body.fx #fonly,body.fx #fdch,body.fx #fgch{display:none!important}
 .rv{width:100%;margin-top:9px;background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;color:#fff;font:600 12px Alm,sans-serif;outline:none;box-sizing:border-box}
 .rv:focus{border-color:rgba(232,182,74,.6)}
 .rv::placeholder{color:#7f8798}
+/* ---------- الأجنبي: تصنيفات وترتيب ---------- */
+#fxgch{display:none;gap:6px;overflow-x:auto;width:100%;padding:2px 0 2px;scrollbar-width:none}
+body.fx #fxgch{display:flex}
+#fxgch::-webkit-scrollbar{display:none}
+#fxgch button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 11px;font:700 11.5px Alm,sans-serif;cursor:pointer;white-space:nowrap}
+#fxgch button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
+#fxsrt{display:none;gap:6px;width:100%}
+body.fx #fxsrt{display:flex}
+#fxsrt button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 12px;font:700 11.5px Alm,sans-serif;cursor:pointer}
+#fxsrt button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
+.fc .fxgn{font-size:10px;color:#8b93a7;margin-top:2px;direction:rtl;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style></head>
 <body data-view="home">
 <div class="sp" id="sp"><div class="spL"></div><div class="spR"></div><div class="spW"><b>سينمازيكا</b><i></i></div></div>
@@ -702,7 +713,7 @@ body.fx #fonly,body.fx #fdch,body.fx #fgch{display:none!important}
     <div class="chip2" id="fctychip" style="display:none"></div>
     <div style="flex:1"></div>
     <div class="dch" id="fdch"><button data-d="0" class="on">كل السنوات</button><button data-d="1940">الأربعينات</button><button data-d="1950">الخمسينات</button><button data-d="1960">الستينات</button><button data-d="1970">السبعينات</button><button data-d="1980">الثمانينات</button><button data-d="1990">التسعينات</button><button data-d="2000">2000</button><button data-d="2010">2010</button></div>
-    <div class="gch" id="fgch"></div>
+    <div class="gch" id="fgch"></div><div class="gch" id="fxgch"></div><div id="fxsrt"><button data-fxs="new" class="on">الأحدث</button><button data-fxs="old">الأقدم</button><button data-fxs="pop">الأكثر مشاهدة</button></div>
   </div>
   <div class="fxhits" id="fxhits" style="display:none"></div>
   <div class="fgrid" id="fgrid"></div>
@@ -1560,6 +1571,14 @@ function slrender(){
   host.innerHTML = out.join('') || '<div class="wempty">مفيش نتايج</div>';
 }
 document.addEventListener('click',function(e){
+  var gb=e.target.closest&&e.target.closest('[data-fxg]');
+  if(gb){ FX.gen=gb.getAttribute('data-fxg')||null; fxgch(); fxgrid(1); return }
+  var sb=e.target.closest&&e.target.closest('[data-fxs]');
+  if(sb){ FX.sort=sb.getAttribute('data-fxs')||'new';
+    document.querySelectorAll('#fxsrt button').forEach(function(x){ x.classList.toggle('on', x===sb) });
+    fxgrid(1); return }
+});
+document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('#mseg button'); if(!b) return;
   MMO=b.getAttribute('data-m');
   document.querySelectorAll('#mseg button').forEach(function(x){ x.classList.toggle('on', x===b) });
@@ -1738,7 +1757,7 @@ window.addEventListener('load',function(){ setTimeout(function(){ deepRetry(0) }
    behind the أجنبي chip, and their works and people open in the same work and
    person pages as the Egyptian ones. Data comes from preview/foreign/ and is
    never modified here; if it is missing the app behaves exactly as before. */
-var FX={idx:null,load:null,sh:{},psh:{},open:false,page:0,srch:null,srchq:null,back:null};
+var FX={idx:null,load:null,sh:{},psh:{},open:false,page:0,srch:null,srchq:null,back:null,gd:null,pi:null,pil:0,gen:null,sort:'new'};
 var FXPER=60;
 
 function fxq(){ var q=document.getElementById('fq'); return q?String(q.value||'').trim():'' }
@@ -1752,12 +1771,60 @@ function fxload(cb){
     .then(function(){ cb&&cb() });
 }
 
+function fxgdLoad(){
+  if(FX.gd||FX.gdl) return; FX.gdl=1;
+  fetch('foreign/genres.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){
+    if(j&&j.v){ FX.gd=j; fxgch(); if(FX.open) fxgrid(1) }
+  }).catch(function(){});
+}
+function fxpLoad(){
+  if(FX.pi||FX.pil) return; FX.pil=1;
+  fetch('foreign/pindex.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ FX.pi=j||null }).catch(function(){});
+}
+function fxgtext(qid){
+  if(!FX.gd) return '';
+  var g=FX.gd.w[qid]; if(!g) return '';
+  var ks=g.split(','), out=[];
+  for(var i=0;i<ks.length&&i<2;i++) out.push(FX.gd.ar[ks[i]]||ks[i]);
+  return out.join(' · ');
+}
+function fxc(qid){ var r=UST[qid]; if(!r) return 0; return (r.c||0)+(r.r||0) }
+function fxgch(){
+  var host=document.getElementById('fxgch'); if(!host) return;
+  if(!FX.gd){ host.innerHTML=''; return }
+  var v=FX.gd.v||[], ar=FX.gd.ar||{}, c=FX.gd.c||{}, h='';
+  h+='<button data-fxg=""'+(FX.gen?'':' class="on"')+'>كل التصنيفات</button>';
+  for(var i=0;i<v.length;i++){
+    var kk=v[i], n=c[kk]||0;
+    h+='<button data-fxg="'+kk+'"'+(FX.gen===kk?' class="on"':'')+'>'+(ar[kk]||kk)+(n?' '+n.toLocaleString('en-US'):'')+'</button>';
+  }
+  host.innerHTML=h;
+}
 function fxitems(){
   var a=(FX.idx?FX.idx.films:[]).filter(function(x){ return fmode==='all'||x[3]===fmode });
   if(fcty) a=a.filter(function(x){ return hasC(x[0],fcty) });
-  a=a.slice().sort(function(p,q){ var py=p[2]||0, qy=q[2]||0; if(qy!==py) return qy-py; return String(p[1]).localeCompare(String(q[1]),'en') });
+  if(FX.gen&&FX.gd) a=a.filter(function(x){ var g=FX.gd.w[x[0]]; return !!(g&&g.split(',').indexOf(FX.gen)>=0) });
   var s=fxq().toLowerCase();
-  if(s) a=a.filter(function(x){ return String(x[1]||'').toLowerCase().indexOf(s)>=0 });
+  if(s){
+    var num=/^\d{4}$/.test(s), people=null;
+    if(!num && FX.pi){
+      people={};
+      for(var nm in FX.pi){ if(nm.indexOf(s)>=0){ var ids=FX.pi[nm].split(' '); for(var z=0;z<ids.length;z++) people[ids[z]]=1 } }
+    }
+    a=a.filter(function(x){
+      if(num) return String(x[2]||'')===s;
+      if(String(x[1]||'').toLowerCase().indexOf(s)>=0) return true;
+      return !!(people&&people[x[0]]);
+    });
+  }
+  var sort=FX.sort||'new';
+  a=a.slice().sort(function(p,q){
+    if(sort==='pop'){ var cp=fxc(p[0]), cq=fxc(q[0]); if(cq!==cp) return cq-cp; }
+    var py=p[2]||0, qy=q[2]||0;
+    if(sort==='old'){ if(py!==qy) return py-qy }
+    else if(sort!=='pop'){ if(qy!==py) return qy-py }
+    return String(p[1]).localeCompare(String(q[1]),'en');
+  });
   return a;
 }
 
@@ -1770,7 +1837,7 @@ function fxcard(x){
   var y=yl(x[2]);
   return '<div class="fc" data-fx="'+esc(x[0])+'"><div class="fb">'+(fxpost(x,1)||ph(x[1],y))+'</div>'+
          '<div class="t" dir="ltr" style="unicode-bidi:isolate">'+esc(x[1])+'</div>'+
-         '<div class="y">'+esc(y||'')+'</div></div>';
+         '<div class="y">'+esc(y||'')+'</div>'+(fxgtext(x[0])?'<div class="fxgn">'+esc(fxgtext(x[0]))+'</div>':'')+'</div>';
 }
 
 function fxgrid(reset){
@@ -1812,9 +1879,9 @@ function fxopen(on){
   FX.open=!!on;
   document.body.classList.toggle('fx',FX.open);
   fxsync();
-  var q=document.getElementById('fq'); if(q) q.setAttribute('placeholder',FX.open?'ابحث في الأفلام والمسلسلات الأجنبية':'ابحث في الأفلام والمسلسلات');
+  var q=document.getElementById('fq'); if(q) q.setAttribute('placeholder',FX.open?'ابحث باسم الفيلم أو الممثل أو المخرج أو السنة':'ابحث في الأفلام والمسلسلات');
   if(FX.open) fxhitsClear();
-  if(FX.open){ fxload(function(){ fapply() }) } else { fapply() }
+  if(FX.open){ fxload(function(){ fapply() }); fxgdLoad(); fxpLoad(); } else { fapply() }
 }
 
 /* ---- one work ---- */
@@ -1921,7 +1988,7 @@ function fxrail(){
   if(gofx) gofx.addEventListener('click',function(){ go('films'); if(!FX.open) fxopen(true); else fapply(); });
   document.addEventListener('click',function(e){
     var w=e.target.closest&&e.target.closest('[data-fx]');
-    if(w){ e.preventDefault(); fxwork(w.getAttribute('data-fx')); return }
+    if(w){ e.preventDefault(); var fq0=w.getAttribute('data-fx'); try{ var r0=UST[fq0]||{}; setRec(fq0,'c',(r0.c||0)+1) }catch(e2){} fxwork(fq0); return }
     var p=e.target.closest&&e.target.closest('[data-fxp]');
     if(p){ e.preventDefault(); fxperson(p.getAttribute('data-fxp')); return }
     var f=e.target.closest&&e.target.closest('[data-fxf]');
