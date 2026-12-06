@@ -174,6 +174,38 @@ body[data-view="user"] .wrap.home{display:none}
 .delz .dbtn.no{color:var(--tx);background:#1b2230;border-color:var(--bd)}
 .delz .dbtn[disabled]{opacity:.5}
 .delz .drow{display:flex;gap:8px;flex-wrap:wrap}
+/* صور العمل */
+.czgal{margin-top:22px}
+.czgal .rvh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+.czgal .rvh h2{margin:0}
+.galg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.galt{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#1b2230;border:1px solid rgba(58,67,88,.9);cursor:pointer}
+.galt img{width:100%;height:100%;object-fit:cover;display:block}
+.galt.mine{opacity:.8}
+.galt .galw{position:absolute;right:0;left:0;bottom:0;background:rgba(9,11,16,.84);color:var(--ac);font:700 9.5px Alm,sans-serif;text-align:center;padding:3px 0}
+.galt .galx{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:rgba(9,11,16,.8);color:#fff;font-size:14px;line-height:20px;text-align:center;z-index:2}
+.galn{font-size:11.5px;color:var(--mut);line-height:1.9;margin-top:9px}
+.galb{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.galadd{font-family:Alm,serif;font-size:12.5px;font-weight:700;color:var(--ac);background:none;border:1px solid rgba(232,182,74,.5);border-radius:999px;padding:8px 15px;cursor:pointer}
+.galadd[disabled]{opacity:.5}
+#czLight{position:fixed;inset:0;background:rgba(5,7,11,.94);z-index:300;display:none;align-items:center;justify-content:center;padding:14px}
+#czLight.on{display:flex}
+#czLight img{max-width:100%;max-height:100%;border-radius:10px;display:block}
+#czLight .lx{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:19px;line-height:34px;text-align:center;cursor:pointer}
+.modz{border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:13px 14px;margin:14px 0 4px}
+.modz .mzh{font-family:AlmX,serif;font-weight:800;font-size:14px;margin-bottom:5px}
+.modz .mzc{font-size:11px;color:var(--mut);line-height:1.8}
+.modg{border-top:1px solid rgba(58,67,88,.65);padding:10px 0}
+.modg .mgt{font-family:AlmX,serif;font-weight:800;font-size:12.5px;margin-bottom:2px}
+.modg .mgs{font-size:10.5px;color:var(--mut);margin-bottom:7px}
+.modr{display:flex;gap:9px;align-items:center;border-top:1px solid rgba(58,67,88,.5);padding:8px 0}
+.modr:first-of-type{border-top:0}
+.modr img{width:54px;height:54px;flex:0 0 54px;border-radius:9px;object-fit:cover;background:#1b2230;cursor:pointer}
+.modr .mn{flex:1;min-width:0;font-size:11.5px;color:var(--tx);line-height:1.7;word-break:break-word}
+.modr .mn small{display:block;color:var(--mut);font-size:10px}
+.modr button{font-family:Alm,serif;font-size:11.5px;font-weight:700;border-radius:9px;padding:7px 11px;cursor:pointer;border:1px solid var(--bd);background:#1b2230;color:var(--tx)}
+.modr button.ok{background:var(--ac);border-color:var(--ac);color:#0d1018}
+.modr button.no{color:#ff8a80;border-color:rgba(255,138,128,.45)}
 `;
 
 function injectCSS() {
@@ -277,6 +309,7 @@ async function onUser(u) {
   renderAcct();
   profRender();
   refreshReviews();
+  modRender();
 }
 
 async function probePublic() {
@@ -717,6 +750,244 @@ function refreshReviews() {
   if (s && s.getAttribute("data-wid")) paintReviews(s, s.getAttribute("data-wid"), "song");
 }
 
+/* ------------------------------------------------------------------ صور */
+const ADMIN = "JB340C9sQ2XMJk3Hte4keuJuCLc2";
+const GALCAP = 96000;      /* أقصى طول لصورة بعد التصغير، بالحروف (حوالي ٧٠ كيلوبايت) */
+const GALKEY = "cz_myph_v1";
+const GALMAX = 6;
+const GALMAP = {};
+
+function galIsAdmin() { return !!(S.user && S.user.uid === ADMIN); }
+function galDoc(k, w) { return k + "_" + String(w).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 120); }
+function galKind(k) { return k === "song" ? "أغنية" : (k === "series" ? "مسلسل" : "فيلم"); }
+
+/* اللي رفعته ولسه مستني: محفوظ على الجهاز عشان يفضل ظاهر لصاحبه */
+function galMine() {
+  try { const a = JSON.parse(localStorage.getItem(GALKEY) || "[]"); return Array.isArray(a) ? a : []; }
+  catch (e) { return []; }
+}
+function galMineSave(a) { try { localStorage.setItem(GALKEY, JSON.stringify(a.slice(0, GALMAX))); } catch (e) {} }
+function galMineAdd(it) { galMineSave([it].concat(galMine().filter(x => x.id !== it.id))); }
+function galMineDrop(id) { galMineSave(galMine().filter(x => x.id !== id)); }
+function galMineFor(k, w) { return galMine().filter(x => x.k === k && String(x.w) === String(w)); }
+
+/* تصغير الصورة على الجهاز قبل ما تتحفظ: أطول ضلع ٨٠٠ بيكسل، وأقل جودة تسمح بالحجم */
+function galShrink(img) {
+  const sizes = [800, 640, 520], qs = [0.72, 0.6, 0.5, 0.42, 0.34, 0.28];
+  const nw = img.naturalWidth || img.width, nh = img.naturalHeight || img.height;
+  if (!nw || !nh) return null;
+  for (let i = 0; i < sizes.length; i++) {
+    const s = Math.min(1, sizes[i] / Math.max(nw, nh));
+    const w = Math.max(1, Math.round(nw * s)), h = Math.max(1, Math.round(nh * s));
+    const cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    const cx = cv.getContext("2d");
+    cx.fillStyle = "#fff";
+    cx.fillRect(0, 0, w, h);
+    cx.drawImage(img, 0, 0, w, h);
+    for (let j = 0; j < qs.length; j++) {
+      const d = cv.toDataURL("image/jpeg", qs[j]);
+      if (d.length <= GALCAP) return d;
+    }
+  }
+  return null;
+}
+
+function galBlock(k, w) {
+  let h = '<div class="czgal" data-galk="' + ea(k) + '" data-galw="' + ea(String(w)) + '">';
+  h += '<div class="rvh"><h2>صور</h2><div class="rvc2" data-galn dir="ltr">0</div></div>';
+  h += '<div class="galg" data-galg></div>';
+  h += '<div class="galn" data-galnote></div>';
+  if (S.user) {
+    h += '<div class="galb"><button class="galadd" data-galadd="1">ضيف صورة</button></div>';
+    h += '<input type="file" accept="image/*" data-galfile style="display:none">';
+  } else {
+    h += '<div class="czrq">عايز تضيف صورة للعمل ده؟ سجّل دخولك الأول.<button data-goacct="1">تسجيل الدخول</button></div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+async function galPaint(host, k, w) {
+  if (!host) return;
+  const grid = $("[data-galg]", host), note = $("[data-galnote]", host), cnt = $("[data-galn]", host);
+  let list = [];
+  try {
+    const { collection, query, where, limit, getDocs } = await fb();
+    const snap = await getDocs(query(collection(S.db, "works", galDoc(k, w), "photos"), where("st", "==", "ok"), limit(80)));
+    snap.forEach(d => {
+      const x = d.data();
+      GALMAP[d.id] = x.img;
+      list.push({ id: d.id, img: x.img, ts: x.ts });
+    });
+  } catch (e) {}
+  list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  const ids = {};
+  list.forEach(x => { ids[x.id] = 1; });
+  const mine = galMineFor(k, w).filter(x => !ids[x.id]);
+  const still = galMine().filter(x => !ids[x.id]);
+  if (still.length !== galMine().length) galMineSave(still);
+  if (cnt) cnt.textContent = String(list.length);
+  let h = "";
+  list.forEach(x => { h += '<div class="galt" data-galopen="' + ea(x.id) + '"><img src="' + ea(x.img) + '" alt="" loading="lazy"></div>'; });
+  mine.forEach(x => {
+    GALMAP[x.id] = x.img;
+    h += '<div class="galt mine" data-galopen="' + ea(x.id) + '"><img src="' + ea(x.img) + '" alt="" loading="lazy"><div class="galw">قيد المراجعة</div><div class="galx" data-galrm="' + ea(x.id) + '">×</div></div>';
+  });
+  if (grid) grid.innerHTML = h;
+  if (note && !note.getAttribute("data-keep")) {
+    note.textContent = (list.length || mine.length) ? "" : "لسه مفيش صور للعمل ده. كن أول واحد يضيف صورة.";
+  }
+}
+
+function galLight(src) {
+  let b = document.getElementById("czLight");
+  if (!b) {
+    b = document.createElement("div");
+    b.id = "czLight";
+    b.innerHTML = '<div class="lx">×</div><img alt="">';
+    document.body.appendChild(b);
+    b.addEventListener("click", e => {
+      if (e.target === b || e.target.className === "lx") b.classList.remove("on");
+    });
+  }
+  b.querySelector("img").src = src;
+  b.classList.add("on");
+}
+
+async function galUpload(host, k, w, file) {
+  const note = $("[data-galnote]", host);
+  const say = m => { if (note) { note.setAttribute("data-keep", "1"); note.textContent = m; } };
+  if (!S.user) { toast("سجّل دخولك الأول"); goAccount(); return; }
+  if (!S.nick) { toast("اكتب اسمك في صفحة حسابي الأول"); goAccount(); return; }
+  if (!file || !/^image\//.test(file.type || "")) { toast("اختار ملف صورة"); return; }
+  say("بنجهّز الصورة…");
+  const img = await new Promise(res => {
+    const fr = new FileReader();
+    fr.onerror = () => res(null);
+    fr.onload = () => {
+      const im = new Image();
+      im.onerror = () => res(null);
+      im.onload = () => res(im);
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+  if (!img) { say(""); toast("الصورة دي مش مدعومة، جرّب غيرها"); return; }
+  const data = galShrink(img);
+  if (!data) { say(""); toast("الصورة كبيرة أوي، جرّب صورة أصغر"); return; }
+  say("بنرفع الصورة…");
+  try {
+    const { collection, addDoc } = await fb();
+    const ref = await addDoc(collection(S.db, "works", galDoc(k, w), "photos"), {
+      uid: S.user.uid,
+      st: "wait",
+      img: data,
+      nm: S.nick,
+      w: String(w),
+      k: k,
+      ts: Date.now()
+    });
+    galMineAdd({ id: ref.id, k: k, w: String(w), img: data, ts: Date.now() });
+    say("اترفعت. هتظهر للناس أول ما تتعتمد.");
+    await galPaint(host, k, w);
+  } catch (e) {
+    say("");
+    toast("مقدرناش نرفع الصورة، جرّب تاني");
+  }
+}
+
+async function galDel(host, k, w, id) {
+  galMineDrop(id);
+  try {
+    const { doc, deleteDoc } = await fb();
+    await deleteDoc(doc(S.db, "works", galDoc(k, w), "photos", id));
+  } catch (e) {}
+  await galPaint(host, k, w);
+}
+
+/* ------------------------------------------------------- قائمة الاعتماد */
+function modHost() {
+  let h = document.getElementById("czMod");
+  if (!h) {
+    const a = document.getElementById("czAcct");
+    if (!a || !a.parentNode) return null;
+    h = document.createElement("div");
+    h.id = "czMod";
+    a.parentNode.insertBefore(h, a.nextSibling);
+  }
+  return h;
+}
+
+function modCard(items) {
+  if (!items.length) return '<div class="modz"><div class="mzh">صور مستنية موافقتك</div><div class="mzc">مفيش صور مستنية دلوقتي.</div></div>';
+  const groups = {}, order = [];
+  items.forEach(x => {
+    const g = String(x.k) + "|" + String(x.w);
+    if (!groups[g]) { groups[g] = { k: x.k, w: x.w, list: [] }; order.push(g); }
+    groups[g].list.push(x);
+  });
+  let h = '<div class="modz"><div class="mzh">صور مستنية موافقتك</div>';
+  order.forEach(g => {
+    const gr = groups[g];
+    const ttl = workTitle(gr.w, gr.k) || "عمل";
+    h += '<div class="modg"><div class="mgt">' + ea(ttl) + '</div><div class="mgs">' + galKind(gr.k) + ' · ' + gr.list.length + ' صورة</div>';
+    gr.list.forEach(x => {
+      h += '<div class="modr" data-modrow="' + ea(x._path) + '">';
+      h += '<img src="' + ea(x.img) + '" alt="" data-galopen="' + ea(x._id) + '">';
+      h += '<div class="mn">' + ea(x.nm || "مستخدم") + '<small>' + ea(when(x.ts)) + '</small></div>';
+      h += '<button class="ok" data-modok="' + ea(x._path) + '">موافق</button>';
+      h += '<button class="no" data-modno="' + ea(x._path) + '">مرفوض</button>';
+      h += '</div>';
+      GALMAP[x._id] = x.img;
+    });
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+
+async function modRender() {
+  const host = modHost();
+  if (!host) return;
+  if (!galIsAdmin()) { host.innerHTML = ""; return; }
+  host.innerHTML = '<div class="modz"><div class="mzh">صور مستنية موافقتك</div><div class="mzc">بنجيب القائمة…</div></div>';
+  let items = [];
+  try {
+    const { collectionGroup, query, where, getDocs } = await fb();
+    const snap = await getDocs(query(collectionGroup(S.db, "photos"), where("st", "==", "wait")));
+    snap.forEach(d => items.push(Object.assign({ _id: d.id, _path: d.ref.path }, d.data())));
+  } catch (e) {
+    host.innerHTML = '<div class="modz"><div class="mzh">صور مستنية موافقتك</div><div class="mzc">مقدرناش نجيب القائمة دلوقتي.</div></div>';
+    return;
+  }
+  items.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  host.innerHTML = modCard(items);
+}
+
+async function modAct(path, ok) {
+  if (!galIsAdmin()) return;
+  const row = document.querySelector('[data-modrow="' + path.replace(/"/g, '\\"') + '"]');
+  if (row) {
+    const bs = row.querySelectorAll("button");
+    for (let i = 0; i < bs.length; i++) bs[i].disabled = true;
+  }
+  try {
+    const { doc, updateDoc } = await fb();
+    await updateDoc(doc(S.db, path), { st: ok ? "ok" : "no", at: Date.now() });
+    if (row && row.parentNode) {
+      const gr = row.parentNode;
+      gr.removeChild(row);
+      if (gr.className === "modg" && !gr.querySelector("[data-modrow]") && gr.parentNode) gr.parentNode.removeChild(gr);
+    }
+  } catch (e) {
+    toast("ماحصلش، جرّب تاني");
+    if (row) {
+      const bs = row.querySelectorAll("button");
+      for (let i = 0; i < bs.length; i++) bs[i].disabled = false;
+    }
+  }
+}
+
 /* --------------------------------------------------------- profile pages */
 function openUser(uid) {
   if (!uid) return;
@@ -802,12 +1073,21 @@ function injectWorkFav() {
       d.innerHTML = favBtn(k, hit.w.i);
       ph0.insertAdjacentElement("afterend", d);
     }
+    let gal = document.getElementById("czGalWork");
+    if (!gal) {
+      gal = document.createElement("div");
+      gal.id = "czGalWork";
+      host.appendChild(gal);
+    }
     let rev = document.getElementById("czRevWork");
     if (!rev) {
       rev = document.createElement("div");
       rev.id = "czRevWork";
       host.appendChild(rev);
     }
+    if (gal.parentNode === host) host.insertBefore(gal, rev);
+    gal.innerHTML = galBlock(k, hit.w.i);
+    galPaint(gal, k, hit.w.i);
     rev.setAttribute("data-wid", hit.w.i);
     rev.setAttribute("data-kind", k);
     paintReviews(rev, hit.w.i, k);
@@ -827,12 +1107,21 @@ function injectSongFav(id) {
       const ctl = sheet.querySelector(".sctl");
       if (ctl) ctl.insertAdjacentElement("afterend", f); else sheet.appendChild(f);
     }
+    let gal = document.getElementById("czGalSong");
+    if (!gal) {
+      gal = document.createElement("div");
+      gal.id = "czGalSong";
+      sheet.appendChild(gal);
+    }
     let rev = document.getElementById("czRevSong");
     if (!rev) {
       rev = document.createElement("div");
       rev.id = "czRevSong";
       sheet.appendChild(rev);
     }
+    if (gal.parentNode === sheet) sheet.insertBefore(gal, rev);
+    gal.innerHTML = galBlock("song", id);
+    galPaint(gal, "song", id);
     rev.setAttribute("data-wid", id);
     paintReviews(rev, id, "song");
   } catch (e) {}
@@ -920,6 +1209,24 @@ document.addEventListener("click", function (e) {
     if (pv) pv.classList.add("on");
     return;
   }
+  if ((c = t.closest("[data-galadd]"))) {
+    const box = c.closest(".czgal"), f = box && box.querySelector("[data-galfile]");
+    if (f) f.click();
+    return;
+  }
+  if ((c = t.closest("[data-galrm]"))) {
+    e.stopPropagation();
+    const box = c.closest(".czgal");
+    if (box) galDel(box, box.getAttribute("data-galk"), box.getAttribute("data-galw"), c.getAttribute("data-galrm"));
+    return;
+  }
+  if ((c = t.closest("[data-galopen]"))) {
+    const src = GALMAP[c.getAttribute("data-galopen")];
+    if (src) galLight(src);
+    return;
+  }
+  if ((c = t.closest("[data-modok]"))) { modAct(c.getAttribute("data-modok"), true); return; }
+  if ((c = t.closest("[data-modno]"))) { modAct(c.getAttribute("data-modno"), false); return; }
   if ((c = t.closest("[data-uid]"))) { openUser(c.getAttribute("data-uid")); return; }
   if ((c = t.closest("[data-goacct]"))) { goAccount(); return; }
   if ((c = t.closest("[data-uback]"))) {
@@ -933,6 +1240,14 @@ document.addEventListener("click", function (e) {
     else if (window.wopen) window.wopen(id, true);
     return;
   }
+}, true);
+
+document.addEventListener("change", function (e) {
+  const f = e.target;
+  if (!f || !f.hasAttribute || !f.hasAttribute("data-galfile")) return;
+  const box = f.closest(".czgal");
+  if (box && f.files && f.files[0]) galUpload(box, box.getAttribute("data-galk"), box.getAttribute("data-galw"), f.files[0]);
+  f.value = "";
 }, true);
 
 window.addEventListener("popstate", function () {
@@ -950,7 +1265,7 @@ function boot() {
   /* account view opens: make sure the panel is rendered and the SDK is loaded */
   document.addEventListener("click", function (e) {
     const n = e.target.closest && e.target.closest('.nv[data-tab="account"]');
-    if (n) { setTimeout(() => { renderAcct(); profRender(); }, 60); }
+    if (n) { setTimeout(() => { renderAcct(); profRender(); modRender(); }, 60); }
   }, true);
   let on = false;
   try { on = localStorage.getItem(LSK_ON) === "1"; } catch (e) {}
