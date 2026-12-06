@@ -631,6 +631,19 @@ body.fx #fonly,body.fx #fdch,body.fx #fgch{display:none!important}
 .hero .hyt{display:inline-flex;align-items:center;gap:6px;background:rgba(232,182,74,.14);border:1px solid rgba(232,182,74,.55);color:var(--ac);border-radius:11px;padding:11px 16px;font:700 13px Alm,sans-serif;text-decoration:none}
 .hero .hyt svg{width:14px;height:14px;fill:currentColor;flex:0 0 14px}
 @media(max-width:700px){.hero .in .btns .hyt{grid-column:1/-1;justify-content:center;padding:13px 4px;white-space:nowrap}}
+/* ---------- صفحة المطرب: ترتيب، تم الاستماع، مراجعة، حقوق الأغنية ---------- */
+.sorts{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.sorts::-webkit-scrollbar{display:none}
+.sorts button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:7px 13px;font:700 12px Alm,sans-serif;cursor:pointer}
+.sorts button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
+.srow2 .alt{font:600 11px Alm,sans-serif;color:#8b93a7;margin-top:3px;direction:ltr;text-align:right;unicode-bidi:isolate}
+.srow2 .cr{font:600 11px Alm,sans-serif;color:#9aa3b6;margin-top:5px;line-height:1.6}
+.ib.hb{width:auto;padding:5px 10px;border-radius:999px;border:1px solid var(--bd);font:700 11.5px Alm,sans-serif;color:#9aa3b6;gap:5px;line-height:1.2}
+.ib.hb.on{color:var(--ac);border-color:rgba(232,182,74,.6);background:rgba(232,182,74,.12)}
+.ib.hb svg{width:13px;height:13px;stroke-width:2}
+.rv{width:100%;margin-top:9px;background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;color:#fff;font:600 12px Alm,sans-serif;outline:none;box-sizing:border-box}
+.rv:focus{border-color:rgba(232,182,74,.6)}
+.rv::placeholder{color:#7f8798}
 </style></head>
 <body data-view="home">
 <div class="sp" id="sp"><div class="spL"></div><div class="spR"></div><div class="spW"><b>سينمازيكا</b><i></i></div></div>
@@ -1073,13 +1086,26 @@ document.getElementById('sgrid').addEventListener('click',function(e){ var c=e.t
 document.getElementById('sq').addEventListener('input',srender);
 (function(){ var cq=document.getElementById('clq'); if(cq) cq.addEventListener('input',clRender) })();
 var SV={entries:[],shown:0,chunk:40};
+function ea(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
 function songHTML(e){
   var r=rec(e.id), v=r.r||0, w=(v/5*100);
   var st='<div class="st" data-st="'+e.id+'"><span class="stb">★★★★★</span><span class="stf" style="width:'+w+'%">★★★★★</span></div>';
   var like='<button class="ib'+(r.l?' on':'')+'" data-like="'+e.id+'"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.6-7.4-9.4a4.2 4.2 0 0 1 7.4-2.6 4.2 4.2 0 0 1 7.4 2.6c0 4.8-7.4 9.4-7.4 9.4z"/></svg></button>';
   var later='<button class="ib'+(r.w?' on':'')+'" data-later="'+e.id+'"><svg viewBox="0 0 24 24"><path d="M6.5 4h11v16.4l-5.5-3.7-5.5 3.7z"/></svg></button>';
-  return '<div class="l1"><div class="t">'+esc(e.t)+'</div><div class="d">'+mmss(e.d)+'</div></div>'
-       + '<div class="ctl">'+st+'<div class="spacer2"></div>'+like+later+'</div>';
+  var heard='<button class="ib hb'+(r.p?' on':'')+'" data-heard="'+e.id+'"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>تم الاستماع</button>';
+  var tt=e.ar?e.ar:e.t, sub=(e.ar&&e.t&&e.ar!==e.t)?'<div class="alt">'+esc(e.t)+'</div>':'';
+  var cr='';
+  if(e.cr&&typeof e.cr==='object'){
+    var bits=[];
+    if(e.cr.au) bits.push('كلمات: '+esc(e.cr.au));
+    if(e.cr.co) bits.push('ألحان: '+esc(e.cr.co));
+    if(e.cr.ar) bits.push('توزيع: '+esc(e.cr.ar));
+    if(e.cr.pc) bits.push('إنتاج: '+esc(e.cr.pc));
+    if(bits.length) cr='<div class="cr">'+bits.join(' · ')+'</div>';
+  }
+  var rev='<input class="rv" type="text" data-rv="'+e.id+'" value="'+ea(r.rv||'')+'" placeholder="اكتب مراجعتك عن الأغنية" maxlength="400" autocomplete="off">';
+  return '<div class="l1"><div class="t">'+esc(tt)+'</div><div class="d">'+mmss(e.d)+'</div></div>'+sub+cr
+       + '<div class="ctl">'+st+heard+'<div class="spacer2"></div>'+like+later+'</div>'+rev;
 }
 function svRender(){
   var host=document.getElementById('songlist'); if(!host) return;
@@ -1094,34 +1120,68 @@ function svRender(){
   var m=document.getElementById('moreS');
   if(m) m.style.display= SV.shown<SV.entries.length ? 'flex' : 'none';
 }
-function singerPage(x){
-  var placed={};
-  x.albums.forEach(function(a){ a.tracks.forEach(function(t){ placed[t[2]]=1 }) });
+var SSORT='alb', SCUR=null, RVD=null;
+function sRow(x,i,year){ var s=x.s[i]||[]; return {t:s[1]||'', d:s[2]||0, id:s[0]||'', ar:s[3]||'', base:s[4]||0, cr:s[5]||null, year:year||0} }
+function sPop(e){ var r=rec(e.id); return (e.base||0)+(r.ls||0) }
+function sYears(x){
+  var m={};
+  x.albums.forEach(function(a){ a.tracks.forEach(function(t){ var i=t[2], y=a.year||0; if(!(m[i]>=y)) m[i]=y }) });
+  return m;
+}
+function sBuild(x){
   var entries=[];
-  var seen={};
-  x.albums.slice().sort(function(a,b){ return ((a.year||9999)-(b.year||9999)) }).forEach(function(a){
-    var rows=[];
-    a.tracks.forEach(function(t){ if(seen[t[2]]) return; seen[t[2]]=1; rows.push({t:t[0],d:t[1],id:t[3]}) });
-    if(!rows.length) return;
-    entries.push({h:1,title:a.title,year:a.year,n:rows.length});
-    rows.forEach(function(r){ entries.push(r) });
-  });
-  var orph=[];
-  x.s.forEach(function(s,i){ if(!seen[i]) orph.push({t:s[1],d:s[2],id:s[0]}) });
-  if(orph.length){
-    entries.push({h:1,title:(x.albums.length?'أغانٍ خارج الألبومات':'الأغاني'),year:'',n:orph.length,orph:1});
-    entries=entries.concat(orph);
+  if(SSORT==='alb'){
+    var seen={};
+    x.albums.slice().sort(function(a,b){ return ((a.year||9999)-(b.year||9999)) }).forEach(function(a){
+      var rows=[];
+      a.tracks.forEach(function(t){ if(seen[t[2]]) return; seen[t[2]]=1; rows.push(sRow(x,t[2],a.year)) });
+      if(!rows.length) return;
+      entries.push({h:1,title:a.title,year:a.year,n:rows.length});
+      rows.forEach(function(r){ entries.push(r) });
+    });
+    var orph=[];
+    x.s.forEach(function(s,i){ if(!seen[i]) orph.push(sRow(x,i,0)) });
+    if(orph.length){
+      entries.push({h:1,title:(x.albums.length?'أغانٍ خارج الألبومات':'الأغاني'),year:'',n:orph.length,orph:1});
+      entries=entries.concat(orph);
+    }
+    return entries;
   }
-  SV.entries=entries; SV.shown=0;
+  var ym=sYears(x);
+  for(var i=0;i<x.s.length;i++) entries.push(sRow(x,i,ym[i]||0));
+  if(SSORT==='pop') entries.sort(function(a,b){ return sPop(b)-sPop(a) });
+  else entries.sort(function(a,b){
+    var ya=a.year||0, yb=b.year||0;
+    if(!ya&&yb) return 1; if(ya&&!yb) return -1;
+    if(ya!==yb) return SSORT==='new' ? yb-ya : ya-yb;
+    return String(a.t||'').localeCompare(String(b.t||''),'ar');
+  });
+  return entries;
+}
+function sPaintSorts(){
+  document.querySelectorAll('.sorts button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-sort')===SSORT) });
+}
+function singerPage(x){
+  SCUR=x;
+  SV.entries=sBuild(x); SV.shown=0;
   var chips='<div class="chips"><div class="chip3 on">'+(x.n?x.n+' أغنية':'لسه من غير أغاني')+'</div>'+(x.albums.length?'<div class="chip3">'+x.albums.length+' ألبوم</div>':'')+(x.year?'<div class="chip3">'+x.year+'</div>':'')+'</div>';
+  var sorts='<div class="sorts">'+[['alb','الألبومات'],['new','الأحدث'],['old','الأقدم'],['pop','الأكثر استماعًا']].map(function(q){ return '<button data-sort="'+q[0]+'"'+(SSORT===q[0]?' class="on"':'')+'>'+q[1]+'</button>' }).join('')+'</div>';
   document.getElementById('singerView').innerHTML='<div class="archhd"><div class="backb" data-back2><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>'+esc(x.name)+'</h1></div>'
     +'<div class="shd">'+pic(x,'bigp')+'<div><div class="nm">'+esc(x.name)+'</div><div class="en">'+esc(x.en)+'</div>'+chips+'</div></div>'
+    +sorts
     +'<div class="songl" id="songlist"></div>'+((x.n===0)?'<div class="noSongs">مفيش أغاني متاحة لسه</div>':'')+'<div class="moreb" id="moreS" style="display:none"><button id="moreSb">المزيد</button></div>';
   document.querySelector('[data-back2]').addEventListener('click',function(){ go('singers') });
   document.getElementById('moreSb').addEventListener('click',svRender);
   svRender();
   go('singer');
 }
+document.addEventListener('input',function(e){
+  var el=e.target;
+  if(!el||!el.getAttribute||!el.getAttribute('data-rv')) return;
+  var idr=el.getAttribute('data-rv'), val=el.value;
+  clearTimeout(RVD);
+  RVD=setTimeout(function(){ setRec(idr,'rv',val) },350);
+});
 document.addEventListener('click',function(e){
   var t=e.target;
   var st=t.closest&&t.closest('[data-st]');
@@ -1131,6 +1191,10 @@ document.addEventListener('click',function(e){
     setRec(id,'r',v); st.querySelector('.stf').style.width=(v/5*100)+'%'; return }
   var lb=t.closest&&t.closest('[data-like]');
   if(lb){ var i2=lb.getAttribute('data-like'); var v2=!rec(i2).l; setRec(i2,'l',v2); lb.classList.toggle('on',v2); return }
+  var hd=t.closest&&t.closest('[data-heard]');
+  if(hd){ var ih=hd.getAttribute('data-heard'); var rh=rec(ih); var onh=!rh.p; setRec(ih,'p',onh); setRec(ih,'ls',Math.max(0,(rh.ls||0)+(onh?1:-1))); hd.classList.toggle('on',onh); return }
+  var so=t.closest&&t.closest('[data-sort]');
+  if(so&&SCUR){ SSORT=so.getAttribute('data-sort'); sPaintSorts(); SV.entries=sBuild(SCUR); SV.shown=0; var hh=document.getElementById('songlist'); if(hh) hh.innerHTML=''; svRender(); return }
   var lt=t.closest&&t.closest('[data-later]');
   if(lt){ var i3=lt.getAttribute('data-later'); var v3=!rec(i3).w; setRec(i3,'w',v3); lt.classList.toggle('on',v3); return }
 });
@@ -1167,7 +1231,7 @@ function sEnOf(e,a){
 }
 fetch('songs.json').then(function(r){return r.json()}).then(function(j){
   SD={singers:j.singers.map(function(s){
-    var ss=(s.s||[]).map(function(r){ return [r[0], r[1], r[3]] });
+    var ss=(s.s||[]).map(function(r){ return [r[0], r[1], r[3], r[2]||'', r[5]||0, r[6]||null] });
     var al=[];
     (s.al||[]).forEach(function(a){ al.push({title:a[1],year:a[4],tracks:(a[5]||[]).map(function(i){
       return [ (ss[i]&&ss[i][1])||'', (ss[i]&&ss[i][2])||0, i, (ss[i]&&ss[i][0])||'' ]
