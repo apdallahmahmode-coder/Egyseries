@@ -632,7 +632,7 @@ function reviewCard(r) {
 
 function revBlock(workId, kind, list) {
   const mine = list.filter(r => S.user && r.uid === S.user.uid)[0] || null;
-  let h = '<div class="czrev"><div class="rvh"><h2>مراجعات الناس</h2><div class="rvc2" dir="ltr">' + list.length + "</div></div>";
+  let h = '<div class="czrev"><div class="rvh"><h2>مراجعات</h2><div class="rvc2" dir="ltr">' + list.length + "</div></div>";
   if (list.length) h += list.slice(0, 8).map(r => reviewCard(r)).join("");
   else h += '<div class="czrq">لسه محدش كتب مراجعة هنا. أول واحد يكتب تبقى مراجعته أول حاجة الناس تشوفها.</div>';
   if (S.user) {
@@ -759,7 +759,7 @@ async function paintUser(uid) {
     h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc" dir="ltr">' + arr.length + " / " + FAVMAX + "</div></div>";
     h += '<div class="fvr">' + cells.join("") + "</div></div>";
   });
-  h += '<div class="urev"><div class="fvh"><div class="fvt">مراجعاته</div><div class="fvc" dir="ltr">' + revs.length + "</div></div>";
+  h += '<div class="urev"><div class="fvh"><div class="fvt">مراجعات</div><div class="fvc" dir="ltr">' + revs.length + "</div></div>";
   if (!revs.length) h += '<div class="czrq">لسه مفيش مراجعات مكتوبة.</div>';
   else revs.forEach(r => {
     const ttl = workTitle(r.workId, r.kind);
