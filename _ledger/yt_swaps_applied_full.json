@@ -1,0 +1,1366 @@
+{
+ "generated": "2026-12-07",
+ "note": "كل زوج قابل للعكس: بدّل new_url بـ old_url في نفس الملفات.",
+ "swaps": [
+  {
+   "kind": "work",
+   "work_id": "imp3",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP5F-QScX7kKwa9iOafPXDvc",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBR5nT5JpyYRh7qlXqFS-GpQ",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "imp7",
+   "old_url": "https://youtube.com/playlist?list=PLWxXeIVlFzP7bGirF8d9zJx0FL21DJsRV&si=8At_JsFfjCY1hFX9",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBSIiU2jktlMWVjRFo-Ovijl",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "imp8",
+   "old_url": "https://youtube.com/playlist?list=PLouEM5totP6XX-J1SbkBD289ji6jE4iAa&si=6Vbi9AWrMQmoIxPK",
+   "new_url": "https://www.youtube.com/playlist?list=PLysVbXDEBqpVYUEGrS1SmCBBXinR3nMl7",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n1",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP4_tM3H1WiBgWSfURZNJCiB",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBScAtdStmu3mINDT-G2_4NF",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n8",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP4ybg-OuHOJk-2a0QwH5lcw",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBR2CWZeV7cOThxEbDhmSDzL",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n9",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP58pOZjB8viNtQfJIpvVFKp",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQLszdjFwWu70-d_128eGuU",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n10",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7tQDC7SuhHyCh7dYqHCY9Y",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5UILe4e2k_t-xvmej91Dx7O3",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n19",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP4f6pkN44Moqxs1Y5FhRq14",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBRtNQypwGYCJm79rdnkvEfR",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n22",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP4AfLusfS_fz9kzYnQH3sgA",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBSn_CYL7_f6TEpeAwTFXI7f",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n24",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7chkAs3x0yNOhgyYUiYyI4",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBT56kOaOr0BxwhsuCbhQ1Qf",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n25",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7NFiLVSYRbYubqJowlKF-3",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBSaERjhgI4fWc2h_mGQvyt1",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n26",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6KiSAAJs7PjlkGnzvOIzPX",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBR6x-Ltesb3SkHp0KFvinR6",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n27",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6Eixep82pld0xwYotAw0H5",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQ0mK-ma1_pLUW2xuaNOde2",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n28",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7K2xJucGvk9hfvtXs60vNU",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBRiSGuTsJccjjteuEwZAfo8",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n29",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP64WLf-ZIEWBSnkH37eH-DQ",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBRVxGJH5mhv-1TZFy23pQH1",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n30",
+   "old_url": "https://www.youtube.com/playlist?list=PLbF6iCoRhZtk",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBR70952efPf-jI0dTfN191d",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n31",
+   "old_url": "https://youtube.com/playlist?list=PLWxXeIVlFzP4lJR8kx3SuWiKu7d__aOWs&si=fIe-YShB7V9STBxA",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBSdq5d9oLZTKXiJJKzXADQH",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n32",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP59kXEyaQjzj6TwmCP3A3Z-",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5ULtcEcklPtnCG_WmmDwycL-",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n33",
+   "old_url": "https://www.youtube.com/playlist?list=PLJF_lForNUGM",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTFQHmIKBg7B3pwoGO1so6q",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n35",
+   "old_url": "https://www.youtube.com/playlist?list=PLO-RzktJBSrA",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQ48En6LTB1DjmpNDmtUelO",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n36",
+   "old_url": "https://www.youtube.com/playlist?list=PLUylM24NeS6A",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5ULKhW8JEeeKLfozbKA23vyU",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n39",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6Gsm_9zE0fMIYVJZLGDpEQ",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQI--Tv6EBBsYuKB5aRBfFO",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n40",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7qviWT62hWYHgtoIoCTUnm",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBRR_NDfzTa6LN0zVnkpt2st",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n41",
+   "old_url": "https://youtube.com/playlist?list=PLWxXeIVlFzP67tayZLGOGoQjWcpDpXaLt&si=PxPF-bCFCvLBwJcU",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBRcxM-TBY76ZOmgiTIv0Ql3",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "m13",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7ZqukIJdZJQAtTw9lnieRT",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBSLVgkVoTMV4sHB2cBwoNZM",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "m15",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP5LLJgBz2pJDIDX30XgKoQo",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBT1kacNIj-zX3mDtMnK6Acw",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "m17",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6BzUOTwU7l3kuDpcfPcncv",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQp6zDyfdcZ1rEODFTvXKnK",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "m24",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7MYBcA8o7JeHTtWg-SN4Wa",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTxpg5gzn7Wj1cZe7D7Tc92",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "m33",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP4bJomlr12in_imt5ixY0HT",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBRPmE2_QggG02QUaDlz0-gE",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n101",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP5I4Q-sMcwWE50ngp8VvJOj",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQFJQ3VJGub4rE3VMMrU9km",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n104",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP55_3ZCwwYlj9gPi8952CI2",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBSlArsEYguIb1LuV5hYbFY8",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n105",
+   "old_url": "https://www.youtube.com/playlist?list=PLgDPCXWMVjz0F7CZR3G7op0yodq0HSU4E",
+   "new_url": "https://www.youtube.com/playlist?list=PLckmAn-2SivGI-08uQ1_h4tGwcHOa_JPn",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n107",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP5yDO4UCKpaFf1O-l-sx6Qp",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTi2MmXO1E3jbvZi7ldyAtP",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n127",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP4mPQvQ5hYl2SfejTEj5JNC",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBSrBa6ctCMD48BUko3XlfO1",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n130",
+   "old_url": "https://www.youtube.com/playlist?list=PLjr3WHfeDWj77IJbRrCq59gqDvSN8Ysvq",
+   "new_url": "https://www.youtube.com/playlist?list=PLBi9RC4H0Bwhz5YX52CPrLKrtOoo-Wf3z",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n132",
+   "old_url": "https://www.youtube.com/playlist?list=PLbhuoUylfyyQ_WjXe284EiNhJRLkhgGB7",
+   "new_url": "https://www.youtube.com/playlist?list=PLckmAn-2SivGZClidOeNNniOMTTIeiPCd",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n136",
+   "old_url": "https://www.youtube.com/playlist?list=PLA_ZkTpnaQxI",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBSrAL9svU_gzBMI5kRwgbJn",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n137",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP5wnAz7Jy0UWe7q1Csm2aM4",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTvVintPEZP4fJjUSd6gXuM",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n141",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7G4RoFFOcARAqaF7SOYvv1",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTkCZ15HI8RG6v4-gBy-U2l",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n144",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6EdtQ78lGdY49sdVqEKis9",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5UKjalsIfz9iUVWbRaTKxww4",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n147",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7qIkBZoy_ph6VdcRfxydtW",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQkccmoMw5jsmMEeZMjtWMJ",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n152",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7eUpO5PWb96Qcv-rvwbFXP",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQ5PKdLmxLRyGuZTRYyuGBD",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n177",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP4_idkxUi7O3uYUbbVY6m3F",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQ8boyE2d_sXQv-Th9-sS4I",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n178",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP4mK5Y06gH9V6IV2wh2z5FW",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQbdzoAK8Tmkze_BxsbID0O",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n180",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6Bv7aJv_aNGemBD89GEp6c",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTNfgB8kaR_Reah4pEbqKYh",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n187",
+   "old_url": "https://www.youtube.com/playlist?list=PLG1Gp7AoOjuM",
+   "new_url": "https://www.youtube.com/playlist?list=PLMm7DnEIEL-U",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n189",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7-v_wb0uRl4uJLAtUdKVwy",
+   "new_url": "https://www.youtube.com/playlist?list=PLRh7qWd2skgA",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n190",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6ufH74w7xFPloNMAQiwvTg",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTWq__1c0x34DbqbaDF7Xb_",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n191",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP5z9lbzlZbnndWXVpc2XXmc",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBRfyIfbHycHhs_YOAbhqCZz",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n192",
+   "old_url": "https://www.youtube.com/playlist?list=PLtNk7av9R5XJuxtZKwLe_3saxNTjLA1b0",
+   "new_url": "https://www.youtube.com/playlist?list=PLckmAn-2SivHEUzV_g04ixc6c6NlQ6faZ",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n203",
+   "old_url": "https://www.youtube.com/watch?v=F7CV8AvXxp4",
+   "new_url": "https://www.youtube.com/watch?v=52Krv230Cf4",
+   "files": [
+    "data.json",
+    "preview/films.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n256",
+   "old_url": "https://www.youtube.com/playlist?list=PLnlYKfe3OoRRZKvzbDgTAsDXHxf6ONnKg",
+   "new_url": "https://www.youtube.com/playlist?list=PLysVbXDEBqpUP0gOjkspmk9wByZFBbCeP",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n267",
+   "old_url": "https://www.youtube.com/playlist?list=PLnlYKfe3OoRTS19gn3sxl-IQ-KoS2Gh-J",
+   "new_url": "https://www.youtube.com/playlist?list=PLysVbXDEBqpUVCS9bRPM7gCnTREQpM3tJ",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n270",
+   "old_url": "https://www.youtube.com/playlist?list=PLnlYKfe3OoRQXKZ1DartX3WLIE9Cem20Q",
+   "new_url": "https://www.youtube.com/playlist?list=PLysVbXDEBqpXFoNxEcgtRgjeB9OZs0Lyy",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n275",
+   "old_url": "https://www.youtube.com/playlist?list=PLnlYKfe3OoRQLzcFS72ZvpbqeBxn0tkr_",
+   "new_url": "https://www.youtube.com/playlist?list=PLysVbXDEBqpXNp-j85wzj10Ax7U2yz6dE",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n304",
+   "old_url": "https://www.youtube.com/playlist?list=PLnlYKfe3OoRR5mFfcTrsYzmjwvUMmffHs",
+   "new_url": "https://www.youtube.com/playlist?list=PLNMLej7hPLDM",
+   "files": [
+    "data.json",
+    "preview/films.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n335",
+   "old_url": "https://www.youtube.com/playlist?list=PLnlYKfe3OoRQY7uxa-U6h4WgR631nJCPC",
+   "new_url": "https://www.youtube.com/playlist?list=PLysVbXDEBqpXqBb2hrUXnX6_kn0VNZZnh",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n436",
+   "old_url": "https://www.youtube.com/playlist?list=PLbTozliasHhvZj46xnk9SmxQRoSXT3q3U",
+   "new_url": "https://www.youtube.com/playlist?list=PLmKLwgvNSHGZZxa5E-8fyqOW-E4_9HaM1",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n438",
+   "old_url": "https://www.youtube.com/playlist?list=PLbTozliasHhtlYCXSSaBFGxvYY4PBXRbo",
+   "new_url": "https://www.youtube.com/playlist?list=PL-vGCvo6IiRLOpQuVBQsxkWbcGCxKxCAy",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n441",
+   "old_url": "https://www.youtube.com/playlist?list=PLbTozliasHhvVgeVKdw3dz1_DR0BSaKiR",
+   "new_url": "https://www.youtube.com/playlist?list=PLMuNPWlXY4Z8",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n442",
+   "old_url": "https://www.youtube.com/playlist?list=PLbTozliasHhsvSMKYHeXXHbn5gl27kGeS",
+   "new_url": "https://www.youtube.com/playlist?list=PLDlARS-628Iw",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n454",
+   "old_url": "https://www.youtube.com/playlist?list=PLbTozliasHhsXHS5Ed4oE9uvH_jNg-D0n",
+   "new_url": "https://www.youtube.com/playlist?list=PLysVbXDEBqpW2ZHpNg_89HTP4ptpOje64",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n456",
+   "old_url": "https://www.youtube.com/playlist?list=PLbTozliasHhvGtRwCB82NM8nw0_kOWr9p",
+   "new_url": "https://www.youtube.com/watch?v=yxtIiHrrSdM",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n458",
+   "old_url": "https://www.youtube.com/playlist?list=PLfEoYTpyYK6c",
+   "new_url": "https://www.youtube.com/playlist?list=PLysVbXDEBqpUt-Sr7ICABc2ZnqRemBI_N",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n470",
+   "old_url": "https://www.youtube.com/watch?v=9j2E0wmy6vI",
+   "new_url": "https://www.youtube.com/watch?v=xdpfPVE6Phc",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n488",
+   "old_url": "https://www.youtube.com/watch?v=elF1jpYTJhk",
+   "new_url": "https://www.youtube.com/watch?v=DN5wYHcNDTI",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n492",
+   "old_url": "https://www.youtube.com/watch?v=8fWvSzb3scE",
+   "new_url": "https://www.youtube.com/watch?v=AqfL2NMHx5M",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n506",
+   "old_url": "https://www.youtube.com/playlist?list=PLbTozliasHhsKgr7hpPKAUpR0dRxdHjnd",
+   "new_url": "https://www.youtube.com/playlist?list=PLysVbXDEBqpUB5BGyy-vDRis6TQjleqsP",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n508",
+   "old_url": "https://www.youtube.com/watch?v=JuipOAYYZtM",
+   "new_url": "https://www.youtube.com/watch?v=8HhdWkqfrow",
+   "files": [
+    "data.json",
+    "preview/films.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n620",
+   "old_url": "https://www.youtube.com/watch?v=YzShlKihR4o",
+   "new_url": "https://www.youtube.com/watch?v=4HT3-hTxhpw",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n632",
+   "old_url": "https://www.youtube.com/watch?v=qH5lwZllMNA",
+   "new_url": "https://www.youtube.com/watch?v=WW0Ym8KKkX0",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n643",
+   "old_url": "https://www.youtube.com/watch?v=nvOfH9dz8SQ",
+   "new_url": "https://www.youtube.com/watch?v=Mhx1FPY78iw",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n659",
+   "old_url": "https://www.youtube.com/watch?v=_NJIjq1ZkCQ",
+   "new_url": "https://www.youtube.com/watch?v=QJq9llC2CTY",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n668",
+   "old_url": "https://www.youtube.com/watch?v=wWyg124rCpk",
+   "new_url": "https://www.youtube.com/watch?v=CnvGemfqfHY",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n687",
+   "old_url": "https://www.youtube.com/watch?v=wYGb4O1DTGA",
+   "new_url": "https://www.youtube.com/watch?v=NT4x5MB8BGc",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n700",
+   "old_url": "https://www.youtube.com/watch?v=nJyq8gX2Xmw",
+   "new_url": "https://www.youtube.com/playlist?list=PLo8Li2YZLIOEZz7p74EXQYtObnrKOdzEn",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n701",
+   "old_url": "https://www.youtube.com/watch?v=c35Y1RbngO4",
+   "new_url": "https://www.youtube.com/playlist?list=PLckmAn-2SivFFY0LGJO7WX8CM2Ac3Pzo4",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n702",
+   "old_url": "https://www.youtube.com/watch?v=uF3arjAfaWw",
+   "new_url": "https://www.youtube.com/watch?v=sYb-lB2Uwqs",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n705",
+   "old_url": "https://www.youtube.com/watch?v=PydbDO6l-NA",
+   "new_url": "https://www.youtube.com/watch?v=6SmCOMxvMto",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n726",
+   "old_url": "https://www.youtube.com/watch?v=-HckYf87ZCA",
+   "new_url": "https://www.youtube.com/playlist?list=PLckmAn-2SivFVc6DI7xJlzflr2N0gCx-m",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n738",
+   "old_url": "https://www.youtube.com/watch?v=HdSy6dhBSzc",
+   "new_url": "https://www.youtube.com/watch?v=yYT8W5b7CXI",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n746",
+   "old_url": "https://www.youtube.com/watch?v=xZJH3K7FUQI",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5UIxs9aB8Pw3JV8gjNAu6c_S",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n774",
+   "old_url": "https://www.youtube.com/playlist?list=PLDeeF-EfLw58",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5UISHze17SgJs0HujHfvrJ54",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n776",
+   "old_url": "https://www.youtube.com/playlist?list=PLASs7Hkyxs1o",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBRWhV84Sd1fDUQEdRJuTT0d",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n777",
+   "old_url": "https://www.youtube.com/playlist?list=PLfW9x16bV0Qw",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5ULODye5xMGbjzMkloqNe0zp",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n778",
+   "old_url": "https://www.youtube.com/playlist?list=PLKjs75eDsMqk",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5UILAFiQQhcv6MNnS17FJJp8",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n779",
+   "old_url": "https://www.youtube.com/playlist?list=PLZXubDx4HS5w",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQPEJO488u4R1-pGLR4D4yw",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n780",
+   "old_url": "https://www.youtube.com/playlist?list=PLJ4dhog8tDZI",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQX5kWk8u5jiqcF_b6Ehx6R",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n784",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP4x9Q3uGf7mT7IE9n-VBVLd",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5UJy0WXNbw2yzjtOaMyw7tL0",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n785",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6mQbl32d6nDBR_gbhLc_4F",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTihielEUjNzbvGREdj3eJW",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n786",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP43r2k2JjBpCt1TW-UoSKbA",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5UIe6yINrY6IPxHTz2ueJXew",
+   "files": [
+    "data.json",
+    "preview/films.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n788",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP5AO6bbBYlTs39tZK7Bjt3m",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQ_eDZtWEcFSviGI8ZBxSe5",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n789",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6bVio9M3mTGHUdhA_LtnKE",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5UIFBzBiYw4ErW_PnNVjj16v",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n792",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP56X6nXMd4kReb_yfOtQZ7p",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQaWhjF0TBIX5Q820T45Eox",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n794",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP4VtlEh4P1Guv0SSI7KbpeX",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBSw5BocaFQc-VPiJPD5c9Ec",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n801",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6j7YqH52J_0S_2kjZ_KiZf",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5UJA97WWgCXOuF8FXSzJ_g1X",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n803",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7YraR_7N-UZZGfprppZz3l",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTjBZVlBRO2KyjHd-_qYhKl",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n804",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP5pDlUjXxx7iFmrAfq4gYOK",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQ0RxwY8CmdNhl26WyVKlzs",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n805",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP5kDLsFIp8-k99wVK3m2axI",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBRLr8CfAz7stTe3BJpE9rtT",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n806",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP67zzxbTHtydfTcwcIVcmoy",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTwrnfVF7dSNM71Mz3UBsst",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n807",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7_6ST178HmT12FKU4j8PyN",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQCsKmjDASkgWJCgl6Gcycr",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n808",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6XZudJikFjbyrzr_abCk2j",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBSodpfOkysCzYue-1HGoMaJ",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n810",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP5J1uTdNOCRU2KqOlZnt4NZ",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQJaAsULuHg2ycfXA3EYVRm",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n811",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP56bpL2Tb6YRA9OdKcSUXDy",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTvpihWRpYmsi2D34rth5Eq",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n812",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6jUno95F-0aE6TnDrNk3ix",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQbU47mRAlgB8KXQUpenrr2",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n813",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP5FVLTYxs0MNnb3kbjCHZX6",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQp01Jk7PnVh6o8bfdPJDj8",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n817",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7C1t1T5dUSG9sf_d1NMTXz",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5ULenI8dB54cVb0ccRv-TISG",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n823",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6Pn-zXHccPFnjCpU9a9Gyz",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBToI4fQTMPF-NZCjiY4SgH7",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n824",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7HKr3eCyATRIxWGIZu4UPa",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBRlrFHLrhs0Jnr3tuIV6-cl",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n825",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6PY4Q7g-r1xqjj359ZWouZ",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBTV7wu4vxdM8X0TPVyyFdWt",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n827",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7wne0syJChLD3ktq8Z1b0k",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBRnltJux6x_rSA5b5jlbixA",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n830",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6egauJXgSMHAX5zJ6Z5ir4",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQ4aclkB13xpJxuS3Lq4X68",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n10#0",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP7j09huW2uAQOLaqVKo4M5P",
+   "new_url": "https://www.youtube.com/playlist?list=PL9KkecclNUBQjYdpLgqSrH1qOSLXI53UQ",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n801#0",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP6xkGtsoMY_TGKSFkKoDbck",
+   "new_url": "https://www.youtube.com/playlist?list=PLUOtJ4Uut5UJA97WWgCXOuF8FXSzJ_g1X",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "work",
+   "work_id": "n826#1",
+   "old_url": "https://www.youtube.com/playlist?list=PLWxXeIVlFzP4-osiQ96kblKUAJLGsChzL",
+   "new_url": "https://www.youtube.com/watch?v=BShPjohmXg0",
+   "files": [
+    "data.json",
+    "preview/series.json"
+   ]
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_c9d49bfd6d4f",
+   "old_url": "https://www.youtube.com/watch?v=Cb2pRyoxC_g",
+   "new_url": "https://www.youtube.com/watch?v=cWvZGJNgUoc",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_c19dfab07463",
+   "old_url": "https://www.youtube.com/watch?v=Hi6Xd119dzg",
+   "new_url": "https://www.youtube.com/watch?v=UJRufrC6m5o",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_167e49c75e0c",
+   "old_url": "https://www.youtube.com/watch?v=JGjS3W30xT4",
+   "new_url": "https://www.youtube.com/watch?v=InuLAv__mv8",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_693186928a53",
+   "old_url": "https://www.youtube.com/watch?v=qM9ScHW9BH0",
+   "new_url": "https://www.youtube.com/watch?v=Wqv97VKfUQY",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_815cbf561c6a",
+   "old_url": "https://www.youtube.com/watch?v=FZvyD9RC9II",
+   "new_url": "https://www.youtube.com/watch?v=81tikcIXpgM",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_83eb4a0c3615",
+   "old_url": "https://www.youtube.com/watch?v=Vvp-Rz_sbdM",
+   "new_url": "https://www.youtube.com/watch?v=ZykQE52Soa8",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_14297e65d4f7",
+   "old_url": "https://www.youtube.com/watch?v=krBBsOhYik4",
+   "new_url": "https://www.youtube.com/watch?v=asx9UnjgAc8",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_0c7638392505",
+   "old_url": "https://www.youtube.com/watch?v=ZEdYEVfdaGc",
+   "new_url": "https://www.youtube.com/watch?v=BlKBVIbYuUM",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_cfd558e0a1d5",
+   "old_url": "https://www.youtube.com/watch?v=VGIjkhQG_-s",
+   "new_url": "https://www.youtube.com/watch?v=3vqyHLrK7kM",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_3c55531e3b3b",
+   "old_url": "https://www.youtube.com/watch?v=QLwwPppN6JM",
+   "new_url": "https://www.youtube.com/watch?v=i84RHm28Ob4",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_09cad9867e6a",
+   "old_url": "https://www.youtube.com/watch?v=pkhZM9wKcP4",
+   "new_url": "https://www.youtube.com/watch?v=jtZNqgzAoDQ",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_820f6f268a14",
+   "old_url": "https://www.youtube.com/watch?v=_Njg9adjxmQ",
+   "new_url": "https://www.youtube.com/watch?v=x7UjAtAhGH8",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_d3013b3db644",
+   "old_url": "https://www.youtube.com/watch?v=SWD5CmJeYDY",
+   "new_url": "https://www.youtube.com/watch?v=S_MoTs3C7Ow",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_b32163644d38",
+   "old_url": "https://www.youtube.com/watch?v=YIhrzfzc0BA",
+   "new_url": "https://www.youtube.com/watch?v=xAI-w-qX7CY",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_6b7856648e6d",
+   "old_url": "https://www.youtube.com/watch?v=UUtQS7_Pon0",
+   "new_url": "https://www.youtube.com/watch?v=skm2rqk4OiQ",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_92652cd7b321",
+   "old_url": "https://www.youtube.com/watch?v=8Ac1Nz3F3Mc",
+   "new_url": "https://www.youtube.com/watch?v=-34w1zsDfD8",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_9351be880e63",
+   "old_url": "https://www.youtube.com/watch?v=3hzX5lqiKec",
+   "new_url": "https://www.youtube.com/watch?v=_PdoXXVvCHQ",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_bf5b85784c43",
+   "old_url": "https://www.youtube.com/watch?v=fa-NSrxL8B0",
+   "new_url": "https://www.youtube.com/watch?v=dyW7OqUxWdA",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_4fdf2066d4c0",
+   "old_url": "https://www.youtube.com/watch?v=fEjGJkN8_Ao",
+   "new_url": "https://www.youtube.com/watch?v=Nojw_1Q6foA",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_548f5a3ada98",
+   "old_url": "https://www.youtube.com/watch?v=K7qnhEaffX0",
+   "new_url": "https://www.youtube.com/watch?v=Zg-MxVljWWk",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_63d18b116314",
+   "old_url": "https://www.youtube.com/watch?v=sZgFcf3b8Ps",
+   "new_url": "https://www.youtube.com/watch?v=VMHl5Lu68y4",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_eee0bfef273c",
+   "old_url": "https://www.youtube.com/watch?v=zgkh9IZ_ukQ",
+   "new_url": "https://www.youtube.com/watch?v=SjY_C-pi7zM",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_fdc20ed6b234",
+   "old_url": "https://www.youtube.com/watch?v=dgllbz1cBW4",
+   "new_url": "https://www.youtube.com/watch?v=MwrK0mcbu44",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_9988829652a6",
+   "old_url": "https://www.youtube.com/watch?v=uYqRUr2A8Hw",
+   "new_url": "https://www.youtube.com/watch?v=3tKhnolCnpw",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_ab9a4932535b",
+   "old_url": "https://www.youtube.com/watch?v=nYS_1lbs-C0",
+   "new_url": "https://www.youtube.com/watch?v=bdj6I8tAJp4",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_2b3997572e2f",
+   "old_url": "https://www.youtube.com/watch?v=5s5zBiIHTI8",
+   "new_url": "https://www.youtube.com/watch?v=bx3ey4zRgUI",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_626a66b64259",
+   "old_url": "https://www.youtube.com/watch?v=1x1ffiOKeEM",
+   "new_url": "https://www.youtube.com/watch?v=pfqNwhmCqtA",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_a4983e2bee43",
+   "old_url": "https://www.youtube.com/watch?v=_ggaMxqCpak",
+   "new_url": "https://www.youtube.com/watch?v=fUGFc34gGYk",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_b12ebece25ee",
+   "old_url": "https://www.youtube.com/watch?v=7ko116rFgz0",
+   "new_url": "https://www.youtube.com/watch?v=3zM8CSr3lAA",
+   "file": "preview/vids.json"
+  },
+  {
+   "kind": "song",
+   "song_id": "cz_song_670ec1c650ca",
+   "old_url": "https://www.youtube.com/watch?v=GSgrLCQa_SA",
+   "new_url": "https://www.youtube.com/watch?v=_x9vXGMKsKw",
+   "file": "preview/vids.json"
+  }
+ ]
+}
