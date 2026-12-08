@@ -12,7 +12,7 @@ input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1p
 <script>
 var CF='',HASS=false,M=document.getElementById('m'),IDX,SRCH,AR={},FC={},PC={},TAB='all',PAGE=1,Q='';
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function J(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function J(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function money(n){if(!n)return'غير متاح';n=+n;return '$'+(n>=1e9?(n/1e9).toFixed(2)+' مليار':n>=1e6?(n/1e6).toFixed(1)+' مليون':n.toLocaleString('en'))}
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function card(t,y,big,po){if(po)return '<img src="'+po+'" alt="" style="display:block;width:100%;height:auto;border-radius:10px;'+(big?'max-width:360px;margin:0 auto 10px':'')+'" loading="lazy">';var h=hue(t);return '<div class="tc'+(big?' big':'')+'" style="background:linear-gradient(160deg,hsl('+h+',38%,30%),hsl('+((h+40)%360)+',45%,16%))"><b>'+e(t)+'</b><span>'+(y||'')+'</span><i></i></div>'}
