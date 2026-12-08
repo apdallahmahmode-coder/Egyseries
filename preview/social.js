@@ -694,7 +694,7 @@ function singerPic(id) {
   const m = songMeta(id);
   if (!m || !m.sg) return null;
   const p = window.__PICS || {};
-  return p["cz_singer_" + m.sg.id] ? "sg/" + m.sg.id + ".jpg" : null;
+  return p["cz_singer_" + m.sg.id] ? "sg/" + m.sg.id + ".webp" : null;
 }
 
 function favSlot(k, id, ro) {
