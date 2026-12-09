@@ -329,6 +329,12 @@ body[data-view="work"] .wrap.home{display:none}
 .wpart .py{font-size:10.5px;color:var(--mut);flex:0 0 auto}
 .wparent{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ac);margin:0 0 12px;cursor:pointer}
 
+/* ---------- سطر «ليه تشوفه الليلة» ---------- */
+.why{font:700 12px Alm,sans-serif;color:var(--ac);line-height:1.7;margin:2px 0 8px}
+.why:empty{display:none}
+.kick{display:flex;align-items:center;gap:8px}
+.hknext{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);color:#cfd6e2;border-radius:999px;padding:3px 9px;font:700 10.5px Alm,sans-serif;cursor:pointer;line-height:1.4}
+.hknext:active{transform:scale(.97)}
 /* ---------- لمحة العقد في الأرشيف ---------- */
 .decw{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 13px;margin:2px 0 12px}
 .decw .dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -993,10 +999,11 @@ body.fx .czfl-gen{display:none}
       <div class="sc"></div>
       <div class="in">
         <div class="tb an">
-          <div class="kick">اختيار الليلة</div>
+          <div class="kick">اختيار الليلة<button class="hknext" id="hknext" aria-label="غيّر الترشيح">↻ غيّر الترشيح</button></div>
           <h1 id="hkt">ذئاب الجبل</h1>
           <div class="meta" id="hkm">مسلسل مصري · 1993 · 18 حلقة</div>
         </div>
+        <div class="why" id="hkwhy"></div>
         <p class="desc" id="hkd">في بلدة تسمى بهتون الجبل التي يعيش فيها عائلة هوارة التي تلتزم بالعديد من العادات والتقاليد المتعصبة، والتي قام فيها الشيخ بدار بكسر العادات المتعارف عليها وقام…</p>
         <div class="btns"><button class="b1" id="hkb1" data-fid="n40">افتح المسلسل</button><a class="hyt" id="hkyt" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>شاهد على يوتيوب</a><button class="b2" id="hkb2" data-wl="n40">＋ قائمتي</button><button class="b3" id="hkb3" data-qact="watched" data-id="n40">✓ شاهدته</button><button class="b3 b3star" id="hkb4" data-qact="rate" data-id="n40" aria-label="قيّم">★ قيّم</button></div>
       </div>
@@ -1497,7 +1504,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-09am';
+var BUILD='2026-12-09ao';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n782|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -1648,6 +1655,10 @@ document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('c
 document.querySelectorAll('[data-go]').forEach(function(e){ e.addEventListener('click',function(){ go(e.getAttribute('data-go')) }) });
 document.querySelectorAll('[data-back]').forEach(function(e){ e.addEventListener('click',function(){ back() }) });
 document.getElementById('goArch').addEventListener('click',function(){ go('films') });
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#hknext'); if(!b) return;
+  e.preventDefault(); e.stopPropagation(); heroNext();
+},true);
 
 /* ---------- films archive ---------- */
 var FD={film:null,series:null},fmode='all',fq='',fdec=0,fonly=false,flist=[],fshown=0,FIO=null,FCH=60;
@@ -1980,7 +1991,17 @@ function nbuild(){
 }
 
 /* ---------- اختيار الليلة: rotates every 12h, only works with a YouTube link ---------- */
-var HK=null;
+var HK=null,HKOFF=0;
+function whyLine(x){
+  if(!x) return '';
+  var g=((window.GD||{})[x.i]||[])[0]||'';
+  var y=fnum(x.y), dec=y?decName(Math.floor(y/10)*10):'';
+  var kind=x.ty?'سهرة تلفزيونية':(x.k==='film'?'فيلم':'مسلسل');
+  var tone={'دراما':'بطابع اجتماعي/إنساني','كوميدي':'خفيف ومناسب لليلة هادية','كوميديا':'خفيف ومناسب لليلة هادية','أكشن':'مشاهدة مشوّقة','رومانسي':'قصة حب كلاسيكية','جريمة':'غموض وتشويق','موسيقي':'أغاني وطرب أصيل','تاريخي':'حكاية من زمن فات','فانتازيا':'عالم مختلف عن الروتين'}[g]||'كلاسيكي يستاهل المشاهدة';
+  var head=kind+(g?' '+g:'')+(dec?' من '+dec:'');
+  return 'ليه تشوفه الليلة؟ '+head+' — '+tone+'.';
+}
+function heroNext(){ HKOFF++; heroPick(); try{ var st=document.querySelector('.stage'); if(st) st.scrollIntoView({block:'start',behavior:'smooth'}) }catch(e){} }
 function heroPick(){
   var pool=[];
   function add(l){ for(var i=0;i<(l||[]).length;i++){ var x=l[i]; if(!x||!x.yt) continue; if(!(x.k==='series'||x.ty)) continue; pool.push(x) } }
@@ -1991,7 +2012,7 @@ function heroPick(){
   if(!clean.length) clean=pool.filter(function(x){ return !isBlankP(x.u) });
   if(clean.length) pool=clean;
   pool.sort(function(a,b){ return String(a.i)<String(b.i)?-1:1 });
-  var slot=Math.floor(Date.now()/432e5);
+  var slot=Math.floor(Date.now()/432e5)+HKOFF;
   var x=pool[((slot%pool.length)+pool.length)%pool.length];
   HK=x;
   try{
@@ -2002,6 +2023,8 @@ function heroPick(){
     var eps=epl(x.d)||parseInt(x.e,10)||0;
     var mm=document.getElementById('hkm'); if(mm) mm.textContent=kind+(x.y?' · '+yl(x.y):'')+(eps?' · '+eps+' حلقة':'');
     var dd=document.getElementById('hkd'); if(dd) dd.textContent=String(x.d||'').slice(0,230);
+    var wy=document.getElementById('hkwhy'); if(wy) wy.textContent=whyLine(x);
+    if(!GDL){ try{ gload(function(){ try{ heroPick() }catch(e){} }) }catch(e){} }
     var b1=document.getElementById('hkb1'); if(b1){ b1.setAttribute('data-fid',x.i); b1.textContent=x.k==='film'?'افتح الفيلم':'افتح المسلسل' }
     var b2=document.getElementById('hkb2'); if(b2) b2.setAttribute('data-wl',x.i);
     var b3=document.getElementById('hkb3'); if(b3) b3.setAttribute('data-id',x.i);
