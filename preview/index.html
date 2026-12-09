@@ -791,6 +791,8 @@ body.fx #fxsrt{display:flex}
 
 .pcard .pnm{font:600 11.5px Alm,sans-serif;color:#f1ece2;margin-top:6px;text-align:center;line-height:1.3;max-height:2.6em;overflow:hidden}
 .arcs{display:flex;flex-wrap:wrap;gap:10px;padding:8px 0 12px}
+.arcph{display:flex;align-items:center;justify-content:center;height:100%;font:800 28px AlmX,sans-serif;color:#c8a45e;background:linear-gradient(160deg,#2b3346,#141a24)}
+.arcb svg{width:100%;height:100%;display:block}
 .arc{width:100px;cursor:pointer}
 .arcb{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#232b3b;border:1px solid rgba(58,67,88,.9)}
 .arcb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1422,7 +1424,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-09y';
+var BUILD='2026-12-09z';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n782|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -3310,6 +3312,44 @@ function fxwork(id,keep){
 
 /* ---- one person ---- */
 var FXRN={a:'تمثيل',d:'إخراج',w:'تأليف',m:'موسيقى'};
+/* foreign people use the same template as the Egyptian artist page: photo, bio,
+   nationality and dates, the work count split cinema/TV, and the works as a poster grid.
+   Profile fields come from foreign/people_extra.json (keyed by the Wikidata id, same shape as
+   artists_extra); the work list and the photo fallback come from foreign/p/<shard>.json. */
+var FPX=null, FPXL=null, FXMAP=null;
+function fpxLoad(cb){
+  if(FPX){ cb&&cb(); return }
+  if(FPXL){ if(cb) FPXL.push(cb); return }
+  FPXL=cb?[cb]:[];
+  fetch('foreign/people_extra.json?v='+BUILD).then(function(r){ return r.ok?r.json():null })
+    .then(function(j){ FPX=(j&&typeof j==='object'&&!(j instanceof Array))?j:{} })
+    .catch(function(){ FPX={} })
+    .then(function(){ var q=FPXL||[]; FPXL=null; for(var i=0;i<q.length;i++) try{ q[i]() }catch(e){} });
+}
+function fpxRec(id){ var x=(FPX&&FPX[id])||null; return (x&&typeof x==='object'&&!(x instanceof Array))?x:null }
+function fxrow(id){
+  if(!FXMAP){ FXMAP={}; try{ (FX.idx.films||[]).forEach(function(r){ FXMAP[r[0]]=r }) }catch(e){} }
+  return FXMAP[id]||null
+}
+function fpxPic(nm,src){
+  var fb='<span class="apfb">'+esc(String(nm||'?').charAt(0))+'</span>';
+  if(src) return '<div class="apfig"><div class="apic"><img src="'+esc(src)+'" alt="" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'ph\');var f=this.parentNode.querySelector(\'.apfb\');if(f)f.style.display=\'block\'">'+fb+'</div></div>';
+  return '<div class="apfig"><div class="apic ph"><span>'+esc(String(nm||'?').charAt(0))+'</span></div></div>';
+}
+/* RULE: a foreign work shows its drawn poster when it has one and the designed cover when it
+   does not, exactly like the rest of the foreign view. A work with neither gets the initial
+   card, so the page reads as one grid instead of a grid plus a name list. */
+function fpxGrid(list){
+  var out='';
+  for(var i=0;i<list.length;i++){
+    var r=list[i], row=fxrow(r.i), art='';
+    if(row) art=fxpost(row)||fxcover(row)||'';
+    if(!art) art='<div class="arcph">'+esc(String(r.t||'?').slice(0,1))+'</div>';
+    out+='<div class="arc" data-fxf="'+esc(r.i)+'"><div class="arcb">'+art+'</div>'
+      +'<div class="arct">'+esc(r.t)+'</div><div class="arcy">'+(r.y||'')+'<span class="arm">'+(r.m==='tv'?'تلفزيون':'فيلم')+'</span></div></div>';
+  }
+  return out?'<div class="arcs">'+out+'</div>':''
+}
 function fxperson(id){
   if(!window.ARTXDONE){ artxLoad(function(){ fxperson(id) }); return }
   var al=qalias()[id]; if(al){ popen(al,true); return }
@@ -3318,22 +3358,32 @@ function fxperson(id){
   var prev=document.body.getAttribute('data-view')||'work';
   FX.pstack={work:(prev==='work'?FX.cur:null)};
   go('person'); window.scrollTo(0,0);
-  fxshard('p',id,function(p){
-    var head='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
-    if(!p){ host.innerHTML=head+'<div class="wempty">مش لاقيين الفنان ده.</div>'; return }
-    var life=(p.b?'مواليد '+String(p.b).slice(0,4):'')+((p.b&&p.dd)?' · ':'')+(p.dd?'وفاة '+String(p.dd).slice(0,4):'');
-    var h=head+'<div class="aphd"><div class="fxpic">'+(p.ph?'<img src="foreign/img/'+esc(id)+'.webp" alt="" loading="lazy">':'<span>'+esc(String(p.n||'?').slice(0,1))+'</span>')+'</div>'+
-      '<div class="apcol"><div class="apnm" dir="ltr" style="text-align:right">'+esc(p.n||'')+'</div>'+(life?'<div class="apmeta">'+esc(life)+'</div>':'')+
-      '<div class="apcnt">'+((p.fl||[]).length)+' عمل</div></div></div>';
-    var fl=p.fl||[], rows='';
-    for(var i=0;i<fl.length;i++){
-      var r=fl[i], roles=String(r[3]||'').split('').map(function(c){ return FXRN[c]||'' }).filter(Boolean).join('، ');
-      rows+='<div class="arow" data-fxf="'+esc(r[0])+'"><span class="at2" dir="ltr">'+esc(r[1])+'</span><span class="ay">'+esc(String(r[2]||''))+'</span><span class="fxr">'+esc(roles)+(r[4]==='series'?' · مسلسل':'')+'</span></div>';
-    }
-    if(rows) h+='<div class="agrp"><div class="agh"><h2>الأعمال</h2><span class="agc">'+fl.length+'</span></div>'+rows+'</div>';
-    else h+='<div class="agrp"><div class="wempty">مفيش أعمال مسجّلة للفنان ده.</div></div>';
-    host.innerHTML=h;
-  });
+  fpxLoad(function(){ fxposterLoad(function(){
+    fxshard('p',id,function(p){
+      var x=fpxRec(id), head='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
+      if(!p && !x){ host.innerHTML=head+'<div class="wempty">مش لاقيين الفنان ده.</div>'; return }
+      var nm=String((x&&x.name)||(p&&p.n)||'').trim();
+      var ph=(x&&x.photo)?x.photo:((p&&p.ph)?('foreign/img/'+id+'.webp'):'');
+      var ax={name:nm,nationality:(x&&x.nationality)||'',birth:(x&&x.birth)||(p&&p.b)||'',death:(x&&x.death)||(p&&p.dd)||'',g:(x&&x.g)||''};
+      var mt=ameta(ax), bio=String((x&&x.bio)||'').trim();
+      var fl=(p&&p.fl)||[], cin=[], tv=[];
+      for(var i=0;i<fl.length;i++){ var r=fl[i];
+        var it={i:r[0],t:r[1],y:parseInt(r[2],10)||0,m:(r[4]==='series'?'tv':'cinema')};
+        (it.m==='tv'?tv:cin).push(it) }
+      var srt=function(a,b){ return (b.y-a.y) || String(a.t).localeCompare(String(b.t),'ar') };
+      cin.sort(srt); tv.sort(srt);
+      var shown=cin.length+tv.length;
+      var h=head+'<div class="aphd">'+fpxPic(nm,ph)+'<div class="apcol"><div class="apnm">'+esc(nm)+'</div>'
+        +(mt?'<div class="apmeta">'+esc(mt)+'</div>':'')
+        +'<div class="apcnt">'+shown+' عمل</div>'
+        +'<div class="apmed">'+(cin.length?'سينما '+cin.length:'')+(cin.length&&tv.length?' · ':'')+(tv.length?'تلفزيون '+tv.length:'')+'</div></div></div>';
+      if(bio) h+='<div class="abio">'+esc(bio)+'</div>';
+      if(cin.length) h+='<div class="agrp"><div class="agh"><h2>سينما</h2><span class="agc">'+cin.length+'</span></div>'+fpxGrid(cin)+'</div>';
+      if(tv.length) h+='<div class="agrp"><div class="agh"><h2>تلفزيون</h2><span class="agc">'+tv.length+'</span></div>'+fpxGrid(tv)+'</div>';
+      if(!shown) h+='<div class="agrp"><div class="wempty">مفيش أعمال مسجّلة للفنان ده.</div></div>';
+      host.innerHTML=h;
+    });
+  }) });
 }
 
 /* ---- home rail ---- */
