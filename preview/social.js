@@ -192,6 +192,9 @@ body[data-view="user"] .wrap.home{display:none}
 .delz{margin-top:16px;border-top:1px solid rgba(58,67,88,.65);padding-top:13px}
 .delz .dzh{font-family:AlmX,serif;font-weight:800;font-size:13.5px;color:#ff8a80;margin-bottom:6px}
 .delz p.ln{font-size:11px;color:var(--mut);line-height:1.9;margin:0 0 10px}
+.delz p.ln a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(200,164,94,.35)}
+.acct p.czpp{font-size:11px;color:var(--mut);line-height:1.9;margin:0 0 10px}
+.acct p.czpp a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(200,164,94,.35)}
 .delz .dbtn{font-family:Alm,serif;font-size:12.5px;font-weight:700;color:#ff8a80;background:rgba(255,138,128,.08);border:1px solid rgba(255,138,128,.45);border-radius:11px;padding:9px 14px;cursor:pointer}
 .delz .dbtn.go{color:#0d1018;background:#ff8a80;border-color:#ff8a80}
 .delz .dbtn.no{color:var(--tx);background:#1b2230;border-color:var(--bd)}
@@ -386,12 +389,13 @@ function renderDel() {
   const host = $("#czDel");
   if (!host) return;
   if (!S.user) { host.innerHTML = ""; return; }
-  let h = '<div class="delz"><div class="dzh">امسح بياناتي</div><p class="ln">هيمسح نهائيًا: مراجعاتك كلها، واسمك وصورتك ومفضلتك من السيرفر، وحسابك نفسه (البريد). مفيش رجوع بعد التأكيد.</p>';
+  let h = '<div class="delz"><div class="dzh">امسح بياناتي</div><p class="ln">هيمسح نهائيًا: مراجعاتك، والصور اللي رفعتها، وبلاغاتك، وإعجاباتك، واسمك وصورتك ومفضلتك من السيرفر، وحسابك نفسه (البريد). مفيش رجوع بعد التأكيد.</p>';
   if (S.delAsk) {
     h += '<div class="drow"><button class="dbtn go" id="czDelGo">أيوة، امسح كل حاجة</button><button class="dbtn no" id="czDelNo">لا، خلاص</button></div>';
   } else {
     h += '<button class="dbtn" id="czDel">امسح بياناتي</button>';
   }
+  h += '<p class="ln">الخطوات بالتفصيل، وإيه اللي بيتمسح وإيه اللي بيفضل، وطريقة الطلب لو مش قادر تدخل حسابك: <a href="delete-account.html" target="_blank" rel="noopener">صفحة حذف الحساب</a>.</p>';
   h += '</div>';
   host.innerHTML = h;
   const del = $("#czDel");
@@ -492,6 +496,7 @@ function renderAcct() {
     h += '<div class="syn" id="czSync">مكتبتك على الجهاز بس</div>';
     h += '<label>البريد الإلكتروني</label><input id="czEmail" type="email" dir="ltr" autocomplete="email">';
     h += '<label>كلمة السر</label><input id="czPass" type="password" dir="ltr" autocomplete="current-password">';
+    h += '<p class="czpp">بإنشاء حساب أنت موافق على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>. وتقدر تمسح حسابك وكل بياناتك في أي وقت من <a href="delete-account.html" target="_blank" rel="noopener">هنا</a>.</p>';
     h += '<div class="row"><button class="btn2" id="czIn">تسجيل الدخول</button><button class="btn2" id="czUp">إنشاء حساب</button><button class="btn2" id="czRp">نسيت كلمة السر</button></div>';
     h += '<button class="g" id="czGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.3 0 20 0 24s.9 7.7 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.9l-7.6-5.9c-2.1 1.4-4.8 2.4-8.2 2.4-6.4 0-11.7-3.7-13.6-8.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>الدخول بحساب جوجل</button>';
     if (S.err) h += '<div class="err">' + ea(S.err) + '</div>';
@@ -560,7 +565,29 @@ async function deleteMyData() {
       its.forEach(d => refs.push(d.ref));
       for (const r of refs) await deleteDoc(r);
     } catch (e) {}
-    /* 3) الملف العام: الاسم والصورة والمفضلة */
+    /* 3) الصور اللي رفعها للأعمال، والبلاغات، والإعجابات بالمراجعات */
+    const delWhere = async (q) => {
+      for (let i = 0; i < 12; i++) {
+        const snap = await getDocs(q);
+        if (!snap.size) break;
+        for (const d of snap.docs) await deleteDoc(d.ref);
+        if (snap.size < 50) break;
+      }
+    };
+    try {
+      const { collectionGroup, query, where } = await fb();
+      await delWhere(query(collectionGroup(S.db, "photos"), where("uid", "==", uid), limit(50)));
+    } catch (e) {}
+    try {
+      const { query, where } = await fb();
+      await delWhere(query(collection(S.db, "reports"), where("uid", "==", uid), limit(50)));
+    } catch (e) {}
+    try {
+      const { query, where } = await fb();
+      await delWhere(query(collection(S.db, "rlikes"), where("uid", "==", uid), limit(50)));
+    } catch (e) {}
+
+    /* 4) الملف العام: الاسم والصورة والمفضلة */
     await deleteDoc(doc(S.db, "users", uid));
   } catch (e) {
     S.busy = false; S.delAsk = false;

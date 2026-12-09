@@ -866,6 +866,11 @@ body.fx #fxsrt{display:flex}
 .pvh p{font-size:13.5px;line-height:1.95;color:#c9cfdb;margin:0 0 10px;max-width:60ch}
 .pvrow{padding:18px 2px 6px}
 .pvrow a{font-size:13px;color:#c8a45e;text-decoration:none;border-bottom:1px solid rgba(200,164,94,.35);padding-bottom:2px}
+.czft{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:24px 16px calc(94px + env(safe-area-inset-bottom));margin-top:26px;border-top:1px solid rgba(255,255,255,.06);color:#9aa2b1;font-size:12.5px;line-height:1.8;text-align:center}
+.czft a{color:#c8a45e;text-decoration:none;padding:3px 7px;border-radius:8px}
+.czft a:hover{background:rgba(200,164,94,.1)}
+.czft .czdot{opacity:.35}
+.czft .czcp{flex:0 0 100%;font-size:11.5px;opacity:.65;margin-top:2px}
 .np2{background:linear-gradient(158deg,#2b3346 0%,#1a202c 46%,#0f1219 100%)!important;border:1px solid rgba(58,67,88,.9)!important;border-radius:14px}
 .np2 b{color:#f4efe4!important}
 .np2 i{color:#a9b2c4!important}
@@ -995,22 +1000,6 @@ body.fx #fxsrt{display:flex}
   <div class="pvrow"><a href="privacy.html">الخصوصية والحقوق · تواصل معنا</a></div>
 </div>
 
-<div class="wrap view privacy" id="privacyView">
-  <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الخصوصية والحقوق</h1></div>
-  <div class="pvh">
-    <h2>بياناتك</h2>
-    <p>التطبيق بيحفظ تفضيلاتك — مكتبتك، تقييماتك، وقوايمك — على جهازك أولًا، ولو سجلت الدخول بتتحفظ كمان في حسابك على قاعدة بيانات سحابية عشان تلاقيها على أي جهاز. مفيش بيع بيانات، ومفيش مشاركة مع أي طرف تالت لأغراض إعلانية.</p>
-    <h2>التخزين على جهازك</h2>
-    <p>بنستخدم التخزين المحلي في المتصفح لحفظ تفضيلاتك وقوايمك عشان تشتغل من غير إنترنت، وبتتزامن لما ترجع.</p>
-    <h2>حقوق المحتوى</h2>
-    <p>أسماء الأعمال والصور معروضة للتعريف والتوثيق. لو أنت صاحب حق في عمل أو صورة ولك اعتراض، بلّغنا وهنشيله.</p>
-    <h2>تصحيح المعلومات</h2>
-    <p>أي سنة أو رابط أو بوستر غلط ينفع تبلّغ عنه من صفحة العمل نفسه، وهنراجعه ونصححه.</p>
-    <h2>التواصل</h2>
-    <p>للتواصل بخصوص أي تعديل أو اعتراض على محتوى: من صفحة العمل اضغط «بلّغ عن غلطة»، أو من صفحتك في «حسابي».</p>
-  </div>
-</div>
-
 <div class="wrap view art">
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>مقالات</h1><div class="meta" id="ametacount"></div></div>
   <div class="artlist" id="artlist"></div>
@@ -1032,6 +1021,11 @@ body.fx #fxsrt{display:flex}
 <div class="sheet" id="sheet"><div class="sheetin" id="sheetin"></div></div>
 
 <div class="wrap view user" id="userView"></div>
+
+<footer class="czft" id="czFoot">
+  <a href="privacy.html">الخصوصية والحقوق</a><span class="czdot">·</span><a href="delete-account.html">حذف الحساب والبيانات</a>
+  <div class="czcp">Cinemazika · دليل تراث الدراما والأغاني المصرية</div>
+</footer>
 
 <nav class="nav">
   <div class="nv" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 10.6 12 3.2l9 7.4"></path><path d="M5.6 9.6V20h12.8V9.6"></path><path d="M10 20v-5.2h4V20"></path></svg><span>الرئيسية</span></div>
@@ -1430,6 +1424,13 @@ function czColdRoute(){
   }
   m=h.match(/^#\/toon(?:\/(.+))?$/);
   if(m){ try{ if(m[1]) cartOpen(decodeURIComponent(m[1]),false); else go('films') }catch(e){} return true }
+  /* every view hash that go() writes must render on a cold load: #/singers, #/films, #/account, #/box, #/clas, #/lists, #/art */
+  m=h.match(/^#\/([a-z]+)\/?$/);
+  if(m){
+    var V=m[1];
+    if(V==='search'){ try{ go('films'); setTimeout(function(){ var q=document.getElementById('fq'); if(q) q.focus() },90) }catch(e){} return true }
+    if(V==='home'||V==='films'||V==='singers'||V==='account'||V==='box'||V==='clas'||V==='lists'||V==='art'){ try{ go(V) }catch(e){} return true }
+  }
   return false;
 }
 window.czColdRoute=czColdRoute;
