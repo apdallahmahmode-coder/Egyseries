@@ -428,7 +428,14 @@ function itemPayload(id) {
   const stamp = (typeof r.ts === "number") ? r.ts : Date.now();
   const rr = (s || t) ? { s: s, t: t, d: stamp } : null;
   const w = r.w ? stamp : null;
-  return { r: rr, w: w, u: Date.now() };
+  /* كل مفاتيح سجل العمل بتتزامن: التقييم، شاهدته، القوائم، المخفي، موضع التشغيل، عدد السماع */
+  return {
+    r: rr, w: w, l: !!r.l, h: !!r.h,
+    p: (typeof r.p === "number") ? r.p : 0,
+    ls: (typeof r.ls === "number") ? r.ls : 0,
+    c: (typeof r.c === "number") ? r.c : 0,
+    ts: stamp, u: Date.now()
+  };
 }
 window.czCloudPushNow = async function (id) {
   if (!S.user || !S.db) { syncState("local"); return false; }
