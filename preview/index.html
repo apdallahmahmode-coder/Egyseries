@@ -335,6 +335,8 @@ body[data-view="work"] .wrap.home{display:none}
 .kick{display:flex;align-items:center;gap:8px}
 .hknext{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20);color:#cfd6e2;border-radius:999px;padding:3px 9px;font:700 10.5px Alm,sans-serif;cursor:pointer;line-height:1.4}
 .hknext:active{transform:scale(.97)}
+/* ---------- ملاحظة الإيرادات ---------- */
+.revnote{font:600 11.5px Alm,sans-serif;color:var(--mut);line-height:1.75;background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;margin:0 0 12px}
 /* ---------- لمحة العقد في الأرشيف ---------- */
 .decw{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 13px;margin:2px 0 12px}
 .decw .dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -1504,7 +1506,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-09ao';
+var BUILD='2026-12-09ap';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n782|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -1926,7 +1928,7 @@ function frender(){
     var b='<div class="fb'+(isC?' ctfb':'')+'">'+(x.u?(isC?'<img class="fbbg" src="'+x.u+'" alt="" aria-hidden="true"><img class="fbim" data-src="'+x.u+'" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">':'<img data-src="'+x.u+'" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">'):ph(x.ct?x.t:'',yl(x.y),kindOf(x)))+'</div>';
     b+='<div class="t">'+esc(x.t)+'</div>';
     var rr=0; try{ rr=(rec(x.i)||{}).r||0 }catch(e){}
-    b+='<div class="y">'+esc(yl(x.y))+'</div>'+ftLine(x.i)+(rr?'<div class="rtg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>'+rr+'</div>':'');
+    b+='<div class="y">'+esc(yl(x.y))+'</div>'+ftLine(x.i,'rev',x.y)+(rr?'<div class="rtg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>'+rr+'</div>':'');
     var gt=gtext(x.i); if(gt) b+='<div class="gn">'+esc(gt)+'</div>';
     b+='<div class="qa" data-id="'+esc(x.i)+'"><button data-qact="watched" data-id="'+esc(x.i)+'" aria-label="شاهدته">✓</button><button data-qact="list" data-id="'+esc(x.i)+'" aria-label="أضف لقائمتي">＋</button></div>';
     c.innerHTML=b; f.appendChild(c);
@@ -1950,10 +1952,16 @@ function ftRev(id){
   var v=FT[id]; if(!v||!v[0]) return null;
   return v;
 }
-function ftLine(id,cls){
+function ftLine(id,cls,yr){
   var v=ftRev(id); if(!v) return '';
+  var note='';
+  var m=String(v[1]||'').match(/الأسبوع\s*(\d+)\s*من\s*(\d{4})/);
+  var wy=m?parseInt(m[2],10):null, y=parseInt(String(yr||'').slice(0,4),10)||null;
+  if(wy&&y&&y<wy) note=' · تراكمي من إصدار '+y;
+  else if(wy&&y&&y>=wy) note=' · إصدار نفس السنة، لسه بيجمع';
+  else note=' · الرقم تراكمي من أول العرض';
   return '<div class="'+(cls||'rev')+'">إجمالي الإيرادات '+v[0].toLocaleString('en-US')+' جنيه</div>'
-       + (v[1]?'<div class="revas">حتى '+esc(v[1])+'</div>':'');
+       + (v[1]?'<div class="revas">حتى '+esc(v[1])+esc(note)+'</div>':'');
 }
 function nload(){
   return fetch('recent.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
@@ -1985,7 +1993,7 @@ function nbuild(){
     var ic='<div class="npi"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div>';
     h+='<div class="nwc" data-fid="'+esc(x.i)+'"><div class="nwf">'+
        (x.u?'<img src="'+x.u+'" alt="" loading="lazy" decoding="async">':ic)+
-       '</div>'+(x.u?'':'<div class="nwt">'+esc(x.t||'')+'</div>')+'<div class="nwg">'+esc(gt||'')+'</div>'+ftLine(x.i,'rev')+'</div>';
+       '</div>'+(x.u?'':'<div class="nwt">'+esc(x.t||'')+'</div>')+'<div class="nwg">'+esc(gt||'')+'</div>'+ftLine(x.i,'rev',x.y)+'</div>';
   }
   host.innerHTML=h; host.style.display='flex'; rh.style.display='flex';
 }
@@ -3945,7 +3953,7 @@ function boUpd(){ var u=document.getElementById('csupd'); if(!u||!BO||!BO.update
 function crevBuild(){
   var host=document.getElementById('crev'); if(!host) return;
   if(!BO){ host.innerHTML='<div class="wempty">بيتحمّل…</div>'; return }
-  host.innerHTML=boRevHtml()+'<div class="crevupd"><span id="csupd"></span></div>';
+  host.innerHTML='<div class="revnote">الأرقام دي تراكمية من أول عرض كل فيلم لحد الأسبوع المكتوب جنبه — الفيلم اللي لسه في صالاته رقمه بيكبر كل أسبوع، والفيلم اللي خلص عرضه رقمه ثابت.</div>'+boRevHtml()+'<div class="crevupd"><span id="csupd"></span></div>';
   boUpd();
 }
 (function(){
