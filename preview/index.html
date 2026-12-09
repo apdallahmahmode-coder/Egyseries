@@ -329,6 +329,16 @@ body[data-view="work"] .wrap.home{display:none}
 .wpart .py{font-size:10.5px;color:var(--mut);flex:0 0 auto}
 .wparent{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ac);margin:0 0 12px;cursor:pointer}
 
+/* ---------- لمحة العقد في الأرشيف ---------- */
+.decw{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 13px;margin:2px 0 12px}
+.decw .dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.decw .dh b{font-family:AlmX,serif;font-weight:800;font-size:15px;color:#f2ece0}
+.decw .dh span{font:700 11.5px Alm,sans-serif;color:var(--ac)}
+.decw .dl{font:600 11.5px Alm,sans-serif;color:var(--mut);margin-top:6px;line-height:1.7}
+.decw .ds{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.decw .ds a{font:700 11.5px Alm,sans-serif;color:#e9edf6;background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:999px;padding:5px 10px;cursor:pointer;text-decoration:none}
+.decw .ds a:active{transform:scale(.98)}
+body.fx .decw{display:none}
 /* ---------- قسم الجوائز في صفحة الفنان ---------- */
 .awx{max-width:620px}
 .awgrp{margin-top:20px}
@@ -1487,7 +1497,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-09al';
+var BUILD='2026-12-09am';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n782|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -1837,6 +1847,32 @@ function durNote(base, shown){
   el.textContent = miss.toLocaleString('en-US') + ' عمل بدون مدة معروفة';
   el.style.display = ''; el.style.textAlign = 'right'; el.style.width = '100%'; el.style.paddingRight = '0';
 }
+function decName(d){ if(d===0) return ''; var map={1940:'الأربعينات',1950:'الخمسينات',1960:'الستينات',1970:'السبعينات',1980:'الثمانينات',1990:'التسعينات',2000:'الألفينات',2010:'العشرينات'}; return map[d]||('عقد '+d) }
+function decSummary(dec){
+  if(!dec) return '';
+  var all=(FD.film||[]).concat(FD.series||[]), n=0, films=0, series=0, cnt={}, gcnt={};
+  for(var i=0;i<all.length;i++){
+    var w=all[i], y=fnum(w.y);
+    if(y===null||y<dec||y>=dec+10) continue;
+    n++;
+    if(w.ty) series++; else films++;
+    var parts=String(w.c||'').split(/[،,؛;/]/);
+    for(var j=0;j<parts.length;j++){ var nm=parts[j].trim(); if(!nm||nm.length<3) continue; cnt[nm]=(cnt[nm]||0)+1 }
+    var g=(window.GD||{})[w.i]||[];
+    for(var k=0;k<g.length;k++){ gcnt[g[k]]=(gcnt[g[k]]||0)+1 }
+  }
+  if(!n) return '';
+  var stars=Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a] || a.localeCompare(b,'ar') }).slice(0,5);
+  var topg=Object.keys(gcnt).sort(function(a,b){ return gcnt[b]-gcnt[a] })[0]||'';
+  var line=n.toLocaleString('en-US')+' عمل: '+(films?films.toLocaleString('en-US')+' فيلم':'')+(films&&series?' · ':'')+(series?series.toLocaleString('en-US')+' مسلسل':'')+(topg?' · أكتر تصنيف: '+topg:'');
+  var h='<div class="decw" id="decw"><div class="dh"><b>عقد '+esc(decName(dec))+'</b><span>لمحة سريعة</span></div><div class="dl">'+esc(line)+'</div>';
+  if(stars.length){
+    h+='<div class="dl" style="margin-top:8px">أكتر النجوم ظهورًا</div><div class="ds">';
+    for(var q=0;q<stars.length;q++){ h+='<a data-wgo-p="'+esc(stars[q])+'">'+esc(stars[q])+'</a>' }
+    h+='</div>';
+  }
+  return h+'</div>';
+}
 function fapply(){
     try{ fpeople() }catch(e){}
   try{ fgroups() }catch(e){}
@@ -1859,6 +1895,12 @@ function fapply(){
   flist.sort(fcmp);
   if(fmode==='tv'){ flist=flist.filter(function(x){ return x.ty==='sahra' }).concat(flist.filter(function(x){ return x.ty!=='sahra' })) }
   flist=pfirst(flist,pHasPoster);
+  try{
+    var _host=document.getElementById('fgrid'), _dw=document.getElementById('decw');
+    var _html=(fdec&&!fq&&!fcty&&!fgen&&!fdur)?decSummary(fdec):'';
+    if(_dw){ if(_html) _dw.outerHTML=_html; else _dw.remove() }
+    else if(_html&&_host&&_host.parentNode){ var _t=document.createElement('div'); _t.innerHTML=_html; _host.parentNode.insertBefore(_t.firstChild,_host) }
+  }catch(e){}
   fshown=0; var _fg=document.getElementById('fgrid'); _fg.innerHTML=''; _fg.className='fgrid'+(fmode==='plays'?' gplc':''); frender();
   var fm=document.getElementById('fmeta'); if(fm) fm.textContent=flist.length.toLocaleString('en-US')+' عمل';
   try{ ctysync() }catch(e){}
