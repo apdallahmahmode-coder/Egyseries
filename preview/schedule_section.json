@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T21:46:00+02:00",
+ "updated": "2026-12-09T22:24:30+02:00",
  "days": {
   "2026-12-09": [
    {
@@ -67,6 +67,22 @@
     ]
    },
    {
+    "work_key": "n163",
+    "title": "علي الزيبق",
+    "channel": "نايل دراما",
+    "times": [
+     {
+      "start": "12:00",
+      "end": "13:00"
+     },
+     {
+      "start": "17:00",
+      "end": "18:00"
+     }
+    ],
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp"
+   },
+   {
     "work_key": "s1235226",
     "title": "أولاد آدم",
     "channel": "ماسبيرو زمان",
@@ -75,22 +91,6 @@
      {
       "start": "23:00",
       "end": "23:50"
-     }
-    ]
-   },
-   {
-    "work_key": "n163",
-    "title": "علي الزيبق",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp",
-    "times": [
-     {
-      "start": "12:00",
-      "end": null
-     },
-     {
-      "start": "17:00",
-      "end": null
      }
     ]
    }
@@ -192,17 +192,17 @@
     "work_key": "n163",
     "title": "علي الزيبق",
     "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp",
     "times": [
      {
       "start": "12:00",
-      "end": null
+      "end": "13:00"
      },
      {
       "start": "17:00",
-      "end": null
+      "end": "18:00"
      }
-    ]
+    ],
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp"
    }
   ],
   "2026-12-11": [
@@ -302,17 +302,17 @@
     "work_key": "n163",
     "title": "علي الزيبق",
     "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp",
     "times": [
      {
       "start": "12:00",
-      "end": null
+      "end": "13:00"
      },
      {
       "start": "17:00",
-      "end": null
+      "end": "18:00"
      }
-    ]
+    ],
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp"
    }
   ]
  }
