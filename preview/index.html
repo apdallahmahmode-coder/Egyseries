@@ -1008,6 +1008,9 @@ body[data-view="gsearch"] .wrap.home{display:none}
 .gtx{display:flex;flex-direction:column;gap:3px;min-width:0}
 .gtx b{font:800 13.5px Alm,sans-serif;color:#e9edf6;line-height:1.45}
 .gtx i{font:700 11.5px Alm,sans-serif;color:var(--mut);font-style:normal}
+.bkrow{display:flex;gap:9px;flex-wrap:wrap;padding:6px 0}
+.bkrow button{flex:1;min-width:140px}
+.bkmsg{font:700 12px Alm,sans-serif;color:#8fc7a0;padding:6px 2px;min-height:16px}
 .gempty{text-align:center;color:var(--mut);font:700 13px Alm,sans-serif;padding:34px 10px;line-height:1.9}
 .gwlist{padding:2px 0 10px 53px}
 </style>
@@ -1050,6 +1053,7 @@ body[data-view="gsearch"] .wrap.home{display:none}
   <div id="libsongs"></div>
   <div id="czAcct"></div>
   <div id="czDel"></div>
+  <div id="czBk"></div>
   <div class="pvrow"><a href="privacy.html">الخصوصية والحقوق · تواصل معنا</a></div>
 </div>
 
@@ -1410,7 +1414,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-09l';
+var BUILD='2026-12-09m';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n782|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -3938,6 +3942,72 @@ document.addEventListener('click',function(e){
 }catch(e){}})();
 </script>
 <script src="numerals.js?v=2026-12-09-3"></script>
+<script>
+/* تصدير واستعادة بيانات المستخدم: ملف JSON واحد لكل اللي محفوظ على الجهاز */
+(function(){
+  var PREF=['cz_user_v1','egy_my','egy_bo','cz_mig2'];
+  function el(i){return document.getElementById(i)}
+  function collect(){
+    var out={};
+    try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(!k) continue; if(PREF.indexOf(k)>=0||/^cz_|^egy_/.test(k)) out[k]=localStorage.getItem(k) } }catch(e){}
+    return out;
+  }
+  function mergeVal(cur,inc){
+    if(cur==null) return inc;
+    var a=null,b=null;
+    try{ a=JSON.parse(cur) }catch(e){}
+    try{ b=JSON.parse(inc) }catch(e){}
+    if(a&&b&&typeof a==='object'&&typeof b==='object'){
+      if(a instanceof Array&&b instanceof Array){ var seen={},m=[]; a.concat(b).forEach(function(v){ var k=JSON.stringify(v); if(!seen[k]){seen[k]=1;m.push(v)} }); return JSON.stringify(m) }
+      if(!(a instanceof Array)&&!(b instanceof Array)){ for(var k in b){ if(Object.prototype.hasOwnProperty.call(b,k)) a[k]=b[k] } return JSON.stringify(a) }
+    }
+    return inc;
+  }
+  function render(){
+    var host=el('czBk'); if(!host) return;
+    host.innerHTML='<div class="wsec"><h2>بياناتك</h2>'
+      +'<div class="bkrow"><button class="b2" id="czBkExp">نزّل نسخة JSON</button><button class="b3" id="czBkImp">استعادة من ملف</button></div>'
+      +'<input id="czBkFile" type="file" accept="application/json,.json" style="display:none">'
+      +'<div class="bkmsg" id="czBkMsg"></div></div>';
+    var msg=el('czBkMsg');
+    el('czBkExp').onclick=function(){
+      try{
+        var data=collect(), n=Object.keys(data).length;
+        var payload={app:'Cinemazika',kind:'user-backup',v:1,at:new Date().toISOString(),keys:n,data:data};
+        var blob=new Blob([JSON.stringify(payload,null,1)],{type:'application/json'});
+        var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+        a.download='cinemazika-backup-'+new Date().toISOString().slice(0,10)+'.json';
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove() },1500);
+        msg.textContent='اتنزّل ملف فيه '+n+' مجموعة بيانات.';
+      }catch(e){ msg.textContent='مش قادر يصدّر دلوقتي.' }
+    };
+    el('czBkImp').onclick=function(){ var f=el('czBkFile'); if(f){ f.value=''; f.click() } };
+    el('czBkFile').onchange=function(){
+      var f=this.files&&this.files[0]; if(!f) return;
+      var r=new FileReader();
+      r.onload=function(){
+        try{
+          var j=JSON.parse(String(r.result||'{}'));
+          var d=(j&&j.data)?j.data:(j&&typeof j==='object'?j:null);
+          if(!d||typeof d!=='object') throw new Error('shape');
+          var n=0;
+          for(var k in d){ if(!Object.prototype.hasOwnProperty.call(d,k)) continue; if(typeof d[k]!=='string') continue;
+            var cur=null; try{ cur=localStorage.getItem(k) }catch(e){}
+            try{ localStorage.setItem(k, mergeVal(cur,d[k])); n++ }catch(e){}
+          }
+          msg.textContent='اترجّعت '+n+' مجموعة. الصفحة هتتحدّث دلوقتي…';
+          setTimeout(function(){ location.reload() },900);
+        }catch(e){ msg.textContent='الملف مش مقروء أو مش نسخة من التطبيق.' }
+      };
+      r.readAsText(f);
+    };
+  }
+  function boot(){ if(!el('czBk')) return; render(); new MutationObserver(function(){ if(document.body.getAttribute('data-view')==='account') render() }).observe(document.body,{attributes:true,attributeFilter:['data-view']}); }
+  if(document.readyState!=='loading') boot(); else document.addEventListener('DOMContentLoaded',boot);
+})();
+</script>
+
 <script>
 /* البحث الموحّد: أعمال / مطربون / أغاني / مقالات / قوائم / مخرجون - تطبيع همزات و«ي/ى» و«ة/ه» عبر norm() */
 (function(){
