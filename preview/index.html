@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-09-1826';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-09-1840';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -288,6 +288,7 @@ body[data-view="home"] .wrap.home{display:block}
 .srow2 .l1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .srow2 .t{font-size:13px;font-weight:700;line-height:1.35}
 .srow2 .d{font-size:10.5px;color:var(--ac);white-space:nowrap}
+.sxnote{font-size:11.5px;color:var(--ac);padding:0 2px 8px}
 .ctl{display:flex;align-items:center;gap:8px;margin-top:10px}
 .st{position:relative;display:inline-block;direction:ltr;font-size:15px;line-height:1;letter-spacing:1.5px;cursor:pointer;-webkit-user-select:none;user-select:none}
 .st .stb{color:#4a5468}
@@ -1421,7 +1422,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-09x';
+var BUILD='2026-12-09y';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n782|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -1566,7 +1567,7 @@ function go(v){
   var cur=navState();
   if(v==='singer'){ var sid=(SCUR&&SCUR.id)||''; if(!(cur.v==='singer'&&cur.sid===sid)) pushNav({v:'singer',sid:sid},'#/singer/'+encodeURIComponent(sid)) }
   else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'){ if(cur.v!==v) pushNav({v:v},'#/'+v) }
-  document.body.setAttribute('data-view',v); if(v==='films'){ try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(srender) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
+  document.body.setAttribute('data-view',v); if(v==='films'){ try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(srender) }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
 document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('click',function(){
   var t=n.getAttribute('data-tab'); if(t==='search'){ go('gsearch'); setTimeout(function(){var g=document.getElementById('gq'); if(g)g.focus()},60); return } go(t) }) });
 document.querySelectorAll('[data-go]').forEach(function(e){ e.addEventListener('click',function(){ go(e.getAttribute('data-go')) }) });
@@ -2257,18 +2258,19 @@ function sPaintSorts(){
 }
 function singerPage(x){
   if(!SD && !window.CZSG){ sdLoad(function(){ singerPage(x) }); return }
+  sxNeed(x);
   SCUR=x;
   SVREL=sRelMap(x);
   SQ=''; sQIndex(x);
   SV.entries=sQuery(sFilter(sBuild(x))); SV.shown=0;
-  var chips='<div class="chips"><div class="chip3 on">'+(x.n?x.n+' أغنية':'لسه من غير أغاني')+'</div>'+(x.albums.length?'<div class="chip3">'+x.albums.length+' ألبوم</div>':'')+(x.year?'<div class="chip3">مواليد '+x.year+'</div>':'')+'</div>';
+  var chips='<div class="chips" id="schips">'+sxChipsTop(x)+'</div>';
   var sdefs=[['alb','الألبومات'],['new','الأحدث'],['old','الأقدم']];
   if(hasPlays()) sdefs.push(['pop','الأكثر استماعًا عندك']); else if(SSORT==='pop') SSORT='alb';
   var sorts='<div class="sorts">'+sdefs.map(function(q){ return '<button data-sort="'+q[0]+'"'+(SSORT===q[0]?' class="on"':'')+'>'+q[1]+'</button>' }).join('')+'</div>';
   document.getElementById('singerView').innerHTML='<div class="archhd"><div class="backb" data-back2><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>'+esc(x.name)+'</h1></div>'
     +'<div class="shd">'+pic(x,'bigp')+'<div><div class="nm">'+esc(x.name)+'</div><div class="en">'+esc(x.en)+'</div>'+chips+'</div></div>'
     +sorts
-    +'<div class="sqbox" id="sqbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="sq" type="search" placeholder="دوّر على أغنية" autocomplete="off" autocorrect="off" enterkeyhint="search"><span class="sqc" id="sqc"></span><span class="sqx" id="sqx" aria-label="مسح">×</span></div>'
+    +((!SX&&sxHas(x.id))?'<div class="sxnote">بيتم تحميل باقي الأغاني…</div>':'')+'<div class="sqbox" id="sqbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="sq" type="search" placeholder="دوّر على أغنية" autocomplete="off" autocorrect="off" enterkeyhint="search"><span class="sqc" id="sqc"></span><span class="sqx" id="sqx" aria-label="مسح">×</span></div>'
     +'<div class="sfilters" id="sfilt">'+sChips()+'</div>'
     +'<div class="songl" id="songlist"></div>'
     +'<div class="sqno" id="sqno" style="display:none">مفيش أغنية بالاسم ده</div>'+((x.n===0)?'<div class="noSongs">مفيش أغاني متاحة لسه</div>':'')+'<div class="moreb" id="moreS" style="display:none"><button id="moreSb">المزيد</button></div>';
@@ -2369,6 +2371,68 @@ function sdLoad(cb){
   }).catch(function(){ SDQ=null; toast('مقدرناش نحمّل الأغاني، جرّب تاني'); });
 }
 window.sdLoad=sdLoad;
+/* songs_extra.json is another 6.8 MB and only 846 of the singers have it, so it does not ride
+   with songs.json: it is fetched the first time a singer page that has extra songs opens, or
+   the songs grid does, and it is kept in memory after that. songs_extra_ids.json is the small
+   list that says who has extras, so a singer without any never pays for the download. */
+var SX=null, SXQ=null, SXIDS=null, SXIDP=null, SXREQ={};
+function sxIds(){
+  if(SXIDP) return SXIDP;
+  SXIDP=fetch('songs_extra_ids.json?v='+BUILD).then(function(r){ return r.ok?r.json():null })
+    .then(function(j){ SXIDS=(j&&j.ids)||{}; return SXIDS })
+    .catch(function(){ SXIDS={}; return SXIDS });
+  return SXIDP;
+}
+function sxHas(id){ return !!(SXIDS && SXIDS[id]) }
+function sxMerge(j){
+  var ALC={}, VARRE=/arabic hits|hits of the|various|va\s*-|متنوع|منوعات/i, byId={};
+  SD.singers.forEach(function(s){ byId[s.id]=s });
+  j.singers.forEach(function(g){ (g.al||[]).forEach(function(a){ ALC[a[0]]=(ALC[a[0]]||0)+1 }) });
+  j.singers.forEach(function(g){
+    var s=byId[g.i];
+    if(!s || s._sx) return;
+    var base=s.s.length;
+    (g.s||[]).forEach(function(r){ s.s.push([r[0], r[1], r[3], r[2]||'', r[5]||0, r[6]||null]) });
+    (g.al||[]).forEach(function(a){
+      s.albums.push({id:a[0],title:a[1],year:a[4],various:(ALC[a[0]]>1||VARRE.test(a[1]||'')),tracks:(a[5]||[]).map(function(i){
+        var row=s.s[base+i];
+        return [ (row&&row[1])||'', (row&&row[2])||0, base+i, (row&&row[0])||'' ]
+      })});
+    });
+    s.n=s.s.length; s._sx=1;
+  });
+}
+function sxLoad(cb){
+  if(SX){ if(cb){ try{ cb() }catch(e){} } return }
+  if(SXQ){ if(cb) SXQ.push(cb); return }
+  SXQ=[cb];
+  fetch('songs_extra.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){
+    SX={}; sxMerge(j);
+    var q=SXQ; SXQ=null; (q||[]).forEach(function(f){ if(f){ try{ f() }catch(e){} } });
+    if(document.body.getAttribute('data-view')==='gsearch'){ try{ fgroups() }catch(e){} }
+  }).catch(function(){ SXQ=null; toast('مقدرناش نحمّل باقي الأغاني، جرّب تاني') });
+}
+window.sxLoad=sxLoad;
+function sxChipsTop(x){
+  return '<div class="chip3 on">'+(x.n?x.n+' أغنية':'لسه من غير أغاني')+'</div>'+(x.albums.length?'<div class="chip3">'+x.albums.length+' ألبوم</div>':'')+(x.year?'<div class="chip3">مواليد '+x.year+'</div>':'');
+}
+/* the singer page is already on screen when the extra songs land: repaint its counts and its
+   list in place instead of running the page again (running it again re-pushes the route) */
+function sxPaint(x){
+  if(!x) return;
+  var ch=document.getElementById('schips'); if(ch) ch.innerHTML=sxChipsTop(x);
+  var nt=document.getElementById('sxnote'); if(nt&&nt.parentNode) nt.parentNode.removeChild(nt);
+  if(!SCUR||SCUR.id!==x.id) return;
+  SVREL=sRelMap(x); sQIndex(x);
+  SV.entries=sQuery(sFilter(sBuild(x))); SV.shown=0;
+  var host=document.getElementById('songlist'); if(host) host.innerHTML='';
+  svRender();
+}
+function sxNeed(x){
+  if(!x || x._sx || SXREQ[x.id]) return;
+  SXREQ[x.id]=1;
+  sxIds().then(function(){ if(sxHas(x.id)) sxLoad(function(){ sxPaint(x) }) });
+}
 </script>
 <script src="singer_filters.js?v=2026-12-09-1"></script>
 <script>try{ if(!history.state){ var bv=document.body.getAttribute('data-view')||'home'; history.replaceState({v:bv,d:0},'',location.hash||'#/'+bv) } }catch(e){}</script>
