@@ -489,6 +489,8 @@ window.czReport = async function (p) {
   });
   return true;
 };
+/* هل فيه مستخدم داخل؟ فورم البلاغ في index.html بيسأل قبل ما يفتح */
+window.czSignedIn = function () { return !!(S.user && S.user.uid); };
 window.czSyncState = syncState;
 
 function renderAcct() {
