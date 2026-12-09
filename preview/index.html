@@ -758,6 +758,14 @@ body.fx #fxsrt{display:flex}
 .czfl-fx{display:none}
 body.fx .czfl-fx{display:flex}
 body.fx .czfl-gen{display:none}
+/* ---------- الأعمال المذكورة في المقال ---------- */
+.czawh{font:700 12.5px Alm,sans-serif;color:var(--mut);margin:20px 0 8px}
+.czawr{display:flex;gap:10px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.czawr::-webkit-scrollbar{display:none}
+.czaw{flex:0 0 auto;width:96px;cursor:pointer}
+.czaw img,.czaw .np2{width:96px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;background:#222839;border:1px solid rgba(255,255,255,.08)}
+.czaw span{display:block;font:600 10.5px Alm,sans-serif;color:#e8ebf2;margin-top:6px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.czaw i{display:block;font:600 10px Alm,sans-serif;color:var(--mut);margin-top:2px;font-style:normal}
 #fxsrt button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 12px;font:700 11.5px Alm,sans-serif;cursor:pointer}
 #fxsrt button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
 .fc .fxgn{font-size:10px;color:#8b93a7;margin-top:2px;direction:rtl;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1433,7 +1441,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-09ac';
+var BUILD='2026-12-09ad';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n782|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -3970,8 +3978,40 @@ function arOpen(id){
   }
   host.innerHTML=h;
   go('artone'); window.scrollTo(0,0);
+  /* الأعمال المذكورة في المقال: مطابقة حرفية بعد التطبيع، وللمتون الطويلة الفريدة بس */
+  arWorks(a,function(hits){
+    if(!hits.length) return;
+    var cur=document.querySelector('#artone p:last-of-type'); if(!cur) return;
+    var box=document.createElement('div');
+    var inner='<div class="czawh">الأعمال المذكورة في المقال</div><div class="czawr">';
+    for(var i=0;i<hits.length;i++){ var w=hits[i], u=w.u||'';
+      inner+='<div class="czaw" data-fid="'+esc(w.i)+'">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.style.display=&quot;none&quot;">':ph(w.t,w.y))+'<span>'+esc(w.t)+'</span><i>'+esc(String(w.y||''))+'</i></div>' }
+    box.innerHTML=inner+'</div>';
+    var last=document.querySelector('#artone .gal');
+    if(last) last.parentNode.insertBefore(box,last.nextSibling); else host.appendChild(box);
+  });
 }
 var ARPREV='home';
+function arWorks(a,cb){
+  var ntxt=norm((a.ps||[]).join(' ')||'');
+  if(!ntxt) { cb([]); return }
+  var load=function(){
+    var all=(FD.film||[]).concat(FD.series||[]), cnt={}, i, nt;
+    for(i=0;i<all.length;i++){ nt=norm(all[i].t||''); if(nt) cnt[nt]=(cnt[nt]||0)+1 }
+    var hits=[], seen={};
+    for(i=0;i<all.length;i++){
+      var w=all[i]; nt=norm(w.t||'');
+      if(!nt||nt.length<6) continue;      /* عنوان قصير = خطر لبس */
+      if(cnt[nt]!==1) continue;           /* لازم يكون فريد في الكتالوج */
+      if(ntxt.indexOf(nt)<0) continue;
+      if(seen[w.i]) continue; seen[w.i]=1; hits.push(w);
+    }
+    cb(hits.slice(0,8));
+  };
+  if(FD.film&&FD.series){ load(); return }
+  var n=0, d=function(){ if(++n>=2) load() };
+  try{ fload('film',d); fload('series',d) }catch(e){ cb([]) }
+}
 (function(){
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-arback]');
