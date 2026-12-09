@@ -77,6 +77,22 @@
       "end": "23:50"
      }
     ]
+   },
+   {
+    "work_key": "n163",
+    "title": "علي الزيبق",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp",
+    "times": [
+     {
+      "start": "12:00",
+      "end": null
+     },
+     {
+      "start": "17:00",
+      "end": null
+     }
+    ]
    }
   ],
   "2026-12-10": [
@@ -171,6 +187,22 @@
       "end": "19:00"
      }
     ]
+   },
+   {
+    "work_key": "n163",
+    "title": "علي الزيبق",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp",
+    "times": [
+     {
+      "start": "12:00",
+      "end": null
+     },
+     {
+      "start": "17:00",
+      "end": null
+     }
+    ]
    }
   ],
   "2026-12-11": [
@@ -263,6 +295,22 @@
      {
       "start": "18:30",
       "end": "19:30"
+     }
+    ]
+   },
+   {
+    "work_key": "n163",
+    "title": "علي الزيبق",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp",
+    "times": [
+     {
+      "start": "12:00",
+      "end": null
+     },
+     {
+      "start": "17:00",
+      "end": null
      }
     ]
    }
