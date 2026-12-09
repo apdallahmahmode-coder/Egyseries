@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-0225';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-0240';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -886,6 +886,7 @@ body.fx .czfl-gen{display:none}
 .arct{font:600 11.5px Alm,sans-serif;color:#f1ece2;margin-top:6px;line-height:1.35;max-height:2.7em;overflow:hidden}
 .arcy{font:400 10.5px Alm,sans-serif;color:#a49c90;margin-top:2px}
 .arm{color:#c8a45e;margin-right:6px}
+.arcr{color:var(--mut);font-weight:700}
 
 .sfilters{display:flex;gap:7px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .sfilters::-webkit-scrollbar{display:none}
@@ -1549,7 +1550,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b8';
+var BUILD='2026-12-10b9';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n782|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -3296,9 +3297,9 @@ function arows(list){
     var r=list[i], at=r.f?'data-fxf':'data-wgo';
     if(r.u){
       cards+='<div class="arc" '+at+'="'+esc(r.i)+'"><div class="arcb"><img src="'+esc(r.u)+'" alt="" loading="lazy" decoding="async"></div>'+
-             '<div class="arct">'+esc(r.t)+'</div><div class="arcy">'+(r.y||'')+'<span class="arm">'+(r.m==='cinema'?'فيلم':(r.m==='tv'?'تلفزيون':(r.m==='theatre'?'مسرح':'أعمال')))+'</span></div></div>';
+             '<div class="arct">'+esc(r.t)+'</div><div class="arcy">'+(r.y||'')+'<span class="arm">'+(r.m==='cinema'?'فيلم':(r.m==='tv'?'تلفزيون':(r.m==='theatre'?'مسرح':'أعمال')))+'</span>'+(r.role?'<span class="arm arcr">'+esc(r.role)+'</span>':'')+'</div></div>';
     } else {
-      h+='<div class="arow" '+at+'="'+esc(r.i)+'"><span class="at2">'+esc(r.t)+'</span><span class="ay">'+(r.y||'')+'</span></div>';
+      h+='<div class="arow" '+at+'="'+esc(r.i)+'"><span class="at2">'+esc(r.t)+'</span><span class="ay">'+(r.y||'')+(r.role?' · '+esc(r.role):'')+'</span></div>';
     }
   }
   if(cards) h='<div class="arcs">'+cards+'</div>'+h;
@@ -3326,6 +3327,16 @@ function pdraw(key){
   var cin=[], tv=[], th=[], shown=0, dy=0;
   if(x&&x.death){ var dm=String(x.death).match(/^(\d{4})/); if(dm) dy=parseInt(dm[1],10) }
   var allw=e.w.concat(more);
+  /* RULE: extra credits come from artists_extra[key].w = [[title,year,kind,role,workId],...]
+     and never from the cast line of a work. A credit whose work is already in the
+     cast-derived list is skipped, so nobody sees the same work twice. */
+  var crw=(x&&x.w&&x.w.length)?x.w:[], seenW={};
+  for(var q0=0;q0<allw.length;q0++){ if(allw[q0]&&allw[q0].i) seenW[allw[q0].i]=allw[q0] }
+  for(var q1=0;q1<crw.length;q1++){ var c1=crw[q1]; if(!c1||!c1[4]) continue;
+    var hit=seenW[c1[4]];
+    if(hit){ if(c1[3] && String(hit.role||'').indexOf(c1[3])<0) hit.role=(hit.role?hit.role+'، ':'')+c1[3]; continue }
+    var ne={i:c1[4],t:c1[0],y:parseInt(c1[1],10)||0,m:(String(c1[2]||'').indexOf('مسلسل')>=0?'tv':'cinema'),role:c1[3]||''};
+    seenW[c1[4]]=ne; allw.push(ne) }
   for(var i=0;i<allw.length;i++){ var r=allw[i];
     if(dy && r.y && r.y>dy+2) continue;   /* wrong-person guard: work dated >2y after death */
     shown++;
