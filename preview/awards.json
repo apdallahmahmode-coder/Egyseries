@@ -4,7 +4,7 @@
    {
     "name": "جائزة التكريم من المهرجان الدولي للفلم بمراكش",
     "name_en": "Marrakech International Film Festival Honorary Award",
-    "year": null,
+    "year": 2014,
     "result": "win",
     "work": null,
     "work_id": null,
@@ -66,7 +66,7 @@
     "name_en": "Golden Globe Award for Best Actor – Motion Picture Drama",
     "year": 1966,
     "result": "win",
-    "work": "دكتور جيفاغو",
+    "work": "Doctor Zhivago",
     "work_id": "Q323827",
     "family": "golden_globe"
    },
@@ -258,20 +258,6 @@
   ],
   "qid": "Q39279330"
  },
- "هديلحسن": {
-  "awards": [
-   {
-    "name": "جائزة لجنة التحكيم",
-    "name_en": "Jury Prize",
-    "year": null,
-    "result": "win",
-    "work": null,
-    "work_id": null,
-    "family": "cannes"
-   }
-  ],
-  "qid": "Q125493501"
- },
  "فانياردانت": {
   "awards": [
    {
@@ -402,7 +388,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1978,
     "result": "nomination",
-    "work": "حرب النجوم",
+    "work": "Star Wars: Episode IV – A New Hope",
     "work_id": "Q17738",
     "family": "oscar"
    },
@@ -411,7 +397,7 @@
     "name_en": "Academy Award for Best Writing, Original Screenplay",
     "year": 1978,
     "result": "nomination",
-    "work": "حرب النجوم",
+    "work": "Star Wars: Episode IV – A New Hope",
     "work_id": "Q17738",
     "family": "oscar"
    },
@@ -743,7 +729,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 2009,
     "result": "nomination",
-    "work": "فروست ونيكسون",
+    "work": "Frost/Nixon",
     "work_id": "Q691672",
     "family": "oscar"
    }
@@ -840,7 +826,7 @@
     "name_en": "Golden Globe Award for Best Supporting Actor – Motion Picture",
     "year": 1959,
     "result": "win",
-    "work": "بن هور",
+    "work": "Ben-Hur",
     "work_id": "Q180098",
     "family": "golden_globe"
    },
@@ -917,7 +903,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1987,
     "result": "win",
-    "work": "هانا وأخواتها",
+    "work": "Hannah and Her Sisters",
     "work_id": "Q845057",
     "family": "oscar"
    },
@@ -926,7 +912,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1987,
     "result": "nomination",
-    "work": "هانا وأخواتها",
+    "work": "Hannah and Her Sisters",
     "work_id": "Q845057",
     "family": "oscar"
    },
@@ -1008,7 +994,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1973,
     "result": "nomination",
-    "work": "العراب",
+    "work": "The Godfather",
     "work_id": "Q47703",
     "family": "oscar"
    }
@@ -1574,7 +1560,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 2013,
     "result": "nomination",
-    "work": "آرغو",
+    "work": "Argo",
     "work_id": "Q59653",
     "family": "oscar"
    },
@@ -1583,7 +1569,7 @@
     "name_en": "BAFTA Award for Best Actor in a Supporting Role",
     "year": 2013,
     "result": "nomination",
-    "work": "آرغو",
+    "work": "Argo",
     "work_id": "Q59653",
     "family": "bafta"
    },
@@ -1592,7 +1578,7 @@
     "name_en": "Golden Globe Award for Best Supporting Actor – Motion Picture",
     "year": 2012,
     "result": "nomination",
-    "work": "آرغو",
+    "work": "Argo",
     "work_id": "Q59653",
     "family": "golden_globe"
    },
@@ -1601,7 +1587,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 2007,
     "result": "win",
-    "work": "ليتل ميس سانشاين",
+    "work": "Little Miss Sunshine",
     "work_id": "Q192073",
     "family": "oscar"
    },
@@ -1610,7 +1596,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 2007,
     "result": "nomination",
-    "work": "ليتل ميس سانشاين",
+    "work": "Little Miss Sunshine",
     "work_id": "Q192073",
     "family": "oscar"
    },
@@ -1619,7 +1605,7 @@
     "name_en": "BAFTA Award for Best Actor in a Supporting Role",
     "year": 2007,
     "result": "win",
-    "work": "ليتل ميس سانشاين",
+    "work": "Little Miss Sunshine",
     "work_id": "Q192073",
     "family": "bafta"
    },
@@ -1628,7 +1614,7 @@
     "name_en": "BAFTA Award for Best Actor in a Supporting Role",
     "year": 2007,
     "result": "nomination",
-    "work": "ليتل ميس سانشاين",
+    "work": "Little Miss Sunshine",
     "work_id": "Q192073",
     "family": "bafta"
    },
@@ -1832,7 +1818,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 2001,
     "result": "nomination",
-    "work": "إيرين بروكوفيتش",
+    "work": "Erin Brockovich",
     "work_id": "Q220955",
     "family": "oscar"
    },
@@ -1841,7 +1827,7 @@
     "name_en": "BAFTA Award for Best Actor in a Supporting Role",
     "year": 2001,
     "result": "nomination",
-    "work": "إيرين بروكوفيتش",
+    "work": "Erin Brockovich",
     "work_id": "Q220955",
     "family": "bafta"
    },
@@ -1868,7 +1854,7 @@
     "name_en": "Golden Globe Award for Best Supporting Actor – Motion Picture",
     "year": 2000,
     "result": "nomination",
-    "work": "إيرين بروكوفيتش",
+    "work": "Erin Brockovich",
     "work_id": "Q220955",
     "family": "golden_globe"
    },
@@ -2321,7 +2307,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1955,
     "result": "nomination",
-    "work": "النافذة الخلفية",
+    "work": "Rear Window",
     "work_id": "Q34414",
     "family": "oscar"
    },
@@ -3740,7 +3726,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 2022,
     "result": "win",
-    "work": "قصة الحي الغربي",
+    "work": "West Side Story",
     "work_id": "Q63643994",
     "family": "oscar"
    },
@@ -3749,7 +3735,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 2022,
     "result": "nomination",
-    "work": "قصة الحي الغربي",
+    "work": "West Side Story",
     "work_id": "Q63643994",
     "family": "oscar"
    },
@@ -3758,7 +3744,7 @@
     "name_en": "BAFTA Award for Best Actress in a Supporting Role",
     "year": 2022,
     "result": "win",
-    "work": "قصة الحي الغربي",
+    "work": "West Side Story",
     "work_id": "Q63643994",
     "family": "bafta"
    },
@@ -3767,7 +3753,7 @@
     "name_en": "Golden Globe Award for Best Supporting Actress – Motion Picture",
     "year": 2021,
     "result": "win",
-    "work": "قصة الحي الغربي",
+    "work": "West Side Story",
     "work_id": "Q63643994",
     "family": "golden_globe"
    }
@@ -4248,7 +4234,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1992,
     "result": "nomination",
-    "work": "أمير المد والجزر",
+    "work": "The Prince of Tides",
     "work_id": "Q63009",
     "family": "oscar"
    },
@@ -4266,7 +4252,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1974,
     "result": "nomination",
-    "work": "الطريق الذي كنا عليه",
+    "work": "The Way We Were",
     "work_id": "Q910900",
     "family": "oscar"
    },
@@ -4659,7 +4645,7 @@
     "name_en": "Academy Award for Best Original Score",
     "year": 1977,
     "result": "nomination",
-    "work": "سائق التاكسي",
+    "work": "Taxi Driver",
     "work_id": "Q47221",
     "family": "oscar"
    },
@@ -4695,7 +4681,7 @@
     "name_en": "Academy Award for Best Original Dramatic Score",
     "year": 1942,
     "result": "nomination",
-    "work": "المواطن كين",
+    "work": "Citizen Kane",
     "work_id": "Q24815",
     "family": "oscar"
    },
@@ -5465,7 +5451,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 2001,
     "result": "win",
-    "work": "المجالد",
+    "work": "Gladiator",
     "work_id": "Q128518",
     "family": "oscar"
    },
@@ -5474,7 +5460,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 2001,
     "result": "nomination",
-    "work": "المجالد",
+    "work": "Gladiator",
     "work_id": "Q128518",
     "family": "oscar"
    },
@@ -5575,7 +5561,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1977,
     "result": "nomination",
-    "work": "روكي",
+    "work": "Rocky",
     "work_id": "Q188652",
     "family": "oscar"
    },
@@ -6064,7 +6050,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1957,
     "result": "nomination",
-    "work": "الوصايا العشر",
+    "work": "The Ten Commandments",
     "work_id": "Q746733",
     "family": "oscar"
    },
@@ -6546,7 +6532,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1960,
     "result": "win",
-    "work": "بن هور",
+    "work": "Ben-Hur",
     "work_id": "Q180098",
     "family": "oscar"
    },
@@ -6555,7 +6541,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1960,
     "result": "nomination",
-    "work": "بن هور",
+    "work": "Ben-Hur",
     "work_id": "Q180098",
     "family": "oscar"
    }
@@ -6715,7 +6701,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1940,
     "result": "nomination",
-    "work": "ذهب مع الريح",
+    "work": "Gone with the Wind",
     "work_id": "Q2875",
     "family": "oscar"
    },
@@ -7300,7 +7286,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1966,
     "result": "nomination",
-    "work": "دكتور جيفاغو",
+    "work": "Doctor Zhivago",
     "work_id": "Q323827",
     "family": "oscar"
    },
@@ -7564,7 +7550,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1984,
     "result": "nomination",
-    "work": "شروط إظهار العاطفة",
+    "work": "Terms of Endearment",
     "work_id": "Q185071",
     "family": "oscar"
    },
@@ -7587,7 +7573,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1987,
     "result": "nomination",
-    "work": "غرفة مع منظر",
+    "work": "A Room with a View",
     "work_id": "Q203574",
     "family": "oscar"
    },
@@ -7614,7 +7600,7 @@
     "name_en": "BAFTA Award for Best Actor in a Supporting Role",
     "year": 1984,
     "result": "win",
-    "work": "تبادل الأماكن",
+    "work": "Trading Places",
     "work_id": "Q504151",
     "family": "bafta"
    }
@@ -7789,7 +7775,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1990,
     "result": "nomination",
-    "work": "Q1137831",
+    "work": "Parenthood",
     "work_id": "Q1137831",
     "family": "oscar"
    },
@@ -7798,7 +7784,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1987,
     "result": "win",
-    "work": "هانا وأخواتها",
+    "work": "Hannah and Her Sisters",
     "work_id": "Q845057",
     "family": "oscar"
    },
@@ -7807,7 +7793,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1987,
     "result": "nomination",
-    "work": "هانا وأخواتها",
+    "work": "Hannah and Her Sisters",
     "work_id": "Q845057",
     "family": "oscar"
    }
@@ -7868,20 +7854,6 @@
    }
   ],
   "qid": "Q287977"
- },
- "Dilip Kumar": {
-  "awards": [
-   {
-    "name": "IIFA Lifetime Achievement Award",
-    "name_en": "IIFA Lifetime Achievement Award",
-    "year": null,
-    "result": "win",
-    "work": null,
-    "work_id": null,
-    "family": "oscar"
-   }
-  ],
-  "qid": "Q377789"
  },
  "Dimitri Tiomkin": {
   "awards": [
@@ -8265,7 +8237,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1986,
     "result": "win",
-    "work": "شرنقة",
+    "work": "Cocoon",
     "work_id": "Q1105463",
     "family": "oscar"
    },
@@ -8274,7 +8246,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1986,
     "result": "nomination",
-    "work": "شرنقة",
+    "work": "Cocoon",
     "work_id": "Q1105463",
     "family": "oscar"
    }
@@ -9293,7 +9265,7 @@
     "name_en": "Academy Award for Best Original Score",
     "year": 1994,
     "result": "nomination",
-    "work": "عصر البراءة",
+    "work": "The Age of Innocence",
     "work_id": "Q1125442",
     "family": "oscar"
    },
@@ -9302,7 +9274,7 @@
     "name_en": "Academy Award for Best Original Song Score",
     "year": 1984,
     "result": "nomination",
-    "work": "تبادل الأماكن",
+    "work": "Trading Places",
     "work_id": "Q504151",
     "family": "oscar"
    },
@@ -9383,7 +9355,7 @@
     "name_en": "Academy Award for Best Original Score",
     "year": 1963,
     "result": "nomination",
-    "work": "قتل طائر بريء",
+    "work": "To Kill a Mockingbird",
     "work_id": "Q177922",
     "family": "oscar"
    },
@@ -9410,7 +9382,7 @@
     "name_en": "Golden Globe Award for Best Original Score",
     "year": 1962,
     "result": "win",
-    "work": "قتل طائر بريء",
+    "work": "To Kill a Mockingbird",
     "work_id": "Q177922",
     "family": "golden_globe"
    },
@@ -9625,7 +9597,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1951,
     "result": "nomination",
-    "work": "سانسيت بوليفارد",
+    "work": "Sunset Boulevard",
     "work_id": "Q193570",
     "family": "oscar"
    }
@@ -10321,7 +10293,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1991,
     "result": "nomination",
-    "work": "العراب: الجزء الثالث",
+    "work": "The Godfather Part III",
     "work_id": "Q202326",
     "family": "oscar"
    },
@@ -10330,7 +10302,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1991,
     "result": "nomination",
-    "work": "العراب: الجزء الثالث",
+    "work": "The Godfather Part III",
     "work_id": "Q202326",
     "family": "oscar"
    },
@@ -10339,7 +10311,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1980,
     "result": "nomination",
-    "work": "القيامة الآن",
+    "work": "Apocalypse Now",
     "work_id": "Q182692",
     "family": "oscar"
    },
@@ -10348,7 +10320,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1980,
     "result": "nomination",
-    "work": "القيامة الآن",
+    "work": "Apocalypse Now",
     "work_id": "Q182692",
     "family": "oscar"
    },
@@ -10357,7 +10329,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1980,
     "result": "nomination",
-    "work": "القيامة الآن",
+    "work": "Apocalypse Now",
     "work_id": "Q182692",
     "family": "oscar"
    },
@@ -10366,7 +10338,7 @@
     "name_en": "BAFTA Award for Best Direction",
     "year": 1980,
     "result": "win",
-    "work": "القيامة الآن",
+    "work": "Apocalypse Now",
     "work_id": "Q182692",
     "family": "bafta"
    },
@@ -10375,7 +10347,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1975,
     "result": "win",
-    "work": "العراب: الجزء الثاني",
+    "work": "The Godfather Part II",
     "work_id": "Q184768",
     "family": "oscar"
    },
@@ -10384,7 +10356,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1975,
     "result": "nomination",
-    "work": "العراب: الجزء الثاني",
+    "work": "The Godfather Part II",
     "work_id": "Q184768",
     "family": "oscar"
    },
@@ -10393,7 +10365,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1975,
     "result": "win",
-    "work": "العراب: الجزء الثاني",
+    "work": "The Godfather Part II",
     "work_id": "Q184768",
     "family": "oscar"
    },
@@ -10402,7 +10374,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1975,
     "result": "nomination",
-    "work": "العراب: الجزء الثاني",
+    "work": "The Godfather Part II",
     "work_id": "Q184768",
     "family": "oscar"
    },
@@ -10420,7 +10392,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1975,
     "result": "win",
-    "work": "العراب: الجزء الثاني",
+    "work": "The Godfather Part II",
     "work_id": "Q184768",
     "family": "oscar"
    },
@@ -10429,7 +10401,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1975,
     "result": "nomination",
-    "work": "العراب: الجزء الثاني",
+    "work": "The Godfather Part II",
     "work_id": "Q184768",
     "family": "oscar"
    },
@@ -10465,7 +10437,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1973,
     "result": "nomination",
-    "work": "العراب",
+    "work": "The Godfather",
     "work_id": "Q47703",
     "family": "oscar"
    },
@@ -10474,7 +10446,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1973,
     "result": "win",
-    "work": "العراب",
+    "work": "The Godfather",
     "work_id": "Q47703",
     "family": "oscar"
    },
@@ -10483,7 +10455,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1973,
     "result": "nomination",
-    "work": "العراب",
+    "work": "The Godfather",
     "work_id": "Q47703",
     "family": "oscar"
    },
@@ -10501,7 +10473,7 @@
     "name_en": "Academy Award for Best Writing, Original Screenplay",
     "year": 1971,
     "result": "win",
-    "work": "باتون",
+    "work": "Patton",
     "work_id": "Q217220",
     "family": "oscar"
    },
@@ -10510,7 +10482,7 @@
     "name_en": "Academy Award for Best Writing, Original Screenplay",
     "year": 1971,
     "result": "nomination",
-    "work": "باتون",
+    "work": "Patton",
     "work_id": "Q217220",
     "family": "oscar"
    }
@@ -11241,7 +11213,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1995,
     "result": "nomination",
-    "work": "فورست غامب",
+    "work": "Forrest Gump",
     "work_id": "Q134773",
     "family": "oscar"
    }
@@ -11368,7 +11340,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1993,
     "result": "win",
-    "work": "غير مغفور",
+    "work": "Unforgiven",
     "work_id": "Q104137",
     "family": "oscar"
    },
@@ -11377,7 +11349,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1993,
     "result": "nomination",
-    "work": "غير مغفور",
+    "work": "Unforgiven",
     "work_id": "Q104137",
     "family": "oscar"
    },
@@ -11386,7 +11358,7 @@
     "name_en": "BAFTA Award for Best Actor in a Supporting Role",
     "year": 1993,
     "result": "win",
-    "work": "غير مغفور",
+    "work": "Unforgiven",
     "work_id": "Q104137",
     "family": "bafta"
    },
@@ -11395,7 +11367,7 @@
     "name_en": "Golden Globe Award for Best Supporting Actor – Motion Picture",
     "year": 1992,
     "result": "win",
-    "work": "غير مغفور",
+    "work": "Unforgiven",
     "work_id": "Q104137",
     "family": "golden_globe"
    },
@@ -11404,7 +11376,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1989,
     "result": "nomination",
-    "work": "مسيسيبي تحترق",
+    "work": "Mississippi Burning",
     "work_id": "Q918367",
     "family": "oscar"
    },
@@ -11413,7 +11385,7 @@
     "name_en": "Silver Bear for Best Actor",
     "year": 1989,
     "result": "win",
-    "work": "مسيسيبي تحترق",
+    "work": "Mississippi Burning",
     "work_id": "Q918367",
     "family": "berlin"
    },
@@ -11687,7 +11659,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1971,
     "result": "win",
-    "work": "باتون",
+    "work": "Patton",
     "work_id": "Q217220",
     "family": "oscar"
    },
@@ -11696,7 +11668,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1971,
     "result": "nomination",
-    "work": "باتون",
+    "work": "Patton",
     "work_id": "Q217220",
     "family": "oscar"
    },
@@ -12389,7 +12361,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1951,
     "result": "nomination",
-    "work": "سانسيت بوليفارد",
+    "work": "Sunset Boulevard",
     "work_id": "Q193570",
     "family": "oscar"
    },
@@ -12398,7 +12370,7 @@
     "name_en": "Golden Globe Award for Best Actress – Motion Picture Drama",
     "year": 1951,
     "result": "win",
-    "work": "سانسيت بوليفارد",
+    "work": "Sunset Boulevard",
     "work_id": "Q193570",
     "family": "golden_globe"
    },
@@ -12503,7 +12475,7 @@
     "name_en": "Academy Award for Best Cinematography, Black-and-White",
     "year": 1942,
     "result": "nomination",
-    "work": "المواطن كين",
+    "work": "Citizen Kane",
     "work_id": "Q24815",
     "family": "oscar"
    },
@@ -12634,7 +12606,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1963,
     "result": "win",
-    "work": "قتل طائر بريء",
+    "work": "To Kill a Mockingbird",
     "work_id": "Q177922",
     "family": "oscar"
    },
@@ -12643,7 +12615,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1963,
     "result": "nomination",
-    "work": "قتل طائر بريء",
+    "work": "To Kill a Mockingbird",
     "work_id": "Q177922",
     "family": "oscar"
    },
@@ -12652,7 +12624,7 @@
     "name_en": "Golden Globe Award for Best Actor – Motion Picture Drama",
     "year": 1963,
     "result": "win",
-    "work": "قتل طائر بريء",
+    "work": "To Kill a Mockingbird",
     "work_id": "Q177922",
     "family": "golden_globe"
    },
@@ -12670,7 +12642,7 @@
     "name_en": "Golden Globe Award for Best Actor – Motion Picture Drama",
     "year": 1962,
     "result": "nomination",
-    "work": "قتل طائر بريء",
+    "work": "To Kill a Mockingbird",
     "work_id": "Q177922",
     "family": "golden_globe"
    },
@@ -13220,7 +13192,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1940,
     "result": "win",
-    "work": "ذهب مع الريح",
+    "work": "Gone with the Wind",
     "work_id": "Q2875",
     "family": "oscar"
    },
@@ -13229,7 +13201,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1940,
     "result": "nomination",
-    "work": "ذهب مع الريح",
+    "work": "Gone with the Wind",
     "work_id": "Q2875",
     "family": "oscar"
    }
@@ -13397,7 +13369,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1958,
     "result": "nomination",
-    "work": "12 رجلا غاضبا",
+    "work": "12 Angry Men",
     "work_id": "Q2345",
     "family": "oscar"
    },
@@ -13406,7 +13378,7 @@
     "name_en": "BAFTA Award for Best Foreign Actor",
     "year": 1958,
     "result": "win",
-    "work": "12 رجلا غاضبا",
+    "work": "12 Angry Men",
     "work_id": "Q2345",
     "family": "bafta"
    },
@@ -13610,7 +13582,7 @@
     "name_en": "Academy Award for Best Original Dramatic or Comedy Score",
     "year": 1962,
     "result": "win",
-    "work": "الإفطار عند تيفاني",
+    "work": "Breakfast at Tiffany's",
     "work_id": "Q193066",
     "family": "oscar"
    },
@@ -13619,7 +13591,7 @@
     "name_en": "Academy Award for Best Original Dramatic or Comedy Score",
     "year": 1962,
     "result": "nomination",
-    "work": "الإفطار عند تيفاني",
+    "work": "Breakfast at Tiffany's",
     "work_id": "Q193066",
     "family": "oscar"
    },
@@ -13761,7 +13733,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1960,
     "result": "win",
-    "work": "بن هور",
+    "work": "Ben-Hur",
     "work_id": "Q180098",
     "family": "oscar"
    },
@@ -13770,7 +13742,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1960,
     "result": "nomination",
-    "work": "بن هور",
+    "work": "Ben-Hur",
     "work_id": "Q180098",
     "family": "oscar"
    }
@@ -14483,7 +14455,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1960,
     "result": "nomination",
-    "work": "البعض يفضلونها ساخنة",
+    "work": "Some Like It Hot",
     "work_id": "Q190086",
     "family": "oscar"
    },
@@ -14501,7 +14473,7 @@
     "name_en": "Golden Globe Award for Best Actor – Motion Picture Musical or Comedy",
     "year": 1960,
     "result": "win",
-    "work": "البعض يفضلونها ساخنة",
+    "work": "Some Like It Hot",
     "work_id": "Q190086",
     "family": "golden_globe"
    },
@@ -14510,7 +14482,7 @@
     "name_en": "BAFTA Award for Best Actor in a Leading Role",
     "year": 1959,
     "result": "win",
-    "work": "البعض يفضلونها ساخنة",
+    "work": "Some Like It Hot",
     "work_id": "Q190086",
     "family": "bafta"
    },
@@ -15438,7 +15410,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1955,
     "result": "nomination",
-    "work": "Q1219923",
+    "work": "Magnificent Obsession",
     "work_id": "Q1219923",
     "family": "oscar"
    },
@@ -15802,7 +15774,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1953,
     "result": "nomination",
-    "work": "لنغني تحت المطر",
+    "work": "Singin' in the Rain",
     "work_id": "Q309153",
     "family": "oscar"
    }
@@ -16484,7 +16456,7 @@
     "name_en": "BAFTA Award for Best Actress in a Leading Role",
     "year": 1991,
     "result": "win",
-    "work": "توصيل الآنسة دايزي",
+    "work": "Driving Miss Daisy",
     "work_id": "Q211373",
     "family": "bafta"
    },
@@ -16493,7 +16465,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1990,
     "result": "win",
-    "work": "توصيل الآنسة دايزي",
+    "work": "Driving Miss Daisy",
     "work_id": "Q211373",
     "family": "oscar"
    },
@@ -16502,7 +16474,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1990,
     "result": "nomination",
-    "work": "توصيل الآنسة دايزي",
+    "work": "Driving Miss Daisy",
     "work_id": "Q211373",
     "family": "oscar"
    },
@@ -18053,7 +18025,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 2023,
     "result": "nomination",
-    "work": "آل فابلمان",
+    "work": "The Fabelmans",
     "work_id": "Q107710009",
     "family": "oscar"
    },
@@ -18071,7 +18043,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1981,
     "result": "nomination",
-    "work": "أناس عاديون",
+    "work": "Ordinary People",
     "work_id": "Q503313",
     "family": "oscar"
    },
@@ -18648,7 +18620,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1996,
     "result": "nomination",
-    "work": "أبولو 13",
+    "work": "Apollo 13",
     "work_id": "Q106428",
     "family": "oscar"
    }
@@ -18831,7 +18803,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1991,
     "result": "nomination",
-    "work": "يرقص مع الذئاب",
+    "work": "Dances with Wolves",
     "work_id": "Q20456",
     "family": "oscar"
    },
@@ -18840,7 +18812,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1991,
     "result": "win",
-    "work": "يرقص مع الذئاب",
+    "work": "Dances with Wolves",
     "work_id": "Q20456",
     "family": "oscar"
    },
@@ -18849,7 +18821,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1991,
     "result": "nomination",
-    "work": "يرقص مع الذئاب",
+    "work": "Dances with Wolves",
     "work_id": "Q20456",
     "family": "oscar"
    },
@@ -18858,7 +18830,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1991,
     "result": "win",
-    "work": "يرقص مع الذئاب",
+    "work": "Dances with Wolves",
     "work_id": "Q20456",
     "family": "oscar"
    },
@@ -18867,7 +18839,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1991,
     "result": "nomination",
-    "work": "يرقص مع الذئاب",
+    "work": "Dances with Wolves",
     "work_id": "Q20456",
     "family": "oscar"
    },
@@ -19567,7 +19539,7 @@
     "name_en": "Golden Globe Award for Best Supporting Actor – Motion Picture",
     "year": 1957,
     "result": "nomination",
-    "work": "12 رجلا غاضبا",
+    "work": "12 Angry Men",
     "work_id": "Q2345",
     "family": "golden_globe"
    },
@@ -19631,7 +19603,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1975,
     "result": "nomination",
-    "work": "العراب: الجزء الثاني",
+    "work": "The Godfather Part II",
     "work_id": "Q184768",
     "family": "oscar"
    }
@@ -20731,7 +20703,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1987,
     "result": "nomination",
-    "work": "غرفة مع منظر",
+    "work": "A Room with a View",
     "work_id": "Q203574",
     "family": "oscar"
    },
@@ -20740,7 +20712,7 @@
     "name_en": "BAFTA Award for Best Actress in a Leading Role",
     "year": 1987,
     "result": "win",
-    "work": "غرفة مع منظر",
+    "work": "A Room with a View",
     "work_id": "Q203574",
     "family": "bafta"
    },
@@ -20749,7 +20721,7 @@
     "name_en": "Golden Globe Award for Best Supporting Actress – Motion Picture",
     "year": 1987,
     "result": "win",
-    "work": "غرفة مع منظر",
+    "work": "A Room with a View",
     "work_id": "Q203574",
     "family": "golden_globe"
    },
@@ -20767,7 +20739,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1979,
     "result": "win",
-    "work": "جناح كاليفورنيا",
+    "work": "California Suite",
     "work_id": "Q1171692",
     "family": "oscar"
    },
@@ -20776,7 +20748,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1979,
     "result": "nomination",
-    "work": "جناح كاليفورنيا",
+    "work": "California Suite",
     "work_id": "Q1171692",
     "family": "oscar"
    },
@@ -20785,7 +20757,7 @@
     "name_en": "Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy",
     "year": 1979,
     "result": "win",
-    "work": "جناح كاليفورنيا",
+    "work": "California Suite",
     "work_id": "Q1171692",
     "family": "golden_globe"
    },
@@ -20996,7 +20968,7 @@
     "name_en": "Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy",
     "year": 2023,
     "result": "nomination",
-    "work": "بابل",
+    "work": "Babylon",
     "work_id": "Q107119206",
     "family": "golden_globe"
    },
@@ -21151,7 +21123,7 @@
     "name_en": "Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy",
     "year": 1959,
     "result": "win",
-    "work": "البعض يفضلونها ساخنة",
+    "work": "Some Like It Hot",
     "work_id": "Q190086",
     "family": "golden_globe"
    }
@@ -21165,7 +21137,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1975,
     "result": "win",
-    "work": "العراب: الجزء الثاني",
+    "work": "The Godfather Part II",
     "work_id": "Q184768",
     "family": "oscar"
    },
@@ -21174,7 +21146,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1975,
     "result": "nomination",
-    "work": "العراب: الجزء الثاني",
+    "work": "The Godfather Part II",
     "work_id": "Q184768",
     "family": "oscar"
    },
@@ -21183,7 +21155,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1973,
     "result": "win",
-    "work": "العراب",
+    "work": "The Godfather",
     "work_id": "Q47703",
     "family": "oscar"
    },
@@ -21192,7 +21164,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1973,
     "result": "nomination",
-    "work": "العراب",
+    "work": "The Godfather",
     "work_id": "Q47703",
     "family": "oscar"
    }
@@ -21252,7 +21224,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 2007,
     "result": "nomination",
-    "work": "المغادرون",
+    "work": "The Departed",
     "work_id": "Q172975",
     "family": "oscar"
    }
@@ -21316,7 +21288,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1973,
     "result": "win",
-    "work": "العراب",
+    "work": "The Godfather",
     "work_id": "Q47703",
     "family": "oscar"
    },
@@ -21325,7 +21297,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1973,
     "result": "nomination",
-    "work": "العراب",
+    "work": "The Godfather",
     "work_id": "Q47703",
     "family": "oscar"
    },
@@ -21334,7 +21306,7 @@
     "name_en": "Golden Globe Award for Best Actor – Motion Picture Drama",
     "year": 1973,
     "result": "win",
-    "work": "العراب",
+    "work": "The Godfather",
     "work_id": "Q47703",
     "family": "golden_globe"
    },
@@ -21575,7 +21547,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1990,
     "result": "nomination",
-    "work": "جرائم وجنح",
+    "work": "Crimes and Misdemeanors",
     "work_id": "Q181555",
     "family": "oscar"
    },
@@ -22440,7 +22412,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1992,
     "result": "nomination",
-    "work": "بارتون فينك",
+    "work": "Barton Fink",
     "work_id": "Q237215",
     "family": "oscar"
    }
@@ -22989,7 +22961,7 @@
     "name_en": "Academy Award for Best Original Dramatic or Comedy Score",
     "year": 1960,
     "result": "nomination",
-    "work": "بن هور",
+    "work": "Ben-Hur",
     "work_id": "Q180098",
     "family": "oscar"
    },
@@ -22998,7 +22970,7 @@
     "name_en": "Academy Award for Best Original Score",
     "year": 1960,
     "result": "win",
-    "work": "بن هور",
+    "work": "Ben-Hur",
     "work_id": "Q180098",
     "family": "oscar"
    },
@@ -23289,7 +23261,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 2005,
     "result": "win",
-    "work": "فتاة المليون دولار",
+    "work": "Million Dollar Baby",
     "work_id": "Q184255",
     "family": "oscar"
    },
@@ -23298,7 +23270,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 2005,
     "result": "nomination",
-    "work": "فتاة المليون دولار",
+    "work": "Million Dollar Baby",
     "work_id": "Q184255",
     "family": "oscar"
    },
@@ -23307,7 +23279,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1995,
     "result": "nomination",
-    "work": "الخلاص من شاوشانك",
+    "work": "The Shawshank Redemption",
     "work_id": "Q172241",
     "family": "oscar"
    },
@@ -23316,7 +23288,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1990,
     "result": "nomination",
-    "work": "توصيل الآنسة دايزي",
+    "work": "Driving Miss Daisy",
     "work_id": "Q211373",
     "family": "oscar"
    },
@@ -23444,7 +23416,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1951,
     "result": "nomination",
-    "work": "سانسيت بوليفارد",
+    "work": "Sunset Boulevard",
     "work_id": "Q193570",
     "family": "oscar"
    }
@@ -23508,7 +23480,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1979,
     "result": "nomination",
-    "work": "جناح كاليفورنيا",
+    "work": "California Suite",
     "work_id": "Q1171692",
     "family": "oscar"
    },
@@ -23722,7 +23694,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 2018,
     "result": "nomination",
-    "work": "شكل الماء",
+    "work": "The Shape of Water",
     "work_id": "Q26698156",
     "family": "oscar"
    },
@@ -23740,7 +23712,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 2012,
     "result": "win",
-    "work": "المساعدة",
+    "work": "The Help",
     "work_id": "Q204374",
     "family": "oscar"
    },
@@ -23749,7 +23721,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 2012,
     "result": "nomination",
-    "work": "المساعدة",
+    "work": "The Help",
     "work_id": "Q204374",
     "family": "oscar"
    },
@@ -23758,7 +23730,7 @@
     "name_en": "BAFTA Award for Best Actress in a Supporting Role",
     "year": 2012,
     "result": "win",
-    "work": "المساعدة",
+    "work": "The Help",
     "work_id": "Q204374",
     "family": "bafta"
    },
@@ -23853,7 +23825,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1940,
     "result": "nomination",
-    "work": "ذهب مع الريح",
+    "work": "Gone with the Wind",
     "work_id": "Q2875",
     "family": "oscar"
    }
@@ -23894,7 +23866,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1942,
     "result": "nomination",
-    "work": "المواطن كين",
+    "work": "Citizen Kane",
     "work_id": "Q24815",
     "family": "oscar"
    },
@@ -23903,7 +23875,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1942,
     "result": "nomination",
-    "work": "المواطن كين",
+    "work": "Citizen Kane",
     "work_id": "Q24815",
     "family": "oscar"
    },
@@ -23912,7 +23884,7 @@
     "name_en": "Academy Award for Best Writing, Original Screenplay",
     "year": 1942,
     "result": "win",
-    "work": "المواطن كين",
+    "work": "Citizen Kane",
     "work_id": "Q24815",
     "family": "oscar"
    },
@@ -23921,7 +23893,7 @@
     "name_en": "Academy Award for Best Writing, Original Screenplay",
     "year": 1942,
     "result": "nomination",
-    "work": "المواطن كين",
+    "work": "Citizen Kane",
     "work_id": "Q24815",
     "family": "oscar"
    }
@@ -24453,7 +24425,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 2003,
     "result": "nomination",
-    "work": "الطريق إلى الهلاك",
+    "work": "Road to Perdition",
     "work_id": "Q468033",
     "family": "oscar"
    },
@@ -24471,7 +24443,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1987,
     "result": "win",
-    "work": "لون المال",
+    "work": "The Color of Money",
     "work_id": "Q470916",
     "family": "oscar"
    },
@@ -24480,7 +24452,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1987,
     "result": "nomination",
-    "work": "لون المال",
+    "work": "The Color of Money",
     "work_id": "Q470916",
     "family": "oscar"
    },
@@ -25124,7 +25096,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1985,
     "result": "win",
-    "work": "أماديوس",
+    "work": "Amadeus",
     "work_id": "Q190956",
     "family": "oscar"
    },
@@ -25133,7 +25105,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1985,
     "result": "nomination",
-    "work": "أماديوس",
+    "work": "Amadeus",
     "work_id": "Q190956",
     "family": "oscar"
    },
@@ -25576,7 +25548,7 @@
     "name_en": "Golden Globe Award for Best Actress in a Motion Picture – Musical or Comedy",
     "year": null,
     "result": "win",
-    "work": "Q303235",
+    "work": "The Three Musketeers",
     "work_id": "Q303235",
     "family": "golden_globe"
    }
@@ -26336,7 +26308,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1980,
     "result": "nomination",
-    "work": "القيامة الآن",
+    "work": "Apocalypse Now",
     "work_id": "Q182692",
     "family": "oscar"
    },
@@ -26345,7 +26317,7 @@
     "name_en": "BAFTA Award for Best Actor in a Supporting Role",
     "year": 1980,
     "result": "win",
-    "work": "القيامة الآن",
+    "work": "Apocalypse Now",
     "work_id": "Q182692",
     "family": "bafta"
    },
@@ -26363,7 +26335,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 1973,
     "result": "nomination",
-    "work": "العراب",
+    "work": "The Godfather",
     "work_id": "Q47703",
     "family": "oscar"
    }
@@ -26478,7 +26450,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1995,
     "result": "nomination",
-    "work": "كويز شو",
+    "work": "Quiz Show",
     "work_id": "Q651722",
     "family": "oscar"
    },
@@ -26487,7 +26459,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1995,
     "result": "nomination",
-    "work": "كويز شو",
+    "work": "Quiz Show",
     "work_id": "Q651722",
     "family": "oscar"
    },
@@ -26505,7 +26477,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1981,
     "result": "win",
-    "work": "أناس عاديون",
+    "work": "Ordinary People",
     "work_id": "Q503313",
     "family": "oscar"
    },
@@ -26514,7 +26486,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1981,
     "result": "nomination",
-    "work": "أناس عاديون",
+    "work": "Ordinary People",
     "work_id": "Q503313",
     "family": "oscar"
    },
@@ -26523,7 +26495,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1974,
     "result": "nomination",
-    "work": "اللدغة",
+    "work": "The Sting",
     "work_id": "Q62665",
     "family": "oscar"
    },
@@ -27149,7 +27121,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1994,
     "result": "nomination",
-    "work": "بقايا اليوم",
+    "work": "The Remains of the Day",
     "work_id": "Q1625242",
     "family": "oscar"
    },
@@ -27176,7 +27148,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1987,
     "result": "win",
-    "work": "غرفة مع منظر",
+    "work": "A Room with a View",
     "work_id": "Q203574",
     "family": "oscar"
    },
@@ -27185,7 +27157,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1987,
     "result": "nomination",
-    "work": "غرفة مع منظر",
+    "work": "A Room with a View",
     "work_id": "Q203574",
     "family": "oscar"
    },
@@ -27511,7 +27483,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1996,
     "result": "nomination",
-    "work": "كازينو",
+    "work": "Casino",
     "work_id": "Q220910",
     "family": "oscar"
    },
@@ -27520,7 +27492,7 @@
     "name_en": "Golden Globe Award for Best Actress – Motion Picture Drama",
     "year": 1995,
     "result": "win",
-    "work": "كازينو",
+    "work": "Casino",
     "work_id": "Q220910",
     "family": "golden_globe"
    }
@@ -27548,7 +27520,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1973,
     "result": "nomination",
-    "work": "مغامرة بوسيدون",
+    "work": "The Poseidon Adventure",
     "work_id": "Q874496",
     "family": "oscar"
    },
@@ -27766,7 +27738,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1984,
     "result": "win",
-    "work": "شروط إظهار العاطفة",
+    "work": "Terms of Endearment",
     "work_id": "Q185071",
     "family": "oscar"
    },
@@ -27775,7 +27747,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1984,
     "result": "nomination",
-    "work": "شروط إظهار العاطفة",
+    "work": "Terms of Endearment",
     "work_id": "Q185071",
     "family": "oscar"
    },
@@ -27784,7 +27756,7 @@
     "name_en": "Golden Globe Award for Best Actress – Motion Picture Drama",
     "year": 1984,
     "result": "win",
-    "work": "شروط إظهار العاطفة",
+    "work": "Terms of Endearment",
     "work_id": "Q185071",
     "family": "golden_globe"
    },
@@ -28698,7 +28670,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1988,
     "result": "nomination",
-    "work": "اعداء الامير",
+    "work": "Full Metal Jacket",
     "work_id": "Q243439",
     "family": "oscar"
    },
@@ -28743,7 +28715,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1972,
     "result": "nomination",
-    "work": "برتقالة آلية",
+    "work": "A Clockwork Orange",
     "work_id": "Q181086",
     "family": "oscar"
    },
@@ -28752,7 +28724,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1972,
     "result": "nomination",
-    "work": "برتقالة آلية",
+    "work": "A Clockwork Orange",
     "work_id": "Q181086",
     "family": "oscar"
    },
@@ -28761,7 +28733,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1972,
     "result": "nomination",
-    "work": "برتقالة آلية",
+    "work": "A Clockwork Orange",
     "work_id": "Q181086",
     "family": "oscar"
    },
@@ -28797,7 +28769,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1965,
     "result": "nomination",
-    "work": "دكتور سترينجلوف",
+    "work": "Dr. Strangelove",
     "work_id": "Q105702",
     "family": "oscar"
    },
@@ -28806,7 +28778,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1965,
     "result": "nomination",
-    "work": "دكتور سترينجلوف",
+    "work": "Dr. Strangelove",
     "work_id": "Q105702",
     "family": "oscar"
    },
@@ -28815,7 +28787,7 @@
     "name_en": "Academy Award for Best Writing, Adapted Screenplay",
     "year": 1965,
     "result": "nomination",
-    "work": "دكتور سترينجلوف",
+    "work": "Dr. Strangelove",
     "work_id": "Q105702",
     "family": "oscar"
    }
@@ -29386,7 +29358,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1977,
     "result": "nomination",
-    "work": "روكي",
+    "work": "Rocky",
     "work_id": "Q188652",
     "family": "oscar"
    },
@@ -29395,7 +29367,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1975,
     "result": "nomination",
-    "work": "العراب: الجزء الثاني",
+    "work": "The Godfather Part II",
     "work_id": "Q184768",
     "family": "oscar"
    }
@@ -29418,7 +29390,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 2009,
     "result": "nomination",
-    "work": "الحالة المحيرة لبنجامين بتن",
+    "work": "The Curious Case of Benjamin Button",
     "work_id": "Q183239",
     "family": "oscar"
    }
@@ -29560,7 +29532,7 @@
     "name_en": "Academy Award for Best Supporting Actress",
     "year": 1983,
     "result": "nomination",
-    "work": "توتسي",
+    "work": "Tootsie",
     "work_id": "Q221249",
     "family": "oscar"
    }
@@ -30068,7 +30040,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1940,
     "result": "win",
-    "work": "ذهب مع الريح",
+    "work": "Gone with the Wind",
     "work_id": "Q2875",
     "family": "oscar"
    },
@@ -30077,7 +30049,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1940,
     "result": "nomination",
-    "work": "ذهب مع الريح",
+    "work": "Gone with the Wind",
     "work_id": "Q2875",
     "family": "oscar"
    }
@@ -30091,7 +30063,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 2019,
     "result": "nomination",
-    "work": "الكتاب الأخضر",
+    "work": "Green Book",
     "work_id": "Q48673898",
     "family": "oscar"
    },
@@ -30100,7 +30072,7 @@
     "name_en": "Golden Globe Award for Best Actor – Motion Picture Musical or Comedy",
     "year": 2019,
     "result": "nomination",
-    "work": "الكتاب الأخضر",
+    "work": "Green Book",
     "work_id": "Q48673898",
     "family": "golden_globe"
    },
@@ -30314,7 +30286,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1940,
     "result": "win",
-    "work": "ذهب مع الريح",
+    "work": "Gone with the Wind",
     "work_id": "Q2875",
     "family": "oscar"
    },
@@ -30323,7 +30295,7 @@
     "name_en": "Academy Award for Best Actress",
     "year": 1940,
     "result": "nomination",
-    "work": "ذهب مع الريح",
+    "work": "Gone with the Wind",
     "work_id": "Q2875",
     "family": "oscar"
    },
@@ -30433,7 +30405,7 @@
     "name_en": "Academy Award for Best Picture",
     "year": 1965,
     "result": "nomination",
-    "work": "ماري بوبينز",
+    "work": "Mary Poppins",
     "work_id": "Q209170",
     "family": "oscar"
    },
@@ -31622,7 +31594,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1951,
     "result": "nomination",
-    "work": "سانسيت بوليفارد",
+    "work": "Sunset Boulevard",
     "work_id": "Q193570",
     "family": "oscar"
    }
@@ -31732,7 +31704,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1960,
     "result": "win",
-    "work": "بن هور",
+    "work": "Ben-Hur",
     "work_id": "Q180098",
     "family": "oscar"
    },
@@ -31741,7 +31713,7 @@
     "name_en": "Academy Award for Best Director",
     "year": 1960,
     "result": "nomination",
-    "work": "بن هور",
+    "work": "Ben-Hur",
     "work_id": "Q180098",
     "family": "oscar"
    },
@@ -31750,7 +31722,7 @@
     "name_en": "BAFTA Award for Best Direction",
     "year": 1960,
     "result": "win",
-    "work": "بن هور",
+    "work": "Ben-Hur",
     "work_id": "Q180098",
     "family": "bafta"
    },
@@ -31759,7 +31731,7 @@
     "name_en": "Golden Globe Award for Best Director",
     "year": 1960,
     "result": "win",
-    "work": "بن هور",
+    "work": "Ben-Hur",
     "work_id": "Q180098",
     "family": "golden_globe"
    },
@@ -31931,7 +31903,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 2018,
     "result": "nomination",
-    "work": "ثلاث لوحات خارج إيبينغ، ميزوري",
+    "work": "Three Billboards Outside Ebbing, Missouri",
     "work_id": "Q24053277",
     "family": "oscar"
    },
@@ -31940,7 +31912,7 @@
     "name_en": "Academy Award for Best Supporting Actor",
     "year": 2010,
     "result": "nomination",
-    "work": "المبعوث",
+    "work": "The Messenger",
     "work_id": "Q466358",
     "family": "oscar"
    },
@@ -31949,7 +31921,7 @@
     "name_en": "Academy Award for Best Actor",
     "year": 1997,
     "result": "nomination",
-    "work": "الشعب ضد لاري فلينت",
+    "work": "The People vs. Larry Flynt",
     "work_id": "Q750077",
     "family": "oscar"
    },
