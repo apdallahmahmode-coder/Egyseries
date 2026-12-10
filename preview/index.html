@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-2310';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-2320';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1708,7 +1708,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b120';
+var BUILD='2026-12-10b121';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -1717,21 +1717,11 @@ function czSid(id){ if(!id) return id; var m=CZSIDMAP; return (m&&m[id])?m[id]:i
 (function(){
   fetch('song_id_map.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(m){
     if(!m||typeof m!=='object') return; CZSIDMAP=m;
-    try{ if(localStorage.getItem('cz_sidmap_v1')==='1') return }catch(e){}
-    var fix=function(o){
-      if(!o||typeof o!=='object') return;
-      var keys=[]; for(var k in o){ if(Object.prototype.hasOwnProperty.call(o,k)) keys.push(k) }
-      for(var i=0;i<keys.length;i++){ var k=keys[i];
-        if(m[k]){ var nk=m[k];
-          if(o[nk]===undefined){ o[nk]=o[k] } else if(o[nk]&&typeof o[nk]==='object'&&o[k]&&typeof o[k]==='object'){
-            for(var kk in o[k]){ if(Object.prototype.hasOwnProperty.call(o[k],kk)&&o[nk][kk]===undefined) o[nk][kk]=o[k][kk] }
-          }
-          try{ delete o[k] }catch(e){}
-        } else { fix(o[k]) }
-      }
-    };
-    ['egy_my','cz_user_v1'].forEach(function(name){ try{ var raw=localStorage.getItem(name); if(!raw) return; var j=JSON.parse(raw); fix(j); localStorage.setItem(name,JSON.stringify(j)) }catch(e){} });
-    try{ localStorage.setItem('cz_sidmap_v1','1') }catch(e){}
+    /* STOPPED 2026-12-10: the in-place rewrite of the stored library is disabled until the
+       id map is confirmed. It deleted a record's old key even when the new key already held a
+       value, so a rating kept on the duplicate id could be dropped without being merged.
+       czSid() still translates ids at read time, which needs no stored change. */
+    return;
   }).catch(function(){});
 })();
 var WHY=null;
