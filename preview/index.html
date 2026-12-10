@@ -3588,7 +3588,13 @@ function arows(list){
   if(cards) h='<div class="arcs">'+cards+'</div>'+h;
   return h;
 }
-var PMG={};
+var PMG={}, PCWL=0;
+/* RULE: crew credits scraped from elcinema live in pcrew.json, keyed by artist, as
+   [workId, role] pairs; the page expands them from the catalogue so titles and years
+   always match the site's own data. A work already on the page keeps one row and only
+   gains the credit role, so nobody sees the same work twice. */
+function pcload(cb){ if(window.PCW){cb&&cb();return} if(PCWL){return} PCWL=1;
+  fetch('pcrew.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){ window.PCW=j||{} }).catch(function(){ window.PCW={} }).then(function(){ cb&&cb() }) }
 function pdraw(key){
   var ix=aidx(), e=ix[key], host=document.getElementById('personView');   if(!e){ var an0=artxNorm()[key]; if(an0 && ((an0.bio&&String(an0.bio).trim()) || (an0.w&&an0.w.length))){ e={n:String(an0.name||key),w:[]} } }
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
@@ -3621,6 +3627,14 @@ function pdraw(key){
     if(hit){ if(c1[3] && String(hit.role||'').indexOf(c1[3])<0) hit.role=(hit.role?hit.role+'، ':'')+c1[3]; continue }
     var ne={i:c1[4],t:c1[0],y:parseInt(c1[1],10)||0,m:(String(c1[2]||'').indexOf('مسلسل')>=0?'tv':'cinema'),role:c1[3]||''};
     seenW[c1[4]]=ne; allw.push(ne) }
+  if(!window.PCW){ pcload(function(){ try{ if(document.body.getAttribute('data-view')==='person') pdraw(key) }catch(e){} }) }
+  var pcw=(window.PCW&&window.PCW[key])||[];
+  for(var q2=0;q2<pcw.length;q2++){ var p2=pcw[q2]; if(!p2||!p2[0]) continue;
+    var wd=wfind(p2[0]); if(!wd) continue;
+    var h2=seenW[p2[0]];
+    if(h2){ if(p2[1] && String(h2.role||'').indexOf(p2[1])<0) h2.role=(h2.role?h2.role+'، ':'')+p2[1]; continue }
+    var n2={i:p2[0],t:wd.t,y:parseInt(wd.y,10)||0,m:(wd.k==='series'?'tv':'cinema'),role:p2[1]||''};
+    seenW[p2[0]]=n2; allw.push(n2) }
   /* RULE: the catalogue links a person by name, so two people who share a name end up on
      one page. When the artist's own dates contradict the works on the page we mark the page
      «اسم متكرر»; when most of the works predate the artist's birth the page carries two
