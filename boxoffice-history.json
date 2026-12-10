@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T10:20:00+02:00",
+ "updated_at": "2026-12-10T16:12:00+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -798,6 +798,73 @@
     }
    ],
    "corroboration": "published 2026-12-10: washwasha 2026-12-09 22:02 printed the tracker's full set exactly (Hadoota 2,615,948 / 16,272 / 189,681,790; Leila 563,930 / 3,872 / 14,789,437; Wala 224,216 / 1,581 / 46,355,053) and almasryalyoum 2026-12-09 (Hadoota 2,615,000 / 189.7m; Naseeb 715 / 10 tickets). arithmetic: every cumulative equals the 7 December cumulative plus the day's take. rejected: Film Yard set carried by khabrabyad (Hadoota 2,612,000; Leila 565,000; Wala 238,000)."
+  },
+  {
+   "d": "2026-12-09",
+   "captured_at": "2026-12-10T16:12:00+02:00",
+   "source": "cinema-track.com",
+   "status": "captured_not_published",
+   "total": 3527408,
+   "tickets": 21511,
+   "films": 5,
+   "rows": [
+    {
+     "d": "2026-12-09",
+     "f": "hadoota",
+     "rev": 2607608,
+     "tix": 15436,
+     "cin": 73,
+     "vs": -23.8,
+     "total": 192289398,
+     "st": "Now Playing",
+     "fetched": "2026-12-10T16:12:00+02:00"
+    },
+    {
+     "d": "2026-12-09",
+     "f": "leila-bazet-khalis",
+     "rev": 491691,
+     "tix": 3133,
+     "cin": 61,
+     "vs": -35.3,
+     "total": 15281128,
+     "st": "Now Playing",
+     "fetched": "2026-12-10T16:12:00+02:00"
+    },
+    {
+     "d": "2026-12-09",
+     "f": "wala-kan-ala-el-bal",
+     "rev": 219035,
+     "tix": 1541,
+     "cin": 42,
+     "vs": -8.9,
+     "total": 46574088,
+     "st": "Now Playing",
+     "fetched": "2026-12-10T16:12:00+02:00"
+    },
+    {
+     "d": "2026-12-09",
+     "f": "matloub-aaeleyan",
+     "rev": 138974,
+     "tix": 960,
+     "cin": 42,
+     "vs": -17.5,
+     "total": 81428280,
+     "st": "Now Playing",
+     "fetched": "2026-12-10T16:12:00+02:00"
+    },
+    {
+     "d": "2026-12-09",
+     "f": "crybto",
+     "rev": 70100,
+     "tix": 441,
+     "cin": 16,
+     "vs": -21.4,
+     "total": 4272003,
+     "st": "Now Playing",
+     "fetched": "2026-12-10T16:12:00+02:00"
+    }
+   ],
+   "corroboration": "pending: only the Film Yard set carried by youm7 has 9 December figures so far (Hadoota 2,550,501 / cumulative 196,137,364; Leila 533,957 / cumulative 35,631,837), which is excluded"
   }
  ]
 }
