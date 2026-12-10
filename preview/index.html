@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-2350';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-11-0139';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1708,7 +1708,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b166';
+var BUILD='2026-12-10b167';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -1850,13 +1850,15 @@ window.czBlankPass=czBlankPass;
 var NAVLOCK=false;
 function navState(){ try{ return history.state||{} }catch(e){ return {} } }
 function pushNav(st,hash){ if(NAVLOCK) return; st.d=(navState().d||0)+1; try{ history.pushState(st,'',hash||location.hash) }catch(e){} }
-function back(){ var st=navState(); var v=document.body.getAttribute('data-view'); if(st&&(st.w||st.p||st.u||st.sheet)){ try{ history.back(); return }catch(e){} } if((st.d||0)>0){ try{ history.back(); return }catch(e){} } if(v!=='home'){ go('home'); return } try{ history.back() }catch(e){} }
+function back(){ var st=navState(); var v=document.body.getAttribute('data-view'); if(st&&(st.w||st.p||st.u||st.sheet||st.fxw||st.fxp)){ try{ history.back(); return }catch(e){} } if((st.d||0)>0){ try{ history.back(); return }catch(e){} } if(v!=='home'){ go('home'); return } try{ history.back() }catch(e){} }
 function closeSheetNow(){ var s=document.getElementById('sheet'); if(s) s.classList.remove('on') }
 window.addEventListener('popstate',function(){
   var st=navState();
   if(st&&st.sheet){ closeSheetNow(); return }
   closeSheetNow();
   if(st&&(st.w||st.p||st.u)) return;
+  if(st&&st.fxw){ try{ fxwork(st.fxw,true) }catch(e){} return }
+  if(st&&st.fxp){ try{ fxperson(st.fxp,false) }catch(e){} return }
   if(st&&st.toon){ try{ cartOpen(st.toon,false) }catch(e){} return }
   NAVLOCK=true;
   try{
@@ -2416,7 +2418,7 @@ function clasPool(){
    partition, never a re-sort: nothing else about the order changes. */
 function pfirst(a,hasP){ var y=[],n=[]; a=a||[]; for(var i=0;i<a.length;i++){ (hasP(a[i])?y:n).push(a[i]) } return y.concat(n) }
 function pHasPoster(x){ return !!(x&&x.u) }
-function kindOf(x){ if(!x) return ''; if(String(x.i||'').indexOf('pl:')===0) return 'مسرحية'; if(x.ct) return 'كرتون'; if(x.ty==='sahra') return 'سهرة'; if(x.ty==='tv') return 'فيلم تلفزيوني'; return (String(x.i||'').charAt(0)==='f')?'فيلم':'مسلسل' }
+function kindOf(x){ if(!x) return ''; if(String(x.i||'').indexOf('pl:')===0) return 'مسرحية'; if(x.ct) return 'كرتون'; if(x.ty==='sahra') return 'سهرة'; if(x.ty==='tv') return 'فيلم تلفزيوني'; return (x.k==='series')?'مسلسل':(x.k==='film')?'فيلم':((String(x.i||'').charAt(0)==='f')?'فيلم':'مسلسل') }
 /* classicas rail ordered by poster quality: highest resolution first, no-poster last */
 var PD=null, PDL=[];
 function pdLoad(cb){ if(PD){cb&&cb();return} if(cb) PDL.push(cb); if(PDL.length>1) return;
@@ -2511,7 +2513,7 @@ document.getElementById('fgrid').addEventListener('click',function(e){ var c=e.t
 function fsheet(i){ var x=flist[i]; if(!x)return; wopen(x.i,true) }
 function sheetFor(x){
   var h='<div class="x">×</div><div class="p">'+(x.pfull?'<img src="'+x.pfull+'" alt="" loading="lazy" decoding="async">':(x.v?'<img src="'+x.v+'" alt="" loading="lazy" decoding="async">':ph(x.t,x.y)))+'</div>';
-  h+='<div class="info"><h2>'+esc(x.t)+'</h2>'+(x.y?'<div class="line">'+x.y+'</div>':'')+((function(){ var v=(typeof ftRev==='function')?ftRev(x.i):null; return v?('<div class="wrev"><b>'+v[0].toLocaleString('en-US')+' جنيه</b><span>إجمالي الإيرادات'+(v[1]?' حتى '+esc(v[1]):'')+'</span></div>'):'' })())+'<div class="badge">'+(x.ty?'سهرات وأفلام تلفزيونية':(x.i.charAt(0)==='f'?'فيلم':'مسلسل'))+'</div>';
+  h+='<div class="info"><h2>'+esc(x.t)+'</h2>'+(x.y?'<div class="line">'+x.y+'</div>':'')+((function(){ var v=(typeof ftRev==='function')?ftRev(x.i):null; return v?('<div class="wrev"><b>'+v[0].toLocaleString('en-US')+' جنيه</b><span>إجمالي الإيرادات'+(v[1]?' حتى '+esc(v[1]):'')+'</span></div>'):'' })())+'<div class="badge">'+(x.ty?'سهرات وأفلام تلفزيونية':kindOf(x))+'</div>';
   h+=(x.c?'<div class="cast">'+esc(x.c)+'</div>':'')+(x.d?'<div class="desc">'+esc(x.d)+'</div>':'')+'</div>';
   /* the work sheet carried no favourite control at all: a film or a series could not be put
      on the shelf from the page it belongs to. Same handlers as the song sheet, same record. */
@@ -4351,7 +4353,7 @@ function fxwork(id,keep){
      foreign list the visitor came from, with its filters still applied - never on home.
      The work page gets its own history entry that remembers the list behind it, so
      history.back() pops to that list and the FX state (query, genre, sort) is untouched. */
-  if(!keep){ try{ history.pushState({v:'films',fx:1,d:(navState().d||0)+1},'') }catch(e){} }
+  if(!keep){ try{ history.pushState({fxw:id,d:(navState().d||0)+1},'') }catch(e){} }
   fxshard('f',id,function(f){
     if(!f){ host.innerHTML='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>العمل</h1></div><div class="wempty">مش لاقيين العمل ده.</div>'; return }
     var isS=f.k==='series';
@@ -4427,15 +4429,16 @@ function fpxGrid(list){
   }
   return out?'<div class="arcs">'+out+'</div>':''
 }
-function fxperson(id){
-  if(!window.ARTXDONE){ artxLoad(function(){ fxperson(id) }); return }
+function fxperson(id,push){
+  if(!window.ARTXDONE){ artxLoad(function(){ fxperson(id,push) }); return }
   var al=qalias()[id]; if(al){ popen(al,true); return }
   var host=document.getElementById('personView'); if(!host) return;
   host.innerHTML='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div><div class="wempty">بيتحمّل…</div>';
   var prev=document.body.getAttribute('data-view')||'work';
   FX.pstack={work:(prev==='work'?FX.cur:null)};
   go('person'); window.scrollTo(0,0);
-  if(!AWD){ awload(function(){ try{ if(document.body.getAttribute('data-view')==='person') fxperson(id) }catch(e){} }) }
+  if(push!==false){ try{ history.pushState({fxp:id,d:(navState().d||0)+1},'') }catch(e){} }
+  if(!AWD){ awload(function(){ try{ if(document.body.getAttribute('data-view')==='person') fxperson(id,false) }catch(e){} }) }
   fpxLoad(function(){ fxposterLoad(function(){
     fxshard('p',id,function(p){
       var x=fpxRec(id), head='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
@@ -5166,6 +5169,7 @@ function listOpen(id){
     }
     h+='</div>';
     host.innerHTML=h;
+    var lbk=host.querySelector('[data-back]'); if(lbk) lbk.addEventListener('click',function(){ back() });
     host.querySelectorAll('[data-lrow]').forEach(function(el){
       el.addEventListener('click',function(){ var it=items[+el.getAttribute('data-lrow')];
         if(it&&it.i&&window.wfind&&wfind(it.i)){ openFid(it.i); return }
