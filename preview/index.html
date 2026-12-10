@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1925';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1932';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -15,7 +15,7 @@ window.fetch=function(u,o){try{
 }catch(e){}
 return f.call(this,u,o)}})();</script>
 <script src="cz-cache.js?v=2"></script>
-<script src="i18n.js?v=2026-12-10-2"></script>
+<script src="i18n.js?v=2026-12-10-3"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سينمازيكا</title>
 <style>
@@ -1707,7 +1707,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b112';
+var BUILD='2026-12-10b113';
 var WHY=null;
 fetch('why.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j&&typeof j==='object'){ WHY=j; try{ var wy=document.getElementById('hkwhy'); if(wy&&HK) wy.textContent=whyLine(HK) }catch(e){} } }).catch(function(){});
 /* صور أعرض من ١.٢ (١٦:٩ وأمثالها) دي لقطات من العمل مش بوسترات: بتتعامل كـ«مفيش بوستر»
@@ -2984,7 +2984,7 @@ function singerPage(x){
   var sdefs=[['alb','الألبومات'],['new','الأحدث'],['old','الأقدم']];
   if(hasPlays()) sdefs.push(['pop','الأكثر استماعًا عندك']); else if(SSORT==='pop') SSORT='alb';
   var sorts='<div class="sorts">'+sdefs.map(function(q){ return '<button data-sort="'+q[0]+'"'+(SSORT===q[0]?' class="on"':'')+'>'+q[1]+'</button>' }).join('')+'</div>';
-  document.getElementById('singerView').innerHTML='<div class="archhd"><div class="backb" data-back2><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>'+esc(x.name)+'</h1></div>'
+  document.getElementById('singerView').innerHTML='<div class="archhd"><div class="backb" data-back2><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1 data-nt="1">'+esc(x.name)+'</h1></div>'
     +'<div class="shd">'+pic(x,'bigp')+'<div><div class="nm">'+esc(x.name)+'</div><div class="en">'+esc(x.en)+'</div>'+chips+'</div></div>'
     +sorts+'<div class="czfl" style="margin-top:8px"><span>العرض</span><div class="seg2" id="svw"><button data-v="row" class="on">قائمة</button><button data-v="grid">شبكة</button></div><div class="seg2" id="svz" style="margin-inline-start:8px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div>'
     +((!SX&&sxHas(x.id))?'<div class="sxnote">بيتم تحميل باقي الأغاني…</div>':'')+'<div class="sqbox" id="sqbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="sq" type="search" placeholder="دوّر على أغنية" autocomplete="off" autocorrect="off" enterkeyhint="search"><span class="sqc" id="sqc"></span><span class="sqx" id="sqx" aria-label="مسح">×</span></div>'
@@ -3652,7 +3652,7 @@ function wdraw(hit){
   if(p) h+='<div class="wparent" data-wgo="'+esc(w.i)+'">← '+esc(w.t)+'</div>';
   var QAR='<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(w.i)+'">＋ قائمتي</button><button class="b3" data-qact="watched" data-id="'+esc(w.i)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(w.i)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-share="'+esc(w.i)+'" aria-label="شارك">⤴ شارك</button></div>';
   if(src) h+='<div class="whero"><div class="wbg"><img src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
-  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost">'+(src?'<img src="'+esc(src)+'" alt="">':ph(t,y,kind))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1>'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+wrtspan(w,node)+'</div>'+QAR+'</div></div>';
+  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost">'+(src?'<img src="'+esc(src)+'" alt="">':ph(t,y,kind))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1 data-nt="1">'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+wrtspan(w,node)+'</div>'+QAR+'</div></div>';
   h+='<div class="wgrid"><div class="wcol1">';
   h+=wtabbar();
   h+=wpanel('cast', cast? wcastE(cast) : wnote('مفيش بيانات بطولة مسجّلة للعمل ده.'));
@@ -4310,7 +4310,7 @@ function fxwork(id,keep){
     var isS=f.k==='series';
     var h='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
     if(f.po) h+='<div class="whero"><div class="wbg"><img src="foreign/'+esc(f.po)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img src="foreign/'+esc(f.po)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
-    h+='<div class="wph">'+(f.po?'<div class="wpcol"><div class="wpost"><img src="foreign/'+esc(f.po)+'" alt=""></div></div>':'')+'<div class="whead"><h1 dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>'+
+    h+='<div class="wph">'+(f.po?'<div class="wpcol"><div class="wpost"><img src="foreign/'+esc(f.po)+'" alt=""></div></div>':'')+'<div class="whead"><h1 data-nt="1" dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>'+
        '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div></div></div>';
     h+='<div class="wgrid"><div class="wcol1">';
     h+=wtabbar();
@@ -4554,9 +4554,9 @@ function cartOpen(id,push){
   var host=document.getElementById('toonView'); if(!host) return;
   if(!w){ host.innerHTML='<div class="archhd"><div class="backb" data-tback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>كرتون</h1></div><div class="wempty">مش لاقيين العمل ده.</div>'; go('toon'); return }
   var yrs=w.y?(w.y+(w.y2?'–'+w.y2:'')):'';
-  var h='<div class="archhd"><div class="backb" data-tback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>'+esc(w.t)+'</h1><div class="meta">'+(w.parts||[]).length+' جزء</div></div>';
+  var h='<div class="archhd"><div class="backb" data-tback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1 data-nt="1">'+esc(w.t)+'</h1><div class="meta">'+(w.parts||[]).length+' جزء</div></div>';
   h+='<div class="wph"><div class="wpcol"><div class="wpost">'+(w.u?'<img src="'+esc(w.u)+'" alt="">':ph(w.t,''))+'</div></div>'
-   +'<div class="whead"><h1>'+esc(w.t)+'</h1><div class="wmeta"><span class="wpill">كرتون</span>'+(yrs?'<span>'+esc(yrs)+'</span>':'')+'<span>'+(w.parts||[]).length+' جزء</span></div></div></div>';
+   +'<div class="whead"><h1 data-nt="1">'+esc(w.t)+'</h1><div class="wmeta"><span class="wpill">كرتون</span>'+(yrs?'<span>'+esc(yrs)+'</span>':'')+'<span>'+(w.parts||[]).length+' جزء</span></div></div></div>';
   h+='<div class="tplist" id="tplist">'+cartParts(w,0)+'</div>';
   h+='<button class="tmore" id="tmorep" style="display:none">المزيد</button>';
   host.innerHTML=h;
@@ -4603,9 +4603,9 @@ function playOpen(id,push){
   var host=document.getElementById('toonView'); if(!host) return;
   if(!w){ host.innerHTML='<div class="archhd"><div class="backb" data-tback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>مسرحيات</h1></div><div class="wempty">مش لاقيين المسرحية دي.</div>'; go('toon'); return }
   var yrs=w.y?String(w.y):'';
-  var h='<div class="archhd"><div class="backb" data-tback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>'+esc(w.t)+'</h1><div class="meta">'+(w.parts||[]).length+' جزء</div></div>';
+  var h='<div class="archhd"><div class="backb" data-tback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1 data-nt="1">'+esc(w.t)+'</h1><div class="meta">'+(w.parts||[]).length+' جزء</div></div>';
   h+='<div class="wph"><div class="wpcol"><div class="wpost">'+ph(w.t,String(w.y||''))+'</div></div>'
-   +'<div class="whead"><h1>'+esc(w.t)+'</h1><div class="wmeta"><span class="wpill">مسرحية</span>'+(yrs?'<span>'+esc(yrs)+'</span>':'')+'<span>'+(w.parts||[]).length+' جزء</span></div></div></div>';
+   +'<div class="whead"><h1 data-nt="1">'+esc(w.t)+'</h1><div class="wmeta"><span class="wpill">مسرحية</span>'+(yrs?'<span>'+esc(yrs)+'</span>':'')+'<span>'+(w.parts||[]).length+' جزء</span></div></div></div>';
   if((w.cr||[]).length) h+='<div class="wsec"><h2>البطولة</h2><div class="wgch">'+w.cr.slice(0,14).map(function(g){return '<span class="gp">'+esc(g)+'</span>'}).join('')+'</div></div>';
   h+='<div class="tplist" id="tplist">'+cartParts(w,0)+'</div>';
   h+='<button class="tmore" id="tmorep" style="display:none">المزيد</button>';
@@ -5004,7 +5004,7 @@ function arOpen(id){
   var a=null; (AR||[]).forEach(function(x){ if(String(x.i)===String(id)) a=x });
   if(!a){ arload(function(){ arOpen(id) }); return }
   ARPREV=document.body.getAttribute('data-view')||'home';
-  var h='<div class="archhd"><div class="backb" data-arback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>مقالات</h1></div><div class="ahd"><h1>'+esc(a.t)+'</h1><div class="adate">'+ardate(a.d)+'</div></div>';
+  var h='<div class="archhd"><div class="backb" data-arback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>مقالات</h1></div><div class="ahd"><h1 data-nt="1">'+esc(a.t)+'</h1><div class="adate">'+ardate(a.d)+'</div></div>';
   if(a.im) h+='<div class="lead'+(a.imf==='c'?' leadc':'')+'"><img src="art/'+esc(a.im)+'" alt="" onerror="this.parentNode.remove()"></div>';
   else { var ah=arHue(a), ach=String(a.t||'?').replace(/[\s\u200f\u200e«»"\u201c\u201d]/g,'').charAt(0)||'?'; h+='<div class="leadcv" style="background:linear-gradient(150deg,hsl('+ah+',33%,27%),hsl('+((ah+42)%360)+',30%,15%))"><span>'+esc(ach)+'</span></div>'; }
   for(var i=0;i<(a.ps||[]).length;i++) h+='<p>'+esc(a.ps[i])+'</p>';
