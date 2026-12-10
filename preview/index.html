@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1820';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1825';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1706,7 +1706,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b104';
+var BUILD='2026-12-10b105';
 var WHY=null;
 fetch('why.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j&&typeof j==='object'){ WHY=j; try{ var wy=document.getElementById('hkwhy'); if(wy&&HK) wy.textContent=whyLine(HK) }catch(e){} } }).catch(function(){});
 /* صور أعرض من ١.٢ (١٦:٩ وأمثالها) دي لقطات من العمل مش بوسترات: بتتعامل كـ«مفيش بوستر»
@@ -3614,7 +3614,7 @@ async function czRatPaint(id){
   pick.querySelectorAll('[data-rs]').forEach(function(b){ b.onclick=function(){ czRatePick(id, +b.getAttribute('data-rs')) } });
   if(cur){ var mm=document.getElementById('czRvMine'); if(mm) mm.innerHTML='★ تقييمك: '+rvNum(cur)+' من ٥' }
   document.getElementById('czRvWrite').onclick=function(){ var t=document.getElementById('czRevTxt'); if(t){ try{ t.scrollIntoView({block:'center',behavior:'smooth'}) }catch(e){} try{ t.focus() }catch(e){} } };
-  var revs=list.filter(function(r){ return String(r.t||'').trim().length>0 || Math.round(+r.s)>0 });
+  var revs=list.filter(function(r){ return String(r.t||'').trim().length>0 });
   var head=document.getElementById('czRvHead'), cl=document.getElementById('czRvCount'), lh=document.getElementById('czRvList');
   if(head){ head.style.display='flex'; cl.textContent=rvNum(revs.length)+' مراجعات' }
   var lks={}; try{ lks=await M.likeState(revs.slice(0,8).map(function(r){ return r._id })) }catch(e){ lks={} }
@@ -5132,7 +5132,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-10-1"></script>
+<script type="module" src="social.js?v=2026-12-10-2"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{
   var want=location.hash||'';

@@ -1031,9 +1031,9 @@ function reviewCard(r, lk) {
 
 function revBlock(workId, kind, list, lk) {
   const mine = list.filter(r => S.user && r.uid === S.user.uid)[0] || null;
-  let h = '<div class="czrev"><div class="rvh"><h2>مراجعات</h2>' + (list.length ? '<div class="rvc2" dir="ltr">' + list.length + "</div>" : "") + "</div>";
-  if (list.length) h += list.slice(0, 8).map(r => reviewCard(r, lk && lk[r._id])).join("");
-  else h += '<div class="czrq">لسه محدش كتب مراجعة هنا. أول واحد يكتب تبقى مراجعته أول حاجة الناس تشوفها.</div>';
+  /* الهيدر وقايمة المراجعات انتقلوا للبانل في index.html — هنا الفورم بس
+     (الكتابة والتعديل)، عشان مفيش تكرار على الصفحة. */
+  let h = '<div class="czrev">';
   if (S.user) {
     h += '<div class="czrw"><div class="lbl">' + (mine ? "عدّل مراجعتك" : "اكتب مراجعتك") + "</div>";
     h += '<textarea id="czRevTxt" maxlength="600" placeholder="رأيك في العمل...">' + ea(mine ? mine.t : "") + "</textarea>";
