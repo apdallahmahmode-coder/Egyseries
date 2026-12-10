@@ -997,7 +997,7 @@ async function likeToggle(btn) {
   if (!rid) return;
   const wasOn = btn.getAttribute("data-on") === "1";
   const nEl = btn.querySelector(".lkn");
-  const n = +((nEl && nEl.textContent) || 0) || 0;
+  const n = parseInt(String((nEl && nEl.textContent) || "0").replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 1632)), 10) || 0;
   btn.classList.toggle("on", !wasOn);
   btn.setAttribute("data-on", wasOn ? "0" : "1");
   if (nEl) nEl.textContent = String(Math.max(0, n + (wasOn ? -1 : 1)));
@@ -1104,6 +1104,7 @@ async function publishReview(host, workId, kind) {
     toast("نشرت مراجعتك");
     await paintReviews(host, workId, kind);
     refreshReviews();
+    try { if (typeof window.czRatPaint === "function") window.czRatPaint(workId); } catch (e) {}
   } catch (e) {
     toast("مقدرناش ننشر المراجعة، جرّب تاني");
     if (btn) btn.disabled = false;
