@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T16:12:00+02:00",
+ "updated_at": "2026-12-10T22:20:10+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -864,7 +864,7 @@
      "fetched": "2026-12-10T16:12:00+02:00"
     }
    ],
-   "corroboration": "pending: only the Film Yard set carried by youm7 has 9 December figures so far (Hadoota 2,550,501 / cumulative 196,137,364; Leila 533,957 / cumulative 35,631,837), which is excluded"
+   "corroboration": "2026-12-10 evening: Al Masry Al Youm 4434545 supports Hadoota only at reported precision (2.607m daily, 192.2m cumulative, 15.4k tickets, 73 cinemas). No matching Leila report. Washwasha 514199 repeats the conflicting Film Yard series from Youm7 7649932; Leila 533,957 daily and 35.631m cumulative there vs tracker 491,691 and 15,281,128. Not published."
   }
  ]
 }
