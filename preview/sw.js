@@ -12,11 +12,11 @@
    ٤) الصور اللي بتفشل أوفلاين بترجع فشل عادي، والتطبيق بيرسم كارت العنوان
       المصمم بدالها (أحسن من صورة مكسورة).
    ------------------------------------------------------------------ */
-var VER='cz2-2';
+var VER='cz2-3';
 var SHELL='cz2-shell-'+VER, ASSET='cz2-asset-'+VER;
 var SHELL_FILES=['./','./index.html','./offline.html','./manifest.json',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',
-  './cz-cache.js','./social.js','./singer_filters.js','./numerals.js'];
+  './cz-cache.js','./social.js','./singer_filters.js','./numerals.js','./i18n.js'];
 var ASSET_MAX_ENTRIES=700;
 var ASSET_MAX_BYTES=60*1024*1024;
 var SHELL_MAX_AGE=7*24*3600*1000;

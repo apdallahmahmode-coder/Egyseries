@@ -1,6 +1,7 @@
 /* Cinemazika: one numeral system everywhere. Converts 0-9 shown as text to Arabic-Indic ٠-٩.
    Touches only visible text nodes. Never touches ids, hashes, URLs, attributes, inputs, script or style. */
 (function(){
+  if(document.documentElement.getAttribute('lang')==='en') return; /* English mode keeps 0-9 */
   var D='٠١٢٣٤٥٦٧٨٩';
   var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1,CODE:1,PRE:1,SELECT:1,OPTION:1};
   var LAT=/[A-Za-z]/;

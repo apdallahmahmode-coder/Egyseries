@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1905';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1912';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -15,6 +15,7 @@ window.fetch=function(u,o){try{
 }catch(e){}
 return f.call(this,u,o)}})();</script>
 <script src="cz-cache.js?v=2"></script>
+<script src="i18n.js?v=2026-12-10-1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سينمازيكا</title>
 <style>
@@ -1706,7 +1707,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b109';
+var BUILD='2026-12-10b111';
 var WHY=null;
 fetch('why.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j&&typeof j==='object'){ WHY=j; try{ var wy=document.getElementById('hkwhy'); if(wy&&HK) wy.textContent=whyLine(HK) }catch(e){} } }).catch(function(){});
 /* صور أعرض من ١.٢ (١٦:٩ وأمثالها) دي لقطات من العمل مش بوسترات: بتتعامل كـ«مفيش بوستر»
@@ -5164,7 +5165,7 @@ document.addEventListener('click',function(e){
   setTimeout(fire,250);setTimeout(fire,1200);
 }catch(e){}})();
 </script>
-<script src="numerals.js?v=2026-12-09-3"></script>
+<script src="numerals.js?v=2026-12-10-1"></script>
 <script>
 /* تنبيه لطيف مرة واحدة للي مش داخلين بحساب: مكتبتك على الجهاز بس */
 (function(){
