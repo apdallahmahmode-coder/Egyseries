@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T18:06:53+02:00",
+ "updated": "2026-12-10T21:02:34+02:00",
  "days": {
   "2026-12-10": [
    {
@@ -301,6 +301,18 @@
      }
     ],
     "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp"
+   },
+   {
+    "work_key": "s1235226",
+    "title": "أولاد آدم",
+    "channel": "ماسبيرو زمان",
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/s1235226.webp",
+    "times": [
+     {
+      "start": "23:00",
+      "end": "00:00"
+     }
+    ]
    }
   ]
  }
