@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1810';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1815';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1701,7 +1701,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b102';
+var BUILD='2026-12-10b103';
 var WHY=null;
 fetch('why.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j&&typeof j==='object'){ WHY=j; try{ var wy=document.getElementById('hkwhy'); if(wy&&HK) wy.textContent=whyLine(HK) }catch(e){} } }).catch(function(){});
 /* صور أعرض من ١.٢ (١٦:٩ وأمثالها) دي لقطات من العمل مش بوسترات: بتتعامل كـ«مفيش بوستر»
@@ -3562,10 +3562,24 @@ function ratFor(id){ try{ return (RAT&&RAT.works&&RAT.works[id])||null }catch(e)
 function rvStars(n){ n=Math.round(Number(n)||0); var s='',i; for(i=1;i<=5;i++) s+=(i<=n?'★':'☆'); return s }
 function rvNum(n){ var s=String(n==null?'':n); return s.replace(/[0-9]/g,function(d){ return String.fromCharCode(1632+(+d)) }) }
 function rvHash(uid){ var s=String(uid==null?'':uid),h=0,i; for(i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))%100003; return Math.abs(h)%3 }
+function rvWhen(rv){
+  var t=(rv&&rv.ts)?Number(rv.ts):null;
+  if(!t&&rv&&rv.d){ var p=String(rv.d).split('-'); if(p.length===3){ t=new Date(+p[0],+p[1]-1,+p[2]).getTime() } }
+  if(!t||isNaN(t)) return esc(String((rv&&rv.d)||''));
+  var days=Math.floor((Date.now()-t)/86400000); if(days<0) days=0;
+  if(days===0) return 'النهاردة';
+  if(days===1) return 'امبارح';
+  if(days<7) return 'قبل '+rvNum(days)+' أيام';
+  if(days<14) return 'قبل أسبوع';
+  if(days<30) return 'قبل '+rvNum(Math.floor(days/7))+' أسابيع';
+  if(days<60) return 'قبل شهر';
+  if(days<365) return 'قبل '+rvNum(Math.floor(days/30))+' شهور';
+  return esc(String(rv.d||''));
+}
 function rvCard(rv){
   var nm=(rv.n||'مستخدم'), uid=(rv.u!=null&&rv.u!=='')?rv.u:nm;
   var ch=String(nm).trim().charAt(0)||'؟';
-  return '<div class="rvc c'+rvHash(uid)+'"><div class="rvch"><div class="rvav">'+esc(ch)+'</div><div><div class="rvnm">'+esc(nm)+'</div><div class="rvdt">'+esc(String(rv.d||''))+'</div></div><div class="rvhs">'+rvStars(rv.s)+'</div></div><div class="rvcl"></div><div class="rvtx">'+esc(String(rv.t||''))+'</div><div class="rvlk">♥ '+rvNum(rv.l||0)+'</div></div>';
+  return '<div class="rvc c'+rvHash(uid)+'"><div class="rvch"><div class="rvav">'+esc(ch)+'</div><div><div class="rvnm">'+esc(nm)+'</div><div class="rvdt">'+rvWhen(rv)+'</div></div><div class="rvhs">'+rvStars(rv.s)+'</div></div><div class="rvcl"></div><div class="rvtx">'+esc(String(rv.t||''))+'</div><div class="rvlk">♥ '+rvNum(rv.l||0)+'</div></div>';
 }
 function wrate(id){
   var d=ratFor(id), h='<div class="rvp" id="czRat">';
