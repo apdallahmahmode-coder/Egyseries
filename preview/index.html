@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-0123';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-0210';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -258,6 +258,16 @@ body[data-view="home"] .wrap.home{display:block}
 .albh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px;padding:0 2px}
 .albt{font-family:Alm,sans-serif;font-weight:800;font-size:13.5px;line-height:1.3}
 .albm{font-size:10px;color:var(--mut);white-space:nowrap}
+.albhcv{flex:none;width:46px;height:46px;border-radius:9px;background:#1a1f2b center/cover no-repeat;border:1px solid rgba(255,255,255,.07)}
+.albhtx{min-width:0;flex:1}
+.albstrip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin:6px 0 2px;scrollbar-width:none}
+.albstrip::-webkit-scrollbar{display:none}
+.albc{flex:none;width:112px}
+.albcv{width:112px;height:112px;border-radius:10px;background:#1a1f2b center/cover no-repeat;border:1px solid rgba(255,255,255,.07)}
+.albt2{font:800 11.5px Alm,sans-serif;color:#e9e4d8;margin-top:6px;line-height:1.35;max-height:2.7em;overflow:hidden}
+.albm2{font:400 10px Alm,sans-serif;color:#8f8778;margin-top:3px}
+.albsec{margin:14px 0 4px}
+.albsec h2{font:800 13.5px Alm,sans-serif;color:#e9e4d8;margin:0 0 8px}
 .srow{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .srow .t{font-size:12.5px;font-weight:700}
 .srow .d{font-size:10.5px;color:var(--ac);white-space:nowrap}
@@ -1552,7 +1562,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b12';
+var BUILD='2026-12-10b13';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -2462,7 +2472,8 @@ function svRender(){
   var end=Math.min(SV.shown+SV.chunk,SV.entries.length), f=document.createDocumentFragment();
   for(var i=SV.shown;i<end;i++){
     var e=SV.entries[i], d=document.createElement('div');
-    if(e.h){ d.className='albh'; d.innerHTML='<div class="albt">'+esc(e.title)+'</div><div class="albm">'+(e.year?e.year+' · ':'')+e.n+' أغنية</div>' }
+    if(e.h){ d.className='albh'; var acv=(ALBD&&e.id&&ALBD.cv&&ALBD.cv[e.id])||'';
+      d.innerHTML=(acv?'<span class="albhcv" style="background-image:url('+esc(acv)+')"></span>':'')+'<div class="albhtx"><div class="albt">'+esc(e.title)+'</div><div class="albm">'+(e.year?e.year+' · ':'')+e.n+' أغنية</div></div>' }
     else { d.className='srow2'; d.setAttribute('data-song',e.id); d.innerHTML=songHTML(e) }
     f.appendChild(d);
   }
@@ -2496,7 +2507,7 @@ function sBuild(x){
         a.tracks.forEach(function(t){ if(seen[t[2]]) return; seen[t[2]]=1; rows.push(sRow(x,t[2],a.year)) });
         if(!rows.length) return;
         if(pass){ vrows.push({a:a,rows:rows}); return }
-        entries.push({h:1,title:a.title,year:a.year,n:rows.length});
+        entries.push({h:1,title:a.title,year:a.year,n:rows.length,id:a.id});
         rows.forEach(function(r){ entries.push(r) });
       });
     });
@@ -2525,6 +2536,38 @@ function sBuild(x){
 function sPaintSorts(){
   document.querySelectorAll('.sorts button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-sort')===SSORT) });
 }
+var ALBD=null, ALBQ=null;
+function albLoad(cb){
+  if(ALBD){ cb&&cb(); return }
+  if(ALBQ){ ALBQ.push(cb); return }
+  ALBQ=[cb];
+  fetch('albums.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
+    .then(function(j){
+      ALBD={cv:{},nw:{}};
+      var S=(j&&j.singers)||{};
+      for(var k in S){ var rels=(S[k]&&S[k].releases)||[];
+        for(var i=0;i<rels.length;i++){ var r=rels[i];
+          if(r.m==='catalog'&&r.a&&r.cv) ALBD.cv[r.a]=r.cv;
+          else if(r.m==='new'){ if(!ALBD.nw[k]) ALBD.nw[k]=[]; ALBD.nw[k].push(r) } } }
+      var q=ALBQ; ALBQ=null; (q||[]).forEach(function(f){ try{ f&&f() }catch(e){} });
+    })
+    .catch(function(){ ALBD={cv:{},nw:{}}; var q=ALBQ; ALBQ=null; (q||[]).forEach(function(f){ try{ f&&f() }catch(e){} }) });
+}
+/* RULE: album covers come from albums.json keyed by the album id in the catalogue. A release
+   that only exists on the official channel has no tracks here, so it lives in its own strip
+   and never mixes with the songs list. */
+function albPaint(x){
+  if(!x) return;
+  var sec=document.getElementById('albsec'), host=document.getElementById('albstrip');
+  if(!sec||!host) return;
+  var list=(ALBD&&ALBD.nw&&ALBD.nw[x.id])||[];
+  if(!list.length){ sec.style.display='none'; return }
+  var h='';
+  for(var i=0;i<list.length;i++){ var r=list[i];
+    h+='<div class="albc">'+(r.cv?'<div class="albcv" style="background-image:url('+esc(r.cv)+')"></div>':'<div class="albcv"></div>')
+      +'<div class="albt2">'+esc(r.t)+'</div><div class="albm2">'+(r.y?r.y+' · ':'')+((r.n||0)+' أغنية')+(r.ty?' · '+esc(r.ty):'')+'</div></div>' }
+  host.innerHTML=h; sec.style.display='';
+}
 function singerPage(x){
   if(!SD && !window.CZSG){ sdLoad(function(){ singerPage(x) }); return }
   sxNeed(x);
@@ -2542,6 +2585,7 @@ function singerPage(x){
     +((!SX&&sxHas(x.id))?'<div class="sxnote">بيتم تحميل باقي الأغاني…</div>':'')+'<div class="sqbox" id="sqbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="sq" type="search" placeholder="دوّر على أغنية" autocomplete="off" autocorrect="off" enterkeyhint="search"><span class="sqc" id="sqc"></span><span class="sqx" id="sqx" aria-label="مسح">×</span></div>'
     +'<div class="sfilters" id="sfilt">'+sChips()+'</div>'
     +'<div class="songl" id="songlist"></div>'
+    +'<div class="albsec" id="albsec" style="display:none"><h2>ألبومات على يوتيوب</h2><div class="albstrip" id="albstrip"></div></div>'
     +'<div class="sqno" id="sqno" style="display:none">مفيش أغنية بالاسم ده</div>'+((x.n===0)?'<div class="noSongs">مفيش أغاني متاحة لسه</div>':'')+'<div class="moreb" id="moreS" style="display:none"><button id="moreSb">المزيد</button></div>';
   document.querySelector('[data-back2]').addEventListener('click',function(){ back() });
   document.getElementById('moreSb').addEventListener('click',svRender);
@@ -2557,6 +2601,8 @@ function singerPage(x){
     this.querySelectorAll('button').forEach(function(q){ q.classList.remove('on') }); b.classList.add('on');
     SFILT=b.getAttribute('data-sf'); sRepaint(); });
   svRender();
+  albLoad(function(){ if(SCUR&&SCUR.id===x.id){ try{ sRepaint() }catch(e){}; albPaint(x) } });
+  albPaint(x);
   go('singer');
 }
 document.addEventListener('input',function(e){
