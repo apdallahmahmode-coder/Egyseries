@@ -774,13 +774,8 @@ function profRender() {
   h += '</div><div class="pnote">' + (signed
     ? "الصورة والمفضلة محفوظة في حسابك، وبتظهر لأي حد يفتح صفحتك."
     : "الصورة والمفضلة محفوظة على الجهاز ده بس. سجّل دخولك عشان تفضل معاك على أي جهاز وتظهر في صفحتك.") + '</div></div>';
-  FAVKINDS.forEach(k => {
-    const arr = PROF.favs[k], cells = [];
-    for (let i = 0; i < arr.length; i++) { const c = favSlot(k, arr[i]); if (c) cells.push(c); }
-    while (cells.length < FAVMAX) cells.push('<div class="fvcol"><div class="fsl em' + (k === "song" ? " sg" : "") + '" data-fempty="' + k + '">+</div></div>');
-    h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc" dir="ltr">' + arr.length + " / " + FAVMAX + "</div></div>";
-    h += '<div class="fvr">' + cells.join("") + "</div></div>";
-  });
+  /* البلوكات التلاتة (أفلامي / مسلسلاتي / أغانيّ المفضلة) اتشالت من صفحة «حسابي»
+     بطلب المستخدم: كانت بتظهر كلها أصفار وتكرر نفس المعلومة. منطق المفضلة نفسه زي ما هو. */
   host.innerHTML = h;
   const pf = $("#pfile");
   if (pf) pf.onchange = function () { if (this.files && this.files[0]) profPhoto(this.files[0]); this.value = ""; };
