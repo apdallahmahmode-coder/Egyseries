@@ -64625,16 +64625,6 @@
    "added": "ba7089493",
    "date": "2026-12-10"
   },
-  "a/4211c7902ae2.webp": {
-   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
-   "artist": "كلوديا حنا",
-   "elcinema_id": "1518189",
-   "source": "batch 11 manifest source_page (elcinema person page)",
-   "identity_check": "name exact on person page + filmography overlap 5 of 5",
-   "added": "ba7089493",
-   "date": "2026-12-10",
-   "mark_removed": "cropped 78px off the left edge: \"JG JOLIE GOLD\" brand watermark"
-  },
   "a/d5e21de59894.webp": {
    "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
    "artist": "كندة حنا",
@@ -65490,16 +65480,6 @@
    "added": "bf2c06892",
    "date": "2026-12-10"
   },
-  "a/04fba03fb09b.webp": {
-   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
-   "artist": "أحمد سليم",
-   "elcinema_id": "1113208",
-   "source": "batch 12 manifest source_page (elcinema person page)",
-   "identity_check": "https://media0110.elcinema.com/uploads/5186f283277a959aeb0d500d1d615268e4b5110a99c9686754435de9f9019882.jpg",
-   "added": "bf2c06892",
-   "date": "2026-12-10",
-   "mark_removed": "cropped 22px off the right edge: channel text mark bottom-right"
-  },
   "a/21a8a8698908.webp": {
    "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
    "artist": "محمد عفيفي",
@@ -65544,6 +65524,28 @@
    "identity_check": "https://media0110.elcinema.com/uploads/014cba45857b5c59784336384965c7f64e516c45918380b30b8d5a65e9e97f27.jpg",
    "added": "bf2c06892",
    "date": "2026-12-10"
+  },
+  "a/997edef080e2.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "كلوديا حنا",
+   "elcinema_id": "1518189",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10",
+   "mark_removed": "cropped 78px off the left edge: \"JG JOLIE GOLD\" brand watermark",
+   "file_replaced_from": "a/4211c7902ae2.webp"
+  },
+  "a/7434d83bb9e2.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "أحمد سليم",
+   "elcinema_id": "1113208",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/5186f283277a959aeb0d500d1d615268e4b5110a99c9686754435de9f9019882.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10",
+   "mark_removed": "cropped 22px off the right edge: channel text mark bottom-right",
+   "file_replaced_from": "a/04fba03fb09b.webp"
   }
  }
 }
