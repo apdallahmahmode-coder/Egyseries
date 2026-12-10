@@ -66558,6 +66558,336 @@
    "date": "2026-12-10",
    "mark_removed": "cropped bottom 12% + left 13% off: elcinema.com watermark (bottom) and small text mark (left edge)",
    "file_replaced_from": "a/5fed1463011d.webp"
+  },
+  "a/401e532111fc.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "ليلى قمري",
+   "elcinema_id": "1100555",
+   "source": "https://media0110.elcinema.com/uploads/edb513dde93d617585c95fef3771a854d4b15899e79bbf97ae34e09c382c4365.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/058aa1e6e45c.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "أحمد أيوب",
+   "elcinema_id": "1078937",
+   "source": "https://media0110.elcinema.com/uploads/83fe6ef8053d6ac3a8614e6798037e73d86bc64b5b0652b9cd6f6af5b8dad147.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/7f546bc9423a.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "ياسين بقوش",
+   "elcinema_id": "1017330",
+   "source": "https://media0110.elcinema.com/uploads/0b0bd1c4e2df7916a2ae86b71135160d6b283b6cea2f27ab1dae9a822ce9efe6.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/1bd8242f7532.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "حنان",
+   "elcinema_id": "1998249",
+   "source": "https://media0110.elcinema.com/uploads/f75a0f51cdd28c6275233fcf80fc8e175542d669b3eefbe8d24a6857ae4f1469.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/53ec4ef3243b.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "محمود الشوربجي",
+   "elcinema_id": "1107464",
+   "source": "https://media0110.elcinema.com/uploads/ec6ba7cfb7a12a573d9c880916942a8c780dbb3fe28a06309f7febcf16f35b34.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/2b998e0441fc.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "ماهر خماش",
+   "elcinema_id": "1101500",
+   "source": "https://media0110.elcinema.com/uploads/dea47606bae41734339e12b975382582c1c56ce36108fa8fd7b9117e640f9e49.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/c87139b63234.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "أحمد الزين",
+   "elcinema_id": "1091364",
+   "source": "https://media0110.elcinema.com/uploads/632809e186292ff47f787cf4448eb3c64377e5c943a1accdc3a895a337e909ae.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/f488c2c1642a.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "رياض يزبك",
+   "elcinema_id": "1038191",
+   "source": "https://media0110.elcinema.com/uploads/f3fce5aea8525df6635c3da61b6a32dfb1cbed5574b3dd5d167fd68f7715e6a8.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/7898f1954376.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "خدوجة صبري",
+   "elcinema_id": "1011247",
+   "source": "https://media0110.elcinema.com/uploads/6f73b28a47220be7bf17b88ce759673711c586faf84fa683ef49610c62ef5f3f.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/be8e8af9ec44.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "يوسف العاني",
+   "elcinema_id": "1031265",
+   "source": "https://media0110.elcinema.com/uploads/c03a4decbbeb33636417bae6e140e3e4bdaf83fa46ac8d72cc674a529753b10f.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/96cf7f880018.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "كلود سيرنيه",
+   "elcinema_id": "1058101",
+   "source": "https://media0110.elcinema.com/uploads/9ca6182a8a06ca2e233accaa4483edf1f166ca680485b015d9051a8e82553bea.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/ed0475d674d5.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "الأمين النهدي",
+   "elcinema_id": "1039542",
+   "source": "https://media0110.elcinema.com/uploads/1d0465758679db81622d798dc32baeaae839f75bd4017964ed5efaebc454fd97.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/b11b8fbca6a2.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "علي أحمد سالم",
+   "elcinema_id": "1978462",
+   "source": "https://media0110.elcinema.com/uploads/fc59abbaa248d47cced631449c212e3baa9ab2005733d490963e4a181511f2a0.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/855b38ce55b5.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "جمال سركيس",
+   "elcinema_id": "1084090",
+   "source": "https://media0110.elcinema.com/uploads/7ed9d629833877a928687341dd656cb35557fe360645ff1d197966c92e02a5b3.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/1490acb7522d.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "إلياس رزق",
+   "elcinema_id": "1008387",
+   "source": "https://media0110.elcinema.com/uploads/929f835f3613bfd397e0c82104707a68e0a9ca4395cbc69bdb7ab5e1afdf8900.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/4ac9028e4ff3.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "يعقوب أبو غزالة",
+   "elcinema_id": "1076110",
+   "source": "https://media0110.elcinema.com/uploads/dfea83f66c241b87c2ce311acee2f5f5b16d9d4e76f1283d3166120bd9246255.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/d7c9495ae218.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "محمد الكبي",
+   "elcinema_id": "1107705",
+   "source": "https://media0110.elcinema.com/uploads/3a1581af7a9a39206615ddf91c5ad6f67ccaf08a91b1c918a6cb56d8a3687287.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/98e25fe29795.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "محمد خير حلواني",
+   "elcinema_id": "1065866",
+   "source": "https://media0110.elcinema.com/uploads/1c97430d3a3a3d2dcc9f921fece1808b95e78f09d9b3c93df3b3099f0598ec5d.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/109570989be0.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "عبداللطيف فتحي",
+   "elcinema_id": "1003269",
+   "source": "https://media0110.elcinema.com/uploads/ba482918f0fd5df602bced341864e0fb6552628d43a39376844f822a847a3e8a.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/7db5151c21f4.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "أديب شحادة",
+   "elcinema_id": "1022837",
+   "source": "https://media0110.elcinema.com/uploads/1e03aab63343afad586bb01444a5b5d705a60d0c9b3bee20a0f211a8bcf9adf5.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/fbe58e63cb09.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "مظهر الحكيم",
+   "elcinema_id": "1040717",
+   "source": "https://media0110.elcinema.com/uploads/a815e6f2c286b7497422a3ccf03c15ee1d1c1a958e14fcd27088e7f75cc82bc4.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/0594d8ab7f45.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "فؤاد حجازي",
+   "elcinema_id": "1014644",
+   "source": "https://media0110.elcinema.com/uploads/0ab5e7ceac6d0ca73eaf668c25c71dbf7c6d941fe29873c80a8df14f9f487ae4.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/2ac642afb217.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "لينا باتع",
+   "elcinema_id": "1015570",
+   "source": "https://media0110.elcinema.com/uploads/43a7cda2c6383a8c1cd7a7a02f2e16626115390e52f069d2fb32f9a66a4fb0c4.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/fbc971271ceb.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "إحسان صادق",
+   "elcinema_id": "1075346",
+   "source": "https://media0110.elcinema.com/uploads/745e67fdd7f05961ba121aa05ea6567261af46726b4d1d46a4911f39f3b61013.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/32bb9eb8037d.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "قمر مرتضى",
+   "elcinema_id": "1066354",
+   "source": "https://media0110.elcinema.com/uploads/c0115a2892110b5cb8da45823f257dec9719f06d9e0298a15304dba211325fc4.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/f2bb47925d67.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "سيلفانا بدرخان",
+   "elcinema_id": "1977430",
+   "source": "https://media0110.elcinema.com/uploads/15f1b03ee641131266f1fc9ef4afc75aa99a0ac04c13fa858535c71f8fc41033.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/118bb0a622a5.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "سمير معلوف",
+   "elcinema_id": "1108117",
+   "source": "https://media0110.elcinema.com/uploads/917b22a62fcef3131747d05af9b18d31aec8016aecaf29c3ee116491a2d2bb92.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/f561260a14e1.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "عبدالله تيمور",
+   "elcinema_id": "1058381",
+   "source": "https://media0110.elcinema.com/uploads/399b6228055b2b64c4e2eca7df01214f5b6457b2a7b9d69d427566b29b47648c.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/da0d91f062dd.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "زكي حمود",
+   "elcinema_id": "1031133",
+   "source": "https://media0110.elcinema.com/uploads/e12a37e2b17bf04cc8277b20a9748e5ba2f9cfc8e919dde14f348ab6e286c3cf.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/a3329374d128.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "ماجي",
+   "elcinema_id": "1023323",
+   "source": "https://media0110.elcinema.com/uploads/2a8f3275b89f6042cc0493b59f0e5b86e4bd742e5aa2ac700550d4dd14e99d6d.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/cf594b19beda.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "هوليا دارجان",
+   "elcinema_id": "1977782",
+   "source": "https://media0110.elcinema.com/uploads/de222562c852010de1899c73a1ba7a3a2979613b5161bddbd08cfb4f5f62cd2f.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/055dd8e05e80.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "مراد سويدان",
+   "elcinema_id": "1977053",
+   "source": "https://media0110.elcinema.com/uploads/32b41ead27f3c82a5f6f20aaac1ddbfabb10b3cfee1dba6bde3f858cd904fb24.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/839a4084c6fb.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "علي سيحان",
+   "elcinema_id": "2074350",
+   "source": "https://media0110.elcinema.com/uploads/c61bf9a008fc7fc9af20f5fe6e017662a0bb11541b2b69bc1e1a2868f0b49585.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/39b60f3d4015.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "علياء نمري",
+   "elcinema_id": "1104438",
+   "source": "https://media0110.elcinema.com/uploads/4b335f9323b0178b3f73ee6d0c5205b8b244c7087844e6c34e614f0ee8c1567f.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/dbb0a3f370f1.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "رحا يرداكول",
+   "elcinema_id": "2007588",
+   "source": "https://media0110.elcinema.com/uploads/42732e046039b48a64edf22eb0eb3580a398b215c79a3fb42d87fe299561fbbe.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/39f7b3363ca1.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "سامي مقصود",
+   "elcinema_id": "1042314",
+   "source": "https://media0110.elcinema.com/uploads/5dd54ef1b882db38aaeffeebbaf8a45584beb85dafd15393e19fd10d23689172.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/89f7076f8d00.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "أبو تامر",
+   "elcinema_id": "1098205",
+   "source": "https://media0110.elcinema.com/uploads/13e3bc6bbc0b041a4b2a3306bba805285a7e2d9893467731c76a65db967a0b30.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/d06efee95c85.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "هند طاهر",
+   "elcinema_id": "1022278",
+   "source": "https://media0110.elcinema.com/uploads/ec67ad4a26a671565508b9bf5cf21533e87c6da02573440fe8e9a463a50620a6.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/780ee4a4d358.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "لمياء فغالي",
+   "elcinema_id": "1104039",
+   "source": "https://media0110.elcinema.com/uploads/d6ef087b82d37b6e476473960723fad186ea1248c1d706bbe183231a7f37e5f8.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/322f40cc872a.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "جوليا ضو",
+   "elcinema_id": "1071409",
+   "source": "https://media0110.elcinema.com/uploads/cfb3ebadfcf874bc6804f6403b6ac0ec1659f27f4cf2715ea1bdeecdac049f6d.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10"
+  },
+  "a/4ca003ad0171.webp": {
+   "pkg": "b17-1fae40e9.zip",
+   "artist": "بريجيت عمر",
+   "elcinema_id": "1982445",
+   "source": "https://media0110.elcinema.com/uploads/1a455ee5193899bb92c147f6d02c19bd0dee03b171711855fa88587049ec563d.jpg",
+   "added": "6fe72a77d",
+   "date": "2026-12-10",
+   "mark_removed": "cropped left 14% to remove channel logo fragment",
+   "file_replaced_from": "a/43c2d910c67e.webp"
   }
  }
 }
