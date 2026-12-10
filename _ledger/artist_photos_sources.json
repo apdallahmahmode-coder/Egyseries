@@ -61,7 +61,8 @@
   "b42-d72bff55.zip": 27,
   "b38-158fe0f6.zip": 25,
   "artist_photos_batch2-58aacd08.zip": 21,
-  "b08-03997297.zip": 3
+  "b08-03997297.zip": 3,
+  "artist photo batch 11 (egyseries_artist_photos_batch11-314ff325.zip)": 18
  },
  "files": {
   "a/000c3605c66d.webp": {
@@ -63996,6 +63997,132 @@
    "elcinema_id": "2015530",
    "source": "elcinema person page (no per-file URL in package)",
    "added": "232d95341",
+   "date": "2026-12-10"
+  },
+  "a/3702e6a32228.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "احمدصلاح",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/1f353018ca5b.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "اغراء",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/df0c5e518ce9.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "املبوشوشه",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/4d07d1cbcf43.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "تقلاشمعون",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/3c7c287df77f.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سارهابيكنعان",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/7f4778dbac7d.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سامرالمصري",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/69d17203b50e.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سلميالمصري",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/bdd0b5dc7edc.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سلومحداد",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/2dd2ffab52a6.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سناءيوسف",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/4f7afd7b37bd.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "صباحالجزايري",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/a5fd8e537f43.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "طونيعيسي",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/92b91797ca16.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "غسانمسعود",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/3c8ebb4acc25.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "قصيخولي",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/91aa0564d62d.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "محمدالعقاد",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/18460b77b41f.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "محمدنبيل",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/2655ac2896d1.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "محمدنورالدين",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/0220bfb009ad.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "مكسيمخليل",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/7a1882088eb3.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "وايلنجم",
+   "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
+   "added": "5e804326b",
    "date": "2026-12-10"
   }
  }
