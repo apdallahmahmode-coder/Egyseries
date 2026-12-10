@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-2330';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-2350';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1708,7 +1708,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b122';
+var BUILD='2026-12-10b124';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3049,7 +3049,22 @@ document.addEventListener('click',function(e){
     var cur=rec(id).r||0; if(Math.abs(cur-v)<0.01) v=0;
     setRec(id,'r',v); st.querySelector('.stf').style.width=(v/5*100)+'%'; return }
   var lb=t.closest&&t.closest('[data-like]');
-  if(lb){ var i2=lb.getAttribute('data-like'); var v2=!rec(i2).l; setRec(i2,'l',v2); lb.classList.toggle('on',v2); return }
+  if(lb){ var i2=lb.getAttribute('data-like'); var v2=!rec(i2).l;
+    /* the shelf is five slots: the sixth is refused out loud instead of being stored and hidden */
+    if(v2){
+      var kindOf=function(idq){ var rq=libResolve(idq); return (rq&&rq.k==='song')?'song':(/^cz_song_/.test(String(idq||''))?'song':'work') };
+      var kWant=kindOf(i2), cnt=0, idsq=Object.keys(UST||{});
+      for(var zq=0;zq<idsq.length;zq++){ var rz=UST[idsq[zq]]||{}; if(rz.l&&kindOf(idsq[zq])===kWant) cnt++ }
+      if(cnt>=5){ try{
+        var tm=document.getElementById('favtoast');
+        if(!tm){ tm=document.createElement('div'); tm.id='favtoast';
+          tm.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#e8b64a;color:#1b2030;font-weight:700;font-size:13px;padding:10px 14px;border-radius:12px;z-index:99999;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:center;max-width:86vw';
+          document.body.appendChild(tm) }
+        tm.textContent='المفضلة وصلت الحد: ٥ في القسم ده. شيل حاجة عشان تضيف غيرها.';
+        tm.style.display='block'; clearTimeout(tm._t); tm._t=setTimeout(function(){ tm.style.display='none' },2800);
+      }catch(eZ){} return }
+    }
+    setRec(i2,'l',v2); lb.classList.toggle('on',v2); return }
   var hd=t.closest&&t.closest('[data-heard]');
   if(hd){ var ih=hd.getAttribute('data-heard'); var rh=rec(ih); var onh=!rh.p; setRec(ih,'p',onh); setRec(ih,'ls',Math.max(0,(rh.ls||0)+(onh?1:-1))); hd.classList.toggle('on',onh); return }
   var so=t.closest&&t.closest('[data-sort]');
@@ -3254,7 +3269,7 @@ function libRender(){
   }
   items.sort(function(a,b){ return b.ts-a.ts });
   songs.sort(function(a,b){ return b.ts-a.ts });
-  var fs=items.filter(function(e){ return libKeep(e.r,LIBF) }), ss=songs.filter(function(e){ return libKeep(e.r,LIBS) });
+  var fs=items.filter(function(e){ return libKeep(e.r,LIBF) }).slice(0,5), ss=songs.filter(function(e){ return libKeep(e.r,LIBS) }).slice(0,5);
   /* لوحة حسابي: أربعة أرقام على طول واحد، بنفس لغة تصميم الكروت */
   var st=document.getElementById('czStats');
   if(st){
