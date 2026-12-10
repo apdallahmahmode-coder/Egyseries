@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1805';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1810';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -838,6 +838,40 @@ body.fx #fgch{display:none!important}
 .wcn i{font-style:normal;font-size:11.5px;color:var(--mut)}
 .wcc{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
 .wnote{font-size:12px;color:var(--mut);padding:12px 0;line-height:1.7}
+/* ---------- بانل التقييم والمراجعات في صفحة العمل ---------- */
+.rvp{margin-top:26px;border-top:1px solid rgba(255,255,255,.09);padding-top:20px}
+.rvtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rvavg{font-family:AlmX,serif;font-weight:900;font-size:44px;line-height:1;color:#e8b64a}
+.rvavg small{font-family:Alm;font-weight:600;font-size:12px;color:var(--mut);margin-inline-start:5px}
+.rvstars{color:#e8b64a;font-size:15px;letter-spacing:2px}
+.rvcnt{font-size:12px;color:var(--mut);margin-top:4px}
+.rvdist{margin:15px 0 2px;max-width:520px}
+.rvrow{display:flex;align-items:center;gap:9px;margin:7px 0}
+.rvrow .rvl{width:52px;font-size:11.5px;color:var(--mut);flex:0 0 auto}
+.rvbar{flex:1;height:9px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+.rvbar i{display:block;height:100%;background:#e8b64a;border-radius:999px}
+.rvrow .rvn{width:38px;font-size:11.5px;color:#f3ece0;flex:0 0 auto;text-align:start}
+.rvbtns{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+.rvb1{background:var(--ac);color:#171b26;border:0;border-radius:11px;padding:11px 18px;font-family:AlmX,serif;font-weight:800;font-size:13.5px;cursor:pointer}
+.rvb2{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:11px 16px;font-family:Alm;font-size:13px;cursor:pointer}
+.rvempty{font-size:13px;color:var(--mut);padding:12px 0;line-height:1.8}
+.rvmine{font-size:12px;color:#e8c274;align-self:center}
+.rvhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 11px;gap:10px}
+.rvhead h2{font-family:AlmX,serif;font-weight:800;font-size:14px;margin:0}
+.rvall{font-size:12px;color:#e8c274;cursor:pointer;white-space:nowrap}
+.rvc{border:1px solid;border-radius:13px;padding:13px 14px;margin:0 0 11px}
+.rvc.c0{background:#333c54;border-color:#4a5470}
+.rvc.c1{background:#3d2130;border-color:#6b3a4d}
+.rvc.c2{background:#1e3a35;border-color:#3d6b5f}
+.rvch{display:flex;align-items:center;gap:10px}
+.rvav{width:34px;height:34px;border-radius:50%;background:#e8b64a;color:#26211a;font-family:AlmX,serif;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.rvnm{font-family:AlmX,serif;font-weight:800;font-size:13px;color:#e8b64a}
+.rvdt{font-size:11px;color:rgba(243,236,224,.62);margin-top:2px}
+.rvhs{color:#e8b64a;font-size:12.5px;letter-spacing:1px;margin-inline-start:auto;white-space:nowrap}
+.rvcl{height:1px;background:rgba(255,255,255,.12);margin:10px 0 9px}
+.rvtx{font-size:13px;line-height:1.85;color:#f3ece0}
+.rvlk{font-size:11.5px;color:rgba(243,236,224,.66);margin-top:8px}
+.rvc.hid{display:none}
 .wrowc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px solid rgba(58,67,88,.5);font:600 13.5px Alm,sans-serif;color:#c9d2e0}
 .wrowc>span{color:#8f9bb0;flex:none}
 .wrowc .wctyrow{margin-top:0}
@@ -1667,7 +1701,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b101';
+var BUILD='2026-12-10b102';
 var WHY=null;
 fetch('why.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j&&typeof j==='object'){ WHY=j; try{ var wy=document.getElementById('hkwhy'); if(wy&&HK) wy.textContent=whyLine(HK) }catch(e){} } }).catch(function(){});
 /* صور أعرض من ١.٢ (١٦:٩ وأمثالها) دي لقطات من العمل مش بوسترات: بتتعامل كـ«مفيش بوستر»
@@ -3508,6 +3542,61 @@ function wrtspan(w,node){
   if(isSer){ if(m>120) return ''; return '<span>'+m+' دقيقة للحلقة</span>' }
   return '<span>'+m+' دقيقة</span>';
 }
+/* ---------- التقييم والمراجعات: المصدر preview/ratings.json ----------
+   works[id] = {avg:4.3, count:100, dist:{"5":60,"4":25,"3":10,"2":3,"1":2},
+                reviews:[{u:"user-id", n:"الاسم", d:"2026-12-01", s:4, t:"النص", l:7}]}
+   مفيش أرقام هنا: البانل بيعرض اللي في الملف، ولو مفيش بيانات بيعرض الحالة الفاضية. */
+var RAT=null,RATQ=[];
+function ratLoad(cb){
+  if(RAT){ cb&&cb(); return }
+  if(cb) RATQ.push(cb);
+  if(RATQ.length>1) return;
+  fetch('ratings.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){
+    RAT=(j&&typeof j==='object')?j:{works:{}};
+  }).catch(function(){ RAT={works:{}} }).then(function(){
+    var q=RATQ.slice(); RATQ=[];
+    for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} }
+  });
+}
+function ratFor(id){ try{ return (RAT&&RAT.works&&RAT.works[id])||null }catch(e){ return null } }
+function rvStars(n){ n=Math.round(Number(n)||0); var s='',i; for(i=1;i<=5;i++) s+=(i<=n?'★':'☆'); return s }
+function rvNum(n){ var s=String(n==null?'':n); return s.replace(/[0-9]/g,function(d){ return String.fromCharCode(1632+(+d)) }) }
+function rvHash(uid){ var s=String(uid==null?'':uid),h=0,i; for(i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))%100003; return Math.abs(h)%3 }
+function rvCard(rv){
+  var nm=(rv.n||'مستخدم'), uid=(rv.u!=null&&rv.u!=='')?rv.u:nm;
+  var ch=String(nm).trim().charAt(0)||'؟';
+  return '<div class="rvc c'+rvHash(uid)+'"><div class="rvch"><div class="rvav">'+esc(ch)+'</div><div><div class="rvnm">'+esc(nm)+'</div><div class="rvdt">'+esc(String(rv.d||''))+'</div></div><div class="rvhs">'+rvStars(rv.s)+'</div></div><div class="rvcl"></div><div class="rvtx">'+esc(String(rv.t||''))+'</div><div class="rvlk">♥ '+rvNum(rv.l||0)+'</div></div>';
+}
+function wrate(id){
+  var d=ratFor(id), h='<div class="rvp" id="czRat">';
+  var cnt=d?(parseInt(d.count,10)||0):0, avg=d?(parseFloat(d.avg)||0):0;
+  if(!d||!cnt){
+    h+='<div class="rvempty">لسه محدش قيّم — كن أول واحد</div>';
+  }else{
+    h+='<div class="rvtop"><div class="rvavg">'+esc(rvNum(avg.toFixed(1)))+'<small>من ٥</small></div><div><div class="rvstars">'+rvStars(avg)+'</div><div class="rvcnt">'+esc(rvNum(cnt))+' مقيّم</div></div></div>';
+    var dist=d.dist||{}, mx=0,k,v;
+    for(k=1;k<=5;k++){ v=parseInt(dist[k]||dist[String(k)]||0,10)||0; if(v>mx) mx=v }
+    h+='<div class="rvdist">';
+    for(k=5;k>=1;k--){ v=parseInt(dist[k]||dist[String(k)]||0,10)||0;
+      var wd=mx?Math.round(v/mx*100):0;
+      h+='<div class="rvrow"><span class="rvl">'+esc(rvNum(k))+' نجوم</span><span class="rvbar"><i style="width:'+wd+'%"></i></span><span class="rvn">'+esc(rvNum(v))+'</span></div>' }
+    h+='</div>';
+  }
+  h+='<div class="rvbtns"><button class="rvb1" id="czRvBtn" data-rvrate="'+esc(id)+'">قيّم العمل</button><button class="rvb2" id="czRvWrite">اكتب مراجعة</button><span class="rvmine" id="czRvMine"></span></div></div>';
+  var rvs=(d&&d.reviews&&d.reviews.length)?d.reviews:[];
+  h+='<div class="rvhead"><h2>'+esc(rvNum(rvs.length))+' مراجعات</h2>'+(rvs.length>3?'<span class="rvall" id="czRvAll">شوف الكل</span>':'')+'</div>';
+  if(!rvs.length){ h+='<div class="rvempty">لسه مفيش مراجعات — كن أول واحد يكتب واحدة</div>' }
+  else{ for(var i=0;i<rvs.length;i++){ var c=rvCard(rvs[i]); if(i>=3) c=c.replace('class="rvc ','class="rvc hid '); h+=c } }
+  return h;
+}
+document.addEventListener('click',function(e){
+  var w=e.target.closest&&e.target.closest('#czRvWrite');
+  if(w){ e.preventDefault(); var inp=document.getElementById('czRvIn'); if(inp){ try{ inp.scrollIntoView({block:'center',behavior:'smooth'}) }catch(x){} try{ inp.focus() }catch(x){} } return }
+  var rb=e.target.closest&&e.target.closest('#czRvBtn');
+  if(rb){ e.preventDefault(); var wid=rb.getAttribute('data-rvrate'); var rr=rec(wid); var vv=(rr.r||0); vv=(vv>=5)?0:vv+1; setRec(wid,'r',vv); try{ paintAllQA() }catch(x){} var mm=document.getElementById('czRvMine'); if(mm) mm.innerHTML=vv?('★ تقييمك: '+rvNum(vv)+' من ٥'):''; return }
+  var a=e.target.closest&&e.target.closest('#czRvAll');
+  if(a){ e.preventDefault(); document.querySelectorAll('.rvc.hid').forEach(function(n){ n.classList.remove('hid') }); a.style.display='none'; return }
+},true);
 function wdraw(hit){
   var w=hit.w,p=hit.p,node=p||w,host=document.getElementById('workView');
   var t=node.t||w.t,y=node.y||'',cast=node.c||'',desc=node.d||'';
@@ -3533,7 +3622,10 @@ function wdraw(hit){
   h+='<div class="wsec"><h2>مراجعتك</h2><input class="rv" id="czRvIn" type="text" data-rv="'+esc(w.i)+'" value="'+ea(rec(w.i).rv||'')+'" placeholder="اكتب مراجعتك — بتتحفظ مع تقييمك" maxlength="400" autocomplete="off" oninput="czRvSync(this)"><div class="wdesc" id="czRvOut" style="margin-top:10px">'+esc(rec(w.i).rv||'')+'</div></div>';
   h+='<div class="wsec"><button class="rbtn" id="czRepBtn">بلّغ عن غلطة في الصفحة دي</button><div class="rbox" id="czRepBox"></div></div>';
   h+='</div></div>';
+  h+=wrate(w.i);
   host.innerHTML=h; try{ paintAllQA() }catch(e){} try{ ctypaint(); apaint(); fpaint() }catch(e){}
+  try{ var mb=document.getElementById('czRvMine'); if(mb){ var mr=rec(w.i).r||0; mb.innerHTML=mr?('★ تقييمك: '+rvNum(mr)+' من ٥'):'' } }catch(e){}
+  if(!RAT){ ratLoad(function(){ try{ var m=location.hash.match(/^#\/w\/(.+)$/); if(m){ var hh=wfind(decodeURIComponent(m[1])); if(hh){ wdraw(hh) } } }catch(e){} }) }
   try{ crewPaint(w.i) }catch(e){}
   try{ czRepBind(w.i, t, String(y||'')) }catch(e){}
 }
