@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-2255';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-2310';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1708,7 +1708,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b119';
+var BUILD='2026-12-10b120';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2673,7 +2673,9 @@ function sQuery(entries){
     out.push(e);
   }
   var res=[];
-  for(var j=0;j<out.length;j++){ if(out[j].h){ if(out[j].n>0) res.push(out[j]) } else res.push(out[j]) }
+  /* a search answers with a flat list of the songs that matched: album headers carry no
+     text the query can match, so keeping them makes a result page look like an album index */
+  for(var j=0;j<out.length;j++){ if(out[j].h) continue; res.push(out[j]) }
   return res;
 }
 function sQcount(){
@@ -2689,6 +2691,10 @@ function sQcount(){
 function sRepaint(){
   var host=document.getElementById('songlist'); if(!host||!SCUR) return;
   SV.entries=sQuery(sFilter(sBuild(SCUR))); SV.shown=0; host.innerHTML=''; svRender(); sQcount();
+  /* the "albums on YouTube" strip is a different catalogue with no song ids: it can never
+     match a song query, so it steps aside while a search is running */
+  var ab=document.getElementById('albsec');
+  if(ab){ if(norm(SQ)) ab.style.display='none'; else { try{ albPaint(SCUR) }catch(e){} } }
 }
 function songSheet(id){
   if(!SD){ sdLoad(function(){ songSheet(id) }); return }
