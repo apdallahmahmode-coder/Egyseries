@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1815';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1820';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -856,6 +856,11 @@ body.fx #fgch{display:none!important}
 .rvb2{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:11px 16px;font-family:Alm;font-size:13px;cursor:pointer}
 .rvempty{font-size:13px;color:var(--mut);padding:12px 0;line-height:1.8}
 .rvmine{font-size:12px;color:#e8c274;align-self:center}
+.rvpick{display:flex;gap:6px;margin-top:10px}
+.rvpick button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#6b6b6b;border-radius:9px;font-size:17px;line-height:1;padding:6px 9px;cursor:pointer}
+.rvpick button.on{color:#e8b64a;border-color:rgba(232,182,74,.6);background:rgba(232,182,74,.14)}
+.rvlk{background:none;border:0;color:rgba(243,236,224,.66);font:600 11.5px Alm,sans-serif;padding:0;margin-top:8px;cursor:pointer}
+.rvlk.on{color:#e8b64a}
 .rvhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 11px;gap:10px}
 .rvhead h2{font-family:AlmX,serif;font-weight:800;font-size:14px;margin:0}
 .rvall{font-size:12px;color:#e8c274;cursor:pointer;white-space:nowrap}
@@ -1701,7 +1706,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b103';
+var BUILD='2026-12-10b104';
 var WHY=null;
 fetch('why.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j&&typeof j==='object'){ WHY=j; try{ var wy=document.getElementById('hkwhy'); if(wy&&HK) wy.textContent=whyLine(HK) }catch(e){} } }).catch(function(){});
 /* صور أعرض من ١.٢ (١٦:٩ وأمثالها) دي لقطات من العمل مش بوسترات: بتتعامل كـ«مفيش بوستر»
@@ -3542,23 +3547,9 @@ function wrtspan(w,node){
   if(isSer){ if(m>120) return ''; return '<span>'+m+' دقيقة للحلقة</span>' }
   return '<span>'+m+' دقيقة</span>';
 }
-/* ---------- التقييم والمراجعات: المصدر preview/ratings.json ----------
-   works[id] = {avg:4.3, count:100, dist:{"5":60,"4":25,"3":10,"2":3,"1":2},
-                reviews:[{u:"user-id", n:"الاسم", d:"2026-12-01", s:4, t:"النص", l:7}]}
-   مفيش أرقام هنا: البانل بيعرض اللي في الملف، ولو مفيش بيانات بيعرض الحالة الفاضية. */
-var RAT=null,RATQ=[];
-function ratLoad(cb){
-  if(RAT){ cb&&cb(); return }
-  if(cb) RATQ.push(cb);
-  if(RATQ.length>1) return;
-  fetch('ratings.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){
-    RAT=(j&&typeof j==='object')?j:{works:{}};
-  }).catch(function(){ RAT={works:{}} }).then(function(){
-    var q=RATQ.slice(); RATQ=[];
-    for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} }
-  });
-}
-function ratFor(id){ try{ return (RAT&&RAT.works&&RAT.works[id])||null }catch(e){ return null } }
+/* ---------- التقييم والمراجعات: المصدر Firestore (مجموعة reviews) ----------
+   كل الأرقام بتتحسب من نجوم المراجعات نفسها (حقل s) للعمل ده — مفيش ملف تقييمات منفصل.
+   الكتابة بتستخدم نفس مستند المستخدم اللي الفورم القديم بيكتب فيه (uid_workId-hash36). */
 function rvStars(n){ n=Math.round(Number(n)||0); var s='',i; for(i=1;i<=5;i++) s+=(i<=n?'★':'☆'); return s }
 function rvNum(n){ var s=String(n==null?'':n); return s.replace(/[0-9]/g,function(d){ return String.fromCharCode(1632+(+d)) }) }
 function rvHash(uid){ var s=String(uid==null?'':uid),h=0,i; for(i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))%100003; return Math.abs(h)%3 }
@@ -3576,41 +3567,80 @@ function rvWhen(rv){
   if(days<365) return 'قبل '+rvNum(Math.floor(days/30))+' شهور';
   return esc(String(rv.d||''));
 }
-function rvCard(rv){
-  var nm=(rv.n||'مستخدم'), uid=(rv.u!=null&&rv.u!=='')?rv.u:nm;
+function rvCard(rv,lk){
+  var nm=(rv.name||'مستخدم'), uid=(rv.uid!=null&&rv.uid!=='')?rv.uid:nm;
   var ch=String(nm).trim().charAt(0)||'؟';
-  return '<div class="rvc c'+rvHash(uid)+'"><div class="rvch"><div class="rvav">'+esc(ch)+'</div><div><div class="rvnm">'+esc(nm)+'</div><div class="rvdt">'+rvWhen(rv)+'</div></div><div class="rvhs">'+rvStars(rv.s)+'</div></div><div class="rvcl"></div><div class="rvtx">'+esc(String(rv.t||''))+'</div><div class="rvlk">♥ '+rvNum(rv.l||0)+'</div></div>';
+  var on=lk&&lk.on, n=(lk&&lk.n)||0;
+  return '<div class="rvc c'+rvHash(uid)+'"><div class="rvch"><div class="rvav">'+esc(ch)+'</div><div><div class="rvnm">'+esc(nm)+'</div><div class="rvdt">'+rvWhen(rv)+'</div></div><div class="rvhs">'+rvStars(rv.s)+'</div></div><div class="rvcl"></div>'+(String(rv.t||'').trim()?'<div class="rvtx">'+esc(String(rv.t))+'</div>':'')+'<button class="czrlk rvlk'+(on?' on':'')+'" data-rid="'+esc(rv._id||'')+'" data-on="'+(on?'1':'0')+'">♥ <span class="lkn">'+rvNum(n)+'</span></button></div>';
 }
 function wrate(id){
-  var d=ratFor(id), h='<div class="rvp" id="czRat">';
-  var cnt=d?(parseInt(d.count,10)||0):0, avg=d?(parseFloat(d.avg)||0):0;
-  if(!d||!cnt){
-    h+='<div class="rvempty">لسه محدش قيّم — كن أول واحد</div>';
-  }else{
-    h+='<div class="rvtop"><div class="rvavg">'+esc(rvNum(avg.toFixed(1)))+'<small>من ٥</small></div><div><div class="rvstars">'+rvStars(avg)+'</div><div class="rvcnt">'+esc(rvNum(cnt))+' مقيّم</div></div></div>';
-    var dist=d.dist||{}, mx=0,k,v;
-    for(k=1;k<=5;k++){ v=parseInt(dist[k]||dist[String(k)]||0,10)||0; if(v>mx) mx=v }
-    h+='<div class="rvdist">';
-    for(k=5;k>=1;k--){ v=parseInt(dist[k]||dist[String(k)]||0,10)||0;
-      var wd=mx?Math.round(v/mx*100):0;
-      h+='<div class="rvrow"><span class="rvl">'+esc(rvNum(k))+' نجوم</span><span class="rvbar"><i style="width:'+wd+'%"></i></span><span class="rvn">'+esc(rvNum(v))+'</span></div>' }
+  return '<div class="rvp" id="czRat" data-rid="'+esc(id)+'"><div id="czRatBody"><div class="rvempty">…</div></div>'
+   + '<div class="rvhead" id="czRvHead" style="display:none"><h2 id="czRvCount"></h2><span class="rvall" id="czRvAll" style="display:none">شوف الكل</span></div>'
+   + '<div id="czRvList"></div></div>';
+}
+async function czRatPaint(id){
+  var host=document.getElementById('czRat'); if(!host) return;
+  var body=document.getElementById('czRatBody'); if(!body) return;
+  var M=window.czSocial; if(!M){ body.innerHTML='<div class="rvempty">…</div>'; setTimeout(function(){ try{ czRatPaint(id) }catch(e){} }, 900); return }
+  var ok=false; try{ ok=await M.probePublic() }catch(e){ ok=false }
+  if(!ok){ body.innerHTML='<div class="rvempty">المراجعات المشتركة لسه متفعّلتش على السيرفر، فمفيش تقييمات تتعرض دلوقتي.</div>'; return }
+  var list=[];
+  try{
+    var F=await M.fb();
+    var snap=await F.getDocs(F.query(F.collection(M.state.db,'reviews'),F.where('workId','==',id),F.limit(50)));
+    snap.forEach(function(d){ list.push(Object.assign({_id:d.id}, d.data())) });
+  }catch(e){ body.innerHTML='<div class="rvempty">مقدرناش نقرأ التقييمات دلوقتي — جرّب تحديث الصفحة.</div>'; return }
+  var cur0=document.getElementById('czRat'); if(!cur0||cur0.getAttribute('data-rid')!==id) return;
+  var rated=list.filter(function(r){ return Math.round(+r.s)>0 });
+  var cnt=rated.length, sum=0, dist={1:0,2:0,3:0,4:0,5:0};
+  rated.forEach(function(r){ var v=Math.round(+r.s); if(v<1||v>5) return; sum+=v; dist[v]++ });
+  var h='';
+  if(!cnt){ h+='<div class="rvempty">لسه محدش قيّم — كن أول واحد</div>' }
+  else{
+    var avg=sum/cnt, mx=0,k; for(k=1;k<=5;k++) if(dist[k]>mx) mx=dist[k];
+    h+='<div class="rvtop"><div class="rvavg">'+esc(rvNum(avg.toFixed(1)))+'<small>من ٥</small></div><div><div class="rvstars">'+rvStars(avg)+'</div><div class="rvcnt">'+esc(rvNum(cnt))+' مقيّم</div></div></div><div class="rvdist">';
+    for(k=5;k>=1;k--){ var wd=mx?Math.round(dist[k]/mx*100):0;
+      h+='<div class="rvrow"><span class="rvl">'+esc(rvNum(k))+' نجوم</span><span class="rvbar"><i style="width:'+wd+'%"></i></span><span class="rvn">'+esc(rvNum(dist[k]))+'</span></div>' }
     h+='</div>';
   }
-  h+='<div class="rvbtns"><button class="rvb1" id="czRvBtn" data-rvrate="'+esc(id)+'">قيّم العمل</button><button class="rvb2" id="czRvWrite">اكتب مراجعة</button><span class="rvmine" id="czRvMine"></span></div></div>';
-  var rvs=(d&&d.reviews&&d.reviews.length)?d.reviews:[];
-  h+='<div class="rvhead"><h2>'+esc(rvNum(rvs.length))+' مراجعات</h2>'+(rvs.length>3?'<span class="rvall" id="czRvAll">شوف الكل</span>':'')+'</div>';
-  if(!rvs.length){ h+='<div class="rvempty">لسه مفيش مراجعات — كن أول واحد يكتب واحدة</div>' }
-  else{ for(var i=0;i<rvs.length;i++){ var c=rvCard(rvs[i]); if(i>=3) c=c.replace('class="rvc ','class="rvc hid '); h+=c } }
-  return h;
+  h+='<div class="rvbtns"><button class="rvb1" id="czRvBtn">قيّم العمل</button><button class="rvb2" id="czRvWrite">اكتب مراجعة</button><span class="rvmine" id="czRvMine"></span></div>';
+  body.innerHTML=h;
+  var mine=null; try{ var U=M.user(); if(U) mine=list.filter(function(r){ return r.uid===U.uid })[0]||null }catch(e){}
+  var cur=mine?Math.round(+mine.s||0):0;
+  var pick=document.createElement('div'); pick.id='czRvPick'; pick.className='rvpick'; pick.style.display='none';
+  var ph=''; for(var i=1;i<=5;i++) ph+='<button data-rs="'+i+'" class="'+(i<=cur?'on':'')+'">★</button>';
+  pick.innerHTML=ph; body.appendChild(pick);
+  document.getElementById('czRvBtn').onclick=function(){ pick.style.display=(pick.style.display==='none'?'block':'none') };
+  pick.querySelectorAll('[data-rs]').forEach(function(b){ b.onclick=function(){ czRatePick(id, +b.getAttribute('data-rs')) } });
+  if(cur){ var mm=document.getElementById('czRvMine'); if(mm) mm.innerHTML='★ تقييمك: '+rvNum(cur)+' من ٥' }
+  document.getElementById('czRvWrite').onclick=function(){ var t=document.getElementById('czRevTxt'); if(t){ try{ t.scrollIntoView({block:'center',behavior:'smooth'}) }catch(e){} try{ t.focus() }catch(e){} } };
+  var revs=list.filter(function(r){ return String(r.t||'').trim().length>0 || Math.round(+r.s)>0 });
+  var head=document.getElementById('czRvHead'), cl=document.getElementById('czRvCount'), lh=document.getElementById('czRvList');
+  if(head){ head.style.display='flex'; cl.textContent=rvNum(revs.length)+' مراجعات' }
+  var lks={}; try{ lks=await M.likeState(revs.slice(0,8).map(function(r){ return r._id })) }catch(e){ lks={} }
+  var out=''; revs.forEach(function(r,i){ var c=rvCard(r,lks[r._id]); if(i>=3) c=c.replace('class="rvc ','class="rvc hid '); out+=c });
+  if(!revs.length) out='<div class="rvempty">لسه مفيش مراجعات — كن أول واحد يكتب واحدة</div>';
+  lh.innerHTML=out;
+  lh.querySelectorAll('.czrlk[data-rid]').forEach(function(b){ b.onclick=function(){ try{ M.likeToggle(b) }catch(e){} } });
+  var all=document.getElementById('czRvAll');
+  if(all){ all.style.display=(revs.length>3?'inline':'none'); all.onclick=function(){ lh.querySelectorAll('.rvc.hid').forEach(function(n){ n.classList.remove('hid') }); all.style.display='none' } }
 }
-document.addEventListener('click',function(e){
-  var w=e.target.closest&&e.target.closest('#czRvWrite');
-  if(w){ e.preventDefault(); var inp=document.getElementById('czRvIn'); if(inp){ try{ inp.scrollIntoView({block:'center',behavior:'smooth'}) }catch(x){} try{ inp.focus() }catch(x){} } return }
-  var rb=e.target.closest&&e.target.closest('#czRvBtn');
-  if(rb){ e.preventDefault(); var wid=rb.getAttribute('data-rvrate'); var rr=rec(wid); var vv=(rr.r||0); vv=(vv>=5)?0:vv+1; setRec(wid,'r',vv); try{ paintAllQA() }catch(x){} var mm=document.getElementById('czRvMine'); if(mm) mm.innerHTML=vv?('★ تقييمك: '+rvNum(vv)+' من ٥'):''; return }
-  var a=e.target.closest&&e.target.closest('#czRvAll');
-  if(a){ e.preventDefault(); document.querySelectorAll('.rvc.hid').forEach(function(n){ n.classList.remove('hid') }); a.style.display='none'; return }
-},true);
+async function czRatePick(id,stars){
+  try{
+    var M=window.czSocial; if(!M){ return }
+    if(!M.user()){ M.toast('سجّل دخولك الأول'); M.goAccount(); return }
+    if(!M.nick()){ M.toast('اكتب اسمك في صفحة حسابي الأول'); M.goAccount(); return }
+    var host=document.getElementById('czRevWork');
+    var kind=(host&&host.getAttribute('data-kind'))||'film';
+    var F=await M.fb();
+    var U=M.user();
+    var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
+    await F.setDoc(F.doc(M.state.db,'reviews',rid),{uid:U.uid,workId:id,kind:kind,name:M.nick(),s:stars,ts:Date.now()},{merge:true});
+    M.toast('اتسجّل تقييمك');
+    try{ if(host) M.paintReviews(host,id,kind) }catch(e){}
+    czRatPaint(id);
+  }catch(e){ try{ window.czSocial.toast('مقدرناش نحفظ التقييم، جرّب تاني') }catch(x){} }
+}
 function wdraw(hit){
   var w=hit.w,p=hit.p,node=p||w,host=document.getElementById('workView');
   var t=node.t||w.t,y=node.y||'',cast=node.c||'',desc=node.d||'';
@@ -3638,8 +3668,7 @@ function wdraw(hit){
   h+='</div></div>';
   h+=wrate(w.i);
   host.innerHTML=h; try{ paintAllQA() }catch(e){} try{ ctypaint(); apaint(); fpaint() }catch(e){}
-  try{ var mb=document.getElementById('czRvMine'); if(mb){ var mr=rec(w.i).r||0; mb.innerHTML=mr?('★ تقييمك: '+rvNum(mr)+' من ٥'):'' } }catch(e){}
-  if(!RAT){ ratLoad(function(){ try{ var m=location.hash.match(/^#\/w\/(.+)$/); if(m){ var hh=wfind(decodeURIComponent(m[1])); if(hh){ wdraw(hh) } } }catch(e){} }) }
+  try{ czRatPaint(w.i) }catch(e){}
   try{ crewPaint(w.i) }catch(e){}
   try{ czRepBind(w.i, t, String(y||'')) }catch(e){}
 }
@@ -5103,7 +5132,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-09-2"></script>
+<script type="module" src="social.js?v=2026-12-10-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{
   var want=location.hash||'';

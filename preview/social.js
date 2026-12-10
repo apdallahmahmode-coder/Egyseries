@@ -1645,3 +1645,14 @@ function boot() {
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
+
+/* ------------------------------------------------------------------ bridge
+   The work-page rating panel lives in index.html (a classic script) and needs
+   the same Firestore reviews the module already reads and writes. Expose just
+   those entry points; nothing else changes. */
+window.czSocial = {
+  fb, probePublic, likeState, likeToggle, paintReviews, hash36, toast, goAccount,
+  state: S,
+  user: () => S.user,
+  nick: () => S.nick
+};
