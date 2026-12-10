@@ -69,7 +69,8 @@
   "artist photo batch 11 - new records (egyseries_artist_photos_batch11-314ff325.zip)": 86,
   "artist photo batch 12 (egyseries_artist_photos_batch12-f99a0021.zip)": 71,
   "artist photo batch 13 (egyseries_artist_photos_batch13-b02a9b69.zip)": 38,
-  "artist photo batch 15 (egyseries_artist_photos_batch15-840fd150.zip)": 32
+  "artist photo batch 15 (egyseries_artist_photos_batch15-840fd150.zip)": 32,
+  "artist photo batch 14 (egyseries_artist_photos_batch14-d120d07b.zip)": 21
  },
  "files": {
   "a/000c3605c66d.webp": {
@@ -66180,6 +66181,195 @@
    "date": "2026-12-10",
    "mark_removed": "cropped 62px off the left edge: photographer watermark (@magodhelal)",
    "file_replaced_from": "a/f3aa06974839.webp"
+  },
+  "a/91d2a521758c.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "داليدا خليل",
+   "elcinema_id": "1101055",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: دراكو رع (2024); 50 ألف (2018)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/2eec09fc44ef.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "شعيفان محمد العتيبي",
+   "elcinema_id": "2007225",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: بحر الماس (2023); الهبوب (2022)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/dc7fc0dfc37c.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "خالد صقر",
+   "elcinema_id": "2088534",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: السجين (2023); الضارية (2025)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/7fa55c6f4870.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "محمد بنبراهيم",
+   "elcinema_id": "1992688",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: قصة حب (2002); أولاد الناس (1999)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/8a028f999596.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "هدى الريحاني",
+   "elcinema_id": "1092529",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: قصة حب (2002); بين لقصور (2024)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/7975896532c4.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "أبرار سبت",
+   "elcinema_id": "2005017",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: طربال رايح جاي (2018); بنات الثانوية (2011)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/b6011ef1ed1e.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "شهاب حاجيه",
+   "elcinema_id": "1102703",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: هلوو كايروو (2011); جمانة (2007)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/bfb75a77c0c0.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "مروان عبد الله",
+   "elcinema_id": "1103321",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: البخت (2026); حبة رمل (2014)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/10be0b9f5faf.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "عبد الهادي الصباغ",
+   "elcinema_id": "1109200",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: علاقات خاصة (2015); أثر الفراشة (2019)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/1d37990f9623.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "ريتا حايك",
+   "elcinema_id": "1978145",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: تحالف الصبار (2014); بارانويا (2021)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/4ab50383225a.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "شيلاء سبت",
+   "elcinema_id": "2004970",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: تحالف الصبار (2014); التاسع من فبراير (2018)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/4b76b4138b8a.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "دانا مارديني",
+   "elcinema_id": "2013850",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: حلاوة الروح (2014); العراب - تحت الحزام (2016)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/91b8c5fb688d.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "طلال الجردي",
+   "elcinema_id": "1034762",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: كلام على ورق (2014); دور العمر (2021)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/2f8b6eef735a.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "يوسف الخال",
+   "elcinema_id": "1100577",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: جذور (2013); سوا (2016)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/ae2cef747618.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "روعة ياسين",
+   "elcinema_id": "1102639",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: خيبر (2013); أنت عمري (2001)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/4e89d3d82d5a.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "تاج حيدر",
+   "elcinema_id": "1101659",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: أنا القدس (2010); أنا وهي وهيا (2026)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/05247db5a934.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "ذو الفقار خضر",
+   "elcinema_id": "1108368",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: هدوء نسبي (2009); آخر الملوك (2010)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/13ccab933724.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "عبد العزيز الحماد",
+   "elcinema_id": "1105871",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: ولا في الأحلام (2003); الأول تحول (1989)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/2bbbae998679.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "أحمد الصالح",
+   "elcinema_id": "1102261",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: قيس ولبنى (1974); الشقردي (2004)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/0c75adbd08cc.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "ياسمين المصري",
+   "elcinema_id": "1100814",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: أحلام سلطان المنسي (2027); عرب لندن (2008)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
+  },
+  "a/b0814dea1a24.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "فارس الحلو",
+   "elcinema_id": "1058941",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: برلين (2026); آخر أيام الحب (2009)",
+   "added": "2f590c679",
+   "date": "2026-12-10"
   }
  }
 }
