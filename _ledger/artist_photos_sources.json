@@ -11,7 +11,7 @@
   "date": "date of that commit",
   "elcinema_person_id": "elcinema person id from the package manifest (source_page)",
   "identity_check": "the package manifest identity check note",
-  "mark_removed": "a visible brand/channel mark was cropped out of this file"
+  "mark_removed": "a visible brand/channel/photographer mark was cropped out of this file"
  },
  "counts": {
   "directors-writers-composers image package (img-6231590c.zip / pages_json.zip)": 2782,
@@ -66071,15 +66071,6 @@
    "added": "7db4fa58c",
    "date": "2026-12-10"
   },
-  "a/f3aa06974839.webp": {
-   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
-   "artist": "نينا مغربي",
-   "elcinema_id": "2073393",
-   "source": "batch 15 manifest source_page (elcinema person page)",
-   "identity_check": "work overlap: 200 جنيه (2021); عيشها بفرحة (2023)",
-   "added": "7db4fa58c",
-   "date": "2026-12-10"
-  },
   "a/65010dd52bb2.webp": {
    "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
    "artist": "كريم صالح",
@@ -66178,6 +66169,17 @@
    "identity_check": "work overlap: عنتر وبيسة (2014); سفاري (2010)",
    "added": "7db4fa58c",
    "date": "2026-12-10"
+  },
+  "a/09549e365487.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "نينا مغربي",
+   "elcinema_id": "2073393",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: 200 جنيه (2021); عيشها بفرحة (2023)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10",
+   "mark_removed": "cropped 62px off the left edge: photographer watermark (@magodhelal)",
+   "file_replaced_from": "a/f3aa06974839.webp"
   }
  }
 }
