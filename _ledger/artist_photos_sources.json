@@ -8,7 +8,9 @@
   "source_url": "source image URL, only present when the package manifest carried one",
   "identity": "identity check note from the package manifest",
   "added": "git commit that added the file",
-  "date": "date of that commit"
+  "date": "date of that commit",
+  "elcinema_person_id": "elcinema person id from the package manifest (source_page)",
+  "identity_check": "the package manifest identity check note"
  },
  "counts": {
   "directors-writers-composers image package (img-6231590c.zip / pages_json.zip)": 2782,
@@ -62,7 +64,8 @@
   "b38-158fe0f6.zip": 25,
   "artist_photos_batch2-58aacd08.zip": 21,
   "b08-03997297.zip": 3,
-  "artist photo batch 11 (egyseries_artist_photos_batch11-314ff325.zip)": 18
+  "artist photo batch 11 (egyseries_artist_photos_batch11-314ff325.zip)": 18,
+  "artist photo batch 11 - new records (egyseries_artist_photos_batch11-314ff325.zip)": 86
  },
  "files": {
   "a/000c3605c66d.webp": {
@@ -64123,6 +64126,780 @@
    "artist": "وايلنجم",
    "source": "batch 11 package (image file named by the normalized key; no per-file URL)",
    "added": "5e804326b",
+   "date": "2026-12-10"
+  },
+  "a/81a508ee9a7b.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "إبراهيم الصلال",
+   "elcinema_id": "1101971",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 9",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/32d66f8dc50d.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "أحمد الأحمد",
+   "elcinema_id": "1100589",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/f45c464d5864.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "آدم الشرقاوي",
+   "elcinema_id": "2185478",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/e2a4d2e4dd08.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "أديب قدورة",
+   "elcinema_id": "1007226",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 7 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/a25003a30222.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "إسلام مبارك",
+   "elcinema_id": "2147909",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/a1e3c0398549.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "أشجان",
+   "elcinema_id": "2095835",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/154f73b21b16.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "آمال العريس",
+   "elcinema_id": "1037712",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/a67937155caa.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "آمال عفيش",
+   "elcinema_id": "1049816",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 7 of 8",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/a77485b8470d.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "أماليا أبي صالح",
+   "elcinema_id": "1004592",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/2d575a96fce8.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "إنتصار الشراح",
+   "elcinema_id": "1101807",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 10",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/4aadde4afa36.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "أندريه سكاف",
+   "elcinema_id": "1100994",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 8",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/a533238d68e1.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "أنور البابا (أم كامل)",
+   "elcinema_id": "1009810",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/9727780ad8e5.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "باسم مغنية",
+   "elcinema_id": "1100604",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/7c8bd8c45b1f.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "باميلا الكيك",
+   "elcinema_id": "1110853",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/2d07155e0e70.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "بديعة مصابني",
+   "elcinema_id": "1043865",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 7 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/5cda01ed1c13.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "بشير الغنيم",
+   "elcinema_id": "1104228",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/8d4b56df48fc.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "بهجت الجبوري",
+   "elcinema_id": "1044770",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/a4f06056a82c.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "تارا عبود",
+   "elcinema_id": "2131640",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/7afa64061dcb.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "تركي اليوسف",
+   "elcinema_id": "1105779",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/2ce49caf9d8a.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "توفيق توفيق",
+   "elcinema_id": "1001729",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/259c840cae72.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "جاكلين",
+   "elcinema_id": "1064666",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/354c300251b7.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "جنيد زين الدين",
+   "elcinema_id": "2083478",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/927e926689ca.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "جيسي عبدو",
+   "elcinema_id": "1994593",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/065ccd04f5a9.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "خالد العجباني",
+   "elcinema_id": "1035273",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/26d330a55f01.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "رشا بن معاوية",
+   "elcinema_id": "1008663",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/d24b616c08dc.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "رفيق السبيعي",
+   "elcinema_id": "1066728",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 7 of 8",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/ea5d43096cf7.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "رفيق علي أحمد",
+   "elcinema_id": "1057597",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/61e5ba84c2f7.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "ريم عبدالقادر",
+   "elcinema_id": "2118535",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/0b66d9c54209.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سارة بركة",
+   "elcinema_id": "2221109",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/56ca7a2a6b75.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سارة بسام",
+   "elcinema_id": "1100003",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/4edc70b7b223.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سامي قفطان",
+   "elcinema_id": "1059116",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/c5e8647db7c0.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سعاد كريم",
+   "elcinema_id": "1066229",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 7 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/005870ca777c.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سعد قطب",
+   "elcinema_id": "1021279",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/318293a3ccde.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سمير شمص",
+   "elcinema_id": "1055584",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/e9a7c3cee611.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سميرة بارودي",
+   "elcinema_id": "1066194",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/485c421418ef.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سميرة مقرون",
+   "elcinema_id": "1111498",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/7eb64ad9296e.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "سهيلة فرحات",
+   "elcinema_id": "1039724",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/76d5512f88bb.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "شوقي متى",
+   "elcinema_id": "1050195",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/959ab5ccce6a.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "طارق عبيد",
+   "elcinema_id": "2007554",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/ca70257d0eb0.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "طروب",
+   "elcinema_id": "1073549",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/c3bc0a2f6d6a.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "طلحت حمدي",
+   "elcinema_id": "1083243",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/ef6f65ba35cd.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "عباس النوري",
+   "elcinema_id": "1044417",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 8",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/61144a38b580.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "عبدالرحمن آل رشي",
+   "elcinema_id": "1081594",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/7e9888f70a0b.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "عبدالله الكاتب",
+   "elcinema_id": "1002610",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/d80736258c7b.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "عبد المحسن النمر",
+   "elcinema_id": "1102695",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 13",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/9ae4904f6761.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "عبد المنعم عمايري",
+   "elcinema_id": "1101875",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 12",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/c2d424d72225.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "عدنان بركات",
+   "elcinema_id": "1084792",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/ac8502f34312.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "غازي حسين",
+   "elcinema_id": "1102688",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/7bb1302543cb.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "فادي إبراهيم",
+   "elcinema_id": "1100563",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/241d67df8a55.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "فراس نعناع",
+   "elcinema_id": "1010852",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/a985f0887266.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "فرح بسيسو",
+   "elcinema_id": "1102582",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/c8aac546cc6d.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "فؤاد يمين",
+   "elcinema_id": "1101418",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/271409f05d3c.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "قيس شيخ نجيب",
+   "elcinema_id": "1102953",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/81c6fcf4560e.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "كارمن بصيبص",
+   "elcinema_id": "1996917",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/0f4452ad8fe1.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "كارول الحاج",
+   "elcinema_id": "1100496",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/4211c7902ae2.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "كلوديا حنا",
+   "elcinema_id": "1518189",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/d5e21de59894.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "كندة حنا",
+   "elcinema_id": "1104525",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 8",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/a1c4fb9f634c.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "كيغام",
+   "elcinema_id": "1018582",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/614b327e2395.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "لاميتا فرنجية",
+   "elcinema_id": "1109891",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/cdc11d37698a.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "ليزا ماي",
+   "elcinema_id": "1085089",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/bcd84bc1a2eb.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "ليلى كرم",
+   "elcinema_id": "1059072",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/011e9d81b5eb.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "ماجد أفيوني",
+   "elcinema_id": "1070163",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/b872d1ab46c7.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "مازن معضم",
+   "elcinema_id": "1112063",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/3c4a0b43340b.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "مجدي مشموشي",
+   "elcinema_id": "1100509",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/aabb2de58329.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "محمد المنصور",
+   "elcinema_id": "1062280",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 9",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/5e7a2acf150e.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "محمد جودة",
+   "elcinema_id": "2019653",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/7a26d8982ecc.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "محمد صالح",
+   "elcinema_id": "1019194",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/77981cfcb544.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "محمد طرقجي",
+   "elcinema_id": "1103169",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/ea570f551343.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "محمد طلعت",
+   "elcinema_id": "1981835",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/8eeadd0259d4.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "محمود إمام",
+   "elcinema_id": "2020724",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/bdd66ec07c8a.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "محمود نصر",
+   "elcinema_id": "2005459",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/2546df4e5f73.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "مرام علي",
+   "elcinema_id": "2059385",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/1d278affd200.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "ملك سكر",
+   "elcinema_id": "1024795",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 7 of 8",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/2c7914b506a0.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "مها الصالح",
+   "elcinema_id": "1027000",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 6 of 6",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/fdba5b2af5c8.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "مي فخري",
+   "elcinema_id": "2014849",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/03b4e1476235.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "ناجي جبر",
+   "elcinema_id": "1006882",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/b1bf28d88233.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "نادين سابا",
+   "elcinema_id": "1103842",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 5",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/9b194cd22e92.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "نادين سلامة",
+   "elcinema_id": "1101649",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/1ac93b24264a.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "نادين نسيب نجيم",
+   "elcinema_id": "1107822",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/44ec96490f78.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "نبيلة النابلسي",
+   "elcinema_id": "1090510",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/8f3fffbcb1f4.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "نجاح حفيظ",
+   "elcinema_id": "1082954",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 5 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/407f9af343c9.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "هاجر السراج",
+   "elcinema_id": "2226229",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 7 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/a9615b3786c2.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "هاني الروماني",
+   "elcinema_id": "1073604",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 4 of 7",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/a8a77b47a04b.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "هدى مجد",
+   "elcinema_id": "2071060",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 3 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/5c20e32ab6f9.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "هند كامل",
+   "elcinema_id": "1007656",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 2 of 4",
+   "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/b2fbb3607ae5.webp": {
+   "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
+   "artist": "يسرا المسعودي",
+   "elcinema_id": "2122342",
+   "source": "batch 11 manifest source_page (elcinema person page)",
+   "identity_check": "name exact on person page + filmography overlap 7 of 7",
+   "added": "ba7089493",
    "date": "2026-12-10"
   }
  }
