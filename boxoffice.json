@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T16:15:00+02:00",
+ "updated_at": "2026-12-10T10:20:00+02:00",
  "days": [
   {
    "d": "2026-11-30",
@@ -52,7 +52,23 @@
   {
    "d": "2026-12-06",
    "published": false,
-   "src": "captured 2026-12-07T16:12 (7 films, 4,718,305 EGP / 29,494 tickets); unpublished until an outlet matches the headline figures"
+   "src": "captured 2026-12-07T16:12 (7 films, 4,718,305 EGP / 29,494 tickets); unpublished: no outlet ever published 6 December figures (checked through 2026-12-09)"
+  },
+  {
+   "d": "2026-12-07",
+   "published": true,
+   "total": 4140634,
+   "tickets": 30571,
+   "films": 7,
+   "src": "figures: cinema-track.com (read 2026-12-08T16:12). corroborated: almasryalyoum 2026-12-08 (Hadoota 2,975,000, cumulative 187.1m; Leila 649.2k, 5,235 tickets, 67 cinemas, cumulative 14,225,000). rejected: Film Yard set carried by youm7 (Hadoota 2,978,659, cumulative 190,974,840; Leila cumulative 34,532,035 after 12 days) - it measures Leila on a different basis, so it is not used anywhere."
+  },
+  {
+   "d": "2026-12-08",
+   "published": true,
+   "total": 3640139,
+   "tickets": 23330,
+   "films": 6,
+   "src": "figures: cinema-track.com (read 2026-12-09T16:12). corroborated: washwasha 2026-12-09 22:02 printed the full set to the pound (Hadoota 2,615,948 / 16,272 / 189,681,790; Leila 563,930 / 3,872 / 14,789,437; Wala 224,216 / 1,581 / 46,355,053) and almasryalyoum 2026-12-09 (Hadoota 2,615,000, cumulative 189.7m; Naseeb 715 on 10 tickets, 2 cinemas). rejected: Film Yard set carried by khabrabyad (Hadoota 2,612,000; Leila 565,000; Wala 238,000)."
   }
  ],
  "rows": [
@@ -506,6 +522,149 @@
    "total": 90841173,
    "st": "Now Playing",
    "fetched": "2026-12-07T09:52:00+02:00"
+  },
+  {
+   "d": "2026-12-07",
+   "f": "hadoota",
+   "rev": 2975258,
+   "tix": 21180,
+   "cin": 73,
+   "vs": -23.2,
+   "total": 187065842,
+   "st": "Now Playing",
+   "fetched": "2026-12-08T16:15:00+02:00"
+  },
+  {
+   "d": "2026-12-07",
+   "f": "leila-bazet-khalis",
+   "rev": 649213,
+   "tix": 5235,
+   "cin": 67,
+   "vs": -29.0,
+   "total": 14225507,
+   "st": "Now Playing",
+   "fetched": "2026-12-08T16:15:00+02:00"
+  },
+  {
+   "d": "2026-12-07",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 259371,
+   "tix": 2182,
+   "cin": 41,
+   "vs": -4.3,
+   "total": 46130837,
+   "st": "Now Playing",
+   "fetched": "2026-12-08T16:15:00+02:00"
+  },
+  {
+   "d": "2026-12-07",
+   "f": "matloub-aaeleyan",
+   "rev": 164219,
+   "tix": 1193,
+   "cin": 45,
+   "vs": 6.4,
+   "total": 81142137,
+   "st": "Now Playing",
+   "fetched": "2026-12-08T16:15:00+02:00"
+  },
+  {
+   "d": "2026-12-07",
+   "f": "crybto",
+   "rev": 92021,
+   "tix": 774,
+   "cin": 19,
+   "vs": -13.2,
+   "total": 4113742,
+   "st": "Now Playing",
+   "fetched": "2026-12-08T16:15:00+02:00"
+  },
+  {
+   "d": "2026-12-07",
+   "f": "naseeb",
+   "rev": 465,
+   "tix": 5,
+   "cin": 2,
+   "vs": -19.3,
+   "total": 4394349,
+   "st": "Now Playing",
+   "fetched": "2026-12-08T16:15:00+02:00"
+  },
+  {
+   "d": "2026-12-07",
+   "f": "khally-balak-min-nafsak",
+   "rev": 87,
+   "tix": 2,
+   "cin": 1,
+   "vs": -79.7,
+   "total": 90842099,
+   "st": "Now Playing",
+   "fetched": "2026-12-08T16:15:00+02:00"
+  },
+  {
+   "d": "2026-12-08",
+   "f": "hadoota",
+   "rev": 2615948,
+   "tix": 16272,
+   "cin": 73,
+   "vs": -28.0,
+   "total": 189681790,
+   "st": "Now Playing",
+   "fetched": "2026-12-09T16:12:00+02:00"
+  },
+  {
+   "d": "2026-12-08",
+   "f": "leila-bazet-khalis",
+   "rev": 563930,
+   "tix": 3872,
+   "cin": 67,
+   "vs": -32.6,
+   "total": 14789437,
+   "st": "Now Playing",
+   "fetched": "2026-12-09T16:12:00+02:00"
+  },
+  {
+   "d": "2026-12-08",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 224216,
+   "tix": 1581,
+   "cin": 41,
+   "vs": -10.8,
+   "total": 46355053,
+   "st": "Now Playing",
+   "fetched": "2026-12-09T16:12:00+02:00"
+  },
+  {
+   "d": "2026-12-08",
+   "f": "matloub-aaeleyan",
+   "rev": 147169,
+   "tix": 950,
+   "cin": 45,
+   "vs": -4.8,
+   "total": 81289306,
+   "st": "Now Playing",
+   "fetched": "2026-12-09T16:12:00+02:00"
+  },
+  {
+   "d": "2026-12-08",
+   "f": "crybto",
+   "rev": 88161,
+   "tix": 645,
+   "cin": 19,
+   "vs": -16.9,
+   "total": 4201903,
+   "st": "Now Playing",
+   "fetched": "2026-12-09T16:12:00+02:00"
+  },
+  {
+   "d": "2026-12-08",
+   "f": "naseeb",
+   "rev": 715,
+   "tix": 10,
+   "cin": 2,
+   "vs": 117.3,
+   "total": 4395064,
+   "st": "Now Playing",
+   "fetched": "2026-12-09T16:12:00+02:00"
   }
  ],
  "films": {
