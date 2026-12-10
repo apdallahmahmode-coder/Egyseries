@@ -1,0 +1,10 @@
+{
+ "note": "Manual year overrides for the foreign catalogue. Applied after the Wikidata fill; wins over it. Key = Wikidata Q id.",
+ "overrides": {
+  "Q232737": {
+   "y": 2010,
+   "d": "2010-10-31",
+   "why": "Wikidata has two P580 (2003-10-08 and 2010-10-31); the show premiered 2010-10-31. Approved by owner."
+  }
+ }
+}
