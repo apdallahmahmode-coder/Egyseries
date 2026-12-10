@@ -68,7 +68,8 @@
   "artist photo batch 11 (egyseries_artist_photos_batch11-314ff325.zip)": 18,
   "artist photo batch 11 - new records (egyseries_artist_photos_batch11-314ff325.zip)": 86,
   "artist photo batch 12 (egyseries_artist_photos_batch12-f99a0021.zip)": 71,
-  "artist photo batch 13 (egyseries_artist_photos_batch13-b02a9b69.zip)": 38
+  "artist photo batch 13 (egyseries_artist_photos_batch13-b02a9b69.zip)": 38,
+  "artist photo batch 15 (egyseries_artist_photos_batch15-840fd150.zip)": 32
  },
  "files": {
   "a/000c3605c66d.webp": {
@@ -65888,6 +65889,294 @@
    "source": "batch 13 manifest source_page (elcinema person page)",
    "identity_check": "name exact on person page + filmography overlap None of 14",
    "added": "b1b887052",
+   "date": "2026-12-10"
+  },
+  "a/2864fdc898e2.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "رمزي مقدسي",
+   "elcinema_id": "1108964",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: اللي باقي منك (2025); كتابة على الثلج (2016)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/619e34dc2785.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "آدم بكري",
+   "elcinema_id": "2062270",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: اللي باقي منك (2025); صحاب الأرض (2026)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/74f571a216e1.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "مينا مسعود",
+   "elcinema_id": "2120728",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: عيسى (2025); في عز الضهر (2025)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/b277a99d73bf.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "أوكسانا",
+   "elcinema_id": "2055975",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: حمص وحلاوة (2024); على وضعك (2017)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/debec07cf327.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "إبراهيم الحساوي",
+   "elcinema_id": "1104567",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: هجان (2024); أيام وليالي (2011)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/5279debd0385.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "إيلي متري",
+   "elcinema_id": "1100436",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: أرزة (2023); العودة (2020)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/3bc3cf5a757c.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "بيتي توتل",
+   "elcinema_id": "1109501",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: أرزة (2023); عالم التلفزيون (2020)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/1ce18c1e75a7.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "طارق تميم",
+   "elcinema_id": "1101097",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: أرزة (2023); باباراتزي (للحب حكاية) (2015)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/5be97517021b.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "نادين لبكي",
+   "elcinema_id": "1100537",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: وحشتيني (2023); أصحاب ولا أعز (2022)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/747b02d71112.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "مايا طلام",
+   "elcinema_id": "2145039",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: The Goat (2023); حملة فرعون (2019)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/bd083c8f9d08.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "بكري خالد",
+   "elcinema_id": "2117956",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: حاسب تحلم (2023); الليلة واللي فيها (2022)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/a50eb00ccc13.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "فاطمة البنوي",
+   "elcinema_id": "2106724",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: العميل صفر (2023); 60 دقيقة (2021)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/48c4a302c066.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "علي فرحان",
+   "elcinema_id": "2134528",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: جنائن معلقة (2022)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/e8e47730cee4.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "أنا مينشيكوفا",
+   "elcinema_id": "2217513",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: عاصمة السعادة (2022); النص التاني (2026)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/abcbb244b75b.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "وسيم نبيل الدقاق",
+   "elcinema_id": "2129790",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: توكسيك (2022); أنصاف مجانين (2021)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/8db546f64680.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "جورج خباز",
+   "elcinema_id": "1100954",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: أصحاب ولا أعز (2022); النار بالنار (2023)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/9b58e02ae1d1.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "هيا فياض",
+   "elcinema_id": "2212670",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: مهمة مش مهمة (2022); بنون (2024)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/2892b3d2e374.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "عبدالحكيم الصيني",
+   "elcinema_id": "2155001",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: عمهم (2022); فراولة (2024)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/2341703f6318.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "علي الحميدي",
+   "elcinema_id": "2138239",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: حامل اللقب (2022); الفرح فرحنا (2022)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/5915f786e82a.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "علي سليمان",
+   "elcinema_id": "1102069",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: أميرة (2021); صالون هدى (2021)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/f3aa06974839.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "نينا مغربي",
+   "elcinema_id": "2073393",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: 200 جنيه (2021); عيشها بفرحة (2023)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/65010dd52bb2.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "كريم صالح",
+   "elcinema_id": "2162004",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: Luxor (2020); طيارة ورق (2008)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/201f43d25efd.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "بلال عبدالله",
+   "elcinema_id": "1103600",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: دكتور بسبس (2019); حبة رمل (2014)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/e08d4acacbd0.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "أمل محمد",
+   "elcinema_id": "1108142",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: دكتور بسبس (2019)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/0541e80e8cac.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "مارغو حداد",
+   "elcinema_id": "1105838",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: بيت ست (2019); السلطان والشاه (2017)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/cf076fa6ed68.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "خالد العجيرب",
+   "elcinema_id": "1102714",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: طربال رايح جاي (2018)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/2b95db8ab321.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "نورة البلوشي",
+   "elcinema_id": "1104453",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: طربال رايح جاي (2018); بدون فلتر 2 (2019)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/f5f04590572c.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "داليدا أنستازيا",
+   "elcinema_id": "2120711",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: أمان يا صاحبي (2017); يجعلو عامر (2017)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/7a2400ae8d63.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "طارق عبدالله",
+   "elcinema_id": "1982353",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: حادث النيل هيلتون (2017); وردة (2014)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/d9684cb813a7.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "نبيل كوني",
+   "elcinema_id": "2014436",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: بترا: بوابة الزمن (2017); زين (2013)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/d609a25ed862.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "سماح غندور",
+   "elcinema_id": "2005512",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: رهف (2016); قانون سوسكا (2016)",
+   "added": "7db4fa58c",
+   "date": "2026-12-10"
+  },
+  "a/b8e2c15f6538.webp": {
+   "pkg": "egyseries_artist_photos_batch15-840fd150.zip",
+   "artist": "ليلى نور",
+   "elcinema_id": "1106909",
+   "source": "batch 15 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: عنتر وبيسة (2014); سفاري (2010)",
+   "added": "7db4fa58c",
    "date": "2026-12-10"
   }
  }
