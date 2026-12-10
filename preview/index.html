@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1640';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1650';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1225,6 +1225,9 @@ body[data-view="gsearch"] .wrap.home{display:none}
 .grow{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}
 .gth{flex:none;width:42px;height:60px;border-radius:8px;background:#1a1f2b center/cover no-repeat;display:flex;align-items:center;justify-content:center;font:800 15px AlmX,serif;color:#8b93a5}
 .gth.rd{border-radius:50%;width:44px;height:44px}
+.gth.np{flex-direction:column;gap:1px;background:linear-gradient(158deg,#2b3346 0%,#1a202c 46%,#0f1219 100%);border:1px solid rgba(58,67,88,.9);color:#8b93a5}
+.gth.np svg{width:17px;height:17px;fill:none;stroke:#8b93a5;stroke-width:1.5;stroke-linejoin:round;opacity:.85}
+.gth.np i{font:700 9.5px Alm,sans-serif;font-style:normal;color:#e6d3a3;direction:ltr;unicode-bidi:isolate}
 .gtx{display:flex;flex-direction:column;gap:3px;min-width:0}
 .gtx b{font:800 13.5px Alm,sans-serif;color:#e9edf6;line-height:1.45}
 .gtx i{font:700 11.5px Alm,sans-serif;color:var(--mut);font-style:normal}
@@ -1648,7 +1651,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b93';
+var BUILD='2026-12-10b94';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -5112,7 +5115,9 @@ document.addEventListener('click',function(e){
   }
   function rw(x){
     var u=x.u||'';
-    return '<div class="grow" data-gwork="'+E(x.i)+'">'+(u?'<span class="gth" style="background-image:url('+E(u)+')"></span>':'<span class="gth">'+E((x.t||'?').charAt(0))+'</span>')+'<span class="gtx"><b>'+E(x.t||'')+'</b><i>'+E(kindTxt(x))+'</i></span></div>';
+    /* RULE: عمل من غير بوستر في نتايج البحث بياخد مربع مصمم (أيقونة + السنة)، مش حرف مفرد */
+    var ph2='<span class="gth np"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg>'+(x.y?('<i>'+E(String(x.y))+'</i>'):'')+'</span>';
+    return '<div class="grow" data-gwork="'+E(x.i)+'">'+(u?'<span class="gth" style="background-image:url('+E(u)+')"></span>':ph2)+'<span class="gtx"><b>'+E(x.t||'')+'</b><i>'+E(kindTxt(x))+'</i></span></div>';
   }
   function rs(x){
     return '<div class="grow" data-gsing="'+E(x.i)+'"><span class="gth rd">'+E((x.a||x.e||'?').charAt(0))+'</span><span class="gtx"><b>'+E(x.a||x.e||'')+'</b><i>'+E(((x.s||[]).length)+' أغنية'+(x.y?' · '+x.y:''))+'</i></span></div>';
