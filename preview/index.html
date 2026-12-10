@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1228';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1233';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -187,6 +187,10 @@ body.vf-films-row #fgrid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:12px;
 body.vf-films-row #fgrid>.fc{flex:0 0 44%;scroll-snap-align:start}
 body.vf-films-row.vf-films-small #fgrid>.fc{flex:0 0 31%}
 body.vf-films-small #fgrid{grid-template-columns:repeat(3,1fr);gap:12px 9px}
+body.vf-singers-row #sgrid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:11px;padding-bottom:10px;scroll-snap-type:x proximity}
+body.vf-singers-row #sgrid>*{flex:0 0 40%;scroll-snap-align:start}
+body.vf-singers-row.vf-singers-small #sgrid>*{flex:0 0 28%}
+body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 /* الفلاتر جوه لوحة مقفولة افتراضيًا */
 #fmore{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
 #fmore[hidden]{display:none}
@@ -1161,7 +1165,8 @@ body.fx #fsrtw{display:none}
   <div class="fdurn" id="fdurn" style="display:none"></div>
   <div class="czfl" id="fplatw" style="display:none"><span>فين تشوفه</span><div id="fplat"></div></div>
   <div class="czfl" id="fbww"><span>أبيض وأسود</span><div id="fbw"><button data-bw="1">أبيض وأسود</button></div></div>
-<div class="czfl czfl-fx"><span>تصنيف أجنبي</span><div class="gch" id="fxgch"></div></div>
+<div class="czfl czfl-gen"><span>التصنيف</span><div class="gch" id="fgch"></div></div>
+  <div class="czfl czfl-fx"><span>تصنيف أجنبي</span><div class="gch" id="fxgch"></div></div>
   <div class="czfl czfl-fx"><span>الترتيب</span><div id="fxsrt"><button data-fxs="new" class="on">الأحدث</button><button data-fxs="old">الأقدم</button><button data-fxs="pop">الأكثر مشاهدة</button><button data-fxs="short">الأقصر</button><button data-fxs="long">الأطول</button></div></div>
     </div>
   </div>
@@ -1230,7 +1235,7 @@ body[data-view="gsearch"] .wrap.home{display:none}
 <div class="wrap view singers">
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>موسيقى</h1><div class="meta" id="smeta"></div></div>
   <div class="srch2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="sq" type="search" placeholder="ابحث عن مطرب" autocomplete="off"></div>
-  <div class="ctrls"><div class="seg2" id="mseg"><button data-m="singers" class="on">مطربون</button><button data-m="songs">أغاني</button></div><div style="flex:1"></div></div>
+  <div class="ctrls"><div class="seg2" id="mseg"><button data-m="singers" class="on">مطربون</button><button data-m="songs">أغاني</button></div><div style="flex:1"></div><div class="czfl" style="width:100%"><span>العرض</span><div class="seg2" id="sview"><button data-v="grid" class="on">شبكة</button><button data-v="row">صف</button></div><div class="seg2" id="ssize" style="margin-inline-start:8px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div></div>
   <div class="sgrid" id="sgrid"></div>
   <div class="songl" id="sglist" style="display:none"></div>
 </div>
@@ -1618,7 +1623,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b70';
+var BUILD='2026-12-10b72';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -1794,8 +1799,16 @@ function pmap(cb){
     .catch(function(){ PMAP=null }).then(function(){ return fetch('posters_removed.json?v='+BUILD).then(function(r){ return r.ok?r.json():[] }).then(function(j){ if(j instanceof Array){ PRM={}; for(var q=0;q<j.length;q++) PRM[j[q]]=1 } }).catch(function(){}) }).then(function(){ return Promise.all([fetch('hidden_ids.json?v='+BUILD).then(function(r){ return r.ok?r.json():[] }).then(function(j){ if(j instanceof Array){ HID={}; for(var q=0;q<j.length;q++) HID[j[q]]=1 } }).catch(function(){}), fetch('types.json').then(function(r){ return r.ok?r.json():{} }).then(function(j){ if(j&&typeof j==='object'){ TYM={}; for(var t in j){ for(var q=0;q<j[t].length;q++) TYM[j[t][q]]=t } } }).catch(function(){})]) }).then(function(){ cb&&cb() })
 }
 function papply(m){ if(!FD[m]) return; if(HID) FD[m]=FD[m].filter(function(x){ return !HID[x.i] }); for(var k=0;k<FD[m].length;k++){ var x=FD[m][k]; if(TYM&&TYM[x.i]) x.ty=TYM[x.i]; if(PRM&&PRM[x.i]){ x.u=''; x.v=''; continue } if(!PMAP) continue; var u=PMAP[x.i]; if(typeof u==='string'){ if(x.u&&x.v===x.u) x.v=u; x.u=u } } }
-function fload(m,cb){ if(m==='all'||m==='sahra'||m==='tv'){ var k=0,d=function(){ if(++k>=2) cb() }; fload('film',d); fload('series',d); return } if(FD[m]){cb();return} fetch((m==='film'?'films':'series')+'.json').then(function(r){return r.json()}).then(function(j){FD[m]=j; pmap(function(){ papply(m); cb() })}) }
-function fcounts(){ var n=(FD.film?FD.film.length:0)+(FD.series?FD.series.length:0); var p=(FD.film?FD.film.filter(function(x){return x.u}).length:0)+(FD.series?FD.series.filter(function(x){return x.u}).length:0); var tx=n? n.toLocaleString('en-US')+' عمل · '+p.toLocaleString('en-US')+' ببوستر':''; document.getElementById('fmeta').textContent=tx; if(n){ var ht=document.querySelector('.at[data-go="films"] .s'); if(ht) ht.textContent=tx } }
+var FLOAD_FAIL=0;
+function fload(m,cb){ if(m==='all'||m==='sahra'||m==='tv'){ var k=0,d=function(){ if(++k>=2) cb() }; fload('film',d); fload('series',d); return } if(FD[m]){cb();return}
+  var url=(m==='film'?'films':'series')+'.json', tries=0;
+  var run=function(){ tries++;
+    fetch(url+(tries>1?('?r='+Date.now()):'')).then(function(r){ if(!r.ok) throw 0; return r.json() })
+      .then(function(j){ if(!j||!(j instanceof Array)||!j.length) throw 0; FD[m]=j; FLOAD_FAIL=0; pmap(function(){ papply(m); cb() }) })
+      .catch(function(){ if(tries<2){ setTimeout(run,1200); return } FLOAD_FAIL=1; try{ fapply() }catch(e){} })
+  };
+  run() }
+function fcounts(){ if(!FD.film||!FD.series){ var m0=document.getElementById('fmeta'); if(m0) m0.textContent=(window.FLOAD_FAIL?'مش قادر أحمّل، جرّب تحديث':'بيتحمّل…'); return } var n=(FD.film?FD.film.length:0)+(FD.series?FD.series.length:0); var p=(FD.film?FD.film.filter(function(x){return x.u}).length:0)+(FD.series?FD.series.filter(function(x){return x.u}).length:0); var tx=n? n.toLocaleString('en-US')+' عمل · '+p.toLocaleString('en-US')+' ببوستر':''; document.getElementById('fmeta').textContent=tx; if(n){ var ht=document.querySelector('.at[data-go="films"] .s'); if(ht) ht.textContent=tx } }
 var GD={}, GDL=0, fgen='';
 function gload(cb){ if(GDL){cb&&cb();return} fetch('genres.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){ GD=j||{} }).catch(function(){ GD={} }).then(function(){ GDL=1; gbuild(); cb&&cb() }) }
 function gvocab(){ var c={}, out=[], all=(FD.film||[]).concat(FD.series||[]);
@@ -2038,6 +2051,11 @@ function decSummary(dec){
   return h+'</div>';
 }
 function fapply(){
+    /* RULE: مفيش عدّاد ولا قايمة قبل ما films.json وseries.json يوصلوا — رقم غلط أسوأ من انتظار */
+    if(fmode!=='toon'&&fmode!=='plays'&&(!FD.film||!FD.series)){
+      var mh=document.getElementById('fmeta'); if(mh) mh.textContent=(window.FLOAD_FAIL?'مش قادر أحمّل، جرّب تحديث':'بيتحمّل…');
+      var gh=document.getElementById('fgrid'); if(gh) gh.innerHTML='';
+      return }
     try{ fpeople() }catch(e){}
   try{ fgroups() }catch(e){}
   if(window.FX&&FX.open){ fxgrid(1); return }   if(fmode==='toon'&&!PMAP&&!PLK){ PLK=1; try{ pmap(function(){ if(fmode==='toon'){ try{ fapply() }catch(e){} } }) }catch(e){} } 
@@ -4308,7 +4326,9 @@ function playLoad(cb){
 function playItems(){
   if(!PLAY) return [];
   return (PLAY.works||[]).map(function(w){
-    return {i:'pl:'+w.i, pl:w.i, t:w.t, y:w.y, u:(w.u||''), n:(w.parts||[]).length}
+    /* RULE: أغلفة المسرحيات في plays.json فريمات يوتيوب (480×360 / 800×450) — ممنوعة.
+       بنسيب u فاضي عشان الكارت يترسم بالاسم زي أي عمل من غير بوستر. */
+    return {i:'pl:'+w.i, pl:w.i, t:w.t, y:w.y, u:'', n:(w.parts||[]).length}
   });
 }
 function playOpen(id,push){
@@ -5275,25 +5295,29 @@ document.addEventListener('click',function(e){
 </script>
 
 <script>
-/* عرض الأعمال: شبكة/صف أفقي + كبير/صغير — محفوظ لكل مستخدم، ومستقل عن الفلاتر */
+/* عرض الأقسام: شبكة/صف + كبير/صغير — محفوظ لكل مستخدم، ومستقل عن الفلاتر */
 (function(){
-  var KEY='cz_view_v1', P={}, SEC='films';
+  var KEY='cz_view_v1', P={};
   try{ P=JSON.parse(localStorage.getItem(KEY)||'{}')||{} }catch(e){ P={} }
-  function pref(){ var v=P[SEC]||{}; return {o:v.o==='row'?'row':'grid', z:v.z==='small'?'small':'big'} }
+  var SECS=[{s:'films',v:'fview',z:'fsize'},{s:'singers',v:'sview',z:'ssize'}];
+  function pref(sec){ var v=P[sec]||{}; return {o:v.o==='row'?'row':'grid', z:v.z==='small'?'small':'big'} }
   function paint(){
-    var v=pref(), b=document.body;
-    b.classList.toggle('vf-'+SEC+'-row', v.o==='row');
-    b.classList.toggle('vf-'+SEC+'-small', v.z==='small');
-    var g=document.getElementById('fview'), z=document.getElementById('fsize');
-    if(g) g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-v')===v.o) });
-    if(z) z.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-z')===v.z) });
+    SECS.forEach(function(c){
+      var v=pref(c.s), b=document.body;
+      b.classList.toggle('vf-'+c.s+'-row', v.o==='row');
+      b.classList.toggle('vf-'+c.s+'-small', v.z==='small');
+      var g=document.getElementById(c.v), z=document.getElementById(c.z);
+      if(g) g.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-v')===v.o) });
+      if(z) z.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-z')===v.z) });
+    });
   }
-  function set(k,val){ var v=pref(); v[k]=val; P[SEC]=v; try{ localStorage.setItem(KEY,JSON.stringify(P)) }catch(e){} paint() }
+  function set(sec,k,val){ var v=pref(sec); v[k]=val; P[sec]=v; try{ localStorage.setItem(KEY,JSON.stringify(P)) }catch(e){} paint() }
   document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('#fview button,#fsize button'); if(!b) return;
+    var b=e.target.closest&&e.target.closest('#fview button,#fsize button,#sview button,#ssize button'); if(!b) return;
     e.preventDefault();
-    if(b.hasAttribute('data-v')) set('o',b.getAttribute('data-v'));
-    else if(b.hasAttribute('data-z')) set('z',b.getAttribute('data-z'));
+    var sec=b.closest('#sview,#ssize')?'singers':'films';
+    if(b.hasAttribute('data-v')) set(sec,'o',b.getAttribute('data-v'));
+    else if(b.hasAttribute('data-z')) set(sec,'z',b.getAttribute('data-z'));
   },true);
   if(document.readyState!=='loading') paint(); else document.addEventListener('DOMContentLoaded',paint);
   window.czViewPaint=paint;
