@@ -156,12 +156,15 @@ const card=s=>`<div class="item${s.land?" land":""}" data-id="${s.id}">${poster(
 
 /* ===== شباك التذاكر (يقرأ boxoffice.json من الموقع) ===== */
 const BURL="https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/boxoffice.json",BOK="egy_bo";
-let BO=null,BOtry=false;
+let BO=null,BOP=null,BOAT=0,BOFAIL=false;
 function boCached(){try{const c=JSON.parse(localStorage.getItem(BOK)||"null");if(c&&c.rows)return c}catch(e){}return null}
-function boLoad(){if(BOtry)return Promise.resolve(BO);BOtry=true;BO=BO||boCached();
-  return fetch(BURL+"?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
-    if(!j||!j.rows)throw 0;BO=j;try{localStorage.setItem(BOK,JSON.stringify(j))}catch(e){}
-    return j}).catch(()=>BO)}
+function boLoad(force){if(BOP)return BOP;if(!force&&BO&&!BOFAIL&&Date.now()-BOAT<120000)return Promise.resolve(BO);BO=BO||boCached();
+  BOP=fetch(BURL+"?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+    if(!j||!j.rows)throw 0;BO=j;BOFAIL=false;BOAT=Date.now();try{localStorage.setItem(BOK,JSON.stringify(j))}catch(e){}
+    return j}).catch(()=>{BOFAIL=true;return BO}).then(r=>{BOP=null;return r});return BOP}
+function boStaleNote(){return BOFAIL&&BO?`<p style="color:var(--mut);font-size:12px;line-height:1.8;margin:8px 0">مقدرناش نحدّث الأرقام دلوقتي، المعروض آخر نسخة محفوظة على جهازك.</p>`:""}
+function boRefresh(){if(document.visibilityState==="hidden")return;if(Date.now()-BOAT<120000&&!BOFAIL)return;boLoad(true).then(()=>{if(window.TAB==="bo"||window.TAB==="now")home()})}
+document.addEventListener("visibilitychange",boRefresh);window.addEventListener("pageshow",boRefresh);window.addEventListener("online",boRefresh);
 const ARMO=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 function arDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||""));if(!m)return esc(s||"");return (+m[3])+" "+ARMO[+m[2]-1]+" "+m[1]}
 function num(n){return n==null?"—":Number(n).toLocaleString("en-US")}
@@ -182,7 +185,7 @@ function boHtml(){
   const held=((BO.days||[]).filter(d=>!d.published));
   if(held.length)h+=`<div class="bonote">أيام لسه مش منشورة:<br>${held.map(d=>arDate(d.d)).join("<br>")}<br>هننشرها أول ما تتأكد أرقامها.</div>`;
   h+=`</div>`;
-  return h;
+  return h+boStaleNote();
 }
 function nowHtml(){
   if(!BO)return `<p style="color:var(--mut);line-height:1.8">جارٍ تحميل قائمة السينمات…</p>`;
@@ -201,7 +204,7 @@ function nowHtml(){
     ${x.best?`<div class="nn"><span dir="ltr">${num(x.best.rev)}</span> ج.م · ${num(x.best.tix)} تذكرة · ${num(x.best.cin)} سينما</div><div class="nsrc">آخر يوم منشور: ${arDate(x.best.d)}</div>`:`<div class="nsrc">لسه مفيش أرقام منشورة للفيلم ده</div>`}
     </div></div>`});
   h+=`<div class="bofoot">آخر قراءة ${arDate((BO.updated_at||"").slice(0,10))}</div></div>`;
-  return h;
+  return h+boStaleNote();
 }
 function home(){
   let h="";
@@ -213,8 +216,8 @@ function home(){
     const tv=S.series.filter(s=>s.sec==="tv"),pl=S.series.filter(s=>s.sec==="play"),fl=S.series.filter(s=>s.sec==="film"),rg=S.series.filter(s=>s.sec!=="tv"&&s.sec!=="play"&&s.sec!=="film"),T=window.TAB,L=T==="tv"?tv:T==="play"?pl:T==="film"?fl:rg;const T2=T||"s",tabsHtml=`<div class="tabs"><button class="tab${T2==="bo"?" on":""}" data-t="bo">الإيرادات</button><button class="tab${T2==="now"?" on":""}" data-t="now">في السينما</button><button class="tab${T2==="s"?" on":""}" data-t="s">المسلسلات <small>${rg.length}</small></button><button class="tab${T2==="tv"?" on":""}" data-t="tv">سهرات وأفلام تلفزيونية <small>${tv.length}</small></button>${pl.length?`<button class="tab${T2==="play"?" on":""}" data-t="play">المسرحيات <small>${pl.length}</small></button>`:""}${fl.length?`<button class="tab${T2==="film"?" on":""}" data-t="film">أفلام عمر الشريف <small>${fl.length}</small></button>`:""}</div>`;if(T2==="bo")h=tabsHtml+boHtml();else if(T2==="now")h=tabsHtml+nowHtml();else h=tabsHtml+`<div class="grid">${L.map(card).join("")}</div>`;
   }
   $("#app").innerHTML=h;
-  document.querySelectorAll(".item").forEach(e=>e.onclick=()=>location.hash="s-"+e.dataset.id);document.querySelectorAll(".tab").forEach(e=>e.onclick=()=>{window.TAB=e.dataset.t;home();window.scrollTo(0,0)});
-  if((window.TAB==="bo"||window.TAB==="now")&&!BO)boLoad().then(()=>{if(window.TAB==="bo"||window.TAB==="now")home()});
+  document.querySelectorAll(".item").forEach(e=>e.onclick=()=>location.hash="s-"+e.dataset.id);document.querySelectorAll(".tab").forEach(e=>e.onclick=()=>{window.TAB=e.dataset.t;home();window.scrollTo(0,0);if(e.dataset.t==="bo"||e.dataset.t==="now")boRefresh()});
+  if((window.TAB==="bo"||window.TAB==="now")&&!BO&&!BOFAIL)boLoad().then(()=>{if(window.TAB==="bo"||window.TAB==="now")home()});
 }
 
 /* ===== مكتبتي: تقييمات ومراجعات وقائمة مشاهدة (محلي على الجهاز) ===== */
