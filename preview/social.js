@@ -28,6 +28,7 @@ const PHOTO_MAX = 40000;
 
 const PROF = { photo: null, av: 0, favs: { film: [], series: [], song: [] } };
 const S = { au: null, db: null, user: null, nick: "", pub: null, err: "", msg: "", busy: false, delAsk: false, gone: false };
+window.S = S;
 const WIPED = "cz_wiped";
 
 let FB = null;
