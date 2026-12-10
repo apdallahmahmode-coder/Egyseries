@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-2320';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-2330';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1708,7 +1708,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b121';
+var BUILD='2026-12-10b122';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2513,6 +2513,11 @@ function sheetFor(x){
   var h='<div class="x">×</div><div class="p">'+(x.pfull?'<img src="'+x.pfull+'" alt="" loading="lazy" decoding="async">':(x.v?'<img src="'+x.v+'" alt="" loading="lazy" decoding="async">':ph(x.t,x.y)))+'</div>';
   h+='<div class="info"><h2>'+esc(x.t)+'</h2>'+(x.y?'<div class="line">'+x.y+'</div>':'')+((function(){ var v=(typeof ftRev==='function')?ftRev(x.i):null; return v?('<div class="wrev"><b>'+v[0].toLocaleString('en-US')+' جنيه</b><span>إجمالي الإيرادات'+(v[1]?' حتى '+esc(v[1]):'')+'</span></div>'):'' })())+'<div class="badge">'+(x.ty?'سهرات وأفلام تلفزيونية':(x.i.charAt(0)==='f'?'فيلم':'مسلسل'))+'</div>';
   h+=(x.c?'<div class="cast">'+esc(x.c)+'</div>':'')+(x.d?'<div class="desc">'+esc(x.d)+'</div>':'')+'</div>';
+  /* the work sheet carried no favourite control at all: a film or a series could not be put
+     on the shelf from the page it belongs to. Same handlers as the song sheet, same record. */
+  var wr=rec(x.i);
+  h+='<div style="display:flex;gap:8px;margin:14px 0 2px"><button class="ib'+(wr.l?' on':'')+'" data-like="'+esc(x.i)+'" aria-label="المفضلة">'+HEART+'</button>'
+    +'<button class="ib'+(wr.w?' on':'')+'" data-later="'+esc(x.i)+'" aria-label="قائمتي">'+BOOK+'</button></div>';
   document.getElementById('sheetin').innerHTML=h;
   pushNav({sheet:'w'});
   document.getElementById('sheet').classList.add('on');
@@ -3338,10 +3343,14 @@ function libRender(){
   });
 }
 function libGo(){
-  if(FD.film&&FD.series){ libRender(); return }
-  var n=0, done=function(){ if(++n>=2) libRender() };
-  fload('film',done); fload('series',done);
-  setTimeout(libRender,1500);
+  if(FD.film&&FD.series){ libRender() } else {
+    var n=0, done=function(){ if(++n>=2) libRender() };
+    fload('film',done); fload('series',done);
+    setTimeout(libRender,1500);
+  }
+  /* song records resolve through the singers catalogue (sidx): without it every favourite
+     song is dropped from the shelf even though its record is on the device */
+  try{ if(!(window.SD&&SD.singers)&&window.sdLoad) sdLoad(function(){ try{ if(document.body.getAttribute('data-view')==='account') libRender() }catch(e){} }) }catch(e){}
 }
 function libOpenSong(sgid,songId){
   songId=czSid(songId);
@@ -3686,6 +3695,11 @@ function wdraw(hit){
   h+='<div class="wsec"><button class="rbtn" id="czRepBtn">بلّغ عن غلطة في الصفحة دي</button><div class="rbox" id="czRepBox"></div></div>';
   h+='</div></div>';
   h+=wrate(w.i);
+  /* favourite + save on the work page itself: without them a film or a series had no way onto
+     the shelf from its own page */
+  var wfav=rec(w.i);
+  h+='<div class="wsec"><h2>المفضلة</h2><div style="display:flex;gap:8px"><button class="ib'+(wfav.l?' on':'')+'" data-like="'+esc(w.i)+'" aria-label="ضيف للمفضلة">'+HEART+'</button>'
+    +'<button class="ib'+(wfav.w?' on':'')+'" data-later="'+esc(w.i)+'" aria-label="قائمتي">'+BOOK+'</button></div></div>';
   host.innerHTML=h; try{ paintAllQA() }catch(e){} try{ ctypaint(); apaint(); fpaint() }catch(e){}
   try{ czRatPaint(w.i) }catch(e){}
   try{ crewPaint(w.i) }catch(e){}
