@@ -1,14 +1,25 @@
-/* سينمازيكا — service worker
-   الهدف: التطبيق يبقى قابل للتثبيت، والصفحات اللي اتزرت تفضل تفتح من غير نت.
-   القواعد:
-   - التنقّل (HTML) والـjson: الشبكة الأول، ولو النت قطع نستخدم آخر نسخة محفوظة.
-   - الصور والسكربتات والاستايل: النسخة المحفوظة الأول (أسرع)، والتحديث في الخلفية.
-   - أي طلب مش من نفس الموقع أو مش GET أو فيه Range (صوت/فيديو): بيعدي للشبكة زي ما هو.
-   - الكاش بيتنضّف تلقائيًا: نسخ قديمة بتتشال، والصور بتتحفظ بحد أقصى. */
-var VER='cz-2026-12-09-1';
-var SHELL='cz-shell-'+VER, DATA='cz-data-'+VER, ASSET='cz-asset-'+VER;
-var SHELL_FILES=['./','./index.html','./offline.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
-var ASSET_MAX=400;
+/* سينمازيكا — service worker v2
+   ------------------------------------------------------------------
+   الفرق عن النسخة اللي قبله:
+   ١) فتح التطبيق بقى من الكاش الأول (فوري) والتحديث بينزل في الخلفية ويظهر
+      في الفتحة اللي بعدها. قبل كده كان «الشبكة الأول»، يعني على نت ضعيف
+      الفتحة كانت بتستنى الشبكة قبل ما ترسم أي حاجة.
+   ٢) ملفات JSON مابقتش بتتعدّي هنا خالص: cz-cache.js هو اللي بيخزّنها في
+      IndexedDB بمفتاح من غير رقم الإصدار، فالنشر الجديد مايجبرش حد يعيد
+      تحميل ميجابايتات.
+   ٣) الصور والسكربتات: من الكاش فورًا، بتحديث في الخلفية، وبحد أقصى للحجم
+      (مش عدد ملفات) عشان ما نملّيش جهاز المستخدم.
+   ٤) الصور اللي بتفشل أوفلاين بترجع فشل عادي، والتطبيق بيرسم كارت العنوان
+      المصمم بدالها (أحسن من صورة مكسورة).
+   ------------------------------------------------------------------ */
+var VER='cz2-1';
+var SHELL='cz2-shell-'+VER, ASSET='cz2-asset-'+VER;
+var SHELL_FILES=['./','./index.html','./offline.html','./manifest.json',
+  './icon-192.png','./icon-512.png','./apple-touch-icon.png',
+  './cz-cache.js','./social.js','./singer_filters.js','./numerals.js'];
+var ASSET_MAX_ENTRIES=700;
+var ASSET_MAX_BYTES=60*1024*1024;
+var SHELL_MAX_AGE=7*24*3600*1000;
 
 self.addEventListener('install',function(e){
   e.waitUntil((async function(){
@@ -23,17 +34,33 @@ self.addEventListener('install',function(e){
 self.addEventListener('activate',function(e){
   e.waitUntil((async function(){
     var ks=await caches.keys();
-    await Promise.all(ks.map(function(k){ return (k===SHELL||k===DATA||k===ASSET)?null:caches.delete(k) }));
+    await Promise.all(ks.map(function(k){ return (k===SHELL||k===ASSET)?null:caches.delete(k) }));
     await self.clients.claim();
+    pruneAssets();
   })());
 });
 
-async function prune(c,max){
-  try{
+/* ------- حد المساحة للصور (بالحجم، والأقدم استخدامًا بيتشال الأول) ------- */
+function pruneAssets(){
+  return caches.open(ASSET).then(async function(c){
     var ks=await c.keys();
-    if(ks.length<=max) return;
-    for(var i=0;i<ks.length-max;i++){ await c.delete(ks[i]) }
-  }catch(e){}
+    if(!ks.length) return;
+    var total=0, rows=[];
+    for(var i=0;i<ks.length;i++){
+      var r=await c.match(ks[i]);
+      var sz=r?(parseInt(r.headers.get('Content-Length')||'0',10)||0):0;
+      total+=sz; rows.push([ks[i],sz]);
+    }
+    var n=ks.length;
+    for(var j=0;j<rows.length && (total>ASSET_MAX_BYTES*0.85 || n>ASSET_MAX_ENTRIES*0.85);j++){
+      total-=rows[j][1]; n--;
+      await c.delete(rows[j][0]);
+    }
+  }).catch(function(){});
+}
+
+function isAsset(url){
+  return /\.(webp|png|jpe?g|svg|gif|ico|woff2?|ttf|otf|js|css)$/i.test(url.pathname);
 }
 
 self.addEventListener('fetch',function(e){
@@ -44,62 +71,65 @@ self.addEventListener('fetch',function(e){
   if(url.origin!==self.location.origin) return;
   if(req.headers.get('range')) return;
 
+  /* ---- فتح التطبيق: الكاش الأول ---- */
   if(req.mode==='navigate'){
+    e.waitUntil((async function(){
+      try{
+        var r=await fetch(req,{cache:'no-cache'});
+        if(r&&r.ok){ var c=await caches.open(SHELL); await c.put('./index.html',r.clone()) }
+      }catch(err){}
+    })());
     e.respondWith((async function(){
+      var c=await caches.open(SHELL);
+      var m=await c.match('./index.html')||await c.match('./');
+      if(m) return m;
       try{
         var r=await fetch(req);
-        try{ var c=await caches.open(SHELL); c.put('./index.html',r.clone()) }catch(err){}
+        if(r&&r.ok){ var c2=await caches.open(SHELL); c2.put('./index.html',r.clone()) }
         return r;
       }catch(err){
-        var c2=await caches.open(SHELL);
-        var m=await c2.match('./index.html')||await c2.match('./');
-        if(m) return m;
-        var off=await c2.match('./offline.html');
+        var off=await c.match('./offline.html');
         if(off) return off;
-        return new Response('<!doctype html><meta charset="utf-8"><title>مفيش اتصال</title><body style="background:#1b1f2a;color:#fff;font-family:system-ui;text-align:center;padding:40px">مفيش اتصال بالإنترنت</body>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
+        return new Response('<!doctype html><meta charset="utf-8"><title>مفيش اتصال</title><body style="background:#1f1a2e;color:#fff;font-family:system-ui;text-align:center;padding:40px">مفيش اتصال بالإنترنت</body>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
       }
     })());
     return;
   }
 
-  if(/\.json$/i.test(url.pathname)){
-    e.respondWith((async function(){
-      var c=await caches.open(DATA);
-      try{
-        var r=await fetch(req);
-        if(r&&r.ok) c.put(req,r.clone());
-        return r;
-      }catch(err){
-        var m=await c.match(req);
-        if(m) return m;
-        throw err;
-      }
-    })());
-    return;
-  }
+  /* ---- JSON: cz-cache.js بيتعامل معاه، مش بنلمسه هنا ---- */
+  if(/\.json$/i.test(url.pathname)) return;
 
-  if(/\.(webp|png|jpe?g|svg|gif|woff2?|ttf|otf|js|css)$/i.test(url.pathname)){
+  /* ---- صور وسكربتات: من الكاش فورًا + تحديث في الخلفية ---- */
+  if(isAsset(url)){
     e.respondWith((async function(){
       var c=await caches.open(ASSET);
       var m=await c.match(req);
       if(m){
-        fetch(req).then(function(r){ if(r&&r.ok){ c.put(req,r.clone()); prune(c,ASSET_MAX) } }).catch(function(){});
+        fetch(req).then(function(r){ if(r&&r.ok) c.put(req,r.clone()) }).catch(function(){});
         return m;
       }
       try{
         var r2=await fetch(req);
-        if(r2&&r2.ok){ c.put(req,r2.clone()); prune(c,ASSET_MAX) }
+        if(r2&&r2.ok){ c.put(req,r2.clone()); if(Math.random()<0.05) pruneAssets() }
         return r2;
-      }catch(err){
-        var off2=await caches.open(SHELL);
-        var o=await off2.match('./offline.html');
-        if(o && req.destination==='image') return o;
-        throw err;
-      }
+      }catch(err){ throw err }
     })());
   }
 });
 
 self.addEventListener('message',function(e){
-  if(e.data==='skip-waiting'){ try{ self.skipWaiting() }catch(err){} }
+  var d=e.data;
+  if(d==='skip-waiting'){ try{ self.skipWaiting() }catch(err){} return }
+  if(d==='cz-clear'){
+    e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k) })) }));
+    return;
+  }
+  if(d&&d.type==='cz-stats'){
+    e.waitUntil((async function(){
+      var out={};
+      var ks=await caches.keys();
+      for(var i=0;i<ks.length;i++){ var c=await caches.open(ks[i]); out[ks[i]]=(await c.keys()).length }
+      if(e.source) e.source.postMessage({type:'cz-stats-reply',caches:out});
+    })());
+  }
 });
