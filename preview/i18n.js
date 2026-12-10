@@ -73,13 +73,16 @@
   }
   window.czT=function(s){ var r=tr(String(s)); return r===null?s:r };
   var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1,CODE:1,PRE:1};
+  var DATASEL='.t,.ct,.nm,.pt,.at2,.who,.cp,.pnm,.apnm,.albt,.albt2,.st3,.ss3,.lt2,.arct,.trt,.tra,.czrx,.uwx,.czrn,.uwn,h1,[dir=auto],[data-nt],#hkt,.np2>b';
+  function isData(e){ try{ return !!(e&&e.closest&&e.closest(DATASEL)) }catch(x){ return false } }
   function fixNode(n){
-    var p=n.parentNode; if(!p||SKIP[p.nodeName]) return;
+    var p=n.parentNode; if(!p||SKIP[p.nodeName]||isData(p)) return;
     var v=n.nodeValue; if(!v||!AR.test(v)) return;
     var r=tr(v); if(r!==null&&r!==v) n.nodeValue=r;
   }
   var ATTR=['placeholder','title','aria-label','alt'];
   function fixEl(e){
+    if(isData(e)) return;
     for(var i=0;i<ATTR.length;i++){ var a=e.getAttribute&&e.getAttribute(ATTR[i]); if(a&&AR.test(a)){ var r=tr(a); if(r!==null&&r!==a) e.setAttribute(ATTR[i],r) } }
   }
   function walk(rt){
