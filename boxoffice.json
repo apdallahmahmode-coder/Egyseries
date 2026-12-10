@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T10:20:00+02:00",
+ "updated_at": "2026-12-10T16:12:00+02:00",
  "days": [
   {
    "d": "2026-11-30",
@@ -69,6 +69,11 @@
    "tickets": 23330,
    "films": 6,
    "src": "figures: cinema-track.com (read 2026-12-09T16:12). corroborated: washwasha 2026-12-09 22:02 printed the full set to the pound (Hadoota 2,615,948 / 16,272 / 189,681,790; Leila 563,930 / 3,872 / 14,789,437; Wala 224,216 / 1,581 / 46,355,053) and almasryalyoum 2026-12-09 (Hadoota 2,615,000, cumulative 189.7m; Naseeb 715 on 10 tickets, 2 cinemas). rejected: Film Yard set carried by khabrabyad (Hadoota 2,612,000; Leila 565,000; Wala 238,000)."
+  },
+  {
+   "d": "2026-12-09",
+   "published": false,
+   "src": "captured 2026-12-10T16:12 (5 films, 3,527,408 EGP / 21,511 tickets); unpublished until an outlet matches the headline figures"
   }
  ],
  "rows": [
