@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T16:12:00+02:00",
+ "updated_at": "2026-12-10T10:20:00+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -529,7 +529,7 @@
    "d": "2026-12-06",
    "captured_at": "2026-12-07T16:12:00+02:00",
    "source": "cinema-track.com",
-   "status": "captured_not_published",
+   "status": "no_corroboration",
    "total": 4718305,
    "tickets": 29494,
    "films": 7,
@@ -612,7 +612,7 @@
      "fetched": "2026-12-07T16:12:00+02:00"
     }
    ],
-   "corroboration": "pending: no outlet has yet published 6 December figures",
+   "corroboration": "no corroboration: rechecked 2026-12-07 22:50, 2026-12-08 16:12 and 2026-12-09 16:12 - no outlet ever published 6 December figures (almasryalyoum, baladnaelyoum, mobtada, nl7za and the rest filed 5 December and then went to 7 December). Kept unpublished and closed out as unconfirmed; the capture stays here so the day can be published if a source ever matches.",
    "checks": [
     {
      "at": "2026-12-07T09:55:00+02:00",
@@ -625,8 +625,179 @@
     {
      "at": "2026-12-07T16:12:00+02:00",
      "result": "rows present: 7 films, day total 4,718,305 EGP / 29,494 tickets; captured"
+    },
+    {
+     "at": "2026-12-08T16:15:00+02:00",
+     "result": "no corroboration found; day left unpublished"
     }
    ]
+  },
+  {
+   "d": "2026-12-07",
+   "captured_at": "2026-12-08T16:15:00+02:00",
+   "source": "cinema-track.com",
+   "status": "published",
+   "total": 4140634,
+   "tickets": 30571,
+   "films": 7,
+   "rows": [
+    {
+     "d": "2026-12-07",
+     "f": "hadoota",
+     "rev": 2975258,
+     "tix": 21180,
+     "cin": 73,
+     "vs": -23.2,
+     "total": 187065842,
+     "st": "Now Playing",
+     "fetched": "2026-12-08T16:15:00+02:00"
+    },
+    {
+     "d": "2026-12-07",
+     "f": "leila-bazet-khalis",
+     "rev": 649213,
+     "tix": 5235,
+     "cin": 67,
+     "vs": -29.0,
+     "total": 14225507,
+     "st": "Now Playing",
+     "fetched": "2026-12-08T16:15:00+02:00"
+    },
+    {
+     "d": "2026-12-07",
+     "f": "wala-kan-ala-el-bal",
+     "rev": 259371,
+     "tix": 2182,
+     "cin": 41,
+     "vs": -4.3,
+     "total": 46130837,
+     "st": "Now Playing",
+     "fetched": "2026-12-08T16:15:00+02:00"
+    },
+    {
+     "d": "2026-12-07",
+     "f": "matloub-aaeleyan",
+     "rev": 164219,
+     "tix": 1193,
+     "cin": 45,
+     "vs": 6.4,
+     "total": 81142137,
+     "st": "Now Playing",
+     "fetched": "2026-12-08T16:15:00+02:00"
+    },
+    {
+     "d": "2026-12-07",
+     "f": "crybto",
+     "rev": 92021,
+     "tix": 774,
+     "cin": 19,
+     "vs": -13.2,
+     "total": 4113742,
+     "st": "Now Playing",
+     "fetched": "2026-12-08T16:15:00+02:00"
+    },
+    {
+     "d": "2026-12-07",
+     "f": "naseeb",
+     "rev": 465,
+     "tix": 5,
+     "cin": 2,
+     "vs": -19.3,
+     "total": 4394349,
+     "st": "Now Playing",
+     "fetched": "2026-12-08T16:15:00+02:00"
+    },
+    {
+     "d": "2026-12-07",
+     "f": "khally-balak-min-nafsak",
+     "rev": 87,
+     "tix": 2,
+     "cin": 1,
+     "vs": -79.7,
+     "total": 90842099,
+     "st": "Now Playing",
+     "fetched": "2026-12-08T16:15:00+02:00"
+    }
+   ],
+   "corroboration": "published 2026-12-08: almasryalyoum 2026-12-08 14:11 (Hadoota 2,975,000, cumulative 187.1m) and 15:42 (Leila 649.2k, 5,235 tickets, 67 cinemas, cumulative 14,225,000). arithmetic: every cumulative equals the 6 December cumulative plus the day's take, exact for all seven films. rejected: Film Yard set carried by youm7 (Hadoota 2,978,659 / cumulative 190,974,840; Leila cumulative 34,532,035), which measures Leila on a different basis."
+  },
+  {
+   "d": "2026-12-08",
+   "captured_at": "2026-12-09T16:15:00+02:00",
+   "source": "cinema-track.com",
+   "status": "published",
+   "total": 3640139,
+   "tickets": 23330,
+   "films": 6,
+   "rows": [
+    {
+     "d": "2026-12-08",
+     "f": "hadoota",
+     "rev": 2615948,
+     "tix": 16272,
+     "cin": 73,
+     "vs": -28.0,
+     "total": 189681790,
+     "st": "Now Playing",
+     "fetched": "2026-12-09T16:15:00+02:00"
+    },
+    {
+     "d": "2026-12-08",
+     "f": "leila-bazet-khalis",
+     "rev": 563930,
+     "tix": 3872,
+     "cin": 67,
+     "vs": -32.6,
+     "total": 14789437,
+     "st": "Now Playing",
+     "fetched": "2026-12-09T16:15:00+02:00"
+    },
+    {
+     "d": "2026-12-08",
+     "f": "wala-kan-ala-el-bal",
+     "rev": 224216,
+     "tix": 1581,
+     "cin": 41,
+     "vs": -10.8,
+     "total": 46355053,
+     "st": "Now Playing",
+     "fetched": "2026-12-09T16:15:00+02:00"
+    },
+    {
+     "d": "2026-12-08",
+     "f": "matloub-aaeleyan",
+     "rev": 147169,
+     "tix": 950,
+     "cin": 45,
+     "vs": -4.8,
+     "total": 81289306,
+     "st": "Now Playing",
+     "fetched": "2026-12-09T16:15:00+02:00"
+    },
+    {
+     "d": "2026-12-08",
+     "f": "crybto",
+     "rev": 88161,
+     "tix": 645,
+     "cin": 19,
+     "vs": -16.9,
+     "total": 4201903,
+     "st": "Now Playing",
+     "fetched": "2026-12-09T16:15:00+02:00"
+    },
+    {
+     "d": "2026-12-08",
+     "f": "naseeb",
+     "rev": 715,
+     "tix": 10,
+     "cin": 2,
+     "vs": 117.3,
+     "total": 4395064,
+     "st": "Now Playing",
+     "fetched": "2026-12-09T16:15:00+02:00"
+    }
+   ],
+   "corroboration": "published 2026-12-10: washwasha 2026-12-09 22:02 printed the tracker's full set exactly (Hadoota 2,615,948 / 16,272 / 189,681,790; Leila 563,930 / 3,872 / 14,789,437; Wala 224,216 / 1,581 / 46,355,053) and almasryalyoum 2026-12-09 (Hadoota 2,615,000 / 189.7m; Naseeb 715 / 10 tickets). arithmetic: every cumulative equals the 7 December cumulative plus the day's take. rejected: Film Yard set carried by khabrabyad (Hadoota 2,612,000; Leila 565,000; Wala 238,000)."
   }
  ]
 }
