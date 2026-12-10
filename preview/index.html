@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1602';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1610';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1230,6 +1230,7 @@ body[data-view="gsearch"] .wrap.home{display:none}
     <button class="gc" data-gt="work">أعمال</button>
     <button class="gc" data-gt="singer">مطربون</button>
     <button class="gc" data-gt="song">أغاني</button>
+    <button class="gc" data-gt="alb">ألبومات</button>
     <button class="gc" data-gt="art">مقالات</button>
     <button class="gc" data-gt="list">قوائم</button>
     <button class="gc" data-gt="crew">مخرجون</button>
@@ -1629,7 +1630,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b89';
+var BUILD='2026-12-10b90';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -5074,6 +5075,8 @@ document.addEventListener('click',function(e){
               if(seen[kk]) continue; seen[kk]=1;
               extra.push({id:'v10:'+al.album_id,en:t,ar:'',si:'',sn:al.singer||'',album:al.album_id}) } }
           G.songs=G.songs.concat(extra); G.v10=extra.length;
+          /* RULE: عناوين الألبومات جزء من فهرس البحث، مش الأغاني بس */
+          try{ G.albs=[]; for(var ai=0;ai<A.length;ai++){ var aa=A[ai]; if(!aa||!aa.title||!aa.album_id) continue; G.albs.push({album_id:aa.album_id,title:aa.title,singer:aa.singer||''}) } }catch(eA){ G.albs=[] }
           if(G.open){ try{ run() }catch(e){} }
         }catch(e){}
       }).catch(function(){});
@@ -5096,6 +5099,25 @@ document.addEventListener('click',function(e){
   function ra(x){ return '<div class="grow" data-art="'+E(x.i)+'"><span class="gth">📄</span><span class="gtx"><b>'+E(x.t||'')+'</b><i>'+E(x.d||'')+'</i></span></div>' }
   function rl(x){ return '<div class="grow" data-list="'+E(x.id)+'"><span class="gth">≡</span><span class="gtx"><b>'+E(x.t||'')+'</b><i>'+E((((x.items||[]).length))+' عمل')+'</i></span></div>' }
   function rc(x){ return '<div class="grow" data-gcrew="'+E(x.i||x.n)+'"><span class="gth rd">'+(x.n||'?').charAt(0)+'</span><span class="gtx"><b>'+E(x.n)+'</b><i>'+E((x.r?x.r+' · ':'')+(x.w||[]).length+' عمل')+'</i></span></div><div class="gwlist" id="gwl_'+E(x.i||x.n)+'"></div>' }
+  function ral(x){ return '<div class="grow" data-galb="'+E(x.album_id)+'" data-gsinger="'+E(x.singer||'')+'" data-gtitle="'+E(x.title||'')+'"><span class="gth rd">◎</span><span class="gtx"><b>'+E(x.title||'')+'</b><i>'+E(x.singer||'')+' · ألبوم</i></span></div>' }
+  /* RULE: البحث بالكلمات كلها بأي ترتيب، والترتيب: بداية الاسم، ثم بداية كلمة، ثم أي مكان.
+     الفهرس المطبَّع بيتخزن على العنصر نفسه فمش بيتحسب في كل ضغطة زرار. */
+  function gmatch(list,txt,prim,q,toks,ck){
+    var out=[];
+    for(var i=0;i<list.length;i++){
+      var x=list[i], n=x['_n_'+ck];
+      if(n==null){ n=N(txt(x)); try{ x['_n_'+ck]=n }catch(eC){} }
+      var ok=true;
+      for(var k=0;k<toks.length;k++){ if(n.indexOf(toks[k])<0){ ok=false; break } }
+      if(!ok) continue;
+      var p=N(prim(x)), r=2;
+      if(p.indexOf(q)===0) r=0; else if((' '+n).indexOf(' '+q)>=0) r=1;
+      out.push({r:r,i:i,x:x});
+    }
+    out.sort(function(a,b){ return a.r!==b.r?a.r-b.r:a.i-b.i });
+    var res=[]; for(var j=0;j<out.length;j++) res.push(out[j].x);
+    return res;
+  }
   function sec(t,rows,total,more){
     if(!rows.length) return '';
     var h='<div class="gsec"><h2>'+t+'</h2><span>'+total+'</span></div>'+rows.join('');
@@ -5110,22 +5132,23 @@ document.addEventListener('click',function(e){
     var yi=el('gyr'), yr=((yi&&yi.value)||'').trim(), yn=yr?parseInt(yr,10):null;
     if(yn!==null&&isNaN(yn)) yn=null;
     var T=G.type, qq=q.length>0, any=qq||yn!==null;
-    var R={work:[],singer:[],song:[],art:[],list:[],crew:[]}, i, x;
+    var toks=qq?q.split(/\s+/).filter(function(t){return t.length>0}):[];
+    var R={work:[],singer:[],alb:[],song:[],art:[],list:[],crew:[]}, i, x;
     if(any){
-      if(T==='all'||T==='work'){ for(i=0;i<G.works.length;i++){ x=G.works[i];
-        if(yn!==null&&parseInt(x.y,10)!==yn) continue;
-        if(qq&&N((x.t||'')+' '+(x.c||'')).indexOf(q)<0) continue;
-        R.work.push(x) }
-        R.work.sort(function(a,b){ var pa=hasP(a)?0:1, pb=hasP(b)?0:1; if(pa!==pb) return pa-pb; return (parseInt(b.y,10)||0)-(parseInt(a.y,10)||0) }) }
+      if(T==='all'||T==='work'){ var wl=[];
+        for(i=0;i<G.works.length;i++){ x=G.works[i]; if(yn!==null&&parseInt(x.y,10)!==yn) continue; wl.push(x) }
+        if(qq) R.work=gmatch(wl,function(z){return (z.t||'')+' '+(z.c||'')},function(z){return z.t||''},q,toks,'work');
+        else { R.work=wl; R.work.sort(function(a,b){ var pa=hasP(a)?0:1, pb=hasP(b)?0:1; if(pa!==pb) return pa-pb; return (parseInt(b.y,10)||0)-(parseInt(a.y,10)||0) }) } }
       if(qq){
-        if(T==='all'||T==='singer'){ for(i=0;i<G.singers.length;i++){ x=G.singers[i]; if(N((x.a||'')+' '+(x.e||'')).indexOf(q)>=0) R.singer.push(x) } }
-        if(T==='all'||T==='song'){ for(i=0;i<G.songs.length;i++){ x=G.songs[i]; if(N((x.ar||'')+' '+(x.en||'')+' '+x.sn).indexOf(q)>=0) R.song.push(x); if(R.song.length>400) break } }
-        if(T==='all'||T==='art'){ for(i=0;i<G.arts.length;i++){ x=G.arts[i]; if(N((x.t||'')+' '+(x.ps||'')).indexOf(q)>=0) R.art.push(x) } }
-        if(T==='all'||T==='list'){ for(i=0;i<G.lists.length;i++){ x=G.lists[i]; if(N((x.t||'')+' '+(x.d||'')).indexOf(q)>=0) R.list.push(x) } }
-        if(T==='all'||T==='crew'){ if(G.crew){ for(i=0;i<G.crew.length;i++){ x=G.crew[i]; if(N(x.n).indexOf(q)>=0) R.crew.push(x) } } }
+        if(T==='all'||T==='singer') R.singer=gmatch(G.singers||[],function(z){return (z.a||'')+' '+(z.e||'')},function(z){return z.a||z.e||''},q,toks,'sing');
+        if(T==='all'||T==='alb') R.alb=gmatch(G.albs||[],function(z){return (z.title||'')+' '+(z.singer||'')},function(z){return z.title||''},q,toks,'alb');
+        if(T==='all'||T==='song') R.song=gmatch(G.songs||[],function(z){return (z.ar||'')+' '+(z.en||'')+' '+(z.sn||'')},function(z){return z.ar||z.en||''},q,toks,'song');
+        if(T==='all'||T==='art') R.art=gmatch(G.arts||[],function(z){return (z.t||'')+' '+(z.ps||'')},function(z){return z.t||''},q,toks,'art');
+        if(T==='all'||T==='list') R.list=gmatch(G.lists||[],function(z){return (z.t||'')+' '+(z.d||'')},function(z){return z.t||''},q,toks,'list');
+        if(T==='all'||T==='crew') R.crew=gmatch(G.crew||[],function(z){return z.n||''},function(z){return z.n||''},q,toks,'crew');
       }
     }
-    var cap=(T==='all')?12:80, total=R.work.length+R.singer.length+R.song.length+R.art.length+R.list.length+R.crew.length;
+    var cap=(T==='all')?12:80, total=R.work.length+R.singer.length+R.alb.length+R.song.length+R.art.length+R.list.length+R.crew.length;
     var gm=el('gmeta'); if(gm) gm.textContent=any?(total?total+' نتيجة':''):'';
     if(!any){ host.innerHTML='<div class="gempty">اكتب اسم عمل أو مطرب أو أغنية أو مقال أو قائمة أو مخرج.<br>وبيتحقّق الهمزات و«ي/ى» و«ة/ه» تلقائيًا، وتقدر تحدّد سنة واحدة.</div>'; return }
     if(!total){
@@ -5136,6 +5159,7 @@ document.addEventListener('click',function(e){
     var h='';
     h+=sec('أعمال',R.work.slice(0,cap).map(rw),R.work.length,(T==='all'&&R.work.length>cap)?['work']:null);
     h+=sec('مطربون',R.singer.slice(0,cap).map(rs),R.singer.length,(T==='all'&&R.singer.length>cap)?['singer']:null);
+    h+=sec('ألبومات',R.alb.slice(0,cap).map(ral),R.alb.length,(T==='all'&&R.alb.length>cap)?['alb']:null);
     h+=sec('أغاني',R.song.slice(0,cap).map(rg),R.song.length,(T==='all'&&R.song.length>cap)?['song']:null);
     h+=sec('مقالات',R.art.slice(0,cap).map(ra),R.art.length,(T==='all'&&R.art.length>cap)?['art']:null);
     h+=sec('قوائم',R.list.slice(0,cap).map(rl),R.list.length,(T==='all'&&R.list.length>cap)?['list']:null);
@@ -5160,9 +5184,11 @@ document.addEventListener('click',function(e){
     box.innerHTML=h||'<div class="gempty">مفيش أعمال مربوطة بالمخرج ده في الكتالوج.</div>';
   }
   document.addEventListener('click',function(e){
-    var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gsing],[data-gsong],[data-galbum],[data-gcrew],[data-gmore]'):null;
+    var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gsing],[data-gsong],[data-galbum],[data-galb],[data-gcrew],[data-gmore]'):null;
     if(!t) return;
     if(t.hasAttribute('data-gwork')){ try{ wopen(t.getAttribute('data-gwork')) }catch(err){} return }
+    if(t.hasAttribute('data-galb')){ var gAid=t.getAttribute('data-galb')||'', gSg=t.getAttribute('data-gsinger')||'', gTi=t.getAttribute('data-gtitle')||'';
+      try{ if(typeof alxLoad==='function'){ alxLoad(function(){ try{ albumOpen(gAid,gSg,gTi) }catch(e3){} }) } else albumOpen(gAid,gSg,gTi) }catch(errA){} return }
     if(t.hasAttribute('data-galbum')){ var anm=t.getAttribute('data-gsinger')||'', aid=t.getAttribute('data-galbum')||'';
       var pick=null; if(G&&G.singers){ for(var z=0;z<G.singers.length;z++){ if(N(G.singers[z].a)===N(anm)){ pick=G.singers[z]; break } } }
       if(pick){ openSinger(pick.i); return }
