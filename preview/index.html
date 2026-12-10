@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1001';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1010';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -855,10 +855,18 @@ body.fx #fxsrt{display:flex}
 .czfl-fx{display:none}
 body.fx .czfl-fx{display:flex}
 body.fx .czfl-gen{display:none}
+/* ---------- فلاتر جديدة: فين تشوفه / أبيض وأسود / التقييم / الترتيب ---------- */
+#fplat,#fbw,#frate,#fsrt{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;padding:2px 0}
+#fplat::-webkit-scrollbar,#fbw::-webkit-scrollbar,#frate::-webkit-scrollbar,#fsrt::-webkit-scrollbar{display:none}
+#fplat button,#fbw button,#frate button,#fsrt button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 11px;font:700 11.5px Alm,sans-serif;cursor:pointer;white-space:nowrap}
+#fplat button.on,#fsrt button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
+#fbw button[disabled],#frate button[disabled],#fsrt button[disabled]{opacity:.45;cursor:default}
+.czfl-lock .flockn{flex:0 0 auto;font:600 10px Alm,sans-serif;color:#7f8798;font-style:normal}
+body.fx #fsrtw{display:none}
 /* ---------- فلتر المدة ---------- */
-#fdur{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:2px 0;scrollbar-width:none}
+#fdur{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;padding:2px 0}
 #fdur::-webkit-scrollbar{display:none}
-#fdur button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 11px;font:700 11.5px Alm,sans-serif;cursor:pointer;white-space:nowrap}
+#fdur button{flex:0 0 auto;flex-shrink:0;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 11px;font:700 11.5px Alm,sans-serif;cursor:pointer;white-space:nowrap}
 #fdur button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
 .fdurn{font:600 11px Alm,sans-serif;color:var(--mut);margin:-4px 0 10px;width:100%;text-align:right}
 /* ---------- الأعمال المذكورة في المقال ---------- */
@@ -1126,8 +1134,12 @@ body.fx .czfl-gen{display:none}
     <div class="chip2" id="fxchip">أجنبي</div></div></div>
     <div class="chip2" id="fctychip" style="display:none"></div>
     <div class="czfl"><span>العقد</span><div class="dch" id="fdch"><button data-d="0" class="on">كل السنوات</button><button data-d="1940">الأربعينات</button><button data-d="1950">الخمسينات</button><button data-d="1960">الستينات</button><button data-d="1970">السبعينات</button><button data-d="1980">الثمانينات</button><button data-d="1990">التسعينات</button><button data-d="2000">2000</button><button data-d="2010">2010</button></div></div>
-    <div class="czfl"><span>المدة</span><div id="fdur"><button data-du="" class="on">كل المدد</button><button data-du="lt90">أقل من ٩٠</button><button data-du="90-120">من ٩٠ لـ١٢٠</button><button data-du="120-150">من ١٢٠ لـ١٥٠</button><button data-du="gt150">أكتر من ١٥٠</button></div></div>
+    <div class="czfl"><span>المدة</span><div id="fdur"><button data-du="" class="on">كل المدد</button><button data-du="lt60">أقل من ٦٠</button><button data-du="60-90">من ٦٠ لـ٩٠</button><button data-du="90-120">من ٩٠ لـ١٢٠</button><button data-du="120-150">من ١٢٠ لـ١٥٠</button><button data-du="gt150">أكتر من ١٥٠</button></div></div>
     <div class="fdurn" id="fdurn" style="display:none"></div>
+    <div class="czfl" id="fplatw" style="display:none"><span>فين تشوفه</span><div id="fplat"></div></div>
+    <div class="czfl czfl-lock" id="fbww"><span>أبيض وأسود</span><div id="fbw"><button disabled data-bw="1">أبيض وأسود</button><button disabled data-bw="0">ملوّن</button></div><i class="flockn">مفيش داتا لسه</i></div>
+    <div class="czfl czfl-lock" id="fratew"><span>التقييم</span><div id="frate"><button disabled data-fr="4">٤ نجوم وأكتر</button><button disabled data-fr="3">٣ نجوم وأكتر</button></div><i class="flockn">بعد إطلاق التطبيق</i></div>
+    <div class="czfl" id="fsrtw"><span>الترتيب</span><div id="fsrt"><button data-sort="new" class="on">الأحدث</button><button data-sort="old">الأقدم</button><button data-sort="short">الأقصر</button><button data-sort="long">الأطول</button><button disabled data-sort="rate" title="بعد إطلاق التطبيق">الأعلى تقييمًا</button></div></div>
     <div class="czfl czfl-gen"><span>التصنيف</span><div class="gch" id="fgch"></div></div>
     <div class="czfl czfl-fx"><span>تصنيف أجنبي</span><div class="gch" id="fxgch"></div></div>
     <div class="czfl czfl-fx"><span>الترتيب</span><div id="fxsrt"><button data-fxs="new" class="on">الأحدث</button><button data-fxs="old">الأقدم</button><button data-fxs="pop">الأكثر مشاهدة</button><button data-fxs="short">الأقصر</button><button data-fxs="long">الأطول</button></div></div>
@@ -1585,7 +1597,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b36';
+var BUILD='2026-12-10b37';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -1730,7 +1742,8 @@ function go(v){
   var cur=navState();
   if(v==='singer'){ var sid=(SCUR&&SCUR.id)||''; if(!(cur.v==='singer'&&cur.sid===sid)) pushNav({v:'singer',sid:sid},'#/singer/'+encodeURIComponent(sid)) }
   else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'){ if(cur.v!==v) pushNav({v:v},'#/'+v) }
-  document.body.setAttribute('data-view',v); if(v==='films'){ try{ frestore() }catch(e){} try{ rtload(function(){ try{ if(document.body.getAttribute('data-view')==='films'){ fapply(); if(window.FX&&FX.open) fxgrid(1) } }catch(e){} }) }catch(e){} try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(srender) }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
+  document.body.setAttribute('data-view',v); if(v==='films'){ try{ frestore() }catch(e){} try{ pltload(); }catch(e){}
+  try{ rtload(function(){ try{ if(document.body.getAttribute('data-view')==='films'){ fapply(); if(window.FX&&FX.open) fxgrid(1) } }catch(e){} }) }catch(e){} try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(srender) }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
 document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('click',function(){
   var t=n.getAttribute('data-tab'); if(t==='search'){ go('gsearch'); setTimeout(function(){var g=document.getElementById('gq'); if(g)g.focus()},60); return } go(t) }) });
 document.querySelectorAll('[data-go]').forEach(function(e){ e.addEventListener('click',function(){ go(e.getAttribute('data-go')) }) });
@@ -1878,6 +1891,8 @@ function fpersist(){
     set('d', fdec ? String(fdec) : '');
     set('g', fgen || '');
     set('du', fdur || '');
+    set('pl', fplat || '');
+    set('so', (FSORT && FSORT!=='new') ? FSORT : '');
     set('s', (window.FX && FX.sort && FX.sort!=='new') ? FX.sort : '');
     if(window.FX && FX.open) q.set('fx','1'); else q.delete('fx');
     var qs = q.toString();
@@ -1891,7 +1906,9 @@ function frestore(){
   try{
     var q = new URLSearchParams(location.search);
     if(!q.toString()) return;
-    var m = q.get('m'), d = q.get('d'), g = q.get('g'), du = q.get('du'), so = q.get('s'), fx = q.get('fx');
+    var m = q.get('m'), d = q.get('d'), g = q.get('g'), du = q.get('du'), so = q.get('s'), fx = q.get('fx'), pl = q.get('pl'), so2 = q.get('so');
+    if(pl){ fplat = pl; document.querySelectorAll('#fplat button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-pl')||'')===pl) }) }
+    if(so2){ FSORT = so2; document.querySelectorAll('#fsrt button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-sort')===so2) }) }
     if(du){ fdur = du; document.querySelectorAll('#fdur button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-du')||'')===du) }) }
     if(d){ fdec = +d; document.querySelectorAll('#fdch button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-d')===String(d)) }) }
     if(g){ fgen = g; try{ gapply() }catch(e){} }
@@ -1919,7 +1936,8 @@ function rtmin(id){ if(!RT) return null; var m = RT[id]; return (typeof m === 'n
 function durok(m){
   if(!fdur) return true;
   if(m == null) return false;
-  if(fdur === 'lt90') return m < 90;
+  if(fdur === 'lt60') return m < 60;
+  if(fdur === '60-90') return m >= 60 && m < 90;
   if(fdur === '90-120') return m >= 90 && m <= 120;
   if(fdur === '120-150') return m > 120 && m <= 150;
   if(fdur === 'gt150') return m > 150;
@@ -1938,6 +1956,39 @@ function durNote(base, shown){
   var miss = durCount(base);
   el.textContent = miss.toLocaleString('en-US') + ' عمل بدون مدة معروفة';
   el.style.display = ''; el.style.textAlign = 'right'; el.style.width = '100%'; el.style.paddingRight = '0';
+}
+/* ---------- فين تشوفه: platforms.json (منصات لكل عمل) ---------- */
+var PLT = null, PLTQ = null, fplat = '';
+var PLATNAMES = { youtube:'يوتيوب', netflix:'نتفليكس', watchit:'Watch It', shahid:'شاهد', prime:'Prime Video', disney:'Disney+', tokyvideo:'توكي فيديو', viu:'VIU', osn:'OSN', apple:'Apple TV', anghami:'أنغامي', youtube_movies:'يوتيوب' };
+function pltload(cb){
+  if(PLT){ cb && cb(); return }
+  if(PLTQ){ if(cb) PLTQ.push(cb); return }
+  PLTQ = [cb];
+  fetch('platforms.json?v=' + BUILD).then(function(r){ return r.ok ? r.json() : {} })
+    .then(function(j){ PLT = (j && typeof j === 'object') ? j : {} })
+    .catch(function(){ PLT = {} })
+    .then(function(){ var q = PLTQ; PLTQ = null; try{ platpaint() }catch(e){}; (q || []).forEach(function(f){ f && f() }) });
+}
+function plathas(id){ var p = PLT && PLT[id]; return !!(p && p.length) }
+function platpaint(){
+  var wrap = document.getElementById('fplatw'), box = document.getElementById('fplat');
+  if(!wrap || !box || !PLT) return;
+  var cnt = {};
+  for(var k in PLT){ var a = PLT[k] || []; for(var i=0;i<a.length;i++){ cnt[a[i]] = (cnt[a[i]]||0) + 1 } }
+  var keys = Object.keys(cnt).sort(function(x,y){ return cnt[y]-cnt[x] });
+  if(!keys.length){ wrap.style.display = 'none'; return }
+  var h = '<button data-pl="" class="on">كل المنصات</button>';
+  for(var j=0;j<keys.length;j++){ var p = keys[j]; h += '<button data-pl="'+esc(p)+'">'+esc(PLATNAMES[p]||p)+' <b style="font-weight:600;opacity:.65">'+cnt[p].toLocaleString('en-US')+'</b></button>' }
+  box.innerHTML = h; wrap.style.display = 'flex';
+}
+/* ---------- الترتيب للعربي ---------- */
+var FSORT = 'new';
+function fsrtApply(){
+  var a = flist.slice();
+  if(FSORT === 'old') a.sort(function(x,y){ var X=fnum(x.y), Y=fnum(y.y); if(X===null&&Y===null) return 0; if(X===null) return 1; if(Y===null) return -1; return X-Y });
+  else if(FSORT === 'short') a.sort(function(x,y){ var X=rtmin(x.i), Y=rtmin(y.i); if(X==null&&Y==null) return 0; if(X==null) return 1; if(Y==null) return -1; return X-Y });
+  else if(FSORT === 'long') a.sort(function(x,y){ var X=rtmin(x.i), Y=rtmin(y.i); if(X==null&&Y==null) return 0; if(X==null) return 1; if(Y==null) return -1; return Y-X });
+  flist = pfirst(a, pHasPoster);
 }
 function decName(d){ if(d===0) return ''; var map={1940:'الأربعينات',1950:'الخمسينات',1960:'الستينات',1970:'السبعينات',1980:'الثمانينات',1990:'التسعينات',2000:'الألفينات',2010:'العشرينات'}; return map[d]||('عقد '+d) }
 function decSummary(dec){
@@ -1983,8 +2034,11 @@ function fapply(){
   if(fgen){ flist=flist.filter(function(x){ var g=GD[x.i]; return !!(g&&g.indexOf(fgen)>=0) }) }
   if(fdec){ flist=flist.filter(function(x){ var n=fnum(x.y); return n!==null && n>=fdec && n<fdec+10 }) }
   if(fdur && RT){ flist=flist.filter(function(x){ return durok(rtmin(x.i)) }) }
+  if(fplat && PLT){ flist=flist.filter(function(x){ return plathas(x.i) && PLT[x.i].indexOf(fplat)>=0 }) }
+  if(window.BWF && BWF.length){ flist=flist.filter(function(x){ return BWF.indexOf(x.i)>=0 }) }
   try{ durNote(base, flist.length) }catch(e){}
   flist.sort(fcmp);
+  if(fmode!=='toon' && fmode!=='plays'){ try{ fsrtApply() }catch(e){} }
   if(fmode==='tv'){ flist=flist.filter(function(x){ return x.ty==='sahra' }).concat(flist.filter(function(x){ return x.ty!=='sahra' })) }
   flist=pfirst(flist,pHasPoster);
   try{
@@ -2287,6 +2341,10 @@ function sheetFor(x){
 document.getElementById('sheet').addEventListener('click',function(e){ if(e.target.id==='sheet'||e.target.className==='x'){ if(navState().sheet){ back() } else { this.classList.remove('on') } } });
 document.getElementById('fseg').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); fmode=b.getAttribute('data-m'); fload(fmode,function(){fcounts();fapply()}) });
 document.getElementById('fdur').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); fdur=b.getAttribute('data-du')||''; if(RT){ fapply(); try{ if(window.FX&&FX.open) fxgrid(1) }catch(_){} } else { rtload(function(){ fapply(); try{ if(window.FX&&FX.open) fxgrid(1) }catch(_){} }) } });
+/* فين تشوفه */
+document.getElementById('fplat').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; document.querySelectorAll('#fplat button').forEach(function(x){ x.classList.remove('on') }); b.classList.add('on'); fplat=b.getAttribute('data-pl')||''; fapply(); try{ if(window.FX&&FX.open) fxgrid(1) }catch(_){} });
+/* الترتيب */
+document.getElementById('fsrt').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b || b.disabled) return; document.querySelectorAll('#fsrt button').forEach(function(x){ x.classList.remove('on') }); b.classList.add('on'); FSORT=b.getAttribute('data-sort')||'new'; fapply(); });
 document.getElementById('fdch').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); fdec=+b.getAttribute('data-d'); fapply() });
 document.getElementById('fgch').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; fgen=b.getAttribute('data-g')||''; gapply(); fapply() });
 
