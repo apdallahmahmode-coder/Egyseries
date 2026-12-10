@@ -8182,92 +8182,6 @@
   },
   {
    "singer": "عمرو دياب",
-   "title": "MATKHAFEESH",
-   "year": "2003",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/f9c9463d7e47bb58.jpg",
-   "n_tracks": 8,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "متخافيش",
-     "artist": "Amr Diab",
-     "duration": "5:48",
-     "raw": "Amr Diab - Matkhafesh | عمرو دياب - متخافيش",
-     "title_ar": "متخافيش",
-     "title_lat": "Matkhafesh"
-    },
-    {
-     "order": 2,
-     "title": "زي الزمان",
-     "artist": "Amr Diab",
-     "duration": "4:16",
-     "raw": null,
-     "title_ar": "زي الزمان",
-     "title_lat": null
-    },
-    {
-     "order": 3,
-     "title": "Wenendam",
-     "artist": "Amr Diab",
-     "duration": "4:01",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Wenendam"
-    },
-    {
-     "order": 4,
-     "title": "مشغول",
-     "artist": "Amr Diab",
-     "duration": "4:44",
-     "raw": "Amr Diab - Mashghol / عمرو دياب - مشغول",
-     "title_ar": "مشغول",
-     "title_lat": "Mashghol"
-    },
-    {
-     "order": 5,
-     "title": "راح اقولك ايه",
-     "artist": "Delta Sound - صوت الدلتا",
-     "duration": "3:28",
-     "raw": "Amr Diab - Ra7 2a2olak A / عمرو دياب - راح اقولك ايه",
-     "title_ar": "راح اقولك ايه",
-     "title_lat": "Ra7 2a2olak A"
-    },
-    {
-     "order": 6,
-     "title": "الله يخليكي",
-     "artist": "Amr Diab",
-     "duration": "4:57",
-     "raw": null,
-     "title_ar": "الله يخليكي",
-     "title_lat": null
-    },
-    {
-     "order": 7,
-     "title": "Agmal Ma Fiky",
-     "artist": "Amr Diab",
-     "duration": "4:18",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Agmal Ma Fiky"
-    },
-    {
-     "order": 8,
-     "title": "حبيتها",
-     "artist": "Amr Diab",
-     "duration": "4:18",
-     "raw": null,
-     "title_ar": "حبيتها",
-     "title_lat": null
-    }
-   ]
-  },
-  {
-   "singer": "عمرو دياب",
    "title": "HABIBY",
    "year": "2003",
    "type": "album",
@@ -8349,92 +8263,6 @@
      "raw": "Amr Diab  - Mestghrab Leh  / عمرو دياب - مستغرب ليه",
      "title_ar": "مستغرب ليه",
      "title_lat": "Mestghrab Leh"
-    }
-   ]
-  },
-  {
-   "singer": "عمرو دياب",
-   "title": "ZEKRAYAT",
-   "year": "2003",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/db367e236492158c.jpg",
-   "n_tracks": 8,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "zekrayat",
-     "artist": "Amr Diab",
-     "duration": "4:21",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "zekrayat"
-    },
-    {
-     "order": 2,
-     "title": "الحب ابتدى",
-     "artist": "Amr Diab",
-     "duration": "2:14",
-     "raw": "Amr Diab - E7ob Ebtada / عمرو دياب - الحب ابتدى",
-     "title_ar": "الحب ابتدى",
-     "title_lat": "E7ob Ebtada"
-    },
-    {
-     "order": 3,
-     "title": "OLOUB",
-     "artist": "AMR DIAB",
-     "duration": "2:34",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "OLOUB"
-    },
-    {
-     "order": 4,
-     "title": "Africa (Karoke)",
-     "artist": "Amr Diab",
-     "duration": "3:48",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Africa (Karoke)"
-    },
-    {
-     "order": 5,
-     "title": "ميال",
-     "artist": "Delta Sound - صوت الدلتا",
-     "duration": "4:05",
-     "raw": "Amr Diab - Mayal / عمرو دياب - ميال",
-     "title_ar": "ميال",
-     "title_lat": "Mayal"
-    },
-    {
-     "order": 6,
-     "title": "افريقيا",
-     "artist": "Amr Diab",
-     "duration": "6:14",
-     "raw": "Amr Diab - Africia / عمرو دياب - افريقيا",
-     "title_ar": "افريقيا",
-     "title_lat": "Africia"
-    },
-    {
-     "order": 7,
-     "title": "ميال",
-     "artist": "Delta Sound - صوت الدلتا",
-     "duration": "4:05",
-     "raw": "Amr Diab - Mayal / عمرو دياب - ميال",
-     "title_ar": "ميال",
-     "title_lat": "Mayal"
-    },
-    {
-     "order": 8,
-     "title": "يا عمرنا",
-     "artist": "Amr Diab",
-     "duration": "4:32",
-     "raw": null,
-     "title_ar": "يا عمرنا",
-     "title_lat": null
     }
    ]
   },
@@ -8539,92 +8367,6 @@
      "raw": "Amr Diab - Zaytony / عمرو دياب - زيتونى",
      "title_ar": "زيتونى",
      "title_lat": "Zaytony"
-    }
-   ]
-  },
-  {
-   "singer": "عمرو دياب",
-   "title": "ICE CREAM FI GLYM",
-   "year": "2003",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/ecdf546bd97fc4ce.jpg",
-   "n_tracks": 8,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "ICE CREAM FI GLYM",
-     "artist": "AMR DIAB",
-     "duration": "2:29",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "ICE CREAM FI GLYM"
-    },
-    {
-     "order": 2,
-     "title": "رصيف نمره ٥",
-     "artist": "Amr Diab",
-     "duration": "3:56",
-     "raw": "Amr Diab - Rasef Nemra 5 / عمرو دياب - رصيف نمره ٥",
-     "title_ar": "رصيف نمره ٥",
-     "title_lat": "Rasef Nemra 5"
-    },
-    {
-     "order": 3,
-     "title": "حتمرد",
-     "artist": "Amr Diab",
-     "duration": "2:45",
-     "raw": "Amr Diab - Hatmarad / عمرو دياب - حتمرد",
-     "title_ar": "حتمرد",
-     "title_lat": "Hatmarad"
-    },
-    {
-     "order": 4,
-     "title": "Ana",
-     "artist": "Amr Diab",
-     "duration": "2:17",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ana"
-    },
-    {
-     "order": 5,
-     "title": "DANA DANA",
-     "artist": "Amr Diab",
-     "duration": "2:11",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "DANA DANA"
-    },
-    {
-     "order": 6,
-     "title": "WI EHNA MAAK",
-     "artist": "AMR DIAB",
-     "duration": "3:26",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "WI EHNA MAAK"
-    },
-    {
-     "order": 7,
-     "title": "ice cream in Glym",
-     "artist": "Amr Diab",
-     "duration": "4:03",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "ice cream in Glym"
-    },
-    {
-     "order": 8,
-     "title": "ice cream in Glym",
-     "artist": "Amr Diab",
-     "duration": "4:03",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "ice cream in Glym"
     }
    ]
   },
@@ -9385,92 +9127,6 @@
      "raw": "Amr Diab - Africia / عمرو دياب - افريقيا",
      "title_ar": "افريقيا",
      "title_lat": "Africia"
-    }
-   ]
-  },
-  {
-   "singer": "عمرو دياب",
-   "title": "أيامنا",
-   "year": "1992",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/5630e55799775c0a.jpg",
-   "n_tracks": 8,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "الماضى",
-     "artist": "Delta Sound - صوت الدلتا",
-     "duration": "4:15",
-     "raw": "Amr Diab - Elmady / عمرو دياب - الماضى",
-     "title_ar": "الماضى",
-     "title_lat": "Elmady"
-    },
-    {
-     "order": 2,
-     "title": "ايامنا",
-     "artist": "Amr Diab",
-     "duration": "5:01",
-     "raw": "Amr Diab - Ayamana / عمرو دياب - ايامنا",
-     "title_ar": "ايامنا",
-     "title_lat": "Ayamana"
-    },
-    {
-     "order": 3,
-     "title": "روحى انا",
-     "artist": "Amr Diab",
-     "duration": "4:05",
-     "raw": "Amr Diab - Ro7y Ana / عمرو دياب - روحى انا",
-     "title_ar": "روحى انا",
-     "title_lat": "Ro7y Ana"
-    },
-    {
-     "order": 4,
-     "title": "عرفتى مين حبك",
-     "artist": "Amr Diab",
-     "duration": "3:35",
-     "raw": "Amr Diab  - 3refty Men 7abek  / عمرو دياب - عرفتى مين حبك",
-     "title_ar": "عرفتى مين حبك",
-     "title_lat": "3refty Men 7abek"
-    },
-    {
-     "order": 5,
-     "title": "LAMMA KAN",
-     "artist": "Amr Diab",
-     "duration": "4:00",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "LAMMA KAN"
-    },
-    {
-     "order": 6,
-     "title": "طبع الحياة",
-     "artist": "Amr Diab",
-     "duration": "4:12",
-     "raw": null,
-     "title_ar": "طبع الحياة",
-     "title_lat": null
-    },
-    {
-     "order": 7,
-     "title": "هواك حيرنى",
-     "artist": "Amr Diab",
-     "duration": "4:18",
-     "raw": null,
-     "title_ar": "هواك حيرنى",
-     "title_lat": null
-    },
-    {
-     "order": 8,
-     "title": "GALAK ALB",
-     "artist": "Amr Diab",
-     "duration": "3:57",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "GALAK ALB"
     }
    ]
   },
@@ -13594,101 +13250,6 @@
      "raw": null,
      "title_ar": null,
      "title_lat": "La Ya Sadiki"
-    }
-   ]
-  },
-  {
-   "singer": "كاظم الساهر",
-   "title": "Banat Alaeibak",
-   "year": "1993",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/0318efc0416ad32c.jpg",
-   "n_tracks": 9,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Anta Al Hakam",
-     "artist": "Kazem Al Saher",
-     "duration": "6:10",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Anta Al Hakam"
-    },
-    {
-     "order": 2,
-     "title": "Banat Alaeibak",
-     "artist": "Kazem Al Saher",
-     "duration": "5:09",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Banat Alaeibak"
-    },
-    {
-     "order": 3,
-     "title": "Eshhelo Toolak",
-     "artist": "Kazem Al Saher",
-     "duration": "5:57",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Eshhelo Toolak"
-    },
-    {
-     "order": 4,
-     "title": "Rahal",
-     "artist": "Kazem Al Saher",
-     "duration": "3:44",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Rahal"
-    },
-    {
-     "order": 5,
-     "title": "Al Nar",
-     "artist": "Kazem Al Saher",
-     "duration": "6:53",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Al Nar"
-    },
-    {
-     "order": 6,
-     "title": "Aleila 02",
-     "artist": "Kazem Al Saher",
-     "duration": "4:58",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Aleila 02"
-    },
-    {
-     "order": 7,
-     "title": "Maalem Ala Alsadmat",
-     "artist": "Kazem Al Saher",
-     "duration": "7:54",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Maalem Ala Alsadmat"
-    },
-    {
-     "order": 8,
-     "title": "La Tehromooni",
-     "artist": "Kazem Al Saher",
-     "duration": "8:24",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "La Tehromooni"
-    },
-    {
-     "order": 9,
-     "title": "Al Aroosa",
-     "artist": "Kazem Al Saher",
-     "duration": "5:12",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Al Aroosa"
     }
    ]
   },
@@ -17956,61 +17517,6 @@
   },
   {
    "singer": "نانسي عجرم",
-   "title": "Ya Salam",
-   "year": "2002",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/a409b6b0b1815fe7.jpg",
-   "n_tracks": 1,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Inta",
-     "artist": "Nancy Ajram",
-     "duration": "4:14",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Inta"
-    }
-   ]
-  },
-  {
-   "singer": "نانسي عجرم",
-   "title": "Sheel Oyoonak Anni",
-   "year": "2001",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/a98304742f278689.jpg",
-   "n_tracks": 2,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Ananiyah",
-     "artist": "Nancy Ajram",
-     "duration": "4:34",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ananiyah"
-    },
-    {
-     "order": 2,
-     "title": "Moktanaa Heyk",
-     "artist": "Nancy Ajram",
-     "duration": "4:21",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Moktanaa Heyk"
-    }
-   ]
-  },
-  {
-   "singer": "نانسي عجرم",
    "title": "Hope Beyond Borders (Live Concert)",
    "year": "2020",
    "type": "live",
@@ -20915,137 +20421,6 @@
   },
   {
    "singer": "راغب علامة",
-   "title": "Habib Dehkaty",
-   "year": "2014",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/077b8980dded8e8e.jpg",
-   "n_tracks": 13,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "أنا إسمي حبيبك",
-     "artist": "Ragheb Alama",
-     "duration": "4:43",
-     "raw": "Ragheb Alama - Ana Esmi Habibak (Official Music Video) / راغب علامة - أنا إسمي حبيبك",
-     "title_ar": "أنا إسمي حبيبك",
-     "title_lat": "Ana Esmi Habibak"
-    },
-    {
-     "order": 2,
-     "title": "Habib Dehkati",
-     "artist": "Ragheb Alama",
-     "duration": "4:31",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Habib Dehkati"
-    },
-    {
-     "order": 3,
-     "title": "تحب روحك",
-     "artist": "Ragheb Alama",
-     "duration": "4:03",
-     "raw": null,
-     "title_ar": "تحب روحك",
-     "title_lat": null
-    },
-    {
-     "order": 4,
-     "title": "جولة مكوكية للسوبرستار راغب علامة ( تونس - شرم الشيخ - بيروت)",
-     "artist": "Ragheb Alama",
-     "duration": "4:14",
-     "raw": "جولة مكوكية للسوبرستار راغب علامة ( تونس- شرم الشيخ - بيروت)",
-     "title_ar": "جولة مكوكية للسوبرستار راغب علامة ( تونس - شرم الشيخ - بيروت)",
-     "title_lat": null
-    },
-    {
-     "order": 5,
-     "title": "Ohdonni Aktar",
-     "artist": "Ragheb Alama",
-     "duration": "3:36",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ohdonni Aktar"
-    },
-    {
-     "order": 6,
-     "title": "Bhebak W Shtaatelak Nar",
-     "artist": "Ragheb Alama",
-     "duration": "3:17",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Bhebak W Shtaatelak Nar"
-    },
-    {
-     "order": 7,
-     "title": "مليون مرة",
-     "artist": "Ragheb Alama",
-     "duration": "3:05",
-     "raw": null,
-     "title_ar": "مليون مرة",
-     "title_lat": null
-    },
-    {
-     "order": 8,
-     "title": "Shou Mahdoumi",
-     "artist": "Ragheb Alama",
-     "duration": "4:19",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Shou Mahdoumi"
-    },
-    {
-     "order": 9,
-     "title": "Ma Tdayaanish",
-     "artist": "Ragheb Alama",
-     "duration": "3:49",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ma Tdayaanish"
-    },
-    {
-     "order": 10,
-     "title": "Ma Bahazarsh",
-     "artist": "Ragheb Alama",
-     "duration": "5:19",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ma Bahazarsh"
-    },
-    {
-     "order": 11,
-     "title": "Ana Dayee Men Dounak (feat. Aşkın Nur Yengi)",
-     "artist": "Ragheb Alama",
-     "duration": "5:02",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ana Dayee Men Dounak (feat. Aşkın Nur Yengi)"
-    },
-    {
-     "order": 12,
-     "title": "يا حياتي",
-     "artist": "Ragheb Alama",
-     "duration": "3:44",
-     "raw": "Ragheb Alama - Ya Hayati (Official Remix) / راغب علامة - يا حياتي",
-     "title_ar": "يا حياتي",
-     "title_lat": "Ya Hayati"
-    },
-    {
-     "order": 13,
-     "title": "بوس العلم",
-     "artist": "Ragheb Alama",
-     "duration": "5:11",
-     "raw": null,
-     "title_ar": "بوس العلم",
-     "title_lat": null
-    }
-   ]
-  },
-  {
-   "singer": "راغب علامة",
    "title": "Dawa Al Lail & Hemdellah Al Salamah (Digital Remaster)",
    "year": "2011",
    "type": "album",
@@ -23021,29 +22396,6 @@
      "raw": null,
      "title_ar": null,
      "title_lat": "Gheera Away"
-    }
-   ]
-  },
-  {
-   "singer": "راغب علامة",
-   "title": "Alby Eshekha",
-   "year": "1991",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/0be1c43ab2385d88.jpg",
-   "n_tracks": 1,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Ma Tetaabich Maaya",
-     "artist": "Ragheb Alama",
-     "duration": "6:59",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ma Tetaabich Maaya"
     }
    ]
   },
@@ -27549,371 +26901,6 @@
   },
   {
    "singer": "فيروز",
-   "title": "Bayaa El Khawatem (From \"Bayaa El Khawatem\")",
-   "year": "1994",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/fe91b49873c1bd74.jpg",
-   "n_tracks": 39,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "مقدمه",
-     "artist": "Fairuz",
-     "duration": "1:47",
-     "raw": "Intro - Fairuz | مقدمه - فيروز",
-     "title_ar": "مقدمه",
-     "title_lat": "Intro"
-    },
-    {
-     "order": 2,
-     "title": "Ya Moukhtar El Makhatir",
-     "artist": "Fairuz",
-     "duration": "2:16",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Moukhtar El Makhatir"
-    },
-    {
-     "order": 3,
-     "title": "Ahlan Reema",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "1:37",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ahlan Reema"
-    },
-    {
-     "order": 4,
-     "title": "Hewar Le Emta Rah Dal Ya Khaly",
-     "artist": "Nasry Shams El Din & Fairouz",
-     "duration": "1:45",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Le Emta Rah Dal Ya Khaly"
-    },
-    {
-     "order": 5,
-     "title": "Taa We La Teegy",
-     "artist": "Fairouz",
-     "duration": "3:05",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Taa We La Teegy"
-    },
-    {
-     "order": 6,
-     "title": "Eid We Fadlo",
-     "artist": "Fairuz, Elie Choueiry & Joseph Nassif",
-     "duration": "2:05",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Eid We Fadlo"
-    },
-    {
-     "order": 7,
-     "title": "Fe Awamer",
-     "artist": "William Haswany",
-     "duration": "1:56",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Fe Awamer"
-    },
-    {
-     "order": 8,
-     "title": "Zeeho Estafo",
-     "artist": "Fairouz",
-     "duration": "3:02",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Zeeho Estafo"
-    },
-    {
-     "order": 9,
-     "title": "Ummy Namet Ala Bakeer",
-     "artist": "Fairouz",
-     "duration": "2:10",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ummy Namet Ala Bakeer"
-    },
-    {
-     "order": 10,
-     "title": "Ya Nawateer El Talg",
-     "artist": "Fairuz",
-     "duration": "6:09",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Nawateer El Talg"
-    },
-    {
-     "order": 11,
-     "title": "Ya Hagal Sanneen",
-     "artist": "Fairouz",
-     "duration": "3:21",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Hagal Sanneen"
-    },
-    {
-     "order": 12,
-     "title": "Marty Waetny Bakeer",
-     "artist": "Fairuz",
-     "duration": "1:07",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Marty Waetny Bakeer"
-    },
-    {
-     "order": 13,
-     "title": "Teery Ya Rofouf El Dorroug",
-     "artist": "Fairuz & Joseph Azar",
-     "duration": "2:55",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Teery Ya Rofouf El Dorroug"
-    },
-    {
-     "order": 14,
-     "title": "Shou Hal Ayta",
-     "artist": "Fairuz, William Haswany, Elie Choueiry & Joseph Nassif",
-     "duration": "2:23",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Shou Hal Ayta"
-    },
-    {
-     "order": 15,
-     "title": "Hayed Hayed",
-     "artist": "Fairouz",
-     "duration": "2:02",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hayed Hayed"
-    },
-    {
-     "order": 16,
-     "title": "Badna El Torkat",
-     "artist": "Fairuz & Philemon Wahba",
-     "duration": "3:14",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Badna El Torkat"
-    },
-    {
-     "order": 17,
-     "title": "Ghamr El Ghadayer",
-     "artist": "Fairuz",
-     "duration": "3:09",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ghamr El Ghadayer"
-    },
-    {
-     "order": 18,
-     "title": "Hayet El Mokhtar",
-     "artist": "Fairouz",
-     "duration": "2:44",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hayet El Mokhtar"
-    },
-    {
-     "order": 19,
-     "title": "مقدمه (موسيقى)",
-     "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
-     "duration": "1:05",
-     "raw": "Intro (Instrumental) - Fairouz | مقدمه (موسيقى) - فيروز",
-     "title_ar": "مقدمه (موسيقى)",
-     "title_lat": "Intro (Instrumental) - Fairouz"
-    },
-    {
-     "order": 20,
-     "title": "Ya Mersal El Marasseel",
-     "artist": "Fairuz",
-     "duration": "3:47",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Mersal El Marasseel"
-    },
-    {
-     "order": 21,
-     "title": "Massa El Kheir Ya Sabeya",
-     "artist": "Fairuz & Joseph Azar",
-     "duration": "1:25",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Massa El Kheir Ya Sabeya"
-    },
-    {
-     "order": 22,
-     "title": "Ya Reema Andy Fekra",
-     "artist": "Fairouz & Nasry Shams El Din",
-     "duration": "2:06",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Reema Andy Fekra"
-    },
-    {
-     "order": 23,
-     "title": "Leil Be Sahetna",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "2:07",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Leil Be Sahetna"
-    },
-    {
-     "order": 24,
-     "title": "Ya Helwet El Dar",
-     "artist": "Fairouz & Nasry Shams El Din",
-     "duration": "3:31",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Helwet El Dar"
-    },
-    {
-     "order": 25,
-     "title": "Kalouly Ken",
-     "artist": "Fairuz",
-     "duration": "2:30",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Kalouly Ken"
-    },
-    {
-     "order": 26,
-     "title": "Ya Helwa Shou Hal Talla",
-     "artist": "Hoda Haddad, Fairuz & William Haswany",
-     "duration": "2:57",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Helwa Shou Hal Talla"
-    },
-    {
-     "order": 27,
-     "title": "Hayado El Helween",
-     "artist": "Fairuz",
-     "duration": "3:18",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hayado El Helween"
-    },
-    {
-     "order": 28,
-     "title": "Baddy Aaref Keif Dayaatouny",
-     "artist": "Fairuz",
-     "duration": "1:31",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Baddy Aaref Keif Dayaatouny"
-    },
-    {
-     "order": 29,
-     "title": "Ya Benayat Wein Konto",
-     "artist": "Philemon Wahba & Fairouz",
-     "duration": "4:18",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Benayat Wein Konto"
-    },
-    {
-     "order": 30,
-     "title": "Baramna Be El Ghaba",
-     "artist": "Fairuz & William Haswany",
-     "duration": "1:57",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Baramna Be El Ghaba"
-    },
-    {
-     "order": 31,
-     "title": "Rageh Baddak Ma Fallayt",
-     "artist": "Fairuz & Joseph Azar",
-     "duration": "1:42",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Rageh Baddak Ma Fallayt"
-    },
-    {
-     "order": 32,
-     "title": "Mawsem El Khotba",
-     "artist": "Fairouz",
-     "duration": "1:37",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mawsem El Khotba"
-    },
-    {
-     "order": 33,
-     "title": "Tolly Edhakeelo Ya Sabeya",
-     "artist": "Fairuz",
-     "duration": "1:02",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Tolly Edhakeelo Ya Sabeya"
-    },
-    {
-     "order": 34,
-     "title": "Be Hedourak Ya Mokhtar",
-     "artist": "Fairuz, Nasri Shamseddine, William Haswany & RR",
-     "duration": "2:28",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Be Hedourak Ya Mokhtar"
-    },
-    {
-     "order": 35,
-     "title": "Baddy Akabel El Mokhtar",
-     "artist": "Fairuz, Nasri Shamseddine & Joseph Azar",
-     "duration": "1:53",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Baddy Akabel El Mokhtar"
-    },
-    {
-     "order": 36,
-     "title": "Ya Bayaa El Khawatem",
-     "artist": "Fairuz, Nasri Shamseddine & Joseph Azar",
-     "duration": "4:15",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Bayaa El Khawatem"
-    },
-    {
-     "order": 37,
-     "title": "Ya Mokhtar, Pt. 2",
-     "artist": "Elie Choueiri, Nasry Shams El Din, Joseph Nasif & Fairouz",
-     "duration": "1:27",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Mokhtar, Pt. 2"
-    },
-    {
-     "order": 38,
-     "title": "Ala Mahlak Yaba Ala Mahlak",
-     "artist": "Fairuz",
-     "duration": "1:09",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ala Mahlak Yaba Ala Mahlak"
-    },
-    {
-     "order": 39,
-     "title": "Ghar Yoktouf Ghar",
-     "artist": "Fairuz",
-     "duration": "2:55",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ghar Yoktouf Ghar"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
    "title": "Ya Rayeh",
    "year": "1994",
    "type": "album",
@@ -29120,232 +28107,6 @@
   },
   {
    "singer": "فيروز",
-   "title": "Kifak Inta",
-   "year": "2003",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/cf934dd5382764af.jpg",
-   "n_tracks": 11,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Oghniat Al Wadaa",
-     "artist": "Fairuz",
-     "duration": "4:09",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Oghniat Al Wadaa"
-    },
-    {
-     "order": 2,
-     "title": "Fikon Tinsoo",
-     "artist": "Fairuz",
-     "duration": "3:04",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Fikon Tinsoo"
-    },
-    {
-     "order": 3,
-     "title": "Mukadimah '87",
-     "artist": "Fairuz",
-     "duration": "1:43",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mukadimah '87"
-    },
-    {
-     "order": 4,
-     "title": "Ya Laili Laili Laili",
-     "artist": "Fairuz",
-     "duration": "7:10",
-     "raw": "Ya Laili Laili Laili (Audio)",
-     "title_ar": null,
-     "title_lat": "Ya Laili Laili Laili"
-    },
-    {
-     "order": 5,
-     "title": "Iaada",
-     "artist": "Fairuz",
-     "duration": "1:16",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Iaada"
-    },
-    {
-     "order": 6,
-     "title": "Prova (Kifak Inta)",
-     "artist": "Fairuz",
-     "duration": "3:35",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Prova (Kifak Inta)"
-    },
-    {
-     "order": 7,
-     "title": "Kifak Inta",
-     "artist": "Fairuz",
-     "duration": "3:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Kifak Inta"
-    },
-    {
-     "order": 8,
-     "title": "Dhia 'Anou",
-     "artist": "Fairuz",
-     "duration": "3:12",
-     "raw": "Dhia 'Anou (Audio)",
-     "title_ar": null,
-     "title_lat": "Dhia 'Anou"
-    },
-    {
-     "order": 9,
-     "title": "Fi Shi Am 'Bisser",
-     "artist": "Fairuz",
-     "duration": "2:47",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Fi Shi Am 'Bisser"
-    },
-    {
-     "order": 10,
-     "title": "Indi Thika Feek",
-     "artist": "Fairuz",
-     "duration": "4:26",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Indi Thika Feek"
-    },
-    {
-     "order": 11,
-     "title": "Mish Ossa Hai",
-     "artist": "Fairuz",
-     "duration": "6:48",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mish Ossa Hai"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Kifak Inta",
-   "year": "2003",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/cf934dd5382764af.jpg",
-   "n_tracks": 11,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Oghniat Al Wadaa",
-     "artist": "Fairuz",
-     "duration": "4:09",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Oghniat Al Wadaa"
-    },
-    {
-     "order": 2,
-     "title": "Fikon Tinsoo",
-     "artist": "Fairuz",
-     "duration": "3:04",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Fikon Tinsoo"
-    },
-    {
-     "order": 3,
-     "title": "Mukadimah '87",
-     "artist": "Fairuz",
-     "duration": "1:43",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mukadimah '87"
-    },
-    {
-     "order": 4,
-     "title": "Ya Laili Laili Laili",
-     "artist": "Fairuz",
-     "duration": "7:10",
-     "raw": "Ya Laili Laili Laili (Audio)",
-     "title_ar": null,
-     "title_lat": "Ya Laili Laili Laili"
-    },
-    {
-     "order": 5,
-     "title": "Iaada",
-     "artist": "Fairuz",
-     "duration": "1:16",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Iaada"
-    },
-    {
-     "order": 6,
-     "title": "Prova (Kifak Inta)",
-     "artist": "Fairuz",
-     "duration": "3:35",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Prova (Kifak Inta)"
-    },
-    {
-     "order": 7,
-     "title": "Kifak Inta",
-     "artist": "Fairuz",
-     "duration": "3:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Kifak Inta"
-    },
-    {
-     "order": 8,
-     "title": "Dhia 'Anou",
-     "artist": "Fairuz",
-     "duration": "3:12",
-     "raw": "Dhia 'Anou (Audio)",
-     "title_ar": null,
-     "title_lat": "Dhia 'Anou"
-    },
-    {
-     "order": 9,
-     "title": "Fi Shi Am 'Bisser",
-     "artist": "Fairuz",
-     "duration": "2:47",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Fi Shi Am 'Bisser"
-    },
-    {
-     "order": 10,
-     "title": "Indi Thika Feek",
-     "artist": "Fairuz",
-     "duration": "4:26",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Indi Thika Feek"
-    },
-    {
-     "order": 11,
-     "title": "Mish Ossa Hai",
-     "artist": "Fairuz",
-     "duration": "6:48",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mish Ossa Hai"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
    "title": "Good Friday Eastern Sacred Songs",
    "year": "1990",
    "type": "album",
@@ -29617,128 +28378,6 @@
      "raw": null,
      "title_ar": null,
      "title_lat": "Ala El Karm Enzaly"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Maarifti Feek",
-   "year": "2015",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/9d419d1684f9fb77.jpg",
-   "n_tracks": 12,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Khaleek Bi L Beit",
-     "artist": "Fairuz",
-     "duration": "4:14",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Khaleek Bi L Beit"
-    },
-    {
-     "order": 2,
-     "title": "Al Oula",
-     "artist": "Fairuz",
-     "duration": "4:39",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Al Oula"
-    },
-    {
-     "order": 3,
-     "title": "Maarifti Feek",
-     "artist": "Fairuz",
-     "duration": "2:14",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Maarifti Feek"
-    },
-    {
-     "order": 4,
-     "title": "Iaadat 83",
-     "artist": "Fairuz",
-     "duration": "1:03",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Iaadat 83"
-    },
-    {
-     "order": 5,
-     "title": "Aintoura",
-     "artist": "Fairuz",
-     "duration": "2:38",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Aintoura"
-    },
-    {
-     "order": 6,
-     "title": "Ma Kdert Nsset",
-     "artist": "Fairuz",
-     "duration": "4:33",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ma Kdert Nsset"
-    },
-    {
-     "order": 7,
-     "title": "Oudak Rannan",
-     "artist": "Fairuz",
-     "duration": "5:13",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Oudak Rannan"
-    },
-    {
-     "order": 8,
-     "title": "Al Thania",
-     "artist": "Fairuz",
-     "duration": "2:27",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Al Thania"
-    },
-    {
-     "order": 9,
-     "title": "Shat Iskandaria",
-     "artist": "Fairuz",
-     "duration": "3:33",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Shat Iskandaria"
-    },
-    {
-     "order": 10,
-     "title": "Ams Entahayna",
-     "artist": "Fairuz",
-     "duration": "5:09",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ams Entahayna"
-    },
-    {
-     "order": 11,
-     "title": "Min Rawabina Al Amar",
-     "artist": "Fairuz",
-     "duration": "3:31",
-     "raw": "Min Rawabina Al Amar (Audio)",
-     "title_ar": null,
-     "title_lat": "Min Rawabina Al Amar"
-    },
-    {
-     "order": 12,
-     "title": "Yabki Wa Yadhak",
-     "artist": "Fairuz",
-     "duration": "6:19",
-     "raw": "Yabki Wa Yadhak (Audio)",
-     "title_ar": null,
-     "title_lat": "Yabki Wa Yadhak"
     }
    ]
   },
@@ -30461,466 +29100,6 @@
   },
   {
    "singer": "فيروز",
-   "title": "Petra",
-   "year": "1977",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/62f1681b0da85183.jpg",
-   "n_tracks": 38,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "مقدمه (موسيقى) - زياد رحباني",
-     "artist": "Fairuz",
-     "duration": "2:37",
-     "raw": "Intro (Instrumental) - Ziad Rahbani | مقدمه (موسيقى) - زياد رحباني",
-     "title_ar": "مقدمه (موسيقى) - زياد رحباني",
-     "title_lat": "Intro (Instrumental)"
-    },
-    {
-     "order": 2,
-     "title": "نشيد بترا - المجموعه",
-     "artist": "Fairuz, Mansour El Rahbbani & Assi Rahbbani",
-     "duration": "6:33",
-     "raw": "Nasheed Petra - El Magmouaa | نشيد بترا - المجموعه",
-     "title_ar": "نشيد بترا - المجموعه",
-     "title_lat": "Nasheed Petra - El Magmouaa"
-    },
-    {
-     "order": 3,
-     "title": "Bokra Lamma Beyergao El Khayala",
-     "artist": "Fairuz",
-     "duration": "3:10",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Bokra Lamma Beyergao El Khayala"
-    },
-    {
-     "order": 4,
-     "title": "El Maleka We Hala",
-     "artist": "Fairouz",
-     "duration": "1:03",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "El Maleka We Hala"
-    },
-    {
-     "order": 5,
-     "title": "Hala We Ayash",
-     "artist": "Fairouz",
-     "duration": "0:56",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hala We Ayash"
-    },
-    {
-     "order": 6,
-     "title": "Hala We Ayash We Saleh",
-     "artist": "Fairouz",
-     "duration": "1:47",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hala We Ayash We Saleh"
-    },
-    {
-     "order": 7,
-     "title": "La Yesmaana Hada",
-     "artist": "Hoda Haddad, Fairuz & Raga Badr",
-     "duration": "2:09",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "La Yesmaana Hada"
-    },
-    {
-     "order": 8,
-     "title": "Safar El Lail",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "6:58",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Safar El Lail"
-    },
-    {
-     "order": 9,
-     "title": "El Maleka We Layous",
-     "artist": "Fairouz",
-     "duration": "1:48",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "El Maleka We Layous"
-    },
-    {
-     "order": 10,
-     "title": "El Maleka We Babyrous",
-     "artist": "Fairouz",
-     "duration": "0:46",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "El Maleka We Babyrous"
-    },
-    {
-     "order": 11,
-     "title": "RIBAL CHOU EL AKHBAR ( Falruz & Nasri Shamsedine)",
-     "artist": "Fairuz",
-     "duration": "3:40",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "RIBAL CHOU EL AKHBAR ( Falruz & Nasri Shamsedine)"
-    },
-    {
-     "order": 12,
-     "title": "بيقولوا صغير بلدي",
-     "artist": "Fairuz",
-     "duration": "1:13",
-     "raw": "Beykoulo Seghayar Balady - Fairuz | بيقولوا صغير بلدي - فيروز",
-     "title_ar": "بيقولوا صغير بلدي",
-     "title_lat": "Beykoulo Seghayar Balady"
-    },
-    {
-     "order": 13,
-     "title": "Hewar Layous We Batrykous, Pt. 2",
-     "artist": "Fairouz",
-     "duration": "1:16",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Layous We Batrykous, Pt. 2"
-    },
-    {
-     "order": 14,
-     "title": "Hewar Batrykous We Layous We Ayash",
-     "artist": "Fairouz",
-     "duration": "1:36",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Batrykous We Layous We Ayash"
-    },
-    {
-     "order": 15,
-     "title": "Raheel El Kawafel We Nagma Laileya",
-     "artist": "Fairuz",
-     "duration": "5:46",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Raheel El Kawafel We Nagma Laileya"
-    },
-    {
-     "order": 16,
-     "title": "Ma Nam El Lail",
-     "artist": "Fairuz",
-     "duration": "2:41",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ma Nam El Lail"
-    },
-    {
-     "order": 17,
-     "title": "Ala El Dar",
-     "artist": "Fairouz",
-     "duration": "1:07",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ala El Dar"
-    },
-    {
-     "order": 18,
-     "title": "El Maleka We Babyrous 2",
-     "artist": "Fairouz",
-     "duration": "1:12",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "El Maleka We Babyrous 2"
-    },
-    {
-     "order": 19,
-     "title": "Hewar Batrykous We Layous We El Rassoul",
-     "artist": "Fairouz",
-     "duration": "1:05",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Batrykous We Layous We El Rassoul"
-    },
-    {
-     "order": 20,
-     "title": "Hewar Layous We Batrykous We Ayash",
-     "artist": "Fairouz",
-     "duration": "2:21",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Layous We Batrykous We Ayash"
-    },
-    {
-     "order": 21,
-     "title": "Ghatet El Yamama",
-     "artist": "Hoda Haddad, Fairuz & Raga Badr",
-     "duration": "0:59",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ghatet El Yamama"
-    },
-    {
-     "order": 22,
-     "title": "Hewar Hala We Ayash We Saleh",
-     "artist": "Fairouz",
-     "duration": "1:02",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Hala We Ayash We Saleh"
-    },
-    {
-     "order": 23,
-     "title": "Khatf Petra",
-     "artist": "Fairouz",
-     "duration": "1:00",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Khatf Petra"
-    },
-    {
-     "order": 24,
-     "title": "صغيره وما بتعرف",
-     "artist": "Fairuz",
-     "duration": "2:23",
-     "raw": "Segheera We Ma Betaaref - Fairuz | صغيره وما بتعرف - فيروز",
-     "title_ar": "صغيره وما بتعرف",
-     "title_lat": "Segheera We Ma Betaaref"
-    },
-    {
-     "order": 25,
-     "title": "Intro 2",
-     "artist": "Fairuz & Elias Rahbani",
-     "duration": "2:07",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Intro 2"
-    },
-    {
-     "order": 26,
-     "title": "ملّو من البيارة وعلى عين الميه",
-     "artist": "Nasri Shamseddine",
-     "duration": "4:44",
-     "raw": "نصري شمس الدين - ملّو من البيارة وعلى عين الميه Nasri Shamseddine",
-     "title_ar": "ملّو من البيارة وعلى عين الميه",
-     "title_lat": null
-    },
-    {
-     "order": 27,
-     "title": "ملّو من البيارة وعلى عين الميه",
-     "artist": "Nasri Shamseddine",
-     "duration": "4:44",
-     "raw": "نصري شمس الدين - ملّو من البيارة وعلى عين الميه Nasri Shamseddine",
-     "title_ar": "ملّو من البيارة وعلى عين الميه",
-     "title_lat": null
-    },
-    {
-     "order": 28,
-     "title": "Hewar Batrykous We Layous, Pt. 3",
-     "artist": "Fairouz",
-     "duration": "1:47",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Batrykous We Layous, Pt. 3"
-    },
-    {
-     "order": 29,
-     "title": "Hewar Ayash We Babyrous",
-     "artist": "Fairouz",
-     "duration": "0:40",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Ayash We Babyrous"
-    },
-    {
-     "order": 30,
-     "title": "Hewar El Maleka We Batrykous",
-     "artist": "Fairouz",
-     "duration": "4:50",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Maleka We Batrykous"
-    },
-    {
-     "order": 31,
-     "title": "Khedny Ya Habiby",
-     "artist": "Fairouz",
-     "duration": "3:22",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Khedny Ya Habiby"
-    },
-    {
-     "order": 32,
-     "title": "وهدى حداد - يا بنية زغيري &",
-     "artist": "Nasri Shamseddine",
-     "duration": "4:41",
-     "raw": "نصري شمس الدين وهدى حداد - يا بنية زغيري Nasri Shamseddine & Houda Haddad",
-     "title_ar": "وهدى حداد - يا بنية زغيري &",
-     "title_lat": null
-    },
-    {
-     "order": 33,
-     "title": "وهدى حداد - يا بنية زغيري &",
-     "artist": "Nasri Shamseddine",
-     "duration": "4:41",
-     "raw": "نصري شمس الدين وهدى حداد - يا بنية زغيري Nasri Shamseddine & Houda Haddad",
-     "title_ar": "وهدى حداد - يا بنية زغيري &",
-     "title_lat": null
-    },
-    {
-     "order": 34,
-     "title": "Hewar El Wazeer We Hala",
-     "artist": "Fairouz",
-     "duration": "0:51",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Wazeer We Hala"
-    },
-    {
-     "order": 35,
-     "title": "Hewar El Wazeer We El Zabet",
-     "artist": "Fairouz",
-     "duration": "0:50",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Wazeer We El Zabet"
-    },
-    {
-     "order": 36,
-     "title": "Hewar Layous We Batrykous",
-     "artist": "Fairouz",
-     "duration": "2:16",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Layous We Batrykous"
-    },
-    {
-     "order": 37,
-     "title": "Ya Zahret El Ganoub",
-     "artist": "Fairuz",
-     "duration": "2:21",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Zahret El Ganoub"
-    },
-    {
-     "order": 38,
-     "title": "Malekna Wassal",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "5:50",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Malekna Wassal"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Christmas Hymns",
-   "year": "1977",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": "cz_album_88acb559f1af",
-   "cat_title": "Christmas Hymns Part 2",
-   "cover": "covers/94b0011436940d44.jpg",
-   "n_tracks": 10,
-   "match": "catalog",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Carollins, Pt. 1",
-     "artist": "Fairuz",
-     "duration": "1:01",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Carollins, Pt. 1"
-    },
-    {
-     "order": 2,
-     "title": "Sawt El Eid",
-     "artist": "Fairuz",
-     "duration": "2:43",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Sawt El Eid"
-    },
-    {
-     "order": 3,
-     "title": "Laylet Eid",
-     "artist": "Fairuz",
-     "duration": "2:56",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Laylet Eid"
-    },
-    {
-     "order": 4,
-     "title": "Talj Talj",
-     "artist": "Fairuz",
-     "duration": "2:26",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Talj Talj"
-    },
-    {
-     "order": 5,
-     "title": "Najmet Eid",
-     "artist": "Fairuz",
-     "duration": "2:59",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Najmet Eid"
-    },
-    {
-     "order": 6,
-     "title": "Ya Mariyam El Bekr",
-     "artist": "Fairuz",
-     "duration": "3:11",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Mariyam El Bekr"
-    },
-    {
-     "order": 7,
-     "title": "Soubhan El Kalima",
-     "artist": "Fairuz",
-     "duration": "4:05",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Soubhan El Kalima"
-    },
-    {
-     "order": 8,
-     "title": "Arsal Allah",
-     "artist": "Fairuz",
-     "duration": "5:08",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Arsal Allah"
-    },
-    {
-     "order": 9,
-     "title": "Ya Oum Allah",
-     "artist": "Fairuz",
-     "duration": "4:03",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Oum Allah"
-    },
-    {
-     "order": 10,
-     "title": "Carillons, Pt. 2",
-     "artist": "Fairuz",
-     "duration": "2:23",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Carillons, Pt. 2"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
    "title": "Habbaitak Be El Saif, Vol. 2",
    "year": "1975",
    "type": "album",
@@ -30930,29 +29109,6 @@
    "cover": "covers/31c1e581a14b696b.jpg",
    "n_tracks": 1,
    "match": "catalog",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Kedeish Kan Fe Nas Concert",
-     "artist": "Fairuz",
-     "duration": "3:45",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Kedeish Kan Fe Nas Concert"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Habbaitak Be El Saif, Vol. 2",
-   "year": "1975",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/31c1e581a14b696b.jpg",
-   "n_tracks": 1,
-   "match": "new",
    "tracks": [
     {
      "order": 1,
@@ -31661,29 +29817,6 @@
      "raw": null,
      "title_ar": null,
      "title_lat": "Bisalem Aliki Naaman"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Habbaitak Be El Saif, Vol. 2",
-   "year": "1975",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/31c1e581a14b696b.jpg",
-   "n_tracks": 1,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Kedeish Kan Fe Nas Concert",
-     "artist": "Fairuz",
-     "duration": "3:45",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Kedeish Kan Fe Nas Concert"
     }
    ]
   },
@@ -32775,966 +30908,6 @@
      "raw": null,
      "title_ar": null,
      "title_lat": "Weinon"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Natoret El Mafateeh (La Gardienne Des Clés)",
-   "year": "1972",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/5ea2e47f814a8d4d.jpg",
-   "n_tracks": 34,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Intro",
-     "artist": "Fairuz & Rahbani brothers",
-     "duration": "2:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Intro"
-    },
-    {
-     "order": 2,
-     "title": "المقدمه ٢ موسيقى الأخوين الرحباني",
-     "artist": "Fairuz",
-     "duration": "2:04",
-     "raw": null,
-     "title_ar": "المقدمه ٢ موسيقى الأخوين الرحباني",
-     "title_lat": null
-    },
-    {
-     "order": 3,
-     "title": "El Erada El Malakeya",
-     "artist": "Fairouz",
-     "duration": "1:50",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "El Erada El Malakeya"
-    },
-    {
-     "order": 4,
-     "title": "Eidy Eidy",
-     "artist": "Fairuz & William Haswany",
-     "duration": "3:22",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Eidy Eidy"
-    },
-    {
-     "order": 5,
-     "title": "Mawlana El Malek (feat. William Haswany & Antoine Kerbag)",
-     "artist": "Fairouz",
-     "duration": "1:43",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mawlana El Malek (feat. William Haswany & Antoine Kerbag)"
-    },
-    {
-     "order": 6,
-     "title": "Ya Malekna",
-     "artist": "Fairouz",
-     "duration": "4:25",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Malekna"
-    },
-    {
-     "order": 7,
-     "title": "Hewar El Malek We Gad",
-     "artist": "Fairouz",
-     "duration": "1:45",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Malek We Gad"
-    },
-    {
-     "order": 8,
-     "title": "Hewar El Malek We Mourad",
-     "artist": "Fairouz",
-     "duration": "2:29",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Malek We Mourad"
-    },
-    {
-     "order": 9,
-     "title": "Ya Negmet El Lail",
-     "artist": "Antoine Kerbag & Fairouz",
-     "duration": "1:01",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Negmet El Lail"
-    },
-    {
-     "order": 10,
-     "title": "Barbar We El Ahaly",
-     "artist": "Fairouz",
-     "duration": "1:19",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Barbar We El Ahaly"
-    },
-    {
-     "order": 11,
-     "title": "Bala Serto",
-     "artist": "Fairouz",
-     "duration": "0:59",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Bala Serto"
-    },
-    {
-     "order": 12,
-     "title": "Masseytkon Be El Kheir",
-     "artist": "Fairuz",
-     "duration": "2:09",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Masseytkon Be El Kheir"
-    },
-    {
-     "order": 13,
-     "title": "Telea El Kamar",
-     "artist": "Fairuz",
-     "duration": "3:03",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Telea El Kamar"
-    },
-    {
-     "order": 14,
-     "title": "لوز لوز - ايلي شويري",
-     "artist": "Fairuz",
-     "duration": "3:05",
-     "raw": "Lawz Lawz - Elie Choueiri | لوز لوز - ايلي شويري",
-     "title_ar": "لوز لوز - ايلي شويري",
-     "title_lat": "Lawz Lawz - Elie Choueiri"
-    },
-    {
-     "order": 15,
-     "title": "عالرمانة",
-     "artist": "Nasri Shamseddine",
-     "duration": "4:26",
-     "raw": "نصري شمس الدين - عالرمانة Nasri Shamseddine",
-     "title_ar": "عالرمانة",
-     "title_lat": null
-    },
-    {
-     "order": 16,
-     "title": "Mashhad Deek El May (feat. Antoine Kerbag & Elie Choueiri)",
-     "artist": "William Haswany & Fairouz",
-     "duration": "3:30",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mashhad Deek El May (feat. Antoine Kerbag & Elie Choueiri)"
-    },
-    {
-     "order": 17,
-     "title": "عالرمانة",
-     "artist": "Nasri Shamseddine",
-     "duration": "4:26",
-     "raw": "نصري شمس الدين - عالرمانة Nasri Shamseddine",
-     "title_ar": "عالرمانة",
-     "title_lat": null
-    },
-    {
-     "order": 18,
-     "title": "فيروز ونصري شمس الدين - أربعة وقفو معك &",
-     "artist": "Nasri Shamseddine",
-     "duration": "3:45",
-     "raw": null,
-     "title_ar": "فيروز ونصري شمس الدين - أربعة وقفو معك &",
-     "title_lat": null
-    },
-    {
-     "order": 19,
-     "title": "Tareek El Nahl",
-     "artist": "Fairouz",
-     "duration": "3:46",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Tareek El Nahl"
-    },
-    {
-     "order": 20,
-     "title": "Lamma Beyrse Markab El Lail",
-     "artist": "Fairuz",
-     "duration": "0:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Lamma Beyrse Markab El Lail"
-    },
-    {
-     "order": 21,
-     "title": "شهدي يا بيوت",
-     "artist": "Nasri Shamseddine",
-     "duration": "3:10",
-     "raw": "نصري شمس الدين - شهدي يا بيوت Nasri Shamseddine",
-     "title_ar": "شهدي يا بيوت",
-     "title_lat": null
-    },
-    {
-     "order": 22,
-     "title": "Weinon",
-     "artist": "Fairuz",
-     "duration": "3:20",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Weinon"
-    },
-    {
-     "order": 23,
-     "title": "Be Amr El Malek",
-     "artist": "Fairuz",
-     "duration": "0:44",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Be Amr El Malek"
-    },
-    {
-     "order": 24,
-     "title": "La Tiji Lyawm",
-     "artist": "Fairuz",
-     "duration": "3:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "La Tiji Lyawm"
-    },
-    {
-     "order": 25,
-     "title": "Hewar Zad El Kheir We El Kaed (feat. William Haswany)",
-     "artist": "Fairouz",
-     "duration": "0:53",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Zad El Kheir We El Kaed (feat. William Haswany)"
-    },
-    {
-     "order": 26,
-     "title": "Le El Malek El Maalek",
-     "artist": "Fairuz",
-     "duration": "1:36",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Le El Malek El Maalek"
-    },
-    {
-     "order": 27,
-     "title": "Magea El Maleka",
-     "artist": "Fairouz",
-     "duration": "2:12",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Magea El Maleka"
-    },
-    {
-     "order": 28,
-     "title": "Be Balady El Awal",
-     "artist": "Hoda Haddad & Fairuz",
-     "duration": "3:37",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Be Balady El Awal"
-    },
-    {
-     "order": 29,
-     "title": "Hewar El Malek We El Maleka, Pt. 1 (feat. Antoine Kerbag & Joseph Nasif)",
-     "artist": "Hoda Haddad & Fairouz",
-     "duration": "2:57",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Malek We El Maleka, Pt. 1 (feat. Antoine Kerbag & Joseph Nasif)"
-    },
-    {
-     "order": 30,
-     "title": "Hewar Zad El Kheir We El Malek",
-     "artist": "Fairouz",
-     "duration": "4:06",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Zad El Kheir We El Malek"
-    },
-    {
-     "order": 31,
-     "title": "Teleana Ala El Daw",
-     "artist": "Fairuz",
-     "duration": "2:48",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Teleana Ala El Daw"
-    },
-    {
-     "order": 32,
-     "title": "Baity Ana Baitak",
-     "artist": "Fairouz",
-     "duration": "7:21",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Baity Ana Baitak"
-    },
-    {
-     "order": 33,
-     "title": "Hewar Zad El Kheir We El Malek, Pt. 2 (feat. Antoine Kerbag)",
-     "artist": "Fairouz",
-     "duration": "3:18",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Zad El Kheir We El Malek, Pt. 2 (feat. Antoine Kerbag)"
-    },
-    {
-     "order": 34,
-     "title": "Ghanny Ya Madina",
-     "artist": "Antoine Kerbag, Fairuz, Hoda Haddad & Nasri Shamseddine",
-     "duration": "2:21",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ghanny Ya Madina"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Natoret El Mafateeh (La Gardienne Des Clés)",
-   "year": "1972",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/5ea2e47f814a8d4d.jpg",
-   "n_tracks": 34,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Intro",
-     "artist": "Fairuz & Rahbani brothers",
-     "duration": "2:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Intro"
-    },
-    {
-     "order": 2,
-     "title": "المقدمه ٢ موسيقى الأخوين الرحباني",
-     "artist": "Fairuz",
-     "duration": "2:04",
-     "raw": null,
-     "title_ar": "المقدمه ٢ موسيقى الأخوين الرحباني",
-     "title_lat": null
-    },
-    {
-     "order": 3,
-     "title": "El Erada El Malakeya",
-     "artist": "Fairouz",
-     "duration": "1:50",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "El Erada El Malakeya"
-    },
-    {
-     "order": 4,
-     "title": "Eidy Eidy",
-     "artist": "Fairuz & William Haswany",
-     "duration": "3:22",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Eidy Eidy"
-    },
-    {
-     "order": 5,
-     "title": "Mawlana El Malek (feat. William Haswany & Antoine Kerbag)",
-     "artist": "Fairouz",
-     "duration": "1:43",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mawlana El Malek (feat. William Haswany & Antoine Kerbag)"
-    },
-    {
-     "order": 6,
-     "title": "Ya Malekna",
-     "artist": "Fairouz",
-     "duration": "4:25",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Malekna"
-    },
-    {
-     "order": 7,
-     "title": "Hewar El Malek We Gad",
-     "artist": "Fairouz",
-     "duration": "1:45",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Malek We Gad"
-    },
-    {
-     "order": 8,
-     "title": "Hewar El Malek We Mourad",
-     "artist": "Fairouz",
-     "duration": "2:29",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Malek We Mourad"
-    },
-    {
-     "order": 9,
-     "title": "Ya Negmet El Lail",
-     "artist": "Antoine Kerbag & Fairouz",
-     "duration": "1:01",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Negmet El Lail"
-    },
-    {
-     "order": 10,
-     "title": "Barbar We El Ahaly",
-     "artist": "Fairouz",
-     "duration": "1:19",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Barbar We El Ahaly"
-    },
-    {
-     "order": 11,
-     "title": "Bala Serto",
-     "artist": "Fairouz",
-     "duration": "0:59",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Bala Serto"
-    },
-    {
-     "order": 12,
-     "title": "Masseytkon Be El Kheir",
-     "artist": "Fairuz",
-     "duration": "2:09",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Masseytkon Be El Kheir"
-    },
-    {
-     "order": 13,
-     "title": "Telea El Kamar",
-     "artist": "Fairuz",
-     "duration": "3:03",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Telea El Kamar"
-    },
-    {
-     "order": 14,
-     "title": "لوز لوز - ايلي شويري",
-     "artist": "Fairuz",
-     "duration": "3:05",
-     "raw": "Lawz Lawz - Elie Choueiri | لوز لوز - ايلي شويري",
-     "title_ar": "لوز لوز - ايلي شويري",
-     "title_lat": "Lawz Lawz - Elie Choueiri"
-    },
-    {
-     "order": 15,
-     "title": "عالرمانة",
-     "artist": "Nasri Shamseddine",
-     "duration": "4:26",
-     "raw": "نصري شمس الدين - عالرمانة Nasri Shamseddine",
-     "title_ar": "عالرمانة",
-     "title_lat": null
-    },
-    {
-     "order": 16,
-     "title": "Mashhad Deek El May (feat. Antoine Kerbag & Elie Choueiri)",
-     "artist": "William Haswany & Fairouz",
-     "duration": "3:30",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mashhad Deek El May (feat. Antoine Kerbag & Elie Choueiri)"
-    },
-    {
-     "order": 17,
-     "title": "عالرمانة",
-     "artist": "Nasri Shamseddine",
-     "duration": "4:26",
-     "raw": "نصري شمس الدين - عالرمانة Nasri Shamseddine",
-     "title_ar": "عالرمانة",
-     "title_lat": null
-    },
-    {
-     "order": 18,
-     "title": "فيروز ونصري شمس الدين - أربعة وقفو معك &",
-     "artist": "Nasri Shamseddine",
-     "duration": "3:45",
-     "raw": null,
-     "title_ar": "فيروز ونصري شمس الدين - أربعة وقفو معك &",
-     "title_lat": null
-    },
-    {
-     "order": 19,
-     "title": "Tareek El Nahl",
-     "artist": "Fairouz",
-     "duration": "3:46",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Tareek El Nahl"
-    },
-    {
-     "order": 20,
-     "title": "Lamma Beyrse Markab El Lail",
-     "artist": "Fairuz",
-     "duration": "0:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Lamma Beyrse Markab El Lail"
-    },
-    {
-     "order": 21,
-     "title": "شهدي يا بيوت",
-     "artist": "Nasri Shamseddine",
-     "duration": "3:10",
-     "raw": "نصري شمس الدين - شهدي يا بيوت Nasri Shamseddine",
-     "title_ar": "شهدي يا بيوت",
-     "title_lat": null
-    },
-    {
-     "order": 22,
-     "title": "Weinon",
-     "artist": "Fairuz",
-     "duration": "3:20",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Weinon"
-    },
-    {
-     "order": 23,
-     "title": "Be Amr El Malek",
-     "artist": "Fairuz",
-     "duration": "0:44",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Be Amr El Malek"
-    },
-    {
-     "order": 24,
-     "title": "La Tiji Lyawm",
-     "artist": "Fairuz",
-     "duration": "3:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "La Tiji Lyawm"
-    },
-    {
-     "order": 25,
-     "title": "Hewar Zad El Kheir We El Kaed (feat. William Haswany)",
-     "artist": "Fairouz",
-     "duration": "0:53",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Zad El Kheir We El Kaed (feat. William Haswany)"
-    },
-    {
-     "order": 26,
-     "title": "Le El Malek El Maalek",
-     "artist": "Fairuz",
-     "duration": "1:36",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Le El Malek El Maalek"
-    },
-    {
-     "order": 27,
-     "title": "Magea El Maleka",
-     "artist": "Fairouz",
-     "duration": "2:12",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Magea El Maleka"
-    },
-    {
-     "order": 28,
-     "title": "Be Balady El Awal",
-     "artist": "Hoda Haddad & Fairuz",
-     "duration": "3:37",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Be Balady El Awal"
-    },
-    {
-     "order": 29,
-     "title": "Hewar El Malek We El Maleka, Pt. 1 (feat. Antoine Kerbag & Joseph Nasif)",
-     "artist": "Hoda Haddad & Fairouz",
-     "duration": "2:57",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Malek We El Maleka, Pt. 1 (feat. Antoine Kerbag & Joseph Nasif)"
-    },
-    {
-     "order": 30,
-     "title": "Hewar Zad El Kheir We El Malek",
-     "artist": "Fairouz",
-     "duration": "4:06",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Zad El Kheir We El Malek"
-    },
-    {
-     "order": 31,
-     "title": "Teleana Ala El Daw",
-     "artist": "Fairuz",
-     "duration": "2:48",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Teleana Ala El Daw"
-    },
-    {
-     "order": 32,
-     "title": "Baity Ana Baitak",
-     "artist": "Fairouz",
-     "duration": "7:21",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Baity Ana Baitak"
-    },
-    {
-     "order": 33,
-     "title": "Hewar Zad El Kheir We El Malek, Pt. 2 (feat. Antoine Kerbag)",
-     "artist": "Fairouz",
-     "duration": "3:18",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Zad El Kheir We El Malek, Pt. 2 (feat. Antoine Kerbag)"
-    },
-    {
-     "order": 34,
-     "title": "Ghanny Ya Madina",
-     "artist": "Antoine Kerbag, Fairuz, Hoda Haddad & Nasri Shamseddine",
-     "duration": "2:21",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ghanny Ya Madina"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Natoret El Mafateeh (La Gardienne Des Clés)",
-   "year": "1972",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/5ea2e47f814a8d4d.jpg",
-   "n_tracks": 34,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Intro",
-     "artist": "Fairuz & Rahbani brothers",
-     "duration": "2:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Intro"
-    },
-    {
-     "order": 2,
-     "title": "المقدمه ٢ موسيقى الأخوين الرحباني",
-     "artist": "Fairuz",
-     "duration": "2:04",
-     "raw": null,
-     "title_ar": "المقدمه ٢ موسيقى الأخوين الرحباني",
-     "title_lat": null
-    },
-    {
-     "order": 3,
-     "title": "El Erada El Malakeya",
-     "artist": "Fairouz",
-     "duration": "1:50",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "El Erada El Malakeya"
-    },
-    {
-     "order": 4,
-     "title": "Eidy Eidy",
-     "artist": "Fairuz & William Haswany",
-     "duration": "3:22",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Eidy Eidy"
-    },
-    {
-     "order": 5,
-     "title": "Mawlana El Malek (feat. William Haswany & Antoine Kerbag)",
-     "artist": "Fairouz",
-     "duration": "1:43",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mawlana El Malek (feat. William Haswany & Antoine Kerbag)"
-    },
-    {
-     "order": 6,
-     "title": "Ya Malekna",
-     "artist": "Fairouz",
-     "duration": "4:25",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Malekna"
-    },
-    {
-     "order": 7,
-     "title": "Hewar El Malek We Gad",
-     "artist": "Fairouz",
-     "duration": "1:45",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Malek We Gad"
-    },
-    {
-     "order": 8,
-     "title": "Hewar El Malek We Mourad",
-     "artist": "Fairouz",
-     "duration": "2:29",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Malek We Mourad"
-    },
-    {
-     "order": 9,
-     "title": "Ya Negmet El Lail",
-     "artist": "Antoine Kerbag & Fairouz",
-     "duration": "1:01",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Negmet El Lail"
-    },
-    {
-     "order": 10,
-     "title": "Barbar We El Ahaly",
-     "artist": "Fairouz",
-     "duration": "1:19",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Barbar We El Ahaly"
-    },
-    {
-     "order": 11,
-     "title": "Bala Serto",
-     "artist": "Fairouz",
-     "duration": "0:59",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Bala Serto"
-    },
-    {
-     "order": 12,
-     "title": "Masseytkon Be El Kheir",
-     "artist": "Fairuz",
-     "duration": "2:09",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Masseytkon Be El Kheir"
-    },
-    {
-     "order": 13,
-     "title": "Telea El Kamar",
-     "artist": "Fairuz",
-     "duration": "3:03",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Telea El Kamar"
-    },
-    {
-     "order": 14,
-     "title": "لوز لوز - ايلي شويري",
-     "artist": "Fairuz",
-     "duration": "3:05",
-     "raw": "Lawz Lawz - Elie Choueiri | لوز لوز - ايلي شويري",
-     "title_ar": "لوز لوز - ايلي شويري",
-     "title_lat": "Lawz Lawz - Elie Choueiri"
-    },
-    {
-     "order": 15,
-     "title": "عالرمانة",
-     "artist": "Nasri Shamseddine",
-     "duration": "4:26",
-     "raw": "نصري شمس الدين - عالرمانة Nasri Shamseddine",
-     "title_ar": "عالرمانة",
-     "title_lat": null
-    },
-    {
-     "order": 16,
-     "title": "Mashhad Deek El May (feat. Antoine Kerbag & Elie Choueiri)",
-     "artist": "William Haswany & Fairouz",
-     "duration": "3:30",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mashhad Deek El May (feat. Antoine Kerbag & Elie Choueiri)"
-    },
-    {
-     "order": 17,
-     "title": "عالرمانة",
-     "artist": "Nasri Shamseddine",
-     "duration": "4:26",
-     "raw": "نصري شمس الدين - عالرمانة Nasri Shamseddine",
-     "title_ar": "عالرمانة",
-     "title_lat": null
-    },
-    {
-     "order": 18,
-     "title": "فيروز ونصري شمس الدين - أربعة وقفو معك &",
-     "artist": "Nasri Shamseddine",
-     "duration": "3:45",
-     "raw": null,
-     "title_ar": "فيروز ونصري شمس الدين - أربعة وقفو معك &",
-     "title_lat": null
-    },
-    {
-     "order": 19,
-     "title": "Tareek El Nahl",
-     "artist": "Fairouz",
-     "duration": "3:46",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Tareek El Nahl"
-    },
-    {
-     "order": 20,
-     "title": "Lamma Beyrse Markab El Lail",
-     "artist": "Fairuz",
-     "duration": "0:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Lamma Beyrse Markab El Lail"
-    },
-    {
-     "order": 21,
-     "title": "شهدي يا بيوت",
-     "artist": "Nasri Shamseddine",
-     "duration": "3:10",
-     "raw": "نصري شمس الدين - شهدي يا بيوت Nasri Shamseddine",
-     "title_ar": "شهدي يا بيوت",
-     "title_lat": null
-    },
-    {
-     "order": 22,
-     "title": "Weinon",
-     "artist": "Fairuz",
-     "duration": "3:20",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Weinon"
-    },
-    {
-     "order": 23,
-     "title": "Be Amr El Malek",
-     "artist": "Fairuz",
-     "duration": "0:44",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Be Amr El Malek"
-    },
-    {
-     "order": 24,
-     "title": "La Tiji Lyawm",
-     "artist": "Fairuz",
-     "duration": "3:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "La Tiji Lyawm"
-    },
-    {
-     "order": 25,
-     "title": "Hewar Zad El Kheir We El Kaed (feat. William Haswany)",
-     "artist": "Fairouz",
-     "duration": "0:53",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Zad El Kheir We El Kaed (feat. William Haswany)"
-    },
-    {
-     "order": 26,
-     "title": "Le El Malek El Maalek",
-     "artist": "Fairuz",
-     "duration": "1:36",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Le El Malek El Maalek"
-    },
-    {
-     "order": 27,
-     "title": "Magea El Maleka",
-     "artist": "Fairouz",
-     "duration": "2:12",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Magea El Maleka"
-    },
-    {
-     "order": 28,
-     "title": "Be Balady El Awal",
-     "artist": "Hoda Haddad & Fairuz",
-     "duration": "3:37",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Be Balady El Awal"
-    },
-    {
-     "order": 29,
-     "title": "Hewar El Malek We El Maleka, Pt. 1 (feat. Antoine Kerbag & Joseph Nasif)",
-     "artist": "Hoda Haddad & Fairouz",
-     "duration": "2:57",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar El Malek We El Maleka, Pt. 1 (feat. Antoine Kerbag & Joseph Nasif)"
-    },
-    {
-     "order": 30,
-     "title": "Hewar Zad El Kheir We El Malek",
-     "artist": "Fairouz",
-     "duration": "4:06",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Zad El Kheir We El Malek"
-    },
-    {
-     "order": 31,
-     "title": "Teleana Ala El Daw",
-     "artist": "Fairuz",
-     "duration": "2:48",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Teleana Ala El Daw"
-    },
-    {
-     "order": 32,
-     "title": "Baity Ana Baitak",
-     "artist": "Fairouz",
-     "duration": "7:21",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Baity Ana Baitak"
-    },
-    {
-     "order": 33,
-     "title": "Hewar Zad El Kheir We El Malek, Pt. 2 (feat. Antoine Kerbag)",
-     "artist": "Fairouz",
-     "duration": "3:18",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Zad El Kheir We El Malek, Pt. 2 (feat. Antoine Kerbag)"
-    },
-    {
-     "order": 34,
-     "title": "Ghanny Ya Madina",
-     "artist": "Antoine Kerbag, Fairuz, Hoda Haddad & Nasri Shamseddine",
-     "duration": "2:21",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ghanny Ya Madina"
     }
    ]
   },
@@ -36240,20 +33413,20 @@
   },
   {
    "singer": "فيروز",
-   "title": "Gesr El Kamar (Live Operetta)",
+   "title": "Gesr El Kamar \"Live Operetta\"",
    "year": "1962",
    "type": "live",
    "yt_type": "Album",
    "album_id": null,
    "cat_title": null,
    "cover": "covers/b2612f10b2812a46.jpg",
-   "n_tracks": 33,
+   "n_tracks": 34,
    "match": "new",
    "tracks": [
     {
      "order": 1,
      "title": "Intro, Pt. 1",
-     "artist": "Fairouz & Nasry Shams El Din",
+     "artist": "Fairuz & Nasri Shamseddine",
      "duration": "3:25",
      "raw": null,
      "title_ar": null,
@@ -36261,24 +33434,33 @@
     },
     {
      "order": 2,
-     "title": "تعو تعو",
-     "artist": "Nasri Shamseddine",
-     "duration": "3:11",
-     "raw": "نصري شمس الدين - تعو تعو - حوار من اوبريت جسر القمر  Nasri Shamseddine",
-     "title_ar": "تعو تعو",
-     "title_lat": null
+     "title": "Taou Taou",
+     "artist": "Fairuz & Nasri Shamseddine",
+     "duration": "3:12",
+     "raw": null,
+     "title_ar": null,
+     "title_lat": "Taou Taou"
     },
     {
      "order": 3,
-     "title": "هدوني هدوني",
-     "artist": "Nasri Shamseddine",
-     "duration": "3:22",
-     "raw": "نصري شمس الدين - هدوني هدوني  Nasri Shamseddine",
-     "title_ar": "هدوني هدوني",
-     "title_lat": null
+     "title": "Hadouny Hadouny",
+     "artist": "Fairuz & Nasri Shamseddine",
+     "duration": "3:10",
+     "raw": null,
+     "title_ar": null,
+     "title_lat": "Hadouny Hadouny"
     },
     {
      "order": 4,
+     "title": "Mashhad Sabaa We El Sabeya",
+     "artist": "Fairouz, Philemon Wahba",
+     "duration": "0:32",
+     "raw": null,
+     "title_ar": null,
+     "title_lat": "Mashhad Sabaa We El Sabeya"
+    },
+    {
+     "order": 5,
      "title": "El Kamar Beydawey Ala El Nas",
      "artist": "Fairuz",
      "duration": "3:16",
@@ -36287,16 +33469,16 @@
      "title_lat": "El Kamar Beydawey Ala El Nas"
     },
     {
-     "order": 5,
-     "title": "Hewar Nehna Men Ahl El Katea",
-     "artist": "Elie Choueiri, Seham Shammas, Joseph Azar & Fairouz",
+     "order": 6,
+     "title": "Nehna Men Ahl El Katea (Dialogue)",
+     "artist": "Elie Choueiri, Seham Shammas, Joseph Azar, Fairouz",
      "duration": "1:30",
      "raw": null,
      "title_ar": null,
-     "title_lat": "Hewar Nehna Men Ahl El Katea"
+     "title_lat": "Nehna Men Ahl El Katea (Dialogue)"
     },
     {
-     "order": 6,
+     "order": 7,
      "title": "Rakset El Garar",
      "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
      "duration": "1:44",
@@ -36305,16 +33487,16 @@
      "title_lat": "Rakset El Garar"
     },
     {
-     "order": 7,
-     "title": "Hewar Sabaa We Makhoul",
-     "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas & Fairouz",
+     "order": 8,
+     "title": "Sabaa We Makhoul (Dialogue)",
+     "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas, Fairouz",
      "duration": "5:12",
      "raw": null,
      "title_ar": null,
-     "title_lat": "Hewar Sabaa We Makhoul"
+     "title_lat": "Sabaa We Makhoul (Dialogue)"
     },
     {
-     "order": 8,
+     "order": 9,
      "title": "Badna Naaref",
      "artist": "Fairuz & Nasri Shamseddine",
      "duration": "7:01",
@@ -36323,7 +33505,7 @@
      "title_lat": "Badna Naaref"
     },
     {
-     "order": 9,
+     "order": 10,
      "title": "Mashhad El Kenz",
      "artist": "Fairuz",
      "duration": "2:24",
@@ -36332,25 +33514,25 @@
      "title_lat": "Mashhad El Kenz"
     },
     {
-     "order": 10,
-     "title": "Hewar Be Esmak Sheikh El Mashayekh",
-     "artist": "Philemon Wahba & Fairouz",
+     "order": 11,
+     "title": "Be Esmak Sheikh El Mashayekh (Dialogue)",
+     "artist": "Philemon Wahba, Fairouz",
      "duration": "1:10",
      "raw": null,
      "title_ar": null,
-     "title_lat": "Hewar Be Esmak Sheikh El Mashayekh"
+     "title_lat": "Be Esmak Sheikh El Mashayekh (Dialogue)"
     },
     {
-     "order": 11,
+     "order": 12,
      "title": "Nakla Nakla",
-     "artist": "Fairuz & Nasri Shamseddine",
+     "artist": "Fairuz",
      "duration": "2:00",
      "raw": null,
      "title_ar": null,
      "title_lat": "Nakla Nakla"
     },
     {
-     "order": 12,
+     "order": 13,
      "title": "Sana an Sana",
      "artist": "Fairuz",
      "duration": "3:08",
@@ -36359,7 +33541,7 @@
      "title_lat": "Sana an Sana"
     },
     {
-     "order": 13,
+     "order": 14,
      "title": "Habiby Kaal Ontoreeny",
      "artist": "Fairuz",
      "duration": "2:53",
@@ -36368,7 +33550,7 @@
      "title_lat": "Habiby Kaal Ontoreeny"
     },
     {
-     "order": 14,
+     "order": 15,
      "title": "Rakset El Kabadayat",
      "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
      "duration": "2:13",
@@ -36377,7 +33559,7 @@
      "title_lat": "Rakset El Kabadayat"
     },
     {
-     "order": 15,
+     "order": 16,
      "title": "Dabket El Kheyam",
      "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
      "duration": "2:23",
@@ -36386,7 +33568,7 @@
      "title_lat": "Dabket El Kheyam"
     },
     {
-     "order": 16,
+     "order": 17,
      "title": "Men El Katea Geena",
      "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
      "duration": "3:28",
@@ -36395,16 +33577,16 @@
      "title_lat": "Men El Katea Geena"
     },
     {
-     "order": 17,
+     "order": 18,
      "title": "Intro, Pt. 2",
-     "artist": "Assi Rahbani, Mansour El Rahbani & Fairouz",
+     "artist": "Assi Rahbani, Mansour El Rahbani, Fairouz",
      "duration": "1:27",
      "raw": null,
      "title_ar": null,
      "title_lat": "Intro, Pt. 2"
     },
     {
-     "order": 18,
+     "order": 19,
      "title": "Ya Sheikh El Laila Beteshar",
      "artist": "Fairuz & Nasri Shamseddine",
      "duration": "0:48",
@@ -36413,7 +33595,7 @@
      "title_lat": "Ya Sheikh El Laila Beteshar"
     },
     {
-     "order": 19,
+     "order": 20,
      "title": "Ya Helwa Ala El Gesr",
      "artist": "Fairuz & Nasri Shamseddine",
      "duration": "2:40",
@@ -36422,25 +33604,25 @@
      "title_lat": "Ya Helwa Ala El Gesr"
     },
     {
-     "order": 20,
+     "order": 21,
      "title": "Ya Sheikh El Mashayekh",
-     "artist": "Fairuz",
+     "artist": "Fairuz & Nasri Shamseddine",
      "duration": "5:54",
      "raw": null,
      "title_ar": null,
      "title_lat": "Ya Sheikh El Mashayekh"
     },
     {
-     "order": 21,
-     "title": "Mashhad Sabaa We Makhoul We Warda",
-     "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas & Fairouz",
+     "order": 22,
+     "title": "Mashhad Sabaa We Makhoul We Warda (Dialogue)",
+     "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas, Fairouz",
      "duration": "3:38",
      "raw": null,
      "title_ar": null,
-     "title_lat": "Mashhad Sabaa We Makhoul We Warda"
+     "title_lat": "Mashhad Sabaa We Makhoul We Warda (Dialogue)"
     },
     {
-     "order": 22,
+     "order": 23,
      "title": "Warda Ya Warda",
      "artist": "Fairuz, Seham Shammas & William Haswany",
      "duration": "1:49",
@@ -36449,16 +33631,16 @@
      "title_lat": "Warda Ya Warda"
     },
     {
-     "order": 23,
-     "title": "Hewar Abdo We Warda",
-     "artist": "Mansour El Rahbani, Philemon Wahba, William Haswany & Seham Shammas",
+     "order": 24,
+     "title": "Abdo We Warda (Dialogue)",
+     "artist": "Mansour El Rahbani, Philemon Wahba, William Haswany, Seham Shammas, Fairouz",
      "duration": "4:25",
      "raw": null,
      "title_ar": null,
-     "title_lat": "Hewar Abdo We Warda"
+     "title_lat": "Abdo We Warda (Dialogue)"
     },
     {
-     "order": 24,
+     "order": 25,
      "title": "Rakset El Eid",
      "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
      "duration": "1:33",
@@ -36467,7 +33649,7 @@
      "title_lat": "Rakset El Eid"
     },
     {
-     "order": 25,
+     "order": 26,
      "title": "Gharreb Ya Hawa",
      "artist": "Fairuz & Seham Shammas",
      "duration": "4:12",
@@ -36476,16 +33658,16 @@
      "title_lat": "Gharreb Ya Hawa"
     },
     {
-     "order": 26,
-     "title": "El Shear El Seif We El Ters",
-     "artist": "William Haswany, Seham Shammas & Fairouz",
+     "order": 27,
+     "title": "El Shear El Seif We El Ters (Dialogue)",
+     "artist": "William Haswany, Seham Shammas, Fairouz",
      "duration": "1:03",
      "raw": null,
      "title_ar": null,
-     "title_lat": "El Shear El Seif We El Ters"
+     "title_lat": "El Shear El Seif We El Ters (Dialogue)"
     },
     {
-     "order": 27,
+     "order": 28,
      "title": "Jayebli Salam",
      "artist": "Fairuz",
      "duration": "4:46",
@@ -36494,25 +33676,25 @@
      "title_lat": "Jayebli Salam"
     },
     {
-     "order": 28,
-     "title": "Hewar Ahl El Katea",
-     "artist": "Assi Rahbani, Mansour El Rahbani & Fairouz",
+     "order": 29,
+     "title": "Ahl El Katea (Dialogue)",
+     "artist": "Assi Rahbani, Mansour El Rahbani, Fairouz",
      "duration": "3:35",
      "raw": null,
      "title_ar": null,
-     "title_lat": "Hewar Ahl El Katea"
-    },
-    {
-     "order": 29,
-     "title": "Hewar Haifa We Ahl El Katea",
-     "artist": "Assi Rahbani, Mansour El Rahbani & Fairouz",
-     "duration": "2:16",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hewar Haifa We Ahl El Katea"
+     "title_lat": "Ahl El Katea (Dialogue)"
     },
     {
      "order": 30,
+     "title": "Haifa We Ahl El Katea (Dialogue)",
+     "artist": "Assi Rahbani, Mansour El Rahbani, Fairouz",
+     "duration": "2:16",
+     "raw": null,
+     "title_ar": null,
+     "title_lat": "Haifa We Ahl El Katea (Dialogue)"
+    },
+    {
+     "order": 31,
      "title": "المعركه - نصري شمس الدين ( &)",
      "artist": "Fairuz",
      "duration": "5:15",
@@ -36521,7 +33703,7 @@
      "title_lat": "El Maaraka - Nasry Shams El Din"
     },
     {
-     "order": 31,
+     "order": 32,
      "title": "Ya Ahaly El Dayaa",
      "artist": "Fairuz & Seham Shammas",
      "duration": "3:35",
@@ -36530,7 +33712,7 @@
      "title_lat": "Ya Ahaly El Dayaa"
     },
     {
-     "order": 32,
+     "order": 33,
      "title": "Deero El Maye",
      "artist": "Fairuz & Nasri Shamseddine",
      "duration": "4:19",
@@ -36539,7 +33721,7 @@
      "title_lat": "Deero El Maye"
     },
     {
-     "order": 33,
+     "order": 34,
      "title": "Aghany Shaabeya",
      "artist": "Fairouz",
      "duration": "2:45",
@@ -38198,326 +35380,6 @@
      "raw": null,
      "title_ar": null,
      "title_lat": "Demashk"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Gesr El Kamar \"Live Operetta\"",
-   "year": "1962",
-   "type": "live",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/b2612f10b2812a46.jpg",
-   "n_tracks": 34,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Intro, Pt. 1",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "3:25",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Intro, Pt. 1"
-    },
-    {
-     "order": 2,
-     "title": "Taou Taou",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "3:12",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Taou Taou"
-    },
-    {
-     "order": 3,
-     "title": "Hadouny Hadouny",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "3:10",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Hadouny Hadouny"
-    },
-    {
-     "order": 4,
-     "title": "Mashhad Sabaa We El Sabeya",
-     "artist": "Fairouz, Philemon Wahba",
-     "duration": "0:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mashhad Sabaa We El Sabeya"
-    },
-    {
-     "order": 5,
-     "title": "El Kamar Beydawey Ala El Nas",
-     "artist": "Fairuz",
-     "duration": "3:16",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "El Kamar Beydawey Ala El Nas"
-    },
-    {
-     "order": 6,
-     "title": "Nehna Men Ahl El Katea (Dialogue)",
-     "artist": "Elie Choueiri, Seham Shammas, Joseph Azar, Fairouz",
-     "duration": "1:30",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Nehna Men Ahl El Katea (Dialogue)"
-    },
-    {
-     "order": 7,
-     "title": "Rakset El Garar",
-     "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
-     "duration": "1:44",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Rakset El Garar"
-    },
-    {
-     "order": 8,
-     "title": "Sabaa We Makhoul (Dialogue)",
-     "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas, Fairouz",
-     "duration": "5:12",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Sabaa We Makhoul (Dialogue)"
-    },
-    {
-     "order": 9,
-     "title": "Badna Naaref",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "7:01",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Badna Naaref"
-    },
-    {
-     "order": 10,
-     "title": "Mashhad El Kenz",
-     "artist": "Fairuz",
-     "duration": "2:24",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mashhad El Kenz"
-    },
-    {
-     "order": 11,
-     "title": "Be Esmak Sheikh El Mashayekh (Dialogue)",
-     "artist": "Philemon Wahba, Fairouz",
-     "duration": "1:10",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Be Esmak Sheikh El Mashayekh (Dialogue)"
-    },
-    {
-     "order": 12,
-     "title": "Nakla Nakla",
-     "artist": "Fairuz",
-     "duration": "2:00",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Nakla Nakla"
-    },
-    {
-     "order": 13,
-     "title": "Sana an Sana",
-     "artist": "Fairuz",
-     "duration": "3:08",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Sana an Sana"
-    },
-    {
-     "order": 14,
-     "title": "Habiby Kaal Ontoreeny",
-     "artist": "Fairuz",
-     "duration": "2:53",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Habiby Kaal Ontoreeny"
-    },
-    {
-     "order": 15,
-     "title": "Rakset El Kabadayat",
-     "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
-     "duration": "2:13",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Rakset El Kabadayat"
-    },
-    {
-     "order": 16,
-     "title": "Dabket El Kheyam",
-     "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
-     "duration": "2:23",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Dabket El Kheyam"
-    },
-    {
-     "order": 17,
-     "title": "Men El Katea Geena",
-     "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
-     "duration": "3:28",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Men El Katea Geena"
-    },
-    {
-     "order": 18,
-     "title": "Intro, Pt. 2",
-     "artist": "Assi Rahbani, Mansour El Rahbani, Fairouz",
-     "duration": "1:27",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Intro, Pt. 2"
-    },
-    {
-     "order": 19,
-     "title": "Ya Sheikh El Laila Beteshar",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "0:48",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Sheikh El Laila Beteshar"
-    },
-    {
-     "order": 20,
-     "title": "Ya Helwa Ala El Gesr",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "2:40",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Helwa Ala El Gesr"
-    },
-    {
-     "order": 21,
-     "title": "Ya Sheikh El Mashayekh",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "5:54",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Sheikh El Mashayekh"
-    },
-    {
-     "order": 22,
-     "title": "Mashhad Sabaa We Makhoul We Warda (Dialogue)",
-     "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas, Fairouz",
-     "duration": "3:38",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Mashhad Sabaa We Makhoul We Warda (Dialogue)"
-    },
-    {
-     "order": 23,
-     "title": "Warda Ya Warda",
-     "artist": "Fairuz, Seham Shammas & William Haswany",
-     "duration": "1:49",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Warda Ya Warda"
-    },
-    {
-     "order": 24,
-     "title": "Abdo We Warda (Dialogue)",
-     "artist": "Mansour El Rahbani, Philemon Wahba, William Haswany, Seham Shammas, Fairouz",
-     "duration": "4:25",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Abdo We Warda (Dialogue)"
-    },
-    {
-     "order": 25,
-     "title": "Rakset El Eid",
-     "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
-     "duration": "1:33",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Rakset El Eid"
-    },
-    {
-     "order": 26,
-     "title": "Gharreb Ya Hawa",
-     "artist": "Fairuz & Seham Shammas",
-     "duration": "4:12",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Gharreb Ya Hawa"
-    },
-    {
-     "order": 27,
-     "title": "El Shear El Seif We El Ters (Dialogue)",
-     "artist": "William Haswany, Seham Shammas, Fairouz",
-     "duration": "1:03",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "El Shear El Seif We El Ters (Dialogue)"
-    },
-    {
-     "order": 28,
-     "title": "Jayebli Salam",
-     "artist": "Fairuz",
-     "duration": "4:46",
-     "raw": "Fairuz - Jayebli Salam",
-     "title_ar": null,
-     "title_lat": "Jayebli Salam"
-    },
-    {
-     "order": 29,
-     "title": "Ahl El Katea (Dialogue)",
-     "artist": "Assi Rahbani, Mansour El Rahbani, Fairouz",
-     "duration": "3:35",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ahl El Katea (Dialogue)"
-    },
-    {
-     "order": 30,
-     "title": "Haifa We Ahl El Katea (Dialogue)",
-     "artist": "Assi Rahbani, Mansour El Rahbani, Fairouz",
-     "duration": "2:16",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Haifa We Ahl El Katea (Dialogue)"
-    },
-    {
-     "order": 31,
-     "title": "المعركه - نصري شمس الدين ( &)",
-     "artist": "Fairuz",
-     "duration": "5:15",
-     "raw": "El Maaraka - Fairuz - Nasry Shams El Din | المعركه - فيروز - نصري شمس الدين (feat. Nasri Shamseddine & Baalbeck Group)",
-     "title_ar": "المعركه - نصري شمس الدين ( &)",
-     "title_lat": "El Maaraka - Nasry Shams El Din"
-    },
-    {
-     "order": 32,
-     "title": "Ya Ahaly El Dayaa",
-     "artist": "Fairuz & Seham Shammas",
-     "duration": "3:35",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Ahaly El Dayaa"
-    },
-    {
-     "order": 33,
-     "title": "Deero El Maye",
-     "artist": "Fairuz & Nasri Shamseddine",
-     "duration": "4:19",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Deero El Maye"
-    },
-    {
-     "order": 34,
-     "title": "Aghany Shaabeya",
-     "artist": "Fairouz",
-     "duration": "2:45",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Aghany Shaabeya"
     }
    ]
   },
@@ -40553,29 +37415,6 @@
   },
   {
    "singer": "فيروز",
-   "title": "Habbaitak Be El Saif, Vol. 2",
-   "year": "1975",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/31c1e581a14b696b.jpg",
-   "n_tracks": 1,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Kedeish Kan Fe Nas Concert",
-     "artist": "Fairuz",
-     "duration": "3:45",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Kedeish Kan Fe Nas Concert"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
    "title": "Ya Tara Nessina",
    "year": "1960",
    "type": "album",
@@ -41032,56 +37871,6 @@
   },
   {
    "singer": "فيروز",
-   "title": "Single",
-   "year": "2017",
-   "type": "ep",
-   "yt_type": "EP",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/c832b79cadf70439.jpg",
-   "n_tracks": 4,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "امس انتهينا",
-     "artist": "فيروز",
-     "duration": "5:00",
-     "raw": null,
-     "title_ar": "امس انتهينا",
-     "title_lat": null
-    },
-    {
-     "order": 2,
-     "title": "زعلي طول أنا وياك",
-     "artist": "فيروز",
-     "duration": "4:30",
-     "raw": null,
-     "title_ar": "زعلي طول أنا وياك",
-     "title_lat": null
-    },
-    {
-     "order": 3,
-     "title": "كيف انت",
-     "artist": "فيروز",
-     "duration": "3:32",
-     "raw": null,
-     "title_ar": "كيف انت",
-     "title_lat": null
-    },
-    {
-     "order": 4,
-     "title": "وحدن",
-     "artist": "فيروز",
-     "duration": "6:15",
-     "raw": null,
-     "title_ar": "وحدن",
-     "title_lat": null
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
    "title": "Maarefty Feek",
    "year": "2017",
    "type": "ep",
@@ -41213,19 +38002,6 @@
   },
   {
    "singer": "فيروز",
-   "title": "Essentials of Fairouz (Mono Version)",
-   "year": "2017",
-   "type": "ep",
-   "yt_type": "EP",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/517b24d30d7e4246.jpg",
-   "n_tracks": null,
-   "match": "new",
-   "tracks": null
-  },
-  {
-   "singer": "فيروز",
    "title": "Yesed Sabahak",
    "year": "2000",
    "type": "ep",
@@ -41330,65 +38106,6 @@
      "raw": null,
      "title_ar": null,
      "title_lat": "Shaif El Baher Sho Kbir"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Reminiscing With Fairuz",
-   "year": "1996",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/86d6646b772d2bfd.jpg",
-   "n_tracks": 5,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Ela Raeya",
-     "artist": "Fairuz",
-     "duration": "6:10",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ela Raeya"
-    },
-    {
-     "order": 2,
-     "title": "Ya Rabee",
-     "artist": "Fairuz",
-     "duration": "3:08",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ya Rabee"
-    },
-    {
-     "order": 3,
-     "title": "Kif Halak Ya Jar",
-     "artist": "Fairuz",
-     "duration": "3:03",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Kif Halak Ya Jar"
-    },
-    {
-     "order": 4,
-     "title": "Taht El Areesha",
-     "artist": "Fairuz",
-     "duration": "3:32",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Taht El Areesha"
-    },
-    {
-     "order": 5,
-     "title": "Debna We Ma Tebna",
-     "artist": "Fairuz",
-     "duration": "3:13",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Debna We Ma Tebna"
     }
    ]
   },
@@ -41557,19 +38274,6 @@
   },
   {
    "singer": "فيروز",
-   "title": "Voix De L'orient: Baâlbek (Mono Version)",
-   "year": "1962",
-   "type": "ep",
-   "yt_type": "EP",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/8fddae458a3bd773.jpg",
-   "n_tracks": null,
-   "match": "new",
-   "tracks": null
-  },
-  {
-   "singer": "فيروز",
    "title": "Zourouni Koul Sana Marra (Mono Version)",
    "year": "1959",
    "type": "ep",
@@ -41616,19 +38320,6 @@
    "album_id": null,
    "cat_title": null,
    "cover": "covers/11c95b7d594fe10f.jpg",
-   "n_tracks": null,
-   "match": "new",
-   "tracks": null
-  },
-  {
-   "singer": "فيروز",
-   "title": "Voix De L'orient: Sahretna (Live, Mono Version)",
-   "year": "1962",
-   "type": "live",
-   "yt_type": "EP",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/319090770a06fe12.jpg",
    "n_tracks": null,
    "match": "new",
    "tracks": null
@@ -41997,29 +38688,6 @@
      "raw": null,
      "title_ar": null,
      "title_lat": "Ca Va"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Endorphine",
-   "year": "2021",
-   "type": "single",
-   "yt_type": "Single",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/a78a08855ad6e37f.jpg",
-   "n_tracks": 1,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Endorphine",
-     "artist": "Fairuz",
-     "duration": "2:58",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Endorphine"
     }
    ]
   },
@@ -42522,29 +39190,6 @@
   },
   {
    "singer": "فيروز",
-   "title": "انا لى حبيبي",
-   "year": "2011",
-   "type": "single",
-   "yt_type": "Single",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/2074a8f912cab894.jpg",
-   "n_tracks": 1,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "انا لى حبيبي",
-     "artist": "Fairuz",
-     "duration": "4:35",
-     "raw": null,
-     "title_ar": "انا لى حبيبي",
-     "title_lat": null
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
    "title": "على جسر اللوزيه",
    "year": "2011",
    "type": "single",
@@ -42563,29 +39208,6 @@
      "raw": null,
      "title_ar": "على جسر اللوزيه",
      "title_lat": null
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Habbaitak Be El Saif, Vol. 2",
-   "year": "1975",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/31c1e581a14b696b.jpg",
-   "n_tracks": 1,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Kedeish Kan Fe Nas Concert",
-     "artist": "Fairuz",
-     "duration": "3:45",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Kedeish Kan Fe Nas Concert"
     }
    ]
   },
@@ -42678,47 +39300,6 @@
      "raw": null,
      "title_ar": null,
      "title_lat": "Bahebak Ya Lebnan"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Wala Keef",
-   "year": "2002",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/91184aa9a621716a.jpg",
-   "n_tracks": 3,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Sabah Wu Masaa",
-     "artist": "Fairuz",
-     "duration": "4:41",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Sabah Wu Masaa"
-    },
-    {
-     "order": 2,
-     "title": "Ana Fazaani",
-     "artist": "Fairuz",
-     "duration": "4:07",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Ana Fazaani"
-    },
-    {
-     "order": 3,
-     "title": "Bizaker Bil Kharif 2",
-     "artist": "Fairuz",
-     "duration": "1:37",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Bizaker Bil Kharif 2"
     }
    ]
   },
@@ -42829,29 +39410,6 @@
   },
   {
    "singer": "فيروز",
-   "title": "Wahdon",
-   "year": "1995",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/ead1af0b624b5a62.jpg",
-   "n_tracks": 1,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Wahdon",
-     "artist": "Fairuz",
-     "duration": "6:15",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Wahdon"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
    "title": "Dabkat 2",
    "year": "1997",
    "type": "single",
@@ -42943,29 +39501,6 @@
      "raw": null,
      "title_ar": null,
      "title_lat": "Ya Rouba"
-    }
-   ]
-  },
-  {
-   "singer": "فيروز",
-   "title": "Ishar",
-   "year": "2013",
-   "type": "album",
-   "yt_type": "Album",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/f93b5ec78e6642d2.jpg",
-   "n_tracks": 1,
-   "match": "new",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "Habetak We El Shok Enkal",
-     "artist": "Fairuz",
-     "duration": "3:22",
-     "raw": null,
-     "title_ar": null,
-     "title_lat": "Habetak We El Shok Enkal"
     }
    ]
   },
@@ -43599,19 +40134,6 @@
   },
   {
    "singer": "فيروز",
-   "title": "Promenade (Mono Version)",
-   "year": "2014",
-   "type": "single",
-   "yt_type": "Single",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/1c71299938b25163.jpg",
-   "n_tracks": null,
-   "match": "new",
-   "tracks": null
-  },
-  {
-   "singer": "فيروز",
    "title": "Ya Oum Ayoun Ouissâa (Mono Version)",
    "year": "1960",
    "type": "single",
@@ -43619,19 +40141,6 @@
    "album_id": null,
    "cat_title": null,
    "cover": "covers/a2d8b429f17712fe.jpg",
-   "n_tracks": null,
-   "match": "new",
-   "tracks": null
-  },
-  {
-   "singer": "فيروز",
-   "title": "Voix de l'Orient: Rih echamali (Stereo Version)",
-   "year": "1960",
-   "type": "single",
-   "yt_type": "Single",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/19c86c6eade9eeae.jpg",
    "n_tracks": null,
    "match": "new",
    "tracks": null
@@ -43710,32 +40219,6 @@
    "album_id": null,
    "cat_title": null,
    "cover": "covers/1381fd8d4d7fb728.jpg",
-   "n_tracks": null,
-   "match": "new",
-   "tracks": null
-  },
-  {
-   "singer": "فيروز",
-   "title": "Tal Elkamar / Hala La Laya (Mono Version)",
-   "year": "1958",
-   "type": "single",
-   "yt_type": "Single",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/1381fd8d4d7fb728.jpg",
-   "n_tracks": null,
-   "match": "new",
-   "tracks": null
-  },
-  {
-   "singer": "فيروز",
-   "title": "Ya Honaina / Chadia (Mono Version)",
-   "year": "1958",
-   "type": "single",
-   "yt_type": "Single",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/7c1d53123c2d3a35.jpg",
    "n_tracks": null,
    "match": "new",
    "tracks": null
@@ -43821,45 +40304,6 @@
    "album_id": null,
    "cat_title": null,
    "cover": "covers/c394e05d69da3085.jpg",
-   "n_tracks": null,
-   "match": "new",
-   "tracks": null
-  },
-  {
-   "singer": "فيروز",
-   "title": "Voix de l'orient: Khedhni (Live in Baâlbeck Festival, Mono Version)",
-   "year": "1962",
-   "type": "live",
-   "yt_type": "Single",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/c394e05d69da3085.jpg",
-   "n_tracks": null,
-   "match": "new",
-   "tracks": null
-  },
-  {
-   "singer": "فيروز",
-   "title": "Ya Tlal Snawbar / Elbir (Live, Mono Version)",
-   "year": "1961",
-   "type": "live",
-   "yt_type": "Single",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/b2240f0143968174.jpg",
-   "n_tracks": null,
-   "match": "new",
-   "tracks": null
-  },
-  {
-   "singer": "فيروز",
-   "title": "Ma Fi Hada / Ya Kamar Ana Wayak (Live, Mono Version)",
-   "year": "1961",
-   "type": "live",
-   "yt_type": "Single",
-   "album_id": null,
-   "cat_title": null,
-   "cover": "covers/9754e1002cfa5680.jpg",
    "n_tracks": null,
    "match": "new",
    "tracks": null
@@ -77090,29 +73534,6 @@
   },
   {
    "singer": "حسين الجسمي",
-   "title": "اول عشق",
-   "year": null,
-   "type": "single",
-   "yt_type": "Single",
-   "album_id": "OLAK5uy_kMoLdXD5hON4By6vxEbG7ph_93AJQzL10",
-   "cat_title": null,
-   "cover": "covers/cef88eaed4dd0460.jpg",
-   "n_tracks": 1,
-   "match": "yt_channel",
-   "tracks": [
-    {
-     "order": 1,
-     "title": "اول عشق",
-     "title_ar": "اول عشق",
-     "title_lat": null,
-     "artist": "Hussain Al Jassmi",
-     "duration": "6:25",
-     "raw": null
-    }
-   ]
-  },
-  {
-   "singer": "حسين الجسمي",
    "title": "سنغدو",
    "year": null,
    "type": "",
@@ -98144,11 +94565,6 @@
      "type": "album"
     },
     {
-     "album": "MATKHAFEESH",
-     "year": "2003",
-     "type": "album"
-    },
-    {
      "album": "متخافيش",
      "year": "1990",
      "type": "album"
@@ -98167,11 +94583,6 @@
      "type": "album"
     },
     {
-     "album": "MATKHAFEESH",
-     "year": "2003",
-     "type": "album"
-    },
-    {
      "album": "متخافيش",
      "year": "1990",
      "type": "album"
@@ -98186,11 +94597,6 @@
    "releases": [
     {
      "album": "Matkhafeesh",
-     "year": "2003",
-     "type": "album"
-    },
-    {
-     "album": "MATKHAFEESH",
      "year": "2003",
      "type": "album"
     },
@@ -98218,11 +94624,6 @@
      "type": "album"
     },
     {
-     "album": "MATKHAFEESH",
-     "year": "2003",
-     "type": "album"
-    },
-    {
      "album": "بحبك (ريمكس)",
      "year": "2002",
      "type": "album"
@@ -98246,11 +94647,6 @@
      "type": "album"
     },
     {
-     "album": "MATKHAFEESH",
-     "year": "2003",
-     "type": "album"
-    },
-    {
      "album": "متخافيش",
      "year": "1990",
      "type": "album"
@@ -98265,11 +94661,6 @@
    "releases": [
     {
      "album": "Matkhafeesh",
-     "year": "2003",
-     "type": "album"
-    },
-    {
-     "album": "MATKHAFEESH",
      "year": "2003",
      "type": "album"
     },
@@ -98292,11 +94683,6 @@
      "type": "album"
     },
     {
-     "album": "MATKHAFEESH",
-     "year": "2003",
-     "type": "album"
-    },
-    {
      "album": "متخافيش",
      "year": "1990",
      "type": "album"
@@ -98311,11 +94697,6 @@
    "releases": [
     {
      "album": "Matkhafeesh",
-     "year": "2003",
-     "type": "album"
-    },
-    {
-     "album": "MATKHAFEESH",
      "year": "2003",
      "type": "album"
     },
@@ -98585,11 +94966,6 @@
      "type": "album"
     },
     {
-     "album": "ZEKRAYAT",
-     "year": "2003",
-     "type": "album"
-    },
-    {
      "album": "ذكريات",
      "year": "1994",
      "type": "album"
@@ -98604,11 +94980,6 @@
    "releases": [
     {
      "album": "Zekrayat",
-     "year": "2003",
-     "type": "album"
-    },
-    {
-     "album": "ZEKRAYAT",
      "year": "2003",
      "type": "album"
     },
@@ -98644,11 +95015,6 @@
      "type": "album"
     },
     {
-     "album": "ZEKRAYAT",
-     "year": "2003",
-     "type": "album"
-    },
-    {
      "album": "ذكريات",
      "year": "1994",
      "type": "album"
@@ -98663,11 +95029,6 @@
    "releases": [
     {
      "album": "Zekrayat",
-     "year": "2003",
-     "type": "album"
-    },
-    {
-     "album": "ZEKRAYAT",
      "year": "2003",
      "type": "album"
     },
@@ -98690,11 +95051,6 @@
      "type": "album"
     },
     {
-     "album": "ZEKRAYAT",
-     "year": "2003",
-     "type": "album"
-    },
-    {
      "album": "ذكريات",
      "year": "1994",
      "type": "album"
@@ -98709,11 +95065,6 @@
    "releases": [
     {
      "album": "Zekrayat",
-     "year": "2003",
-     "type": "album"
-    },
-    {
-     "album": "ZEKRAYAT",
      "year": "2003",
      "type": "album"
     },
@@ -98736,11 +95087,6 @@
      "type": "album"
     },
     {
-     "album": "ICE CREAM FI GLYM",
-     "year": "2003",
-     "type": "album"
-    },
-    {
      "album": "أيس كريم في جليم",
      "year": "1992",
      "type": "album"
@@ -98759,11 +95105,6 @@
      "type": "album"
     },
     {
-     "album": "ICE CREAM FI GLYM",
-     "year": "2003",
-     "type": "album"
-    },
-    {
      "album": "أيس كريم في جليم",
      "year": "1992",
      "type": "album"
@@ -98778,11 +95119,6 @@
    "releases": [
     {
      "album": "Ice cream fi glym",
-     "year": "2003",
-     "type": "album"
-    },
-    {
-     "album": "ICE CREAM FI GLYM",
      "year": "2003",
      "type": "album"
     },
@@ -98810,11 +95146,6 @@
      "type": "album"
     },
     {
-     "album": "ICE CREAM FI GLYM",
-     "year": "2003",
-     "type": "album"
-    },
-    {
      "album": "Amarain",
      "year": "1999",
      "type": "album"
@@ -98834,11 +95165,6 @@
    "releases": [
     {
      "album": "Ice cream fi glym",
-     "year": "2003",
-     "type": "album"
-    },
-    {
-     "album": "ICE CREAM FI GLYM",
      "year": "2003",
      "type": "album"
     },
@@ -100593,19 +96919,6 @@
    ]
   },
   {
-   "title": "OLOUB",
-   "title_ar": null,
-   "title_lat": "OLOUB",
-   "artist": "AMR DIAB",
-   "releases": [
-    {
-     "album": "ZEKRAYAT",
-     "year": "2003",
-     "type": "album"
-    }
-   ]
-  },
-  {
    "title": "خالصين",
    "title_ar": "خالصين",
    "title_lat": "Khalsen",
@@ -100776,32 +97089,6 @@
     {
      "album": "خالصين",
      "year": "1987",
-     "type": "album"
-    }
-   ]
-  },
-  {
-   "title": "ICE CREAM FI GLYM",
-   "title_ar": null,
-   "title_lat": "ICE CREAM FI GLYM",
-   "artist": "AMR DIAB",
-   "releases": [
-    {
-     "album": "ICE CREAM FI GLYM",
-     "year": "2003",
-     "type": "album"
-    }
-   ]
-  },
-  {
-   "title": "WI EHNA MAAK",
-   "title_ar": null,
-   "title_lat": "WI EHNA MAAK",
-   "artist": "AMR DIAB",
-   "releases": [
-    {
-     "album": "ICE CREAM FI GLYM",
-     "year": "2003",
      "type": "album"
     }
    ]
@@ -120864,7 +117151,7 @@
      "type": "album"
     },
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     },
@@ -120872,11 +117159,6 @@
      "album": "Jesr El Amar",
      "year": "1962",
      "type": "album"
-    },
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
     }
    ]
   },
@@ -122717,11 +118999,6 @@
      "type": "album"
     },
     {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
-    {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
@@ -123074,11 +119351,6 @@
      "album": "Konna Netlaka",
      "year": "1975",
      "type": "album"
-    },
-    {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
     },
     {
      "album": "Gesr El Kamar \"Live Operetta\"",
@@ -126840,36 +123112,49 @@
    "title": "Intro, Pt. 1",
    "title_ar": null,
    "title_lat": "Intro, Pt. 1",
-   "artist": "Fairouz & Nasry Shams El Din",
+   "artist": "Fairuz & Nasri Shamseddine",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
    ]
   },
   {
-   "title": "تعو تعو",
-   "title_ar": "تعو تعو",
-   "title_lat": null,
-   "artist": "Nasri Shamseddine",
+   "title": "Taou Taou",
+   "title_ar": null,
+   "title_lat": "Taou Taou",
+   "artist": "Fairuz & Nasri Shamseddine",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
    ]
   },
   {
-   "title": "هدوني هدوني",
-   "title_ar": "هدوني هدوني",
-   "title_lat": null,
-   "artist": "Nasri Shamseddine",
+   "title": "Hadouny Hadouny",
+   "title_ar": null,
+   "title_lat": "Hadouny Hadouny",
+   "artist": "Fairuz & Nasri Shamseddine",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
+     "year": "1962",
+     "type": "live"
+    }
+   ]
+  },
+  {
+   "title": "Mashhad Sabaa We El Sabeya",
+   "title_ar": null,
+   "title_lat": "Mashhad Sabaa We El Sabeya",
+   "artist": "Fairouz, Philemon Wahba",
+   "releases": [
+    {
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
@@ -126882,11 +123167,6 @@
    "artist": "Fairuz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
-    {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
@@ -126894,13 +123174,13 @@
    ]
   },
   {
-   "title": "Hewar Nehna Men Ahl El Katea",
+   "title": "Nehna Men Ahl El Katea (Dialogue)",
    "title_ar": null,
-   "title_lat": "Hewar Nehna Men Ahl El Katea",
-   "artist": "Elie Choueiri, Seham Shammas, Joseph Azar & Fairouz",
+   "title_lat": "Nehna Men Ahl El Katea (Dialogue)",
+   "artist": "Elie Choueiri, Seham Shammas, Joseph Azar, Fairouz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
@@ -126913,11 +123193,6 @@
    "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
-    {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
@@ -126925,13 +123200,13 @@
    ]
   },
   {
-   "title": "Hewar Sabaa We Makhoul",
+   "title": "Sabaa We Makhoul (Dialogue)",
    "title_ar": null,
-   "title_lat": "Hewar Sabaa We Makhoul",
-   "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas & Fairouz",
+   "title_lat": "Sabaa We Makhoul (Dialogue)",
+   "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas, Fairouz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
@@ -126943,11 +123218,6 @@
    "title_lat": "Badna Naaref",
    "artist": "Fairuz & Nasri Shamseddine",
    "releases": [
-    {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
     {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
@@ -126962,11 +123232,6 @@
    "artist": "Fairuz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
-    {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
@@ -126974,13 +123239,13 @@
    ]
   },
   {
-   "title": "Hewar Be Esmak Sheikh El Mashayekh",
+   "title": "Be Esmak Sheikh El Mashayekh (Dialogue)",
    "title_ar": null,
-   "title_lat": "Hewar Be Esmak Sheikh El Mashayekh",
-   "artist": "Philemon Wahba & Fairouz",
+   "title_lat": "Be Esmak Sheikh El Mashayekh (Dialogue)",
+   "artist": "Philemon Wahba, Fairouz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
@@ -126990,10 +123255,10 @@
    "title": "Nakla Nakla",
    "title_ar": null,
    "title_lat": "Nakla Nakla",
-   "artist": "Fairuz & Nasri Shamseddine",
+   "artist": "Fairuz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
@@ -127006,7 +123271,7 @@
    "artist": "Fairuz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     },
@@ -127014,11 +123279,6 @@
      "album": "Jesr El Amar",
      "year": "1962",
      "type": "album"
-    },
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
     }
    ]
   },
@@ -127029,7 +123289,7 @@
    "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     },
@@ -127037,11 +123297,6 @@
      "album": "Jesr El Amar",
      "year": "1962",
      "type": "album"
-    },
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
     }
    ]
   },
@@ -127052,7 +123307,7 @@
    "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     },
@@ -127060,11 +123315,6 @@
      "album": "Jesr El Amar",
      "year": "1962",
      "type": "album"
-    },
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
     }
    ]
   },
@@ -127075,7 +123325,7 @@
    "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     },
@@ -127083,11 +123333,6 @@
      "album": "Jesr El Amar",
      "year": "1962",
      "type": "album"
-    },
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
     }
    ]
   },
@@ -127097,11 +123342,6 @@
    "title_lat": "Ya Sheikh El Laila Beteshar",
    "artist": "Fairuz & Nasri Shamseddine",
    "releases": [
-    {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
     {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
@@ -127116,11 +123356,6 @@
    "artist": "Fairuz & Nasri Shamseddine",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
-    {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
@@ -127131,23 +123366,23 @@
    "title": "Ya Sheikh El Mashayekh",
    "title_ar": null,
    "title_lat": "Ya Sheikh El Mashayekh",
-   "artist": "Fairuz",
+   "artist": "Fairuz & Nasri Shamseddine",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
    ]
   },
   {
-   "title": "Mashhad Sabaa We Makhoul We Warda",
+   "title": "Mashhad Sabaa We Makhoul We Warda (Dialogue)",
    "title_ar": null,
-   "title_lat": "Mashhad Sabaa We Makhoul We Warda",
-   "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas & Fairouz",
+   "title_lat": "Mashhad Sabaa We Makhoul We Warda (Dialogue)",
+   "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas, Fairouz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
@@ -127160,11 +123395,6 @@
    "artist": "Fairuz, Seham Shammas & William Haswany",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
-    {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
@@ -127172,13 +123402,13 @@
    ]
   },
   {
-   "title": "Hewar Abdo We Warda",
+   "title": "Abdo We Warda (Dialogue)",
    "title_ar": null,
-   "title_lat": "Hewar Abdo We Warda",
-   "artist": "Mansour El Rahbani, Philemon Wahba, William Haswany & Seham Shammas",
+   "title_lat": "Abdo We Warda (Dialogue)",
+   "artist": "Mansour El Rahbani, Philemon Wahba, William Haswany, Seham Shammas, Fairouz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
@@ -127190,11 +123420,6 @@
    "title_lat": "Rakset El Eid",
    "artist": "Fairuz, Assi Rahbani & Mansour Rahbani",
    "releases": [
-    {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
     {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
@@ -127209,11 +123434,6 @@
    "artist": "Fairuz & Seham Shammas",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
-    {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
@@ -127221,13 +123441,13 @@
    ]
   },
   {
-   "title": "El Shear El Seif We El Ters",
+   "title": "El Shear El Seif We El Ters (Dialogue)",
    "title_ar": null,
-   "title_lat": "El Shear El Seif We El Ters",
-   "artist": "William Haswany, Seham Shammas & Fairouz",
+   "title_lat": "El Shear El Seif We El Ters (Dialogue)",
+   "artist": "William Haswany, Seham Shammas, Fairouz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
@@ -127240,10 +123460,18 @@
    "artist": "Fairuz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
-    },
+    }
+   ]
+  },
+  {
+   "title": "Ahl El Katea (Dialogue)",
+   "title_ar": null,
+   "title_lat": "Ahl El Katea (Dialogue)",
+   "artist": "Assi Rahbani, Mansour El Rahbani, Fairouz",
+   "releases": [
     {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
@@ -127252,26 +123480,13 @@
    ]
   },
   {
-   "title": "Hewar Ahl El Katea",
+   "title": "Haifa We Ahl El Katea (Dialogue)",
    "title_ar": null,
-   "title_lat": "Hewar Ahl El Katea",
-   "artist": "Assi Rahbani, Mansour El Rahbani & Fairouz",
+   "title_lat": "Haifa We Ahl El Katea (Dialogue)",
+   "artist": "Assi Rahbani, Mansour El Rahbani, Fairouz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Hewar Haifa We Ahl El Katea",
-   "title_ar": null,
-   "title_lat": "Hewar Haifa We Ahl El Katea",
-   "artist": "Assi Rahbani, Mansour El Rahbani & Fairouz",
-   "releases": [
-    {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     }
@@ -127284,7 +123499,7 @@
    "artist": "Fairuz",
    "releases": [
     {
-     "album": "Gesr El Kamar (Live Operetta)",
+     "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
      "type": "live"
     },
@@ -127292,11 +123507,6 @@
      "album": "Jesr El Amar",
      "year": "1962",
      "type": "album"
-    },
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
     }
    ]
   },
@@ -127306,11 +123516,6 @@
    "title_lat": "Deero El Maye",
    "artist": "Fairuz & Nasri Shamseddine",
    "releases": [
-    {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
     {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
@@ -127324,11 +123529,6 @@
    "title_lat": "Aghany Shaabeya",
    "artist": "Fairouz",
    "releases": [
-    {
-     "album": "Gesr El Kamar (Live Operetta)",
-     "year": "1962",
-     "type": "live"
-    },
     {
      "album": "Gesr El Kamar \"Live Operetta\"",
      "year": "1962",
@@ -128775,188 +124975,6 @@
      "album": "Dabket Lebnan",
      "year": "1966",
      "type": "album"
-    }
-   ]
-  },
-  {
-   "title": "Intro, Pt. 1",
-   "title_ar": null,
-   "title_lat": "Intro, Pt. 1",
-   "artist": "Fairuz & Nasri Shamseddine",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Taou Taou",
-   "title_ar": null,
-   "title_lat": "Taou Taou",
-   "artist": "Fairuz & Nasri Shamseddine",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Hadouny Hadouny",
-   "title_ar": null,
-   "title_lat": "Hadouny Hadouny",
-   "artist": "Fairuz & Nasri Shamseddine",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Mashhad Sabaa We El Sabeya",
-   "title_ar": null,
-   "title_lat": "Mashhad Sabaa We El Sabeya",
-   "artist": "Fairouz, Philemon Wahba",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Nehna Men Ahl El Katea (Dialogue)",
-   "title_ar": null,
-   "title_lat": "Nehna Men Ahl El Katea (Dialogue)",
-   "artist": "Elie Choueiri, Seham Shammas, Joseph Azar, Fairouz",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Sabaa We Makhoul (Dialogue)",
-   "title_ar": null,
-   "title_lat": "Sabaa We Makhoul (Dialogue)",
-   "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas, Fairouz",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Be Esmak Sheikh El Mashayekh (Dialogue)",
-   "title_ar": null,
-   "title_lat": "Be Esmak Sheikh El Mashayekh (Dialogue)",
-   "artist": "Philemon Wahba, Fairouz",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Nakla Nakla",
-   "title_ar": null,
-   "title_lat": "Nakla Nakla",
-   "artist": "Fairuz",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Ya Sheikh El Mashayekh",
-   "title_ar": null,
-   "title_lat": "Ya Sheikh El Mashayekh",
-   "artist": "Fairuz & Nasri Shamseddine",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Mashhad Sabaa We Makhoul We Warda (Dialogue)",
-   "title_ar": null,
-   "title_lat": "Mashhad Sabaa We Makhoul We Warda (Dialogue)",
-   "artist": "Mansour El Rahbani, Philemon Wahba, Seham Shammas, Fairouz",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Abdo We Warda (Dialogue)",
-   "title_ar": null,
-   "title_lat": "Abdo We Warda (Dialogue)",
-   "artist": "Mansour El Rahbani, Philemon Wahba, William Haswany, Seham Shammas, Fairouz",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "El Shear El Seif We El Ters (Dialogue)",
-   "title_ar": null,
-   "title_lat": "El Shear El Seif We El Ters (Dialogue)",
-   "artist": "William Haswany, Seham Shammas, Fairouz",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Ahl El Katea (Dialogue)",
-   "title_ar": null,
-   "title_lat": "Ahl El Katea (Dialogue)",
-   "artist": "Assi Rahbani, Mansour El Rahbani, Fairouz",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
-    }
-   ]
-  },
-  {
-   "title": "Haifa We Ahl El Katea (Dialogue)",
-   "title_ar": null,
-   "title_lat": "Haifa We Ahl El Katea (Dialogue)",
-   "artist": "Assi Rahbani, Mansour El Rahbani, Fairouz",
-   "releases": [
-    {
-     "album": "Gesr El Kamar \"Live Operetta\"",
-     "year": "1962",
-     "type": "live"
     }
    ]
   },
@@ -153409,11 +149427,6 @@
      "album": "من القلب 3",
      "year": "2011",
      "type": "album"
-    },
-    {
-     "album": "اول عشق",
-     "year": null,
-     "type": "single"
     }
    ]
   },
