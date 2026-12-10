@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1526';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1531';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1623,7 +1623,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b82';
+var BUILD='2026-12-10b85';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -1886,15 +1886,51 @@ function fsongs(host,s){
   var old=document.getElementById('fsng'); if(s.length<2){ if(old) old.parentNode.removeChild(old); return }
   sdLoad(function(){
     var cur=document.getElementById('fq'); if(!cur||norm(cur.value||'')!==s||!SD) return;
-    var hits=[];
-    SD.singers.forEach(function(sg){ (sg.s||[]).forEach(function(r){ if(hits.length>=60) return; if(norm(r[1]||'').indexOf(s)>=0) hits.push([sg,r]) }) });
+    if(!ALBX&&!window.ALXTRIED){ window.ALXTRIED=1; try{ alxLoad(function(){ try{ fsongs(host,s) }catch(e){} }) }catch(e){} }
+    var hits=[], seenS={};
+    SD.singers.forEach(function(sg){ (sg.s||[]).forEach(function(r){ if(hits.length>=60) return; if(norm(r[1]||'').indexOf(s)>=0){ hits.push([sg,r]); seenS[norm(r[1]||'')+'|'+norm(sg.name||'')]=1 } }) });
+    /* RULE: البحث لازم يشوف أغاني v10 كمان، مش songs.json بس. أي أغنية في v10 مش موجودة
+       في الكتالوج بتتضاف، ولو نفس الأغنية في الاتنين بتتحسب مرة واحدة. */
+    var v10=[];
+    try{ v10=alxSongHits(s,seenS,60-hits.length) }catch(e){}
     var o=document.getElementById('fsng'); if(o) o.parentNode.removeChild(o);
-    if(!hits.length) return;
-    var h='<div class="fxhh"><h2>أغاني <span>'+(hits.length>=60?'٦٠+':hits.length)+'</span></h2></div><div>';
+    if(!hits.length&&!v10.length) return;
+    var tot=hits.length+v10.length;
+    var h='<div class="fxhh"><h2>أغاني <span>'+(tot>=60?'٦٠+':tot)+'</span></h2></div><div>';
     for(var i=0;i<Math.min(6,hits.length);i++){ var sg=hits[i][0], r=hits[i][1]; h+='<div class="srow3" data-sing="'+esc(sg.id)+'" data-sid="'+esc(r[0])+'"><div class="st3">'+esc(r[1])+'</div><div class="ss3">'+esc(sg.name)+'</div></div>' }
+    for(var j=0;j<Math.min(Math.max(0,6-hits.length),v10.length);j++){ var v=v10[j]; h+='<div class="srow3" data-singname="'+esc(v.artist)+'" data-salbum="'+esc(v.album_id||'')+'"><div class="st3">'+esc(v.title)+'</div><div class="ss3">'+esc(v.artist)+'</div></div>' }
     h+='</div>';
     var d=document.createElement('div'); d.id='fsng'; d.innerHTML=h; host.appendChild(d); host.style.display='';
   });
+}
+/* v10 song hits for the search: ALBX carries every release and its tracks */
+var ALXHITS=null;
+function alxSongHits(s,seen,cap){
+  if(cap<=0) return [];
+  if(!ALBX) return [];
+  if(!ALXHITS){
+    var out=[], dupe={};
+    for(var i=0;i<ALBX.length;i++){ var a=ALBX[i], tr=a.tracks||[];
+      for(var q=0;q<tr.length;q++){ var t=tr[q]; if(!t) continue;
+        var k=alxNorm(t)+'|'+alxNorm(a.singer); if(dupe[k]) continue; dupe[k]=1;
+        out.push({title:t,artist:a.singer||'',album_id:a.album_id||'',nt:alxNorm(t),na:alxNorm(a.singer||'')}) } }
+    ALXHITS=out;
+  }
+  var res=[];
+  for(var i=0;i<ALXHITS.length;i++){ var h=ALXHITS[i];
+    if(h.nt.indexOf(s)<0) continue;
+    if(seen[h.nt+'|'+h.na]) continue;
+    res.push(h); if(res.length>=cap) break }
+  return res;
+}
+function alxOpenSongHit(el){
+  var nm=el.getAttribute('data-singname')||'', aid=el.getAttribute('data-salbum')||'';
+  var go2=function(){ var sg=null;
+    if(SD&&SD.singers){ for(var i=0;i<SD.singers.length;i++){ if(alxNorm(SD.singers[i].name)===alxNorm(nm)){ sg=SD.singers[i]; break } } }
+    if(sg){ singerPage(sg); return }
+    if(aid){ albumOpen(aid,nm,''); return } };
+  if(!SD&&window.sdLoad){ sdLoad(go2); return }
+  go2();
 }
 function fgroups(){
   var host=document.getElementById('fhits'); if(!host) return;
@@ -2675,7 +2711,8 @@ function alxBuildV2(j){
     out.push({singer:r.singer||'', title:r.title||'', year:r.year||'', type:String(r.type||'album').toLowerCase(),
       cover:alxCover(r.cover), n:r.n_tracks||((r.tracks||[]).length)||0, m:r.match||'new',
       album_id:r.album_id||null, tracks:(r.tracks||[]).slice()}) }
-  ALBX=out; ALBSONG={}; ALBSONGT={};
+  ALBX=out; ALBSONG={}; ALBSONGT={}; ALXHITS=null;
+  try{ sdUnionV10() }catch(e){}
   var S=(j&&j.songs)||[];
   for(var q=0;q<S.length;q++){ var s=S[q];
     var rl=(s.releases||[]), seen={}, keep=[];
@@ -2691,7 +2728,8 @@ function alxBuildV1(j){
     for(var i=0;i<rels.length;i++){ var r=rels[i];
       out.push({singer:g.ar||'', title:r.t||'', year:r.y||'', type:String(r.ty||'album').toLowerCase(),
         cover:r.cv||'', n:r.n||0, m:r.m||'new', album_id:r.a||null, tracks:[]}) } }
-  ALBX=out; ALBSONG={}; ALBSONGT={};
+  ALBX=out; ALBSONG={}; ALBSONGT={}; ALXHITS=null;
+  try{ sdUnionV10() }catch(e){}
 }
 function alxLoad(cb){
   if(ALBX){ cb&&cb(); return }
@@ -2926,6 +2964,21 @@ function sEnOf(e,a){
 /* songs.json is 2.8 MB, so it is not fetched on open any more: the first thing that needs
    singers calls sdLoad, and everything that was already waiting runs when it lands. */
 var SDQ=null;
+/* RULE: عدّاد المطربين = اتحاد مطربي songs.json + مطربي v10. songs.json هو الأساس، وأي مطرب
+   جديد في v10 (مش موجود عندنا) بيتضاف للقائمة عشان يبقى له صفحة وإصداراته تبان. */
+function sdUnionV10(){
+  if(!SD||!ALBX) return 0;
+  var have={}, i;
+  for(i=0;i<SD.singers.length;i++){ have[alxNorm(SD.singers[i].name)]=1 }
+  var add=[], seen={};
+  for(i=0;i<ALBX.length;i++){ var a=ALBX[i], nm=a.singer||''; if(!nm) continue; var k=alxNorm(nm);
+    if(have[k]||seen[k]) continue; seen[k]=1; add.push({id:'v10:'+k,name:nm,en:'',year:'',initial:nm.charAt(0),n:0,albums:[],s:[],pic:false}) }
+  if(!add.length) return 0;
+  SD.singers=SD.singers.concat(add);
+  if(document.getElementById('smeta')) document.getElementById('smeta').textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة';
+  try{ srender() }catch(e){}
+  return add.length;
+}
 function sdLoad(cb){
   if(SD){ if(cb){ try{ cb() }catch(e){} } return }
   if(SDQ){ if(cb) SDQ.push(cb); return }
@@ -2943,6 +2996,7 @@ function sdLoad(cb){
       var nm=sDisp(s.a), en=sEnOf(s.e,s.a);
       return {id:s.i,name:nm,en:en,year:s.y,initial:initialOf(nm,en),n:ss.length,albums:al,s:ss,pic:!!(window.__PICS[s.i]||s.p)}
     })};
+    sdUnionV10();
     srender();
     document.getElementById('smeta').textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة';
     var atile=document.querySelector('.at[data-go="singers"] .s');
@@ -3521,7 +3575,7 @@ document.addEventListener('click',function(e){
   if(lc){ var d=lc.getAttribute('data-lst'); go('films');
     var btn=document.querySelector('#fdch button[data-d="'+d+'"]'); if(btn) btn.click(); return }
   var sr=e.target.closest&&e.target.closest('.srow3');
-  if(sr){ libOpenSong(sr.getAttribute('data-sing'), sr.getAttribute('data-sid')); return }
+  if(sr){ if(sr.getAttribute('data-singname')){ try{ alxOpenSongHit(sr); return }catch(err){} } libOpenSong(sr.getAttribute('data-sing'), sr.getAttribute('data-sid')); return }
 });
 var MMO='singers';
 function slrender(){
@@ -4996,6 +5050,19 @@ document.addEventListener('click',function(e){
       var sg=(j&&j.singers)||[]; G.singers=sg; var ss=[];
       for(var i=0;i<sg.length;i++){ var sp=sg[i], arr=sp.s||[]; for(var k=0;k<arr.length;k++){ ss.push({id:arr[k][0],en:arr[k][1]||'',ar:arr[k][2]||'',si:sp.i,sn:sp.a||sp.e||''}) } }
       G.songs=ss; tick();
+      /* RULE: فهرس البحث لازم يشمل أغاني v10 كمان. songs.json بيفضل موجود كـfallback،
+         وأي أغنية في v10 مش موجودة فيه بتتضاف للفهرس. */
+      fetch('albums_v10.json').then(function(r){return r.json()}).then(function(j){
+        try{ var A=(j&&j.albums)||[], seen={}, extra=[];
+          for(var i2=0;i2<G.songs.length;i2++){ seen[N(G.songs[i2].en)+'|'+N(G.songs[i2].sn)]=1 }
+          for(var a=0;a<A.length;a++){ var al=A[a], tr=al.tracks||[];
+            for(var q=0;q<tr.length;q++){ var t=(tr[q]&&tr[q].title)||(typeof tr[q]==='string'?tr[q]:''); if(!t) continue; var kk=N(t)+'|'+N(al.singer||'');
+              if(seen[kk]) continue; seen[kk]=1;
+              extra.push({id:'v10:'+al.album_id,en:t,ar:'',si:'',sn:al.singer||'',album:al.album_id}) } }
+          G.songs=G.songs.concat(extra); G.v10=extra.length;
+          if(G.open){ try{ run() }catch(e){} }
+        }catch(e){}
+      }).catch(function(){});
     }).catch(tick);
     fetch('articles.json').then(function(r){return r.json()}).then(function(j){ G.arts=j||[]; tick() }).catch(tick);
     fetch('lists.json').then(function(r){return r.json()}).then(function(j){ G.lists=j||[]; tick() }).catch(tick);
@@ -5009,6 +5076,7 @@ document.addEventListener('click',function(e){
     return '<div class="grow" data-gsing="'+E(x.i)+'"><span class="gth rd">'+E((x.a||x.e||'?').charAt(0))+'</span><span class="gtx"><b>'+E(x.a||x.e||'')+'</b><i>'+E(((x.s||[]).length)+' أغنية'+(x.y?' · '+x.y:''))+'</i></span></div>';
   }
   function rg(x){
+    if(x.album) return '<div class="grow" data-galbum="'+E(x.album)+'" data-gsinger="'+E(x.sn)+'"><span class="gth rd">♪</span><span class="gtx"><b>'+E(x.en||'')+'</b><i>'+E(x.sn)+'</i></span></div>';
     return '<div class="grow" data-gsong="'+E(x.si)+'"><span class="gth rd">♪</span><span class="gtx"><b>'+E(x.ar||x.en||'')+'</b><i>'+E(x.sn)+(x.en&&x.ar?' · '+E(x.en):'')+'</i></span></div>';
   }
   function ra(x){ return '<div class="grow" data-art="'+E(x.i)+'"><span class="gth">📄</span><span class="gtx"><b>'+E(x.t||'')+'</b><i>'+E(x.d||'')+'</i></span></div>' }
@@ -5078,9 +5146,13 @@ document.addEventListener('click',function(e){
     box.innerHTML=h||'<div class="gempty">مفيش أعمال مربوطة بالمخرج ده في الكتالوج.</div>';
   }
   document.addEventListener('click',function(e){
-    var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gsing],[data-gsong],[data-gcrew],[data-gmore]'):null;
+    var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gsing],[data-gsong],[data-galbum],[data-gcrew],[data-gmore]'):null;
     if(!t) return;
     if(t.hasAttribute('data-gwork')){ try{ wopen(t.getAttribute('data-gwork')) }catch(err){} return }
+    if(t.hasAttribute('data-galbum')){ var anm=t.getAttribute('data-gsinger')||'', aid=t.getAttribute('data-galbum')||'';
+      var pick=null; if(G&&G.singers){ for(var z=0;z<G.singers.length;z++){ if(N(G.singers[z].a)===N(anm)){ pick=G.singers[z]; break } } }
+      if(pick){ openSinger(pick.i); return }
+      try{ albumOpen(aid,anm,'') }catch(e2){} return }
     if(t.hasAttribute('data-gsing')||t.hasAttribute('data-gsong')){ openSinger(t.getAttribute('data-gsing')||t.getAttribute('data-gsong')); return }
     if(t.hasAttribute('data-gcrew')){ toggleCrew(t.getAttribute('data-gcrew')); return }
     if(t.hasAttribute('data-gmore')){ setType(t.getAttribute('data-gmore')); return }
