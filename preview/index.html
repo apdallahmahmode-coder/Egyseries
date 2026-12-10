@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-0955';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1000';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -3522,7 +3522,7 @@ function arows(list){
 }
 var PMG={};
 function pdraw(key){
-  var ix=aidx(), e=ix[key], host=document.getElementById('personView');
+  var ix=aidx(), e=ix[key], host=document.getElementById('personView');   if(!e){ var an0=artxNorm()[key]; if(an0 && ((an0.bio&&String(an0.bio).trim()) || (an0.w&&an0.w.length))){ e={n:String(an0.name||''),w:[]} } }
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
   if(!e){ host.innerHTML=h+'<div class="wempty">مش لاقيين الفنان ده.</div>'; go('person'); return }
   var x=axrec(key), mt=ameta(x), bio=(x&&x.bio)?String(x.bio).trim():'';
@@ -3539,7 +3539,7 @@ function pdraw(key){
     }) });
   }
   var more=(PMG[key]&&PMG[key].w)||[];
-  var cin=[], tv=[], th=[], shown=0, dy=0, by=0;
+  var cin=[], tv=[], th=[], cw=[], shown=0, dy=0, by=0;
   if(x&&x.death){ var dm=String(x.death).match(/^(\d{4})/); if(dm) dy=parseInt(dm[1],10) }
   if(x&&x.birth){ var bm=String(x.birth).match(/^(\d{4})/); if(bm) by=parseInt(bm[1],10) }
   var allw=e.w.concat(more);
@@ -3564,7 +3564,7 @@ function pdraw(key){
     if(dy && r.y && r.y>dy+2){ ambL++; continue }   /* wrong-person guard: work dated >2y after death */
     if(by && r.y && r.y<by-15) ambE++;
     visN++; shown++;
-    if(r.m==='cinema') cin.push(r); else if(r.m==='tv') tv.push(r); else if(r.m==='theatre') th.push(r) }
+    if(r.role) cw.push(r); else if(r.m==='cinema') cin.push(r); else if(r.m==='tv') tv.push(r); else if(r.m==='theatre') th.push(r) }
   cin.sort(function(a,b){ var ay=parseInt(a.y,10)||0, by=parseInt(b.y,10)||0; return by-ay || String(a.t).localeCompare(String(b.t),'ar') });
   tv.sort(function(a,b){ var ay=parseInt(a.y,10)||0, by=parseInt(b.y,10)||0; return by-ay || String(a.t).localeCompare(String(b.t),'ar') });
   cin=pfirst(cin,pHasPoster); tv=pfirst(tv,pHasPoster); th=pfirst(th,pHasPoster);
@@ -3585,7 +3585,7 @@ function pdraw(key){
   /* RULE: the theatre group is hidden until the catalogue actually carries plays.
      An empty «مسرح 0» block on every artist page reads as a broken section, so it is
      left out entirely rather than shown with a zero. */
-  if(th.length) h+='<div class="agrp"><div class="agh"><h2>مسرح</h2><span class="agc">'+th.length+'</span></div>'+arows(th)+'</div>';
+  if(th.length) h+='<div class="agrp"><div class="agh"><h2>مسرح</h2><span class="agc">'+th.length+'</span></div>'+arows(th)+'</div>';   cw.sort(function(a,b){ var ay=parseInt(a.y,10)||0, by2=parseInt(b.y,10)||0; return by2-ay || String(a.t).localeCompare(String(b.t),'ar') });   if(cw.length) h+='<div class="agrp"><div class="agh"><h2>خلف الكاميرا</h2><span class="agc">'+cw.length+'</span></div>'+arows(cw)+'</div>';
   host.innerHTML=h;
 }
 function popen(name,push){
