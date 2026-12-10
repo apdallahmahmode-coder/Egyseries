@@ -65,7 +65,8 @@
   "artist_photos_batch2-58aacd08.zip": 21,
   "b08-03997297.zip": 3,
   "artist photo batch 11 (egyseries_artist_photos_batch11-314ff325.zip)": 18,
-  "artist photo batch 11 - new records (egyseries_artist_photos_batch11-314ff325.zip)": 86
+  "artist photo batch 11 - new records (egyseries_artist_photos_batch11-314ff325.zip)": 86,
+  "artist photo batch 12 (egyseries_artist_photos_batch12-f99a0021.zip)": 71
  },
  "files": {
   "a/000c3605c66d.webp": {
@@ -64900,6 +64901,645 @@
    "source": "batch 11 manifest source_page (elcinema person page)",
    "identity_check": "name exact on person page + filmography overlap 7 of 7",
    "added": "ba7089493",
+   "date": "2026-12-10"
+  },
+  "a/3d45c84be15b.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "وحيد جلال",
+   "elcinema_id": "1014914",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/a4b2554b4c97e249dfac8e454d784f2a3fa1a643769a5b9c90ae7948b3f3d246.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/4a7b62e96518.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "جوزيف نانو",
+   "elcinema_id": "1023643",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/bcb2a825c20e218573f551d0237bc078760b90144ddbdeb6fb72ddabd72bfd47.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/4c394e4256de.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "سيلفانا",
+   "elcinema_id": "1055830",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/e034afb63895e7b2a7b3d8cc6c35bb48c875de7290278635a53d77b24e53f2f5.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/23f1c587036e.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "فيوليت صيداوي",
+   "elcinema_id": "1081929",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/fa57812e814f9ef056dad4c47a9640f3aa676bb4fbecc032ef98c2878f689605.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/88634c1c5942.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "أنور خليل",
+   "elcinema_id": "1104630",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/9ece92b03ab36755948fc2761eb0ee9f6a334365b1f50384b33242cf1934ae5b.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/f728b5462570.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "نجاح سفكوني",
+   "elcinema_id": "1035412",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/679e4dc33686b3fda781b63de5b05cca84197957a29d2415b6c661bca0fedb6c.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/478512229864.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "يوسف حداد",
+   "elcinema_id": "1100564",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/c835fc985ae6f62cfae34bfb9403207ae1eefc47ba768fda9855bf67299cab83.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/b2d57463a248.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "هاني مقبل",
+   "elcinema_id": "2007894",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/26a2131c449ed1427e0825f3203b9247b3ae3e30fa5fbc5def4becf997eee665.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/ecb67984a1c3.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "نادين الراسي",
+   "elcinema_id": "1100527",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/169593c6638728500942850a95106da1d14dcfd97fedee0c371a393818fde078.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/b801911d61bd.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "بيار داغر",
+   "elcinema_id": "1102580",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/c9c3814d67fd5e62486966119cec658d11ba8733fe07a219d15abc3eac37da35.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/7e8dcd3965bb.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "فادي صبيح",
+   "elcinema_id": "1102930",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/2110865cbd2b72e58318f74b2ab4c160448ec14b0de8c1309f674f33fe9e4bd7.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/b38a50d4455a.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "نبيل المشيني",
+   "elcinema_id": "1103221",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/5eed068affa9ada56e2a4fa1434da62acc32dd68e1922fd1563a618a15d37181.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/55e3fb9e09cc.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "غنوة محمود",
+   "elcinema_id": "2073582",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/fcbc585f49ce16d60f71c5961ae14ee182364d8311ef433dfd6343affb847d7d.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/42b44135c032.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "مصطفى شحاتة",
+   "elcinema_id": "2147911",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/a87df6295730bd9899d448db67d0df06310c9218c60fbed5cf43800ffc66b575.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/36df11b42027.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "دانا حمدان",
+   "elcinema_id": "1697027",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/0e43c0acee5e45d71c2c3de350d690cf5ed28bfdb7f1c4cf1e680d6b8be591dd.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/7cea199660f2.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "صالح بكري",
+   "elcinema_id": "1103856",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/861d47fca2bd62a39100b9139913fa5a059c90a29143823e20fa3c696fbc6372.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/088e5cd366b3.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "أسيل عمران",
+   "elcinema_id": "2006530",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/e78ef515d11890b512135c7741b90a5135e87dbbb3394377709debd593a699ab.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/37e7c46e867b.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "دومينيك حوراني",
+   "elcinema_id": "1113313",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/ae0530f831c8c7f1058e09e9096c71a673228d6c70070b7e69c4f36cb94685c1.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/5ac429144949.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "حسن هادي",
+   "elcinema_id": "1991432",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/1441f4a4711ff01f8cae69d1c3c183d037ee99eb623460cbe2772b8b5f55175b.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/8b9eafe46ed8.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "باسم قهار",
+   "elcinema_id": "1105274",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/9cec50660c3c0febfe675b4ddb90b88fdf40930002a33542c2a6c8b15d66b4ab.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/3f9a39f242b2.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "رفل",
+   "elcinema_id": "1110024",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/c8d96fca66b1ec280276866f30a90ff092e9a3ebf1d605692b28cda019a032e1.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/dd778e44e9da.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "أسعد رشدان",
+   "elcinema_id": "1105411",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/c99f08951f397aef1f89aef7080f18a223ebda43ff32480d839b222711387f97.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/2988ed8d9aee.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "دارينا الجندي",
+   "elcinema_id": "1100554",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/1946f785077e216c23c30b3540a3c0976906c0a794ef07ef89a27b88851ccdf3.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/0d043a260d9c.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "لانا مشتاق",
+   "elcinema_id": "2020147",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/b1d4bd899b09a1d466517a4b695eefbc230c979bf35a886005fe72408b3c40ea.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/26da37f6ee5d.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "إيناس علي",
+   "elcinema_id": "1734303",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/bd384bd46f351e459810ab2553840ed373a989893c922b77d2503431a5bc59db.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/b6a70ae8a7a0.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "هيام جباعي",
+   "elcinema_id": "1106505",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/475731158779f5a6c69886872e596a2980f0c8279e5cd91c7980e2d31ac3ba52.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/68cb8a5f0438.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "سارة نخلة",
+   "elcinema_id": "2101571",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/428fc2edbbdaae0a1bccc0605a39bf0d57d8e56829c2c99476b4a11f0f23b849.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/501cd0492223.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "داود حسين",
+   "elcinema_id": "1100273",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/201effe16bda59fa1e0aa3c95f6209daf06d8fdf2527b88e6411cbd28be61a25.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/dc8497381ba1.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "لمى كتكت",
+   "elcinema_id": "2085642",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/ed55c529c38a15b62c26c57585658ae7c02841e387bf9a4cfc993cb74658ec37.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/53f3ce815e83.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "سميرة الأسير",
+   "elcinema_id": "2070067",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/91fb3af779f6b2c1b516d6b47b348dc4520c4d18da3575e350c6a7272990e9c3.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/e2e9761ac23b.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "ميرفا القاضي",
+   "elcinema_id": "2061702",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/0554426b92d40ff55192a0a7f870839648049eae8f8709cdce4c4bfa55a13ebd.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/7b1b49c64d48.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "كارلا بطرس",
+   "elcinema_id": "1100924",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/b7e4b1009f2399d1528109039f2eac44543ecec18c7b549ad4b8d17ef9d0fa7d.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/b8fa3587cc84.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "صلاح نادر",
+   "elcinema_id": "1007532",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/5667013b33a153b2b3a35f253411ea0ebf7d3bba0513d28c8253f7689a3fe662.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/f54ea0683bb3.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "محمد العجيمي",
+   "elcinema_id": "1102075",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/66fa1196fe9263ef46ce2b213ab56c440ba25ddbac2836edd0edd44790beb0f4.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/2ec8deebb6d2.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "رولا سعد",
+   "elcinema_id": "1100037",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/2b967a68249ff19d3f69f5401f3727f445c70fbe5f13d78e6138498f36d88644.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/0c3121fa2621.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "سمية الجويني",
+   "elcinema_id": "1100074",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/74dde9d939560a70a2a7b9cdf31934304c7b4f61176b8b5cc02c53e7b99cdf8e.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/461849dd7b7d.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "عمر ميقاتي",
+   "elcinema_id": "1981882",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/90c9e729203a0ffd71a70cf6c8b5d38e976758008536891e9b41394d43fe779d.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/2f07de9385f8.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "نهاد نور",
+   "elcinema_id": "1111762",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/20a2fff1a8b77bb843b2c538db7ed7cf1826c197b22338038c7d991d55b14524.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/7e9c41e961bd.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "ميسون أبو أسعد",
+   "elcinema_id": "1108038",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/e2804d38175f0e98c29daf69211d2660d65ef717b3dd03ea1f3d1c18c704add6.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/3f77fda762b5.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "قاسم ملحو",
+   "elcinema_id": "1104434",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/8baabc6582c594391df98db4eb220671675135e4846e4183ac6d1e7b81a3f203.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/b343217396e2.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "ستونة",
+   "elcinema_id": "1069703",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/3f8e6cd826dc39a8d95fa27302fecf4cc036a3af2ac6c5fa0cc726cbdcee461e.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/b987cdb0b84a.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "سيد علي كويرات",
+   "elcinema_id": "1027661",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/96b00e3afc903a8e2f61a286798dc3a5f5fcdcf5324f9dca68d39abbd8fb01e6.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/a4dc86f5be73.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "محمود مبسوط (فهمان)",
+   "elcinema_id": "1002895",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/b65ec7ca99b67d4b6aeaa55261aec5f859349c44cfc593ea0ec071ac18fc656f.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/8a5c1222a084.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "محمد نجيب",
+   "elcinema_id": "1071711",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/1c3cba16ce9031d4aa90ba168188d3b6b8477a1586a144fcfc0819ea086afdf9.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/e83761ec9f8d.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "منى كريم",
+   "elcinema_id": "1007854",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/a9786d8b0ab95e4faa005578616cfeab80c1420d7f08855fe95972fdbb68e8b8.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/c8d932ee167c.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "أحمد عداس",
+   "elcinema_id": "1088257",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/e12d29517fb00fdd6949287bcb233de8e9ab76e4df607d3afd0ccaecdc02c541.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/4c46cfd6a2c6.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "جورجينا رزق",
+   "elcinema_id": "1066028",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/d335b2c4e0dfbd76b22abbee146fec10dcbdb1233d1d475d485371e6db9b773f.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/906bb646c707.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "صلاح قصاص",
+   "elcinema_id": "1028762",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/17fffa49fd551d90cb5f36d88d85b3f7332dbad5c9ff18b0095757cda82cc116.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/6173579a267f.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "سمير أبو سعيد",
+   "elcinema_id": "1077278",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/95c7e8dc9288e8ee2f6d60bc24f57b0a31db2c33bbfc94ddb1107e68a691c038.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/cd7f20857597.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "سهيل نعماني",
+   "elcinema_id": "1014542",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/3472631678d0bc118360c0391a37adf55c16f5559f4a7d5d610f0bd842cd7ef7.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/15033d4671b3.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "أنطوانيت نجيب",
+   "elcinema_id": "1025735",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/b415d64022437e66185076005d78c87247569caf2c8c33e5f69f0eb13f43879c.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/fb0b6ae11fe8.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "مارسيل مارينا",
+   "elcinema_id": "1101194",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/7a271d3063b3f79341cf77541b456d91f990df943d1e14db1ddc6a9ebc04cc92.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/70745122c179.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "نزهة يونس",
+   "elcinema_id": "1047834",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/158261478ede1889ca8651ed0f72f9199fbf0afac65dde9c1afa1f02bff6d6ea.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/eaa7bdc3fa6a.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "نهلة عقل داوود",
+   "elcinema_id": "1100510",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/2e2a6985e3366346f58c1188079f577e903f84527acb18f555917027693cc5ea.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/46e0dfe8c90e.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "جورج أبيض",
+   "elcinema_id": "1073472",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/f6996ab1bf775d5ad55b43febc25f423c452ca13d811249897d6c5b08f595c88.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/46cf62825598.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "ليلى الجزائرية",
+   "elcinema_id": "1039437",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/03de23af989f0dba45e41cddf5baccdbdfeaf6a6c3660756eddba80dcdbacc52.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/08159d5c94ef.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "أرماندو لازارا",
+   "elcinema_id": "1041314",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/ddaf2852afe2db77a83b644a6b3444598d4ac64adf3b5915ede31fc0dca41e29.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/c7313ce07efa.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "سهام رفقي",
+   "elcinema_id": "1080482",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/0407b44c23cf1b76bab2be12c72b9c3ed0cc70742525216aed26f5564d09a54f.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/358eba25f8d6.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "رشا بلال",
+   "elcinema_id": "2006123",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/38d83918de1b3c7b46fc69b05d2a0e48a490563dfcd9ea85f2c6b2d781124781.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/26205ed5660c.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "آمال سعد الدين",
+   "elcinema_id": "1101196",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/fdc2d1a7c0432766ceb3099b8a10c192aee82e3ceab5423fe6b1475e862906c8.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/c4877b9f77ab.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "جمال نصار",
+   "elcinema_id": "1108563",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/12ddf1bb6435935bebe67960bb1982ef0501c81f47a19e5b4f585e1489d91024.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/46cf777ee253.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "خالد شباط",
+   "elcinema_id": "2144488",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/63f6218863b750852166d36d2acd86f3ddda7c162be47804bf6060a4e17478c1.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/f4a13a2ce6bf.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "دارين حمزة",
+   "elcinema_id": "1108338",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/fbae1b847dfea889517a107f6100e035a8efb77527948a4d50b43436261e9065.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/0b79412e4d2c.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "ختام اللحام",
+   "elcinema_id": "1100654",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/202cb6112a5aa2b397ea24cfd34fb8be4bfb7fe984494dd128497452dff6e82f.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/cd2fc19a03f4.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "هاني درار",
+   "elcinema_id": "1993076",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/ff4d9d07e0f7eebe52c3e29b5b659bf0f0f20fa7e01c04c861139e03afbf270f.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/04fba03fb09b.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "أحمد سليم",
+   "elcinema_id": "1113208",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/5186f283277a959aeb0d500d1d615268e4b5110a99c9686754435de9f9019882.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/21a8a8698908.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "محمد عفيفي",
+   "elcinema_id": "2056946",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/d4745ab87759f37a5e2945dcc4d6939fabc73b536108c28f5a665ace2f42381e.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/da3b87f06a08.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "علي مهدي",
+   "elcinema_id": "1089751",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/6b3035ab9a726a68f40eb3d496f2d6d6e010caac05bcad50b8248c562bd9860e.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/e4fd535222c5.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "فهد بلان",
+   "elcinema_id": "1088219",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/15f7a8eaf8340f6ef8350c975ef6d6f511e7f05fb1f7a761f3a7424b3d397b44.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/980bcb8d4caf.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "وليد بركات",
+   "elcinema_id": "1106392",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/c07d39b68d78d5f35b54f448887b24bab4354124cb576a8f6bdc826851e3ca92.jpg",
+   "added": "bf2c06892",
+   "date": "2026-12-10"
+  },
+  "a/99b5a94e4c3e.webp": {
+   "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
+   "artist": "ريم علي",
+   "elcinema_id": "1012760",
+   "source": "batch 12 manifest source_page (elcinema person page)",
+   "identity_check": "https://media0110.elcinema.com/uploads/014cba45857b5c59784336384965c7f64e516c45918380b30b8d5a65e9e97f27.jpg",
+   "added": "bf2c06892",
    "date": "2026-12-10"
   }
  }
