@@ -117,6 +117,8 @@
     window.SV.shown = 0;
     host.innerHTML = '';
     window.svRender();
+    var ch = document.getElementById('schips');
+    if (ch && window.sxChipsTop) { try { ch.innerHTML = window.sxChipsTop(window.SCUR); } catch (e) {} }
     try { window.sQcount(); } catch (e) {}
   }
 
