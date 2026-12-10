@@ -1,0 +1,479 @@
+{
+ "date": "2026-12-10",
+ "reason": "duplicate of an existing Egyptian record (same title+year); the Egyptian id is kept",
+ "ids": [
+  "ae22",
+  "kw46",
+  "lb15",
+  "lb7",
+  "ma21",
+  "ma25",
+  "ma42",
+  "sa33",
+  "sa7",
+  "sy14",
+  "sy3"
+ ],
+ "records": {
+  "ae22": {
+   "record": {
+    "i": "ae22",
+    "t": "ممالك النار",
+    "y": "2019",
+    "d": "ممالك النار مسلسل إماراتي من سنة 2019، ويضمّ في قائمة أبطاله خالد النبوي، محمود نصر، عبد المنعم عمايري، رشيد عساف، منى واصف.",
+    "c": "خالد النبوي، محمود نصر، عبد المنعم عمايري، رشيد عساف، منى واصف، خالد نجم، كندة حنا، عاكف نجم، رنا شميس، ندين تحسين بيك، فتحي الهداوي، ديمة قندلفت",
+    "k": "series",
+    "parts": [],
+    "u": "https://apdallahmahmode-coder.github.io/Egyseries/p/ae22.webp",
+    "v": "https://apdallahmahmode-coder.github.io/Egyseries/p/ae22.webp",
+    "e": 14,
+    "cast": [
+     [
+      "None",
+      "خالد النبوي"
+     ],
+     [
+      "None",
+      "محمود نصر"
+     ],
+     [
+      "None",
+      "عبد المنعم عمايري"
+     ],
+     [
+      "None",
+      "رشيد عساف"
+     ],
+     [
+      "None",
+      "منى واصف"
+     ],
+     [
+      "None",
+      "خالد نجم"
+     ],
+     [
+      "None",
+      "كندة حنا"
+     ],
+     [
+      "None",
+      "عاكف نجم"
+     ],
+     [
+      "None",
+      "رنا شميس"
+     ],
+     [
+      "None",
+      "ندين تحسين بيك"
+     ],
+     [
+      "None",
+      "فتحي الهداوي"
+     ],
+     [
+      "None",
+      "ديمة قندلفت"
+     ]
+    ]
+   },
+   "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/ae22.webp",
+   "country": [
+    46
+   ]
+  },
+  "kw46": {
+   "record": {
+    "i": "kw46",
+    "t": "القاتل الذي أحبني",
+    "y": "2022",
+    "d": "القاتل الذي أحبني مسلسل كويتي من سنة 2022، ويضمّ في قائمة أبطاله هاني رمزي، سهير رمزي، صلاح عبدالله، أحمد فؤاد سليم، محمد جمعة.",
+    "c": "هاني رمزي، سهير رمزي، صلاح عبدالله، أحمد فؤاد سليم، محمد جمعة",
+    "k": "series",
+    "parts": [],
+    "u": "https://apdallahmahmode-coder.github.io/Egyseries/p/kw46.webp",
+    "v": "https://apdallahmahmode-coder.github.io/Egyseries/p/kw46.webp",
+    "e": 30,
+    "cast": [
+     [
+      "None",
+      "هاني رمزي"
+     ],
+     [
+      "None",
+      "سهير رمزي"
+     ],
+     [
+      "None",
+      "صلاح عبدالله"
+     ],
+     [
+      "None",
+      "أحمد فؤاد سليم"
+     ],
+     [
+      "None",
+      "محمد جمعة"
+     ]
+    ]
+   },
+   "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/kw46.webp",
+   "country": [
+    103
+   ]
+  },
+  "lb15": {
+   "record": {
+    "i": "lb15",
+    "t": "الشحرورة",
+    "y": "2011",
+    "d": "الشحرورة مسلسل لبناني من سنة 2011، ويضمّ في قائمة أبطاله كارول سماحة، نادين ويلسون، دارين حمزة.",
+    "c": "كارول سماحة، نادين ويلسون، دارين حمزة",
+    "k": "series",
+    "parts": [],
+    "u": "https://apdallahmahmode-coder.github.io/Egyseries/p/lb15.webp",
+    "v": "https://apdallahmahmode-coder.github.io/Egyseries/p/lb15.webp",
+    "e": 30,
+    "cast": [
+     [
+      "None",
+      "كارول سماحة"
+     ],
+     [
+      "None",
+      "نادين ويلسون"
+     ],
+     [
+      "None",
+      "دارين حمزة"
+     ]
+    ]
+   },
+   "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/lb15.webp",
+   "country": [
+    73
+   ]
+  },
+  "lb7": {
+   "record": {
+    "i": "lb7",
+    "t": "اتهام",
+    "y": "2014",
+    "d": "اتهام مسلسل لبناني من سنة 2014، ويضمّ في قائمة أبطاله ميريام فارس، حسن الرداد، عزت أبو عوف، أحمد خليل، تقلا شمعون.",
+    "c": "ميريام فارس، حسن الرداد، عزت أبو عوف، أحمد خليل، تقلا شمعون",
+    "k": "series",
+    "parts": [],
+    "u": "https://apdallahmahmode-coder.github.io/Egyseries/p/lb7.webp",
+    "v": "https://apdallahmahmode-coder.github.io/Egyseries/p/lb7.webp",
+    "e": 30,
+    "cast": [
+     [
+      "None",
+      "ميريام فارس"
+     ],
+     [
+      "None",
+      "حسن الرداد"
+     ],
+     [
+      "None",
+      "عزت أبو عوف"
+     ],
+     [
+      "None",
+      "أحمد خليل"
+     ],
+     [
+      "None",
+      "تقلا شمعون"
+     ]
+    ]
+   },
+   "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/lb7.webp",
+   "country": [
+    73
+   ]
+  },
+  "ma21": {
+   "record": {
+    "i": "ma21",
+    "t": "الضاحك الباكي",
+    "y": "2022",
+    "d": "الضاحك الباكي مسلسل مغربي من سنة 2022، ويضمّ في قائمة أبطاله عمرو عبد الجليل، رزان مغربي، فردوس عبد الحميد.",
+    "c": "عمرو عبد الجليل، رزان مغربي، فردوس عبد الحميد",
+    "k": "series",
+    "parts": [],
+    "u": "https://apdallahmahmode-coder.github.io/Egyseries/p/ma21.webp",
+    "v": "https://apdallahmahmode-coder.github.io/Egyseries/p/ma21.webp",
+    "e": 30,
+    "cast": [
+     [
+      "None",
+      "عمرو عبد الجليل"
+     ],
+     [
+      "None",
+      "رزان مغربي"
+     ],
+     [
+      "None",
+      "فردوس عبد الحميد"
+     ]
+    ]
+   },
+   "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/ma21.webp",
+   "country": [
+    53
+   ]
+  },
+  "ma25": {
+   "record": {
+    "i": "ma25",
+    "t": "الفرح فرحنا",
+    "y": "2022",
+    "d": "الفرح فرحنا مسلسل مغربي من سنة 2022، ويضمّ في قائمة أبطاله محمد اسامة، ميرنا جميل، محمد ثروت، يزو، سليمان عيد.",
+    "c": "محمد اسامة، ميرنا جميل، محمد ثروت، يزو، سليمان عيد، سامي مغاوري",
+    "k": "series",
+    "parts": [],
+    "u": "https://apdallahmahmode-coder.github.io/Egyseries/p/ma25.webp",
+    "v": "https://apdallahmahmode-coder.github.io/Egyseries/p/ma25.webp",
+    "e": 30,
+    "cast": [
+     [
+      "None",
+      "محمد اسامة"
+     ],
+     [
+      "None",
+      "ميرنا جميل"
+     ],
+     [
+      "None",
+      "محمد ثروت"
+     ],
+     [
+      "None",
+      "يزو"
+     ],
+     [
+      "None",
+      "سليمان عيد"
+     ],
+     [
+      "None",
+      "سامي مغاوري"
+     ]
+    ]
+   },
+   "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/ma25.webp",
+   "country": [
+    53
+   ]
+  },
+  "ma42": {
+   "record": {
+    "i": "ma42",
+    "t": "بيت العيلة",
+    "y": "2009",
+    "d": "بيت العيلة مسلسل مغربي من سنة 2009، ويضمّ في قائمة أبطاله شيرين، هالة فاخر، رزان مغربي، إيمان السيد، حسن عبد الفتاح.",
+    "c": "شيرين، هالة فاخر، رزان مغربي، إيمان السيد، حسن عبد الفتاح",
+    "k": "series",
+    "parts": [],
+    "u": "https://apdallahmahmode-coder.github.io/Egyseries/p/ma42.webp",
+    "v": "https://apdallahmahmode-coder.github.io/Egyseries/p/ma42.webp",
+    "e": 30,
+    "cast": [
+     [
+      "None",
+      "شيرين"
+     ],
+     [
+      "None",
+      "هالة فاخر"
+     ],
+     [
+      "None",
+      "رزان مغربي"
+     ],
+     [
+      "None",
+      "إيمان السيد"
+     ],
+     [
+      "None",
+      "حسن عبد الفتاح"
+     ]
+    ]
+   },
+   "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/ma42.webp",
+   "country": [
+    53
+   ]
+  },
+  "sa33": {
+   "record": {
+    "i": "sa33",
+    "t": "الملك فاروق",
+    "y": "2007",
+    "d": "الملك فاروق مسلسل سعودي من سنة 2007، ويضمّ في قائمة أبطاله تيم الحسن، فاء عامر، عزت أبو عوف، نبيل الحلفاوي، صلاح عبد الله.",
+    "c": "تيم الحسن، فاء عامر، عزت أبو عوف، نبيل الحلفاوي، صلاح عبد الله",
+    "k": "series",
+    "parts": [],
+    "u": "https://apdallahmahmode-coder.github.io/Egyseries/p/sa33.webp",
+    "v": "https://apdallahmahmode-coder.github.io/Egyseries/p/sa33.webp",
+    "e": 33,
+    "cast": [
+     [
+      "None",
+      "تيم الحسن"
+     ],
+     [
+      "None",
+      "فاء عامر"
+     ],
+     [
+      "None",
+      "عزت أبو عوف"
+     ],
+     [
+      "None",
+      "نبيل الحلفاوي"
+     ],
+     [
+      "None",
+      "صلاح عبد الله"
+     ]
+    ]
+   },
+   "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/sa33.webp",
+   "country": [
+    92
+   ]
+  },
+  "sa7": {
+   "record": {
+    "i": "sa7",
+    "t": "أصابع الزمن",
+    "y": "1982",
+    "d": "أصابع الزمن مسلسل سعودي من سنة 1982، ويضمّ في قائمة أبطاله محمد حمزة، مديحة حمدي، ممدوح عبد العليم، فؤاد بخش.",
+    "c": "محمد حمزة، مديحة حمدي، ممدوح عبد العليم، فؤاد بخش",
+    "k": "series",
+    "parts": [],
+    "u": "https://apdallahmahmode-coder.github.io/Egyseries/p/sa7.webp",
+    "v": "https://apdallahmahmode-coder.github.io/Egyseries/p/sa7.webp",
+    "e": 0,
+    "cast": [
+     [
+      "None",
+      "محمد حمزة"
+     ],
+     [
+      "None",
+      "مديحة حمدي"
+     ],
+     [
+      "None",
+      "ممدوح عبد العليم"
+     ],
+     [
+      "None",
+      "فؤاد بخش"
+     ]
+    ]
+   },
+   "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/sa7.webp",
+   "country": [
+    92
+   ]
+  },
+  "sy14": {
+   "record": {
+    "i": "sy14",
+    "t": "أسمهان",
+    "y": "2008",
+    "d": "أسمهان مسلسل سوري من سنة 2008، ويضمّ في قائمة أبطاله سلاف فواخرجي، فراس إبراهيم، أحمد شاكر عبد اللطيف، رد الخال، يوسف شعبان.",
+    "c": "سلاف فواخرجي، فراس إبراهيم، أحمد شاكر عبد اللطيف، رد الخال، يوسف شعبان",
+    "k": "series",
+    "parts": [],
+    "u": "https://apdallahmahmode-coder.github.io/Egyseries/p/sy14.webp",
+    "v": "https://apdallahmahmode-coder.github.io/Egyseries/p/sy14.webp",
+    "e": 0,
+    "cast": [
+     [
+      "None",
+      "سلاف فواخرجي"
+     ],
+     [
+      "None",
+      "فراس إبراهيم"
+     ],
+     [
+      "None",
+      "أحمد شاكر عبد اللطيف"
+     ],
+     [
+      "None",
+      "رد الخال"
+     ],
+     [
+      "None",
+      "يوسف شعبان"
+     ]
+    ]
+   },
+   "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/sy14.webp",
+   "country": [
+    101
+   ]
+  },
+  "sy3": {
+   "record": {
+    "i": "sy3",
+    "t": "آخر أيام الحب",
+    "y": "2009",
+    "d": "آخر أيام الحب مسلسل سوري من سنة 2009، ويضمّ في قائمة أبطاله سلاف فواخرجي، ياسر جلال، زيزي البدراوي، حنان مطاوع، محمود الجندي.",
+    "c": "سلاف فواخرجي، ياسر جلال، زيزي البدراوي، حنان مطاوع، محمود الجندي، منى واصف، رفيق السبيعي",
+    "k": "series",
+    "parts": [],
+    "u": "https://apdallahmahmode-coder.github.io/Egyseries/p/sy3.webp",
+    "v": "https://apdallahmahmode-coder.github.io/Egyseries/p/sy3.webp",
+    "e": 30,
+    "cast": [
+     [
+      "None",
+      "سلاف فواخرجي"
+     ],
+     [
+      "None",
+      "ياسر جلال"
+     ],
+     [
+      "None",
+      "زيزي البدراوي"
+     ],
+     [
+      "None",
+      "حنان مطاوع"
+     ],
+     [
+      "None",
+      "محمود الجندي"
+     ],
+     [
+      "None",
+      "منى واصف"
+     ],
+     [
+      "None",
+      "رفيق السبيعي"
+     ]
+    ]
+   },
+   "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/sy3.webp",
+   "country": [
+    101
+   ]
+  }
+ }
+}

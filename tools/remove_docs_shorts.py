@@ -29,7 +29,10 @@ def save(name, obj, indent=None):
 
 def apply(ids_path):
     ids = json.load(open(ids_path, encoding='utf-8'))
-    kill = set(ids['documentaries']) | set(ids['shorts'])
+    kill = set()
+    for v in ids.values():
+        if isinstance(v, list):
+            kill |= set(v)
     report = {}
 
     for name in ('films.json', 'series.json'):
