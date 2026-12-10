@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1932';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1940';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -400,6 +400,7 @@ body[data-view="work"] .wrap.home{display:none}
 .wparent{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ac);margin:0 0 12px;cursor:pointer}
 
 /* ---------- سطر «ليه تشوفه الليلة» ---------- */
+.why:empty{display:none}
 .why{font:700 12px Alm,sans-serif;color:var(--ac);line-height:1.7;margin:2px 0 8px}
 .why:empty{display:none}
 .kick{display:flex;align-items:center;gap:8px}
@@ -1707,7 +1708,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b113';
+var BUILD='2026-12-10b114';
 var WHY=null;
 fetch('why.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j&&typeof j==='object'){ WHY=j; try{ var wy=document.getElementById('hkwhy'); if(wy&&HK) wy.textContent=whyLine(HK) }catch(e){} } }).catch(function(){});
 /* صور أعرض من ١.٢ (١٦:٩ وأمثالها) دي لقطات من العمل مش بوسترات: بتتعامل كـ«مفيش بوستر»
@@ -2313,12 +2314,7 @@ var HK=null,HKOFF=0;
 function whyLine(x){
   if(!x) return '';
   if(WHY && WHY[x.i]) return 'ليه تشوفه الليلة؟ '+WHY[x.i];
-  var g=((window.GD||{})[x.i]||[])[0]||'';
-  var y=fnum(x.y), dec=y?decName(Math.floor(y/10)*10):'';
-  var kind=x.ty?'سهرة تلفزيونية':(x.k==='film'?'فيلم':'مسلسل');
-  var tone={'دراما':'بطابع اجتماعي/إنساني','كوميدي':'خفيف ومناسب لليلة هادية','كوميديا':'خفيف ومناسب لليلة هادية','أكشن':'مشاهدة مشوّقة','رومانسي':'قصة حب كلاسيكية','جريمة':'غموض وتشويق','موسيقي':'أغاني وطرب أصيل','تاريخي':'حكاية من زمن فات','فانتازيا':'عالم مختلف عن الروتين'}[g]||'كلاسيكي يستاهل المشاهدة';
-  var head=kind+(g?' '+g:'')+(dec?' من '+dec:'');
-  return 'ليه تشوفه الليلة؟ '+head+' — '+tone+'.';
+  return '';
 }
 function heroNext(){ HKOFF++; heroPick(); try{ var st=document.querySelector('.stage'); if(st) st.scrollIntoView({block:'start',behavior:'smooth'}) }catch(e){} }
 function heroPick(){
