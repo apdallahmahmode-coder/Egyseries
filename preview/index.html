@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1830';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1840';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -14,7 +14,7 @@ window.fetch=function(u,o){try{
   }
 }catch(e){}
 return f.call(this,u,o)}})();</script>
-<script src="cz-cache.js?v=1"></script>
+<script src="cz-cache.js?v=2"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سينمازيكا</title>
 <style>
@@ -1706,7 +1706,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b106';
+var BUILD='2026-12-10b107';
 var WHY=null;
 fetch('why.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j&&typeof j==='object'){ WHY=j; try{ var wy=document.getElementById('hkwhy'); if(wy&&HK) wy.textContent=whyLine(HK) }catch(e){} } }).catch(function(){});
 /* صور أعرض من ١.٢ (١٦:٩ وأمثالها) دي لقطات من العمل مش بوسترات: بتتعامل كـ«مفيش بوستر»
@@ -4633,16 +4633,32 @@ function boDate(s){
   if(!m) return esc(String(s||''));
   return (+m[3])+' '+BOARM[+m[2]-1]+' '+m[1];
 }
-function boLoad(){
-  if(BOTRY) return Promise.resolve(BO);
-  BOTRY=true;
-  try{ var c=JSON.parse(localStorage.getItem('egy_bo')||'null'); if(c&&c.rows) BO=c }catch(e){}
-  return fetch('../boxoffice.json?v='+BUILD)
+var BOAT=0,BOFAIL=false,BOP=null;
+function boLoad(force){
+  if(BOP) return BOP;
+  if(BO&&!force&&BOAT) return Promise.resolve(BO);
+  if(!BO){ try{ var c=JSON.parse(localStorage.getItem('egy_bo')||'null'); if(c&&c.rows) BO=c }catch(e){} }
+  var q='?t='+Date.now(), o={cache:'no-store'};
+  BOP=fetch('../boxoffice.json'+q,o)
     .then(function(r){ if(!r.ok) throw 0; return r.json() })
-    .catch(function(){ return fetch('https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/boxoffice.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() }) })
-    .then(function(j){ if(!j||!j.rows) throw 0; BO=j; try{ localStorage.setItem('egy_bo',JSON.stringify(j)) }catch(e){} return j })
-    .catch(function(){ return BO });
+    .catch(function(){ return fetch('https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/boxoffice.json'+q,o).then(function(r){ if(!r.ok) throw 0; return r.json() }) })
+    .then(function(j){ if(!j||!j.rows) throw 0; BO=j; BOFAIL=false; BOAT=Date.now(); try{ localStorage.setItem('egy_bo',JSON.stringify(j)) }catch(e){} return j })
+    .catch(function(){ BOFAIL=true; return BO })
+    .then(function(r){ BOP=null; return r });
+  return BOP;
 }
+function boStaleNote(){ return BOFAIL?'<div class="bonote">مقدرناش نحدّث الأرقام دلوقتي، المعروض آخر نسخة محفوظة على جهازك.</div>':'' }
+function boRefresh(){
+  if(BOAT&&Date.now()-BOAT<120000) return;
+  boLoad(true).then(function(){
+    try{ paintNowTotals() }catch(e){}
+    try{ var cr=document.getElementById('crev'); if(cr&&cr.style.display!=='none'&&cr.innerHTML) crevBuild() }catch(e){}
+    try{ if(document.getElementById('bobody')) boRender() }catch(e){}
+  });
+}
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) boRefresh() });
+window.addEventListener('pageshow',function(){ boRefresh() });
+window.addEventListener('online',function(){ boRefresh() });
 /* only published days count. An unpublished day never shows a figure. */
 function boDays(){ return ((BO&&BO.days)||[]).filter(function(d){ return d.published }).sort(function(a,b){ return a.d<b.d?-1:1 }) }
 function boPub(){
@@ -4688,7 +4704,7 @@ function boUpd(){ var u=document.getElementById('csupd'); if(!u||!BO||!BO.update
 function crevBuild(){
   var host=document.getElementById('crev'); if(!host) return;
   if(!BO){ host.innerHTML='<div class="wempty">بيتحمّل…</div>'; return }
-  host.innerHTML='<div class="revnote">الأرقام دي تراكمية من أول عرض كل فيلم لحد الأسبوع المكتوب جنبه — الفيلم اللي لسه في صالاته رقمه بيكبر كل أسبوع، والفيلم اللي خلص عرضه رقمه ثابت.</div>'+boRevHtml()+'<div class="crevupd"><span id="csupd"></span></div>';
+  host.innerHTML='<div class="revnote">الأرقام دي تراكمية من أول عرض كل فيلم لحد الأسبوع المكتوب جنبه — الفيلم اللي لسه في صالاته رقمه بيكبر كل أسبوع، والفيلم اللي خلص عرضه رقمه ثابت.</div>'+boRevHtml()+boStaleNote()+'<div class="crevupd"><span id="csupd"></span></div>';
   boUpd();
 }
 (function(){
@@ -4700,7 +4716,7 @@ function crevBuild(){
     var now=document.getElementById('cnow'), rev=document.getElementById('crev');
     if(now) now.style.display=(m==='now')?'':'none';
     if(rev) rev.style.display=(m==='rev')?'':'none';
-    if(m==='rev'){ try{ boLoad().then(function(){ crevBuild() }) }catch(e){} }
+    if(m==='rev'){ try{ crevBuild(); boLoad(true).then(function(){ crevBuild() }) }catch(e){} }
   });
 })();
 function homeTidy(){
@@ -4724,7 +4740,7 @@ function homeTidy(){
 function boRender(){ boUpd(); try{ paintNowTotals() }catch(e){}
   var host=document.getElementById('bobody'); if(!host) return;
   if(!BO){ host.innerHTML='<div class="wempty">بيتحمّل…</div>'; return }
-  host.innerHTML=(BOMODE==='now')?boNowHtml():boRevHtml();
+  host.innerHTML=((BOMODE==='now')?boNowHtml():boRevHtml())+boStaleNote();
   var m=document.getElementById('bmeta');
   if(m){ var ds=boDays(); m.textContent=ds.length?(ds.length+' يوم منشور · آخر يوم '+boDate(ds[ds.length-1].d)):'مفيش أرقام منشورة' }
 }

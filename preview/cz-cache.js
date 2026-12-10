@@ -26,7 +26,7 @@ var CORE=[
   'posters.json','posters_removed.json','hidden_ids.json','genres.json','countries.json',
   'types.json','film_totals.json','trending.json','now.json','pdim.json','lists.json',
   'articles.json','cartoons.json','plays.json','recent.json','schedule_section.json',
-  'song_types.json','../boxoffice.json'
+  'song_types.json'
 ];
 var origFetch=window.fetch?window.fetch.bind(window):null;
 if(!origFetch) return;
@@ -149,6 +149,7 @@ window.fetch=function(input,init){
 
   var k=keyOf(url);
   if(!k) return origFetch(input,init);
+  if(/boxoffice/i.test(k)) return origFetch(input,init);   /* أرقام الإيرادات يومية: ماتتخزنش هنا */
 
   return getBody(k).then(function(rec){
     if(rec){
