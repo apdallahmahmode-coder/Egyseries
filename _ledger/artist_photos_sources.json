@@ -66182,15 +66182,6 @@
    "mark_removed": "cropped 62px off the left edge: photographer watermark (@magodhelal)",
    "file_replaced_from": "a/f3aa06974839.webp"
   },
-  "a/91d2a521758c.webp": {
-   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
-   "artist": "داليدا خليل",
-   "elcinema_id": "1101055",
-   "source": "batch 14 manifest source_page (elcinema person page)",
-   "identity_check": "work overlap: دراكو رع (2024); 50 ألف (2018)",
-   "added": "2f590c679",
-   "date": "2026-12-10"
-  },
   "a/2eec09fc44ef.webp": {
    "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
    "artist": "شعيفان محمد العتيبي",
@@ -66362,14 +66353,27 @@
    "added": "2f590c679",
    "date": "2026-12-10"
   },
-  "a/b0814dea1a24.webp": {
+  "a/ae3a3a4bbcc2.webp": {
+   "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
+   "artist": "داليدا خليل",
+   "elcinema_id": "1101055",
+   "source": "batch 14 manifest source_page (elcinema person page)",
+   "identity_check": "work overlap: دراكو رع (2024); 50 ألف (2018)",
+   "added": "2f590c679",
+   "date": "2026-12-10",
+   "mark_removed": "cropped 45px off the left edge: vertical photographer watermark text",
+   "file_replaced_from": "a/91d2a521758c.webp"
+  },
+  "a/85305cfa6b59.webp": {
    "pkg": "egyseries_artist_photos_batch14-d120d07b.zip",
    "artist": "فارس الحلو",
    "elcinema_id": "1058941",
    "source": "batch 14 manifest source_page (elcinema person page)",
    "identity_check": "work overlap: برلين (2026); آخر أيام الحب (2009)",
    "added": "2f590c679",
-   "date": "2026-12-10"
+   "date": "2026-12-10",
+   "mark_removed": "cropped 25px off the bottom edge: small photographer watermark text at the bottom-right corner",
+   "file_replaced_from": "a/b0814dea1a24.webp"
   }
  }
 }
