@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-10-1224';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-10-1226';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -184,6 +184,11 @@ body.vf-films-row #fgrid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:12px;
 body.vf-films-row #fgrid>.fc{flex:0 0 44%;scroll-snap-align:start}
 body.vf-films-row.vf-films-small #fgrid>.fc{flex:0 0 31%}
 body.vf-films-small #fgrid{grid-template-columns:repeat(3,1fr);gap:12px 9px}
+/* الفلاتر جوه لوحة مقفولة افتراضيًا */
+#fmore{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
+#fmore[hidden]{display:none}
+#ffiltbtn{margin-inline-start:10px;font-weight:800}
+#ffiltbtn.on{color:#0f1219;background:#e8b64a;border-color:#e8b64a}
 /* RULE: قايمة الكلاسيكيات الكاملة (#clgrid) شبكة تصفح مش كروت عملاقة: ٥ كروت في الصف على الديسكتوب،
    ٦ من ١٤٤٠ بكسل وطالع. الموبايل زي ما هو (القاعدة الأساسية فوق، ٢ في الصف). */
 @media(min-width:900px){#clgrid{grid-template-columns:repeat(5,1fr)}}
@@ -1142,20 +1147,22 @@ body.fx #fsrtw{display:none}
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الأعمال</h1><div class="meta" id="fmeta"></div></div>
   <div class="srch2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="fq" type="search" placeholder="ابحث في الأعمال" autocomplete="off"></div>
   <div class="ctrls">
-    <div class="czfl"><span>العرض</span><div class="seg2" id="fview"><button data-v="grid" class="on">شبكة</button><button data-v="row">صف أفقي</button></div><div class="seg2" id="fsize" style="margin-inline-start:8px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div>
-    <div class="czfl"><span>النوع</span><div class="fline"><div class="seg2" id="fseg"><button data-m="all" class="on">الكل</button><button data-m="film">أفلام</button><button data-m="series">مسلسلات</button><button data-m="tv">سهرات وأفلام تلفزيونية</button><button data-m="toon">كرتون</button><button data-m="plays">مسرحيات</button></div>
-    <div class="chip2" id="fxchip">أجنبي</div></div></div>
-    <div class="chip2" id="fctychip" style="display:none"></div>
-    <div class="czfl"><span>العقد</span><div class="dch" id="fdch"><button data-d="0" class="on">كل السنوات</button><button data-d="1940">الأربعينات</button><button data-d="1950">الخمسينات</button><button data-d="1960">الستينات</button><button data-d="1970">السبعينات</button><button data-d="1980">الثمانينات</button><button data-d="1990">التسعينات</button><button data-d="2000">2000</button><button data-d="2010">2010</button></div></div>
-    <div class="czfl"><span>المدة</span><div id="fdur"><button data-du="" class="on">كل المدد</button><button data-du="lt60">أقل من ٦٠</button><button data-du="60-90">من ٦٠ لـ٩٠</button><button data-du="90-120">من ٩٠ لـ١٢٠</button><button data-du="120-150">من ١٢٠ لـ١٥٠</button><button data-du="gt150">أكتر من ١٥٠</button></div></div>
-    <div class="fdurn" id="fdurn" style="display:none"></div>
-    <div class="czfl" id="fplatw" style="display:none"><span>فين تشوفه</span><div id="fplat"></div></div>
-    <div class="czfl czfl-lock" id="fbww"><span>أبيض وأسود</span><div id="fbw"><button disabled data-bw="1">أبيض وأسود</button><button disabled data-bw="0">ملوّن</button></div><i class="flockn">مفيش داتا لسه</i></div>
-    <div class="czfl czfl-lock" id="fratew"><span>التقييم</span><div id="frate"><button disabled data-fr="4">٤ نجوم وأكتر</button><button disabled data-fr="3">٣ نجوم وأكتر</button></div><i class="flockn">بعد إطلاق التطبيق</i></div>
+    <div class="czfl"><span>العرض</span><div class="seg2" id="fview"><button data-v="grid" class="on">شبكة</button><button data-v="row">صف أفقي</button></div><div class="seg2" id="fsize" style="margin-inline-start:8px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div><button class="chip2 fbtn" id="ffiltbtn">فلتر</button></div>
     <div class="czfl" id="fsrtw"><span>الترتيب</span><div id="fsrt"><button data-sort="new" class="on">الأحدث</button><button data-sort="old">الأقدم</button><button data-sort="short">الأقصر</button><button data-sort="long">الأطول</button><button disabled data-sort="rate" title="بعد إطلاق التطبيق">الأعلى تقييمًا</button></div></div>
-    <div class="czfl czfl-gen"><span>التصنيف</span><div class="gch" id="fgch"></div></div>
-    <div class="czfl czfl-fx"><span>تصنيف أجنبي</span><div class="gch" id="fxgch"></div></div>
-    <div class="czfl czfl-fx"><span>الترتيب</span><div id="fxsrt"><button data-fxs="new" class="on">الأحدث</button><button data-fxs="old">الأقدم</button><button data-fxs="pop">الأكثر مشاهدة</button><button data-fxs="short">الأقصر</button><button data-fxs="long">الأطول</button></div></div>
+    <div id="fmore" class="fmore" hidden>
+  <div class="czfl"><span>النوع</span><div class="fline"><div class="seg2" id="fseg"><button data-m="all" class="on">الكل</button><button data-m="film">أفلام</button><button data-m="series">مسلسلات</button><button data-m="tv">سهرات وأفلام تلفزيونية</button><button data-m="toon">كرتون</button><button data-m="plays">مسرحيات</button></div>
+  <div class="chip2" id="fxchip">أجنبي</div></div></div>
+  <div class="chip2" id="fctychip" style="display:none"></div>
+  <div class="czfl"><span>العقد</span><div class="dch" id="fdch"><button data-d="0" class="on">كل السنوات</button><button data-d="1940">الأربعينات</button><button data-d="1950">الخمسينات</button><button data-d="1960">الستينات</button><button data-d="1970">السبعينات</button><button data-d="1980">الثمانينات</button><button data-d="1990">التسعينات</button><button data-d="2000">2000</button><button data-d="2010">2010</button></div></div>
+  <div class="czfl"><span>المدة</span><div id="fdur"><button data-du="" class="on">كل المدد</button><button data-du="lt60">أقل من ٦٠</button><button data-du="60-90">من ٦٠ لـ٩٠</button><button data-du="90-120">من ٩٠ لـ١٢٠</button><button data-du="120-150">من ١٢٠ لـ١٥٠</button><button data-du="gt150">أكتر من ١٥٠</button></div></div>
+  <div class="fdurn" id="fdurn" style="display:none"></div>
+  <div class="czfl" id="fplatw" style="display:none"><span>فين تشوفه</span><div id="fplat"></div></div>
+  <div class="czfl" id="fbww"><span>أبيض وأسود</span><div id="fbw"><button data-bw="1">أبيض وأسود</button></div></div>
+  <div class="czfl czfl-lock" id="fratew"><span>التقييم</span><div id="frate"><button disabled data-fr="4">٤ نجوم وأكتر</button><button disabled data-fr="3">٣ نجوم وأكتر</button></div><i class="flockn">بعد إطلاق التطبيق</i></div>
+  <div class="czfl czfl-gen"><span>التصنيف</span><div class="gch" id="fgch"></div></div>
+  <div class="czfl czfl-fx"><span>تصنيف أجنبي</span><div class="gch" id="fxgch"></div></div>
+  <div class="czfl czfl-fx"><span>الترتيب</span><div id="fxsrt"><button data-fxs="new" class="on">الأحدث</button><button data-fxs="old">الأقدم</button><button data-fxs="pop">الأكثر مشاهدة</button><button data-fxs="short">الأقصر</button><button data-fxs="long">الأطول</button></div></div>
+    </div>
   </div>
   <div class="fxhits" id="fhits" style="display:none"></div>
   <div class="fxhits" id="fxhits" style="display:none"></div>
@@ -1610,7 +1617,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b68';
+var BUILD='2026-12-10b69';
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
@@ -5290,5 +5297,64 @@ document.addEventListener('click',function(e){
   if(document.readyState!=='loading') paint(); else document.addEventListener('DOMContentLoaded',paint);
   window.czViewPaint=paint;
 })();
+</script>
+
+<script>
+/* الفلاتر: مقفولة افتراضيًا ورا زرار «فلتر · N»، والحالة بتتحفظ للمستخدم */
+(function(){
+  var KEY='cz_fmore_open';
+  var more=document.getElementById('fmore'), btn=document.getElementById('ffiltbtn');
+  if(!more||!btn) return;
+  var open=false;
+  try{ open=localStorage.getItem(KEY)==='1' }catch(e){}
+  function count(){
+    var c=0;
+    try{
+      if(typeof fmode!=='undefined'&&fmode&&fmode!=='all') c++;
+      if(typeof fcty!=='undefined'&&fcty) c++;
+      if(typeof fgen!=='undefined'&&fgen) c++;
+      if(typeof fdec!=='undefined'&&fdec) c++;
+      if(typeof fdur!=='undefined'&&fdur) c++;
+      if(typeof fplat!=='undefined'&&fplat) c++;
+      if(window.BWF&&BWF.length) c++;
+      if(window.FX&&FX.open) c++;
+    }catch(e){}
+    return c;
+  }
+  function paint(){
+    more.hidden=!open;
+    var n=count();
+    btn.textContent=n?('فلتر · '+n):'فلتر';
+    btn.classList.toggle('on', open||n>0);
+    btn.setAttribute('aria-expanded', open?'true':'false');
+  }
+  btn.addEventListener('click',function(e){
+    e.preventDefault(); open=!open;
+    try{ localStorage.setItem(KEY, open?'1':'0') }catch(e){}
+    paint();
+  });
+  document.addEventListener('click',function(e){
+    if(!more.contains(e.target)&&e.target!==btn) return;
+    setTimeout(paint,30);
+  },true);
+  if(document.readyState!=='loading') paint(); else document.addEventListener('DOMContentLoaded',paint);
+  window.czFmorePaint=paint;
+})();
+
+/* أبيض وأسود: فلتر شغال على is_bw من الداتا الحقيقية */
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#fbw button[data-bw]'); if(!b) return;
+  e.preventDefault();
+  var on=b.classList.contains('on');
+  document.querySelectorAll('#fbw button[data-bw]').forEach(function(x){ x.classList.remove('on') });
+  if(on){ window.BWF=[] }
+  else{
+    b.classList.add('on');
+    var all=((window.FD&&FD.film)||[]).concat((window.FD&&FD.series)||[]);
+    window.BWF=all.filter(function(x){ return x&&x.is_bw===true }).map(function(x){ return x.i });
+  }
+  try{ fapply() }catch(err){}
+  if(window.czFmorePaint) setTimeout(window.czFmorePaint,50);
+},true);
 </script>
 </body></html>
