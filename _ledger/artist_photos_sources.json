@@ -10,7 +10,8 @@
   "added": "git commit that added the file",
   "date": "date of that commit",
   "elcinema_person_id": "elcinema person id from the package manifest (source_page)",
-  "identity_check": "the package manifest identity check note"
+  "identity_check": "the package manifest identity check note",
+  "mark_removed": "a visible brand/channel mark was cropped out of this file"
  },
  "counts": {
   "directors-writers-composers image package (img-6231590c.zip / pages_json.zip)": 2782,
@@ -64631,7 +64632,8 @@
    "source": "batch 11 manifest source_page (elcinema person page)",
    "identity_check": "name exact on person page + filmography overlap 5 of 5",
    "added": "ba7089493",
-   "date": "2026-12-10"
+   "date": "2026-12-10",
+   "mark_removed": "cropped 78px off the left edge: \"JG JOLIE GOLD\" brand watermark"
   },
   "a/d5e21de59894.webp": {
    "pkg": "egyseries_artist_photos_batch11-314ff325.zip",
@@ -65495,7 +65497,8 @@
    "source": "batch 12 manifest source_page (elcinema person page)",
    "identity_check": "https://media0110.elcinema.com/uploads/5186f283277a959aeb0d500d1d615268e4b5110a99c9686754435de9f9019882.jpg",
    "added": "bf2c06892",
-   "date": "2026-12-10"
+   "date": "2026-12-10",
+   "mark_removed": "cropped 22px off the right edge: channel text mark bottom-right"
   },
   "a/21a8a8698908.webp": {
    "pkg": "egyseries_artist_photos_batch12-f99a0021.zip",
