@@ -217,6 +217,9 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
    ٦ من ١٤٤٠ بكسل وطالع. الموبايل زي ما هو (القاعدة الأساسية فوق، ٢ في الصف). */
 @media(min-width:900px){#clgrid{grid-template-columns:repeat(5,1fr)}}
 @media(min-width:1440px){#clgrid{grid-template-columns:repeat(6,1fr)}}
+.clmore{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0 6px}
+.clmore button{font:800 13.5px Alm,sans-serif;color:#0f1219;background:#e8b64a;border:0;border-radius:12px;padding:11px 26px;cursor:pointer}
+.clmore span{font:600 11.5px Alm,sans-serif;color:var(--mut)}
 .fc .t{font-size:13px}
 
 .fc{min-width:0;cursor:pointer;display:flex;flex-direction:column}
@@ -2499,17 +2502,23 @@ function trPaint(){
   else { if(rh) rh.style.display='none'; host.style.display='none' }
 }
 
-function clRender(){
+var CLPER=60, CLPAGE=0, CLKEY=null;
+function clMore(){ CLPAGE++; clRender(true); }
+function clRender(keep){
   var host=document.getElementById('clgrid'); if(!host) return;
   var qi=document.getElementById('clq'), q=norm(qi?qi.value:''), pool=clasPool(), out=[];
   for(var i=0;i<pool.length;i++){ var x=pool[i];
     if(q && norm(x.t).indexOf(q)<0 && norm(x.c).indexOf(q)<0 && String(x.y||'').indexOf(q)<0) continue;
     out.push(x);
   }
+  /* RULE: الأرشيف بيرندر ٦٠ صف بس، وكل ضغطة «حمّل المزيد» +٦٠. أي تغيير في البحث يرجّع العداد لأول ٦٠. */
+  if(!keep && CLKEY!==q){ CLKEY=q; CLPAGE=0 }
+  var shown=Math.min((CLPAGE+1)*CLPER, out.length);
   var h='';
-  for(i=0;i<out.length;i++){ var y=out[i];
+  for(i=0;i<shown;i++){ var y=out[i];
     h+='<div class="fc" data-fid="'+esc(y.i)+'"><div class="fb">'+(y.u?'<img class="in" src="'+esc(y.u)+'" alt="" loading="lazy" decoding="async">':ph(y.t,yl(y.y),kindOf(y)))+'</div>'+(y.u?'<div class="t">'+esc(y.t||'')+'</div><div class="y">'+esc(yl(y.y))+'</div>':'')+'</div>';
   }
+  if(out.length>shown){ h+='<div class="clmore"><button type="button" onclick="clMore()">حمّل المزيد</button><span>معروض '+shown.toLocaleString('en-US')+' من '+out.length.toLocaleString('en-US')+'</span></div>' }
   host.innerHTML=h||'<div class="lempty"><b>مفيش نتايج</b>جرّب اسم مسلسل أو ممثل أو سنة تانية.</div>';
   var m=document.getElementById('clmeta'); if(m) m.textContent=out.length.toLocaleString('en-US')+' عمل';
 }
@@ -3366,7 +3375,7 @@ function libRender(){
       fs.forEach(function(e){
         var x=e.res.x, mk=marksHTML(e.r);
         h+='<div class="lgc" data-lid="'+esc(e.res.id||'')+'" data-lk="'+e.res.k+'"><div class="fb">'
-          +(e.res.img?'<img src="'+e.res.img+'" alt="" data-t="'+esc(x.t)+'">':ph(x.t))
+          +(e.res.img?'<img loading="lazy" decoding="async" src="'+e.res.img+'" alt="" data-t="'+esc(x.t)+'">':ph(x.t))
           +'</div><div class="t">'+esc(x.t)+'</div><div class="y">'+(x.y||'')+'</div>'
           +(mk?'<div class="lmarks">'+mk+'</div>':'')+'</div>';
       });
@@ -3733,8 +3742,8 @@ function wdraw(hit){
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
   if(p) h+='<div class="wparent" data-wgo="'+esc(w.i)+'">← '+esc(w.t)+'</div>';
   var QAR='<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(w.i)+'">＋ قائمتي</button><button class="b3" data-qact="watched" data-id="'+esc(w.i)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(w.i)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-share="'+esc(w.i)+'" aria-label="شارك">⤴ شارك</button></div>';
-  if(src) h+='<div class="whero"><div class="wbg"><img src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
-  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost">'+(src?'<img src="'+esc(src)+'" alt="">':ph(t,y,kind))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1 data-nt="1">'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+wrtspan(w,node)+'</div>'+QAR+'</div></div>';
+  if(src) h+='<div class="whero"><div class="wbg"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
+  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost">'+(src?'<img loading="lazy" decoding="async" src="'+esc(src)+'" alt="">':ph(t,y,kind))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1 data-nt="1">'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+wrtspan(w,node)+'</div>'+QAR+'</div></div>';
   h+='<div class="wgrid"><div class="wcol1">';
   h+=wtabbar();
   h+=wpanel('cast', cast? wcastE(cast) : wnote('مفيش بيانات بطولة مسجّلة للعمل ده.'));
@@ -4654,7 +4663,7 @@ function cartOpen(id,push){
   if(!w){ host.innerHTML='<div class="archhd"><div class="backb" data-tback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>كرتون</h1></div><div class="wempty">مش لاقيين العمل ده.</div>'; go('toon'); return }
   var yrs=w.y?(w.y+(w.y2?'–'+w.y2:'')):'';
   var h='<div class="archhd"><div class="backb" data-tback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1 data-nt="1">'+esc(w.t)+'</h1><div class="meta">'+(w.parts||[]).length+' جزء</div></div>';
-  h+='<div class="wph"><div class="wpcol"><div class="wpost">'+(w.u?'<img src="'+esc(w.u)+'" alt="">':ph(w.t,''))+'</div></div>'
+  h+='<div class="wph"><div class="wpcol"><div class="wpost">'+(w.u?'<img loading="lazy" decoding="async" src="'+esc(w.u)+'" alt="">':ph(w.t,''))+'</div></div>'
    +'<div class="whead"><h1 data-nt="1">'+esc(w.t)+'</h1><div class="wmeta"><span class="wpill">كرتون</span>'+(yrs?'<span>'+esc(yrs)+'</span>':'')+'<span>'+(w.parts||[]).length+' جزء</span></div></div></div>';
   h+='<div class="tplist" id="tplist">'+cartParts(w,0)+'</div>';
   h+='<button class="tmore" id="tmorep" style="display:none">المزيد</button>';
@@ -5115,7 +5124,7 @@ function arOpen(id){
   if(!a){ arload(function(){ arOpen(id) }); return }
   ARPREV=document.body.getAttribute('data-view')||'home';
   var h='<div class="archhd"><div class="backb" data-arback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>مقالات</h1></div><div class="ahd"><h1 data-nt="1">'+esc(a.t)+'</h1><div class="adate">'+ardate(a.d)+'</div></div>';
-  if(a.im) h+='<div class="lead'+(a.imf==='c'?' leadc':'')+'"><img src="art/'+esc(a.im)+'" alt="" onerror="this.parentNode.remove()"></div>';
+  if(a.im) h+='<div class="lead'+(a.imf==='c'?' leadc':'')+'"><img loading="lazy" decoding="async" src="art/'+esc(a.im)+'" alt="" onerror="this.parentNode.remove()"></div>';
   else { var ah=arHue(a), ach=String(a.t||'?').replace(/[\s\u200f\u200e«»"\u201c\u201d]/g,'').charAt(0)||'?'; h+='<div class="leadcv" style="background:linear-gradient(150deg,hsl('+ah+',33%,27%),hsl('+((ah+42)%360)+',30%,15%))"><span>'+esc(ach)+'</span></div>'; }
   for(var i=0;i<(a.ps||[]).length;i++) h+='<p>'+esc(a.ps[i])+'</p>';
   if(a.bi&&a.bi.length){
