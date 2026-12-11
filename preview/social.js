@@ -1450,7 +1450,7 @@ function openUser(uid) {
   if (v && v !== "user") S.prevView = v;
   window.go("user");
   window.scrollTo(0, 0);
-  try { history.pushState({ u: uid }, "", "#/u/" + encodeURIComponent(uid)); } catch (e) {}
+  try { const ns = (history.state || {}); history.pushState({ u: uid, d: (ns.d || 0) + 1 }, "", "#/u/" + encodeURIComponent(uid)); } catch (e) {}
   paintUser(uid);
 }
 
@@ -1800,10 +1800,7 @@ document.addEventListener("change", function (e) {
   f.value = "";
 }, true);
 
-window.addEventListener("popstate", function () {
-  const m = location.hash.match(/^#\/u\/(.+)$/);
-  if (m) { paintUser(decodeURIComponent(m[1])); return; }
-});
+/* الرجوع كله بقى في راوتر واحد في index.html (czPop) — مفيش مستمع popstate هنا */
 
 /* ------------------------------------------------------------------- boot */
 function boot() {
@@ -1835,7 +1832,7 @@ else boot();
    the same Firestore reviews the module already reads and writes. Expose just
    those entry points; nothing else changes. */
 window.czSocial = {
-  fb, probePublic, likeState, likeToggle, paintReviews, hash36, toast, goAccount,
+  fb, probePublic, likeState, likeToggle, paintReviews, hash36, toast, goAccount, paintUser,
   state: S,
   user: () => S.user,
   nick: () => S.nick

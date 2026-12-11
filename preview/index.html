@@ -1903,14 +1903,29 @@ function navState(){ try{ return history.state||{} }catch(e){ return {} } }
 function pushNav(st,hash){ if(NAVLOCK) return; st.d=(navState().d||0)+1; try{ history.pushState(st,'',hash||location.hash) }catch(e){} }
 function back(){ var st=navState(); var v=document.body.getAttribute('data-view'); if(st&&(st.w||st.p||st.u||st.sheet||st.fxw||st.fxp)){ try{ history.back(); return }catch(e){} } if((st.d||0)>0){ try{ history.back(); return }catch(e){} } if(v!=='home'){ go('home'); return } try{ history.back() }catch(e){} }
 function closeSheetNow(){ var s=document.getElementById('sheet'); if(s) s.classList.remove('on') }
-window.addEventListener('popstate',function(){
-  var st=navState();
-  if(st&&st.sheet){ closeSheetNow(); return }
+/* RULE: راوتر واحد للرجوع. كل صفحة ليها هاش، والرجوع بيقرا الهاش ويرسم صفحة واحدة بس.
+   قبل كده كان فيه ٤ مستمعين popstate بيرسموا مع بعض، ودفعات history بتاعة الأجنبي/الكرتون
+   كانت من غير هاش فالهاش يفضل قديم والرجوع يفتح صفحة غلط. */
+function czPop(){
+  var h=location.hash||'', st=navState(), m;
   closeSheetNow();
-  if(st&&(st.w||st.p||st.u)) return;
-  if(st&&st.fxw){ try{ fxwork(st.fxw,true) }catch(e){} return }
-  if(st&&st.fxp){ try{ fxperson(st.fxp,false) }catch(e){} return }
-  if(st&&st.toon){ try{ cartOpen(st.toon,false) }catch(e){} return }
+  try{
+    if((m=h.match(/^#\/w\/(.+)$/))){
+      var wid=wlid(decodeURIComponent(m[1])), hit=wfind(wid);
+      if(hit){ WCUR=wid; wdraw(hit); go('work'); window.scrollTo(0,0) } else { wmiss(wid) }
+      return;
+    }
+    if((m=h.match(/^#\/fx\/(.+)$/))){ fxwork(decodeURIComponent(m[1]),true); return }
+    if((m=h.match(/^#\/fxp\/(.+)$/))){ fxperson(decodeURIComponent(m[1]),false); return }
+    if((m=h.match(/^#\/toon\/(.+)$/))){ cartOpen(decodeURIComponent(m[1]),false); return }
+    if(h==='#/films'||h==='#/films/fx'){
+      var fxOn=false; try{ fxOn=new URLSearchParams(location.search).get('fx')==='1' }catch(e){}
+      try{ if(fxOn!==!!FX.open) fxopen(fxOn) }catch(e){}
+      go('films'); return;
+    }
+    if(/^#\/a\//.test(h)){ proute(); return }
+    if(/^#\/u\//.test(h)){ try{ if(window.czSocial&&window.czSocial.paintUser) window.czSocial.paintUser(decodeURIComponent(h.slice(5))) }catch(e){} return }
+  }catch(e){}
   NAVLOCK=true;
   try{
     if(st&&st.v==='singer'&&st.sid){
@@ -1923,7 +1938,8 @@ window.addEventListener('popstate',function(){
     }
   }catch(e){}
   NAVLOCK=false;
-});
+}
+window.addEventListener('popstate',czPop);
 function go(v){
   var cur=navState();
   if(v==='singer'){ var sid=(SCUR&&SCUR.id)||''; if(!(cur.v==='singer'&&cur.sid===sid)) pushNav({v:'singer',sid:sid},'#/singer/'+encodeURIComponent(sid)) }
@@ -3893,7 +3909,7 @@ function wopen(id,push){
   WCUR=id; wdraw(hit);
   var v=document.body.getAttribute('data-view'); if(v&&v!=='work') WPREV=v;
   go('work'); window.scrollTo(0,0);
-  if(push!==false){ try{ history.pushState({w:id},'','#/w/'+encodeURIComponent(id)) }catch(e){} }
+  if(push!==false){ try{ history.pushState({w:id,d:(navState().d||0)+1},'','#/w/'+encodeURIComponent(id)) }catch(e){} }
 }
 function wback(){ back() }
 function wroute(){ var m=location.hash.match(/^#\/w\/(.+)$/); if(!m) return false;
@@ -3907,12 +3923,7 @@ document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-wback]'); if(b){ wback(); return }
   var g=e.target.closest&&e.target.closest('[data-wgo]'); if(g){ wopen(g.getAttribute('data-wgo'),true); return }
 });
-window.addEventListener('popstate',function(){
-  var m=location.hash.match(/^#\/w\/(.+)$/);
-  if(m){ var id=wlid(decodeURIComponent(m[1])); var hit=wfind(id);
-    if(hit){ WCUR=id; wdraw(hit); go('work'); window.scrollTo(0,0) } else { wmiss(id) }
-  }
-});
+/* الرجوع بقى في czPop فوق — مفيش مستمع تاني للـpopstate */
 
 /* ---------- people ---------- */
 var PIDX=null;
@@ -3923,7 +3934,7 @@ function castlinks(cast){ var parts=String(cast||'').split(/[،,]/); var out=[];
   for(var i=0;i<parts.length;i++){ var nm=parts[i].trim(); if(!nm) continue;
     out.push('<a class="cp" data-wgo-p="'+esc(nm)+'">'+esc(nm)+'</a>') }
   return out.join('، ') }
-window.addEventListener('popstate',function(){ proute() });
+/* proute بيتم نداؤه من czPop لما الهاش يبقى #/a/ */
 function paintBtn(b){
   var id=b.getAttribute('data-id'); if(!id) return; var r=rec(id), k=b.getAttribute('data-qact');
   if(k==='rate'){ b.classList.toggle('on',!!r.r); b.innerHTML=(b.classList.contains('b3star')?('★'+(r.r?' <i>'+r.r+'</i>':'')+' قيّم'):('★'+(r.r?'<i>'+r.r+'</i>':'')));
@@ -4184,7 +4195,7 @@ function popen(name,push){
   var draw=function(){ artxLoad(function(){ pdraw(key); go('person'); window.scrollTo(0,0) }) };
   if(!FD.film||!FD.series){ var n=0, d=function(){ if(++n>=2) draw() }; fload('film',d); fload('series',d); }
   else draw();
-  if(push!==false){ try{ history.pushState({p:key},'',  '#/a/'+encodeURIComponent(key)) }catch(e){} }
+  if(push!==false){ try{ history.pushState({p:key,d:(navState().d||0)+1},'',  '#/a/'+encodeURIComponent(key)) }catch(e){} }
 }
 
 /* singer cross-link: artist keys are compact (no spaces), so compare compacted */
@@ -4483,7 +4494,12 @@ function fxwork(id,keep){
      foreign list the visitor came from, with its filters still applied - never on home.
      The work page gets its own history entry that remembers the list behind it, so
      history.back() pops to that list and the FX state (query, genre, sort) is untouched. */
-  if(!keep){ try{ history.pushState({fxw:id,d:(navState().d||0)+1},'') }catch(e){} }
+  if(!keep){
+    /* RULE: الرجوع من صفحة عمل أجنبي لازم يرجع لشبكة الأجنبي. بنستبدل المدخل اللي
+       إحنا واقفين عليه بمدخل الشبكة (بعلامة fx=1) وبعدين بنضيف مدخل العمل فوقه. */
+    try{ history.replaceState({v:'films',fx:1,d:(navState().d||0)},'',location.pathname+'?fx=1#/films') }catch(e){}
+    try{ history.pushState({fxw:id,d:(navState().d||0)+1},'','#/fx/'+encodeURIComponent(id)) }catch(e){}
+  }
   fxshard('f',id,function(f){
     if(!f){ host.innerHTML='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>العمل</h1></div><div class="wempty">مش لاقيين العمل ده.</div>'; return }
     var isS=f.k==='series';
@@ -4571,7 +4587,7 @@ function fxperson(id,push){
   var prev=document.body.getAttribute('data-view')||'work';
   FX.pstack={work:(prev==='work'?FX.cur:null)};
   go('person'); window.scrollTo(0,0);
-  if(push!==false){ try{ history.pushState({fxp:id,d:(navState().d||0)+1},'') }catch(e){} }
+  if(push!==false){ try{ history.pushState({fxp:id,d:(navState().d||0)+1},'','#/fxp/'+encodeURIComponent(id)) }catch(e){} }
   if(!AWD){ awload(function(){ try{ if(document.body.getAttribute('data-view')==='person') fxperson(id,false) }catch(e){} }) }
   fpxLoad(function(){ fxposterLoad(function(){
     fxshard('p',id,function(p){
@@ -4756,7 +4772,7 @@ function cartOpen(id,push){
     });
   }
   go('toon');
-  if(push!==false){ try{ history.pushState({toon:id,d:(navState().d||0)+1},'') }catch(e){} }
+  if(push!==false){ try{ history.pushState({toon:id,d:(navState().d||0)+1},'','#/toon/'+encodeURIComponent(id)) }catch(e){} }
   window.scrollTo(0,0);
 }
 
@@ -4806,7 +4822,7 @@ function playOpen(id,push){
     });
   }
   go('toon');
-  if(push!==false){ try{ history.pushState({toon:id,d:(navState().d||0)+1},'') }catch(e){} }
+  if(push!==false){ try{ history.pushState({toon:id,d:(navState().d||0)+1},'','#/toon/'+encodeURIComponent(id)) }catch(e){} }
   window.scrollTo(0,0);
 }
 
@@ -5345,7 +5361,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-11-9"></script>
+<script type="module" src="social.js?v=2026-12-11-10"></script>
 <script type="module" src="community.js?v=2026-12-11-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{
