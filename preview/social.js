@@ -1566,6 +1566,8 @@ let FVPK = null;
 function czFavClose() { const o = $("#czFvp"); if (o) o.remove(); FVPK = null; }
 function favLabel(n) { return n > FAVMAX ? ("أحدث " + FAVMAX + " من " + n) : String(n); }
 function czFavPicker(k) {
+  // pagination on scroll inside the picker list
+  setTimeout(function(){ var b=document.getElementById('czFvl'); if(b&&!b._czScr){ b._czScr=1; b.addEventListener('scroll',function(){ if(this.scrollTop+this.clientHeight>=this.scrollHeight-120) czFavMore(); },{passive:true}); } },50);
   czFavClose();
   const ttl = { film: "اختار أفلام", series: "اختار مسلسلات", song: "اختار أغاني" }[k] || "اختار";
   const ov = document.createElement("div");
@@ -1581,45 +1583,76 @@ function czFavPicker(k) {
   czFavList();
   try { if (q) q.focus(); } catch (e) {}
 }
+/* تطبيع عربي للبحث: تشيل التشكيل والتطويل وتوحّد الألف والهمزات والتاء المربوطة والياء */
+function favNorm(s) {
+  return String(s == null ? "" : s)
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+    .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+    .replace(/\u0629/g, "\u0647")
+    .replace(/[\u0649\u0626]/g, "\u064A")
+    .replace(/\u0624/g, "\u0648")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+/* كل النتايج المطابقة (نصوص بس، من غير أي DOM)، والرسم بعد كده على دفعات */
 function czFavRows(k, query) {
-  const q = String(query || "").trim().toLowerCase(), out = [];
+  const q = favNorm(query), out = [];
   if (k === "song") {
     const sg = (window.SD && SD.singers) ? SD.singers : [];
-    for (let i = 0; i < sg.length && out.length < 60; i++) {
-      const s = sg[i] || {}, rows = s.s || [], sn = s.name || s.en || "";
-      for (let j = 0; j < rows.length && out.length < 60; j++) {
+    for (let i = 0; i < sg.length; i++) {
+      const s = sg[i] || {}, rows = s.s || [], sn = s.name || s.en || "", snn = favNorm(sn);
+      for (let j = 0; j < rows.length; j++) {
         const r = rows[j]; if (!r || !r[0]) continue;
         const t = r[3] || r[1] || "";
-        if (q && t.toLowerCase().indexOf(q) < 0 && String(r[1] || "").toLowerCase().indexOf(q) < 0 && sn.toLowerCase().indexOf(q) < 0) continue;
+        if (q && favNorm(t).indexOf(q) < 0 && favNorm(r[1] || "").indexOf(q) < 0 && snn.indexOf(q) < 0) continue;
         out.push({ id: r[0], t: t, sub: sn });
       }
     }
   } else {
     const list = (window.FD && (FD[k === "film" ? "film" : "series"])) || [];
-    for (let i = 0; i < list.length && out.length < 60; i++) {
+    for (let i = 0; i < list.length; i++) {
       const it = list[i]; if (!it || !it.i) continue;
-      const t = it.t || "";
-      if (q && t.toLowerCase().indexOf(q) < 0) continue;
-      out.push({ id: it.i, t: t, sub: it.y ? String(it.y) : "" });
+      const t = it.t || "", y = it.y ? String(it.y) : "";
+      if (q && favNorm(t).indexOf(q) < 0 && favNorm(y).indexOf(q) < 0) continue;
+      out.push({ id: it.i, t: t, sub: y });
     }
   }
   return out;
 }
+var FVPAGE = 40, FVROWS = [], FVOFF = 0;
+function czFavRowHTML(k, r, cur) {
+  const on = cur.indexOf(r.id) >= 0;
+  let im = "";
+  if (k === "song") { const p = singerPic(r.id); if (p) im = '<img loading="lazy" decoding="async" src="' + ea(p) + '" alt="" onerror="this.remove()">'; }
+  else {
+    const wf = window.wfind ? window.wfind(r.id) : null;
+    const u = wf && wf.w && (wf.w.u || wf.w.v);
+    if (u) im = '<img loading="lazy" decoding="async" src="' + ea(u) + '" alt="" onerror="this.remove()">';
+  }
+  return '<div class="fvrow">' + (im || '<div class="fvph2"></div>') + '<div class="fvn3">' + ea(r.t) + (r.sub ? '<small>' + ea(r.sub) + '</small>' : '') + '</div>' +
+    '<button class="' + (on ? "on" : "") + '" data-fvadd="' + k + '" data-fvid="' + ea(r.id) + '">' + (on ? "✓ مضاف" : "إضافة") + '</button></div>';
+}
+function czFavMore() {
+  const box = $("#czFvl"); if (!box || !FVROWS.length) return;
+  if (FVOFF >= FVROWS.length) return;
+  const k = FVPK, cur = czFavArr(k), part = FVROWS.slice(FVOFF, FVOFF + FVPAGE);
+  let h = "";
+  for (let i = 0; i < part.length; i++) h += czFavRowHTML(k, part[i], cur);
+  FVOFF += part.length;
+  if (FVOFF === part.length) box.innerHTML = h; else box.insertAdjacentHTML("beforeend", h);
+  const more = FVOFF < FVROWS.length;
+  let tail = document.getElementById("czFvmore");
+  if (more) {
+    if (!tail) { tail = document.createElement("div"); tail.id = "czFvmore"; tail.className = "fve"; tail.textContent = "كمّل تحت عشان تشوف أكثر"; box.appendChild(tail); }
+  } else if (tail) tail.remove();
+}
 function czFavList() {
   const box = $("#czFvl"); if (!box || !FVPK) return;
   const k = FVPK, q = (($("#czFvq") || {}).value || "");
-  const rows = czFavRows(k, q), cur = czFavArr(k);
-  if (!rows.length) { box.innerHTML = '<div class="fve">مفيش نتايج.</div>'; return; }
-  let h = "";
-  rows.forEach(r => {
-    const on = cur.indexOf(r.id) >= 0;
-    let im = "";
-    if (k === "song") { const p = singerPic(r.id); if (p) im = '<img src="' + ea(p) + '" alt="" onerror="this.remove()">'; }
-    else { const wf = window.wfind ? window.wfind(r.id) : null; const u = wf && wf.w && (wf.w.u || wf.w.v); if (u) im = '<img src="' + ea(u) + '" alt="" onerror="this.remove()">'; }
-    h += '<div class="fvrow">' + (im || '<div class="fvph2"></div>') + '<div class="fvn3">' + ea(r.t) + (r.sub ? '<small>' + ea(r.sub) + '</small>' : '') + '</div>' +
-      '<button class="' + (on ? "on" : "") + '" data-fvadd="' + k + '" data-fvid="' + ea(r.id) + '">' + (on ? "✓ مضاف" : "إضافة") + '</button></div>';
-  });
-  box.innerHTML = h;
+  FVROWS = czFavRows(k, q); FVOFF = 0;
+  if (!FVROWS.length) { box.innerHTML = '<div class="fve">مفيش نتايج.</div>'; return; }
+  czFavMore();
 }
 
 /* ------------------------------------------------------------------ hooks */

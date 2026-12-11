@@ -1731,7 +1731,7 @@ function yrOk(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||/^0+$/.test(s0))
 function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLowerCase()==='none'||s0.toLowerCase()==='null'||s0==='-') return ''; var n=parseInt(s0,10); if(isNaN(n)) return ''; if(n>2026) return 'قريبا'; if(n===0) return ''; return String(s0) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-11b194';
+var BUILD='2026-12-11b195';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2283,7 +2283,7 @@ function fapply(){
     if(fmode==='all') base=base.concat(cartItems()).concat(playItems());
   }
   if(fcty||fgen) base=base.filter(function(x){ return !x.ct && !x.pl });
-  flist=base.filter(function(x){ if(fq&&norm(x.t).indexOf(fq)<0)return false; return true });
+  flist=base.filter(function(x){ if(!fq) return true; if(norm(x.t).indexOf(fq)>=0) return true; return norm(String(x.y||'')).indexOf(fq)>=0 });
   if(fcty) flist=flist.filter(function(x){ return hasC(x.i,fcty) });
   if(fgen){ flist=flist.filter(function(x){ var g=GD[x.i]; return !!(g&&g.indexOf(fgen)>=0) }) }
   if(fdec){ flist=flist.filter(function(x){ var n=fnum(x.y); return n!==null && n>=fdec && n<fdec+10 }) }
