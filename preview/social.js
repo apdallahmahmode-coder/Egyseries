@@ -754,7 +754,9 @@ function singerPic(id) {
   const p = window.__PICS || {};
   /* مفاتيح __PICS شكلها cz_singer_xxx، و id المطرب في SD.singers أصلاً بنفس الشكل،
      فالتحقق بيكفي على الشكلين عشان الصورة متبقاش فاضية في خانة الأغاني. */
-  return (p[sid] || p["cz_singer_" + sid]) ? "sg/" + sid + ".webp" : null;
+  const v = p[sid] || p["cz_singer_" + sid];
+  if (!v) return null;
+  return (typeof v === "string" && v) ? v : "sg/" + sid + ".webp";
 }
 
 function favSlot(k, id, ro) {
