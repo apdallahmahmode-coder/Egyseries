@@ -39,7 +39,7 @@
     return "";
   }
 
-  const C = { on: false, list: [], last: null, more: false, busy: false, host: null, pid: null };
+  const C = { on: false, list: [], last: null, more: false, busy: false, host: null, pid: null, err: false };
 
   function css() {
     return `
@@ -203,7 +203,7 @@
       if (C.list.length) h += C.list.map(postCard).join("");
       else h += '<div class="czempty">لسه مفيش بوستات — كن أول واحد ينشر.</div>';
     } catch (e) {}
-    if (!C.list.length) h += '<div class="czempty" style="padding-top:0">القسم بيتفتح للكل أول ما النشر يشتغل.</div>';
+    if (!C.list.length && C.err) h += '<div class="czempty" style="padding-top:0">مش قادرين نجيب البوستات دلوقتي، جرّب تاني بعد شوية.</div>';
     if (C.more) h += '<div class="czmore"><button id="czMore">حمّل المزيد</button></div>';
     C.host.innerHTML = h;
     bindComposer();
@@ -224,9 +224,11 @@
       C.list = reset ? got : C.list.concat(got);
       C.last = snap.docs.length ? snap.docs[snap.docs.length - 1] : C.last;
       C.more = got.length === P_LIMIT;
+      C.err = false;
     } catch (e) {
       if (!C.list.length) C.list = [];
       C.more = false;
+      C.err = true;
     }
     C.busy = false;
     renderFeed();
