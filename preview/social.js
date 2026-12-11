@@ -1148,7 +1148,7 @@ function refreshReviews() {
 const ADMIN = "JB340C9sQ2XMJk3Hte4keuJuCLc2";
 /* قسم «صور» مقفول مؤقتًا: قواعد Firestore لسه مش منشورة، فالقسم كان بيطلع فاضي وكل رفع بيفشل.
    بيتفتح لما القواعد تتنشر (GAL_ON = true) — مفيش أي حاجة تانية محتاجة تغيير. */
-const GAL_ON = true;
+const GAL_ON = false;
 const GALCAP = 96000;      /* أقصى طول لصورة بعد التصغير، بالحروف (حوالي ٧٠ كيلوبايت) */
 const GALKEY = "cz_myph_v1";
 const GALMAX = 6;
