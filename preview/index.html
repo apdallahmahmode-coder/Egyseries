@@ -1701,14 +1701,14 @@ window.czApplyRemote=function(map){
 };
 czOldMerge();
 /* fill the singers tile counts after the page is interactive, never before */
-function rec(id){ return UST[id]||(UST[id]={}) }
+function rec(id){ id=wlid(id); return UST[id]||(UST[id]={}) }
 function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<div class="np2"><div class="npi2"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div><b'+(lat?' dir="ltr" style="unicode-bidi:isolate"':'')+'>'+esc(s)+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+(k?'<em class="npk">'+esc(String(k))+'</em>':'')+'</div>' }
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b179';
+var BUILD='2026-12-10b180';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -1724,6 +1724,11 @@ function czSid(id){ if(!id) return id; var m=CZSIDMAP; return (m&&m[id])?m[id]:i
     return;
   }).catch(function(){});
 })();
+var WLMAP=null;
+function wlid(id){ if(!id) return id; var m=WLMAP; return (m&&m[id])?m[id]:id }
+fetch('legacy.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(m){
+  if(!m||typeof m!=='object') return; WLMAP=m;
+}).catch(function(){});
 var WHY=null;
 fetch('why.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j&&typeof j==='object'){ WHY=j; try{ var wy=document.getElementById('hkwhy'); if(wy&&HK) wy.textContent=whyLine(HK) }catch(e){} } }).catch(function(){});
 /* صور أعرض من ١.٢ (١٦:٩ وأمثالها) دي لقطات من العمل مش بوسترات: بتتعامل كـ«مفيش بوستر»
@@ -3404,6 +3409,7 @@ document.addEventListener('click',function(e){
 /* ---------- home: every card opens the work it names ---------- */
 function openFid(fid){
   if(!fid) return;
+  fid=wlid(fid);
   if(wfind(fid)){ wopen(fid,true); return }
   fload('film',function(){ fload('series',function(){ if(wfind(fid)) wopen(fid,true); else openOld(fid) }) });
 }
