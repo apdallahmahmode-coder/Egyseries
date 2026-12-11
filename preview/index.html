@@ -503,7 +503,7 @@ body[data-view="person"] .wrap.home{display:none}
 .nc .cvt{display:flex;align-items:center;justify-content:center;height:100%;font:600 11px Alm,sans-serif;color:#9a938a;text-align:center;padding:8px;line-height:1.5}
 .nc .band,.nc .ft{display:none}
 .nct{margin-top:7px;font:700 12.5px Alm,sans-serif;color:#f1ece2;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ncd{font:400 11px Alm,sans-serif;color:#a49c90;margin-top:3px}
+.ncd{font:400 11px Alm,sans-serif;color:#a49c90;margin-top:3px} #cnow .ncd{display:none}
 .qa{display:flex;gap:5px;margin-top:6px}
 .qa button{width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#cfc7b8;font-size:12px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .qa button.on{background:linear-gradient(180deg,#e8c274,#c69b45);border-color:transparent;color:#1a1408}
@@ -4772,14 +4772,25 @@ function boTotals(){
   });
   return best;
 }
+function boFresh(){
+  var ds=boDays(); if(!ds.length) return false;
+  var last=String(ds[ds.length-1].d||''); var y=new Date(); y.setDate(y.getDate()-1);
+  var p=function(n){ return (n<10?'0':'')+n };
+  var ys=y.getFullYear()+'-'+p(y.getMonth()+1)+'-'+p(y.getDate());
+  return last>=ys }
 function boTotLine(t){
   if(!t||t.v==null) return '';
+  if(!boFresh()) return '';
   var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(t.d||''));
   var lab=m?('إجمالي الإيرادات لحد '+(+m[3])+' '+(BOARM[+m[2]-1]||'')):'إجمالي الإيرادات';
   return '<div class="nctot">'+esc(Number(t.v).toLocaleString('en-US')+' ج.م')+'<i>'+esc(lab)+'</i></div>';
 }
 function paintNowTotals(){
   var host=document.getElementById('cnow'); if(!host||!BO) return null;
+  /* RULE: revenue shows on a card only while the box-office data is current - latest published day not older than yesterday.
+     Stale data = card without any money line; the archive (section الإيرادات) keeps the numbers. */
+  var fresh=boFresh();
+  [].slice.call(host.querySelectorAll('.ncd')).forEach(function(e){ e.style.display=fresh?'block':'none' });
   var t=boTotals(), byName={};
   Object.keys(t).forEach(function(k){ var f=(BO.films||{})[k]||{}; var n=norm(f.ar||f.en||k); if(n) byName[n]=t[k] });
   var hit=0, tot=0;
