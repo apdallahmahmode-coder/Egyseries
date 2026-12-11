@@ -1243,7 +1243,10 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
   <div class="czfl"><span>المدة</span><div id="fdur"><button data-du="" class="on">كل المدد</button><button data-du="lt60">أقل من ٦٠</button><button data-du="60-90">من ٦٠ لـ٩٠</button><button data-du="90-120">من ٩٠ لـ١٢٠</button><button data-du="120-150">من ١٢٠ لـ١٥٠</button><button data-du="gt150">أكتر من ١٥٠</button></div></div>
   <div class="fdurn" id="fdurn" style="display:none"></div>
   <div class="czfl" id="fplatw" style="display:none"><span>فين تشوفه</span><div id="fplat"></div></div>
-  <div class="czfl" id="fbww"><span>أبيض وأسود</span><div id="fbw"><button data-bw="1">أبيض وأسود</button></div></div>
+  <!-- RULE: bw.json covers 712 of 9,090 works, so the black-and-white chip stays out of the UI
+       until that coverage is real. Showing it now would read as "these 606 are every black-and-white
+       title we have", which is wrong. The data stays in bw.json, unused. -->
+  <div class="czfl" id="fbww" style="display:none"><span>أبيض وأسود</span><div id="fbw"><button data-bw="1">أبيض وأسود</button></div></div>
 <div class="czfl czfl-gen"><span>التصنيف</span><div class="gch" id="fgch"></div></div>
   <div class="czfl czfl-fx"><span>تصنيف أجنبي</span><div class="gch" id="fxgch"></div></div>
   <div class="czfl czfl-fx"><span>الترتيب</span><div id="fxsrt"><button data-fxs="new" class="on">الأحدث</button><button data-fxs="old">الأقدم</button><button data-fxs="pop">الأكثر مشاهدة</button><button data-fxs="short">الأقصر</button><button data-fxs="long">الأطول</button></div></div>
