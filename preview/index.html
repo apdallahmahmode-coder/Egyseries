@@ -2512,7 +2512,7 @@ function clRender(keep){
     out.push(x);
   }
   /* RULE: الأرشيف بيرندر ٦٠ صف بس، وكل ضغطة «حمّل المزيد» +٦٠. أي تغيير في البحث يرجّع العداد لأول ٦٠. */
-  if(!keep && CLKEY!==q){ CLKEY=q; CLPAGE=0 }
+  if(keep!==true && CLKEY!==q){ CLKEY=q; CLPAGE=0 }
   var shown=Math.min((CLPAGE+1)*CLPER, out.length);
   var h='';
   for(i=0;i<shown;i++){ var y=out[i];
