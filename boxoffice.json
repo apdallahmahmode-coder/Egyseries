@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T16:12:00+02:00",
+ "updated_at": "2026-12-11T16:14:35+02:00",
  "days": [
   {
    "d": "2026-11-30",
@@ -74,6 +74,14 @@
    "d": "2026-12-09",
    "published": false,
    "src": "captured 2026-12-10T16:12 (5 films, 3,527,408 EGP / 21,511 tickets); unpublished until an outlet matches the headline figures"
+  },
+  {
+   "d": "2026-12-10",
+   "published": true,
+   "total": 5844056,
+   "tickets": 35550,
+   "films": 5,
+   "src": "Cinema Track and Washwasha 514292 (quoting distributor Mahmoud El Dafrawy) agree exactly on daily take, admissions and cumulative for all five films. Cinema counts and week-on-week changes are Cinema Track only."
   }
  ],
  "rows": [
@@ -670,6 +678,61 @@
    "total": 4395064,
    "st": "Now Playing",
    "fetched": "2026-12-09T16:12:00+02:00"
+  },
+  {
+   "d": "2026-12-10",
+   "f": "hadoota",
+   "rev": 4240206,
+   "tix": 25300,
+   "cin": 73,
+   "vs": -35.2,
+   "total": 196529604,
+   "st": "Now Playing",
+   "fetched": "2026-12-11T16:14:13+02:00"
+  },
+  {
+   "d": "2026-12-10",
+   "f": "leila-bazet-khalis",
+   "rev": 856972,
+   "tix": 5241,
+   "cin": 62,
+   "vs": -33.7,
+   "total": 16138100,
+   "st": "Now Playing",
+   "fetched": "2026-12-11T16:14:13+02:00"
+  },
+  {
+   "d": "2026-12-10",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 328527,
+   "tix": 2229,
+   "cin": 42,
+   "vs": -0.4,
+   "total": 46902615,
+   "st": "Now Playing",
+   "fetched": "2026-12-11T16:14:13+02:00"
+  },
+  {
+   "d": "2026-12-10",
+   "f": "matloub-aaeleyan",
+   "rev": 309068,
+   "tix": 2115,
+   "cin": 43,
+   "vs": -1.8,
+   "total": 81737348,
+   "st": "Now Playing",
+   "fetched": "2026-12-11T16:14:13+02:00"
+  },
+  {
+   "d": "2026-12-10",
+   "f": "crybto",
+   "rev": 109283,
+   "tix": 665,
+   "cin": 14,
+   "vs": -22.9,
+   "total": 4381286,
+   "st": "Now Playing",
+   "fetched": "2026-12-11T16:14:13+02:00"
   }
  ],
  "films": {
