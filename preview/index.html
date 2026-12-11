@@ -1744,14 +1744,18 @@ var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n2
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
 /* --- أصول الصور: دومين مستقل (cz-assets) — كل مسار صورة لازم يمر من هنا --- */
 var ABASE='https://apdallahmahmode-coder.github.io/cz-assets/';
+var ABASE2='https://apdallahmahmode-coder.github.io/cz-assets2/';
 var ARE=/^https?:\/\/apdallahmahmode-coder\.github\.io\/Egyseries\//i;
 function AZ(p){ if(!p) return p; var s=String(p);
   if(/^https?:\/\//i.test(s)) return ARE.test(s)? s.replace(ARE,ABASE) : s;
   s=s.replace(/^\.\.\//,'').replace(/^\.\//,'');
-  return /^(p|a|alb|foreign)\//.test(s)? ABASE+s : p }
+  if(/^alb\//.test(s)) return ABASE2+s;
+  return /^(p|a|foreign)\//.test(s)? ABASE+s : p }
 function czAssetsHTML(v){
-  return v.replace(/(\bsrc|\bdata-o|\bdata-src|\bhref)=(["'])(\.\.\/)?(p|a|alb|foreign)\//g,function(m,a,q,d,b){ return a+'='+q+ABASE+b+'/' })
-          .replace(/url\((["']?)(\.\.\/)?(p|a|alb|foreign)\//g,function(m,q,d,b){ return 'url('+q+ABASE+b+'/' })
+  return v.replace(/(\bsrc|\bdata-o|\bdata-src|\bhref)=(["'])(\.\.\/)?alb\//g,function(m,a,q){ return a+'='+q+ABASE2+'alb/' })
+          .replace(/url\((["']?)(\.\.\/)?alb\//g,function(m,q){ return 'url('+q+ABASE2+'alb/' })
+          .replace(/(\bsrc|\bdata-o|\bdata-src|\bhref)=(["'])(\.\.\/)?(p|a|foreign)\//g,function(m,a,q,d,b){ return a+'='+q+ABASE+b+'/' })
+          .replace(/url\((["']?)(\.\.\/)?(p|a|foreign)\//g,function(m,q,d,b){ return 'url('+q+ABASE+b+'/' })
           .replace(/https?:\/\/apdallahmahmode-coder\.github\.io\/Egyseries\//g,ABASE) }
 function czHasAsset(v){ return v.indexOf('Egyseries/')>=0 || /["'(](\.\.\/)?(p|a|alb|foreign)\//.test(v) || v.indexOf('/p/')>=0 || v.indexOf('sg/')>=0 || v.indexOf('art/')>=0 }
 /* --- pth: صور مصغّرة (WebP 240w) مع الأصول كما هي --- */
