@@ -120,11 +120,11 @@ function stale(rec){
 }
 
 /* ---------- الملفات اليومية: الشبكة الأول ----------
-   now.json و boxoffice.json و film_totals.json بيتغيّروا كل يوم. لو عرضناهم من الكاش
+   now.json و boxoffice.json و film_totals.json و schedule_section.json (جدول اللي بيتعرض) بيتغيّروا كل يوم. لو عرضناهم من الكاش
    الأول، المستخدم بيشوف أرقام إمبارح في أول فتحة والجديد في اللي بعدها. فدول بس
    بنجيبهم من الشبكة الأول؛ ولو النت قطع أو السيرفر رجّع خطأ، بنعرض النسخة المحفوظة.
    الباقي زي ما هو: الكاش الأول والتحديث في الخلفية. */
-var FRESH=/(^|\/)(now|boxoffice|film_totals)\.json$/i;
+var FRESH=/(^|\/)(now|boxoffice|film_totals|schedule_section)\.json$/i;
 function netFirst(k,input,init){
   /* cache:'no-store' مهم: من غيره المتصفح بيرد من كاش HTTP بتاعه (transferSize=0)
      ويفضل يعرض نسخة قديمة لحد ما الـmax-age يخلص. إحنا عايزين الشبكة بجد. */
