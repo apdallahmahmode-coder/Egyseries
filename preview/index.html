@@ -1708,7 +1708,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b180';
+var BUILD='2026-12-10b181';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -1724,10 +1724,11 @@ function czSid(id){ if(!id) return id; var m=CZSIDMAP; return (m&&m[id])?m[id]:i
     return;
   }).catch(function(){});
 })();
-var WLMAP=null;
+var WLMAP=null,WLREV=null;
 function wlid(id){ if(!id) return id; var m=WLMAP; return (m&&m[id])?m[id]:id }
+function waliasOf(c){ if(!WLREV){ WLREV={}; if(WLMAP){ for(var k in WLMAP){ if(!Object.prototype.hasOwnProperty.call(WLMAP,k)) continue; var t=WLMAP[k]; (WLREV[t]=WLREV[t]||[]).push(k) } } } return WLREV[c]||[] }
 fetch('legacy.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(m){
-  if(!m||typeof m!=='object') return; WLMAP=m;
+  if(!m||typeof m!=='object') return; WLMAP=m; WLREV=null;
 }).catch(function(){});
 var WHY=null;
 fetch('why.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j&&typeof j==='object'){ WHY=j; try{ var wy=document.getElementById('hkwhy'); if(wy&&HK) wy.textContent=whyLine(HK) }catch(e){} } }).catch(function(){});
@@ -3784,14 +3785,19 @@ function wopen(id,push){
 }
 function wback(){ back() }
 function wroute(){ var m=location.hash.match(/^#\/w\/(.+)$/); if(!m) return false;
-  var id=decodeURIComponent(m[1]); if(wfind(id)) wopen(id,false); else wmiss(id); return true }
+  var raw=decodeURIComponent(m[1]); var id=wlid(raw);
+  if(wfind(id)){ wopen(id,false); return true }
+  if(!WLMAP){ /* a saved direct link may point at a merged id: wait for legacy.json, then retry */
+    fetch('legacy.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j&&typeof j==='object'){ WLMAP=j; WLREV=null } var id2=wlid(raw); if(wfind(id2)) wopen(id2,false); else wmiss(id2) }).catch(function(){ wmiss(id) });
+    return true }
+  wmiss(id); return true }
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-wback]'); if(b){ wback(); return }
   var g=e.target.closest&&e.target.closest('[data-wgo]'); if(g){ wopen(g.getAttribute('data-wgo'),true); return }
 });
 window.addEventListener('popstate',function(){
   var m=location.hash.match(/^#\/w\/(.+)$/);
-  if(m){ var id=decodeURIComponent(m[1]); var hit=wfind(id);
+  if(m){ var id=wlid(decodeURIComponent(m[1])); var hit=wfind(id);
     if(hit){ WCUR=id; wdraw(hit); go('work'); window.scrollTo(0,0) } else { wmiss(id) }
   }
 });
@@ -4861,7 +4867,7 @@ function boNowHtml(){
 (function(){
   var LONG=550, tmr=null, cur=null, moved=false;
 
-  function ratingOf(id){ try{ var r=rec(id); return (r&&r.r)?r.r:0 }catch(e){ return 0 } }
+  function ratingOf(id){ try{ var c=wlid(id); var r=rec(c); if(r&&r.r) return r.r; var al=waliasOf(c); for(var i=0;i<al.length;i++){ var o=UST[al[i]]; if(o&&o.r) return o.r } return 0 }catch(e){ return 0 } }
   function starSVG(){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>' }
 
   /* the two actions that no longer sit on the card */
