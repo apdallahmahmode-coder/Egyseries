@@ -4416,8 +4416,11 @@ function fxwork(id,keep){
     if(!f){ host.innerHTML='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>العمل</h1></div><div class="wempty">مش لاقيين العمل ده.</div>'; return }
     var isS=f.k==='series';
     var h='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
-    if(f.po) h+='<div class="whero"><div class="wbg"><img src="foreign/'+esc(f.po)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img src="foreign/'+esc(f.po)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
-    h+='<div class="wph">'+(f.po?'<div class="wpcol"><div class="wpost"><img src="foreign/'+esc(f.po)+'" alt=""></div></div>':'')+'<div class="whead"><h1 data-nt="1" dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>'+
+    /* RULE: بوستر الأجنبي من po في الشارد، ولو فاضي والمعرّف في poster_ids نستخدم posters/<id>.webp. المسار عبر AZ() لأنه تحت preview/ بيرجع 404. */
+    var fpo=(f.po&&String(f.po))||((window.FXPST&&FXPST[id])?('posters/'+id+'.webp'):'');
+    var fpu=fpo?AZ('foreign/'+fpo):'';
+    if(fpu) h+='<div class="whero"><div class="wbg"><img src="'+esc(fpu)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img src="'+esc(fpu)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
+    h+='<div class="wph">'+(fpu?'<div class="wpcol"><div class="wpost"><img src="'+esc(fpu)+'" alt=""></div></div>':'')+'<div class="whead"><h1 data-nt="1" dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>'+
        '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div></div></div>';
     h+='<div class="wgrid"><div class="wcol1">';
     h+=wtabbar();
