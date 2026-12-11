@@ -2637,9 +2637,13 @@ function songHTML(e){
   return '<div class="sr1"><div class="t">'+esc(tt)+'</div>'+st+like+later+'</div>';
 }
 var SFILT='all', SVREL={};
+/* RULE: a singer's album rows carry track POINTERS, not objects: the 6th field of an album
+   row is a list of positions into that singer's own song list (x.s). Older shapes stored
+   [?, ?, index] objects, so read both without assuming one. */
+function trkIx(t){ return (typeof t==='number')? t : ((t&&typeof t[2]==='number')? t[2] : -1) }
 function sRelMap(x){
   var m={}, inAlb={};
-  (x.albums||[]).forEach(function(a){ (a.tracks||[]).forEach(function(t){ inAlb[t[2]]=1 }) });
+  (x.albums||[]).forEach(function(a){ (a.tracks||[]).forEach(function(t){ inAlb[trkIx(t)]=1 }) });
   for(var i=0;i<x.s.length;i++){
     var b=(x.s[i][4]||[]);
     m[i]= inAlb[i] ? 'album' : 'single';
@@ -2725,7 +2729,7 @@ function songSheet(id){
   if(i<0) return;
   var e=sRow(x,i,0), r=rec(id);
   var alb=null;
-  (x.albums||[]).forEach(function(a){ (a.tracks||[]).forEach(function(t){ if(t[2]===i) alb=a }) });
+  (x.albums||[]).forEach(function(a){ (a.tracks||[]).forEach(function(t){ if(trkIx(t)===i) alb=a }) });
   var rel=e.rel||'';
   var relTxt= rel==='album'?'ألبوم': rel==='single'?'سينجل': rel==='live'?'تسجيل حي': 'عمل';
   var tt=e.ar||e.t, sub=(e.ar&&e.t&&e.ar!==e.t)?e.t:'';
@@ -2790,7 +2794,7 @@ function sPop(e){ var r=rec(e.id); return (e.base||0)+(r.ls||0) }
 function hasPlays(){ try{ for(var k in UST){ if(UST[k]&&UST[k].ls>0) return true } }catch(e){} return false }
 function sYears(x){
   var m={};
-  x.albums.forEach(function(a){ a.tracks.forEach(function(t){ var i=t[2], y=a.year||0; if(!(m[i]>=y)) m[i]=y }) });
+  x.albums.forEach(function(a){ a.tracks.forEach(function(t){ var i=trkIx(t), y=a.year||0; if(!(m[i]>=y)) m[i]=y }) });
   return m;
 }
 function sBuild(x){
@@ -2959,9 +2963,9 @@ function albumPaint(){
         +'<div class="tyb">'+esc(alxType(ca.type))+'</div>'
         +((SCUR&&SCUR.name)?'<div class="who" data-albsing="'+esc(SCUR.name)+'">'+esc(SCUR.name)+' ←</div>':'')
         +'</div></div><div class="albsec"><h2>التراكات</h2>';
-      for(var ci=0;ci<ca.tracks.length;ci++){ var tr=ca.tracks[ci], so=(x.s&&x.s[tr[2]])||null;
-        hh+='<div class="trkrow" data-song="'+esc(so?so[0]:'')+'"><span class="no">'+esc(String(ci+1))+'</span>'
-          +'<span class="tt">'+esc(so?so[1]:'')+'<i>'+esc((so&&so[3])||'')+'</i></span><span class="du">'+esc(so&&so[2]?mmss(so[2]):'')+'</span></div>' }
+      for(var ci=0;ci<ca.tracks.length;ci++){ var tr=ca.tracks[ci], ti=trkIx(tr), so=(x.s&&ti>=0&&x.s[ti])||null;
+        hh+='<div class="trkrow" data-song="'+esc(so?so[0]:'')+'"'+(so?'':' data-trk="'+esc(((SCUR&&SCUR.name)||'')+'|تراك '+String(ci+1)+'|'+((SCUR&&SCUR.name)||''))+'"')+'><span class="no">'+esc(String(ci+1))+'</span>'
+          +'<span class="tt">'+esc(so?so[1]:('تراك '+String(ci+1)))+'<i>'+esc((so&&so[3])||'')+'</i></span><span class="du">'+esc(so&&so[2]?mmss(so[2]):'')+'</span></div>' }
       host.innerHTML=hh+'</div>'; return }
   }
   var hd='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>';
