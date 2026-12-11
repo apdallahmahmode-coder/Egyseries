@@ -3298,6 +3298,72 @@ function libKeep(r,f){
   if(f==='h') return !!r.h;
   return true;
 }
+
+/* ---------- إحصائيات حسابي: أفلام/مسلسلات + أكتر ممثلين ومخرجين ---------- */
+var CZST={crew:null,loading:false,busy:false};
+function czStatsCrew(cb){
+  if(CZST.crew){ cb&&cb(); return }
+  if(CZST.loading){ setTimeout(function(){ czStatsCrew(cb) },200); return }
+  CZST.loading=true;
+  fetch('crew_index.json').then(function(r){ return r.ok?r.json():[] }).then(function(j){
+    var m={};
+    (j||[]).forEach(function(e){ if(e.r!=='مخرج'||!e.w||!e.w.length) return; for(var i=0;i<e.w.length;i++){ var id=e.w[i]; (m[id]=m[id]||[]).push(e.n) } });
+    CZST.crew=m; CZST.loading=false; cb&&cb();
+  }).catch(function(){ CZST.crew={}; CZST.loading=false; cb&&cb() });
+}
+function czStatsBox(inner){ return '<div style="display:flex;gap:8px;margin:0 0 8px">'+inner+'</div>' }
+function czStatsTile(n,lab){ return '<div style="flex:1 1 0;min-width:0;background:#283042;border:1px solid #3a4358;border-radius:14px;padding:12px 6px;text-align:center">'
+  +'<div style="font-size:20px;font-weight:800;color:#e8b64a;line-height:1.15">'+n+'</div>'
+  +'<div style="font-size:11px;color:#b3b9c6;margin-top:5px;white-space:nowrap">'+lab+'</div></div>' }
+function czStatsList(title,arr){
+  if(!arr.length) return '';
+  var h='<div style="background:#283042;border:1px solid #3a4358;border-radius:14px;padding:12px 13px;margin:0 0 8px">'
+    +'<div style="font-size:11.5px;color:#b3b9c6;font-weight:700;margin-bottom:8px">'+title+'</div>';
+  for(var i=0;i<arr.length;i++){
+    h+='<div style="display:flex;align-items:center;gap:8px;padding:5px 0'+(i?' border-top:1px solid rgba(58,67,88,.55)':'')+'">'
+      +'<span style="width:18px;height:18px;border-radius:999px;background:rgba(232,182,74,.14);color:#e8b64a;font:800 10.5px Alm,sans-serif;display:inline-flex;align-items:center;justify-content:center;flex:none">'+(i+1)+'</span>'
+      +'<span style="flex:1 1 auto;min-width:0;font:700 12.5px Alm,sans-serif;color:#e8edf6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(arr[i][0])+'</span>'
+      +'<span style="font:700 11px Alm,sans-serif;color:#8f9bb0;flex:none">'+arr[i][1]+'</span></div>';
+  }
+  return h+'</div>';
+}
+function czStatsExtra(){
+  var box=document.getElementById('czStats'); if(!box) return;
+  var slot=document.getElementById('czStatsX');
+  if(!slot){ slot=document.createElement('div'); slot.id='czStatsX'; box.appendChild(slot) }
+  if(!FD||!FD.film||!FD.series){ slot.innerHTML=''; return }
+  var byId={}, i;
+  for(i=0;i<FD.film.length;i++) byId[FD.film[i].i]=FD.film[i];
+  for(i=0;i<FD.series.length;i++) byId[FD.series[i].i]=FD.series[i];
+  var touched=[], films=0, series=0;
+  for(var k in UST){ if(!UST.hasOwnProperty(k)) continue;
+    var r=UST[k]||{}; if(!(r.w||r.r)) continue;
+    var w=byId[wlid(k)]; if(!w) continue;
+    touched.push(w);
+    if(w.k==='film') films++; else series++;
+  }
+  if(!touched.length){
+    slot.innerHTML='<div style="background:#283042;border:1px solid #3a4358;border-radius:14px;padding:16px 14px;margin:0 0 16px;text-align:center">'
+      +'<div style="font-size:13px;font-weight:800;color:#e8edf6">لسه مفيش إحصائيات</div>'
+      +'<div style="font-size:11.5px;color:#b3b9c6;margin-top:6px;line-height:1.7">علّم أي عمل «شاهدته» أو قيّمه، وهتلاقي هنا عدد أفلامك ومسلسلاتك وأكتر اللي بتتابعهم.</div></div>';
+    return;
+  }
+  var actors={}, dirs={};
+  for(i=0;i<touched.length;i++){
+    var w2=touched[i], c=String(w2.c||'');
+    if(c){ var parts=c.split(/[،,]/); for(var j=0;j<parts.length;j++){ var nm=parts[j].trim(); if(nm.length>1) actors[nm]=(actors[nm]||0)+1 } }
+  }
+  function top3(m){ var a=[]; for(var k2 in m){ if(m.hasOwnProperty(k2)) a.push([k2,m[k2]]) } a.sort(function(x,y){ return y[1]-x[1] }); return a.slice(0,3) }
+  var paint=function(){
+    if(CZST.crew){ for(var t=0;t<touched.length;t++){ var dd=CZST.crew[touched[t].i]; if(!dd) continue; for(var q=0;q<dd.length;q++){ dirs[dd[q]]=(dirs[dd[q]]||0)+1 } } }
+    slot.innerHTML=czStatsBox(czStatsTile(films,'أفلام شاهدتها')+czStatsTile(series,'مسلسلات شاهدتها'))
+      +czStatsList('أكتر الممثلين اللي بتتابعهم',top3(actors))
+      +czStatsList('أكتر المخرجين اللي بتتابعهم',top3(dirs));
+  };
+  if(CZST.crew){ paint(); return }
+  if(CZST.busy){ setTimeout(paint,300); return }
+  CZST.busy=true; czStatsCrew(function(){ CZST.busy=false; try{ paint() }catch(e){} });
+}
 function libRender(){
   var hostF=document.getElementById('libfilms'), hostS=document.getElementById('libsongs');
   if(!hostF||!hostS) return;
@@ -3322,6 +3388,7 @@ function libRender(){
       +'<div style="font-size:20px;font-weight:800;color:#e8b64a;line-height:1.15">'+n+'</div>'
       +'<div style="font-size:11px;color:#b3b9c6;margin-top:5px;white-space:nowrap">'+lab+'</div></div>' };
     st.innerHTML='<div style="display:flex;gap:8px;margin:12px 0 8px">'+tile(cW,'قائمتي')+tile(cH,'شاهدته')+tile(cR,'تقييماتي')+tile(cL,'المفضلة')+'</div>';
+    try{ czStatsExtra() }catch(e){}
     /* متوسط التقييم: من نفس السجل (cz_user_v1) — نجوم من ١ لـ٥، والصف بيختفي لو مفيش تقييمات */
     if(cR){
       var av=Math.round((rSum/cR)*10)/10;
