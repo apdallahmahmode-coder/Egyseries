@@ -1121,6 +1121,9 @@ function refreshReviews() {
 
 /* ------------------------------------------------------------------ صور */
 const ADMIN = "JB340C9sQ2XMJk3Hte4keuJuCLc2";
+/* قسم «صور» مقفول مؤقتًا: قواعد Firestore لسه مش منشورة، فالقسم كان بيطلع فاضي وكل رفع بيفشل.
+   بيتفتح لما القواعد تتنشر (GAL_ON = true) — مفيش أي حاجة تانية محتاجة تغيير. */
+const GAL_ON = false;
 const GALCAP = 96000;      /* أقصى طول لصورة بعد التصغير، بالحروف (حوالي ٧٠ كيلوبايت) */
 const GALKEY = "cz_myph_v1";
 const GALMAX = 6;
@@ -1163,6 +1166,7 @@ function galShrink(img) {
 }
 
 function galBlock(k, w) {
+  if (!GAL_ON) return "";
   let h = '<div class="czgal" data-galk="' + ea(k) + '" data-galw="' + ea(String(w)) + '">';
   h += '<div class="rvh"><h2>صور</h2><div class="rvc2" data-galn dir="ltr" style="display:none">0</div></div>';
   h += '<div class="galg" data-galg></div>';
@@ -1178,6 +1182,7 @@ function galBlock(k, w) {
 }
 
 async function galPaint(host, k, w) {
+  if (!GAL_ON) return;
   if (!host) return;
   const grid = $("[data-galg]", host), note = $("[data-galnote]", host), cnt = $("[data-galn]", host);
   let list = [];
@@ -1316,6 +1321,7 @@ function modCard(items) {
 }
 
 async function modRender() {
+  if (!GAL_ON) { const h0 = document.getElementById("czMod"); if (h0) h0.innerHTML = ""; return; }
   const host = modHost();
   if (!host) return;
   if (!galIsAdmin()) { host.innerHTML = ""; return; }
