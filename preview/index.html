@@ -4207,6 +4207,12 @@ function fxpLoad(){
       box.setAttribute('data-artx','1');
       try{ artxLoad(function(){ box.removeAttribute('data-artx'); try{ fpeople() }catch(e){} }) }catch(e){ box.removeAttribute('data-artx') }
     }
+    /* RULE: a foreign person's photo is gated on foreign/people.json (FPP), not on the film-poster list,
+       and the path must go through AZ() to the cz-assets host. */
+    if(!FPPD && !box.getAttribute('data-fpp')){
+      box.setAttribute('data-fpp','1');
+      try{ fpload(function(){ box.removeAttribute('data-fpp'); try{ fpeople() }catch(e){} }) }catch(e){ box.removeAttribute('data-fpp') }
+    }
     pplLoad(function(){
       var idx=pplBuild(), hits=[], seen={};
       for(var i=0;i<idx.length;i++){ var p=idx[i]; if(norm(p.n).indexOf(s)<0) continue;
@@ -4216,7 +4222,7 @@ function fxpLoad(){
       var h='<div class="fxhh"><h2>الفنانين <span>'+hits.length+'</span></h2></div><div class="fxhr">';
       for(var j=0;j<Math.min(12,hits.length);j++){ var p=hits[j], ph='';
         if(p.t==='a'){ var x=null; try{ x=axrec(p.k) }catch(e){} if(x&&x.photo) ph='<img src="'+esc(x.photo)+'" alt="" loading="lazy">' }
-        else if(p.q&&FXPST&&FXPST[p.q]) ph='<img src="foreign/img/'+esc(p.q)+'.webp" alt="" loading="lazy">';
+        else if(p.q&&FPP&&FPP[p.q]) ph='<img src="'+esc(AZ('foreign/img/'+p.q+'.webp'))+'" alt="" loading="lazy">';
         var attr=(p.t==='a')?'data-wgo-p="'+esc(p.n)+'"':'data-fxp="'+esc(p.q||'')+'"';
         h+='<div class="pcard" '+attr+'><div class="pav">'+(ph||'<span class="ini"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.9"/><path d="M4.9 20.2c1.3-3.9 4-5.9 7.1-5.9s5.8 2 7.1 5.9"/></svg></span>')+'</div><div class="pnm">'+esc(p.n)+'</div></div>';
       }
