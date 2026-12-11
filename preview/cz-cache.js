@@ -119,6 +119,25 @@ function stale(rec){
   return (Date.now()-(rec.d||0)) > 24*3600*1000;
 }
 
+/* ---------- الملفات اليومية: الشبكة الأول ----------
+   now.json و boxoffice.json و film_totals.json بيتغيّروا كل يوم. لو عرضناهم من الكاش
+   الأول، المستخدم بيشوف أرقام إمبارح في أول فتحة والجديد في اللي بعدها. فدول بس
+   بنجيبهم من الشبكة الأول؛ ولو النت قطع أو السيرفر رجّع خطأ، بنعرض النسخة المحفوظة.
+   الباقي زي ما هو: الكاش الأول والتحديث في الخلفية. */
+var FRESH=/(^|\/)(now|boxoffice|film_totals)\.json$/i;
+function netFirst(k,input,init){
+  /* cache:'no-store' مهم: من غيره المتصفح بيرد من كاش HTTP بتاعه (transferSize=0)
+     ويفضل يعرض نسخة قديمة لحد ما الـmax-age يخلص. إحنا عايزين الشبكة بجد. */
+  var o={}; try{ if(init) for(var q in init) o[q]=init[q] }catch(e){}
+  o.cache='no-store';
+  return origFetch(input,o).then(function(r){
+    if(r&&r.ok){ storeResp(k,r.clone()); return r }
+    return getBody(k).then(function(rec){ return rec?cachedResponse(rec):r });
+  }).catch(function(){
+    return getBody(k).then(function(rec){ return rec?cachedResponse(rec):origFetch(input,init) });
+  });
+}
+
 /* ---------- التحديث في الخلفية ---------- */
 var inflight={};
 function refresh(k,href,rec){
@@ -149,7 +168,8 @@ window.fetch=function(input,init){
 
   var k=keyOf(url);
   if(!k) return origFetch(input,init);
-  if(/boxoffice/i.test(k)) return origFetch(input,init);   /* أرقام الإيرادات يومية: ماتتخزنش هنا */
+  /* الملفات اليومية: من الشبكة الأول، والكاش بديل لو النت قطع */
+  if(FRESH.test(k)) return netFirst(k,input,init);
 
   return getBody(k).then(function(rec){
     if(rec){
