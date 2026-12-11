@@ -1235,7 +1235,29 @@ async function galPaint(host, k, w) {
     GALMAP[x.id] = x.img;
     h += '<div class="galt mine" data-galopen="' + ea(x.id) + '"><img src="' + ea(x.img) + '" alt="" loading="lazy"><div class="galw">قيد المراجعة</div><div class="galx" data-galrm="' + ea(x.id) + '">×</div></div>';
   });
-  if (grid) grid.innerHTML = h;
+  if (grid) {
+    grid.innerHTML = h;
+    /* RULE: أزرار الصورة بتتربط مباشرة بعد الرسم، مش بالتفويض على document:
+       التفويض كان سايب زرار × من غير أي استجابة على صفحة العمل. */
+    grid.querySelectorAll("[data-galrm]").forEach(el => {
+      el.onclick = ev => {
+        ev.preventDefault(); ev.stopPropagation();
+        galDel(host, k, w, el.getAttribute("data-galrm"));
+      };
+    });
+    grid.querySelectorAll("[data-galrmok]").forEach(el => {
+      el.onclick = ev => {
+        ev.preventDefault(); ev.stopPropagation();
+        galDelOk(host, k, w, el.getAttribute("data-galrmok"));
+      };
+    });
+    grid.querySelectorAll("[data-galopen]").forEach(el => {
+      el.onclick = ev => {
+        const src = GALMAP[el.getAttribute("data-galopen")];
+        if (src) { ev.preventDefault(); galLight(src); }
+      };
+    });
+  }
   if (note && !note.getAttribute("data-keep")) {
     note.textContent = (list.length || mine.length) ? "" : "لسه مفيش صور للعمل ده. كن أول واحد يضيف صورة.";
   }
@@ -1295,7 +1317,7 @@ async function galUpload(host, k, w, file) {
     /* لو الشبكة أو القواعد رفضت، الـSDK ممكن يفضل معلّق: مؤقت ١٢ ثانية يطلّع رسالة فشل واضحة */
     const ref = await Promise.race([
       up,
-      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 12000))
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 30000))
     ]);
     galMineAdd({ id: ref.id, k: k, w: String(w), img: data, ts: Date.now() });
     say("اترفعت. هتظهر للناس أول ما تتعتمد.");
@@ -1798,6 +1820,9 @@ function boot() {
   let on = false;
   try { on = localStorage.getItem(LSK_ON) === "1"; } catch (e) {}
   if (on) fb().catch(() => {});
+  /* RULE: نسخّن SDK فايربيز بعد ما الصفحة تهدى، عشان أول رفع صورة ما يستناش
+     تحميل الموديولات ويضرب في المؤقت. الفشل هنا مش مؤثر: fb() هيتنادى تاني عند الحاجة. */
+  setTimeout(() => { try { fb().catch(() => {}); } catch (e) {} }, 1800);
   const m = location.hash.match(/^#\/u\/(.+)$/);
   if (m) paintUser(decodeURIComponent(m[1]));
 }
