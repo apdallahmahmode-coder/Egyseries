@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T08:51:01+02:00",
+ "updated": "2026-12-11T12:02:26+02:00",
  "days": {
   "2026-12-11": [
    {
@@ -31,22 +31,6 @@
      {
       "start": "18:00",
       "end": "19:00"
-     }
-    ]
-   },
-   {
-    "work_key": "s1235226",
-    "title": "أولاد آدم",
-    "channel": "ماسبيرو زمان",
-    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1235226.webp",
-    "times": [
-     {
-      "start": "09:00",
-      "end": "10:00"
-     },
-     {
-      "start": "23:00",
-      "end": "00:00"
      }
     ]
    },
@@ -97,6 +81,18 @@
      }
     ],
     "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n163.webp"
+   },
+   {
+    "work_key": "s1235226",
+    "title": "أولاد آدم",
+    "channel": "ماسبيرو زمان",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1235226.webp",
+    "times": [
+     {
+      "start": "23:00",
+      "end": "00:00"
+     }
+    ]
    }
   ],
   "2026-12-12": [
@@ -239,6 +235,10 @@
      {
       "start": "09:00",
       "end": "10:00"
+     },
+     {
+      "start": "18:00",
+      "end": "19:00"
      }
     ]
    },
@@ -255,6 +255,10 @@
      {
       "start": "10:00",
       "end": "11:00"
+     },
+     {
+      "start": "19:00",
+      "end": "20:00"
      }
     ]
    },
@@ -279,6 +283,10 @@
      {
       "start": "10:30",
       "end": "11:30"
+     },
+     {
+      "start": "18:30",
+      "end": "19:30"
      }
     ]
    },
