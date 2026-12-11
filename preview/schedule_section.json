@@ -1,104 +1,6 @@
 {
- "updated": "2026-12-10T21:02:34+02:00",
+ "updated": "2026-12-11T04:44:05+02:00",
  "days": {
-  "2026-12-10": [
-   {
-    "work_key": "s1654800",
-    "title": "الرجل الآخر",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/s1654800.webp",
-    "times": [
-     {
-      "start": "04:00",
-      "end": "05:00"
-     },
-     {
-      "start": "10:00",
-      "end": "11:00"
-     },
-     {
-      "start": "19:00",
-      "end": "20:00"
-     }
-    ]
-   },
-   {
-    "work_key": "n145",
-    "title": "وجه القمر",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n145.webp",
-    "times": [
-     {
-      "start": "07:00",
-      "end": "08:00"
-     },
-     {
-      "start": "15:00",
-      "end": "16:00"
-     }
-    ]
-   },
-   {
-    "work_key": "n129",
-    "title": "الحفار",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n129.webp",
-    "times": [
-     {
-      "start": "09:00",
-      "end": "10:00"
-     },
-     {
-      "start": "18:00",
-      "end": "19:00"
-     }
-    ]
-   },
-   {
-    "work_key": "n16",
-    "title": "خيال الظل",
-    "channel": "ماسبيرو زمان",
-    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n16.webp",
-    "times": [
-     {
-      "start": "10:30",
-      "end": "11:00"
-     },
-     {
-      "start": "18:30",
-      "end": "19:00"
-     }
-    ]
-   },
-   {
-    "work_key": "n163",
-    "title": "علي الزيبق",
-    "channel": "نايل دراما",
-    "times": [
-     {
-      "start": "12:00",
-      "end": "13:00"
-     },
-     {
-      "start": "17:00",
-      "end": "18:00"
-     }
-    ],
-    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp"
-   },
-   {
-    "work_key": "s1235226",
-    "title": "أولاد آدم",
-    "channel": "ماسبيرو زمان",
-    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/s1235226.webp",
-    "times": [
-     {
-      "start": "23:00",
-      "end": "00:00"
-     }
-    ]
-   }
-  ],
   "2026-12-11": [
    {
     "work_key": "n145",
@@ -211,15 +113,31 @@
   ],
   "2026-12-12": [
    {
+    "work_key": "s1654800",
+    "title": "الرجل الآخر",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/s1654800.webp",
+    "times": [
+     {
+      "start": "03:00",
+      "end": "04:00"
+     },
+     {
+      "start": "10:00",
+      "end": "11:00"
+     },
+     {
+      "start": "19:00",
+      "end": "20:00"
+     }
+    ]
+   },
+   {
     "work_key": "n145",
     "title": "وجه القمر",
     "channel": "نايل دراما",
     "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n145.webp",
     "times": [
-     {
-      "start": "00:00",
-      "end": "01:00"
-     },
      {
       "start": "07:00",
       "end": "08:00"
@@ -237,36 +155,12 @@
     "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n129.webp",
     "times": [
      {
-      "start": "02:00",
-      "end": "03:00"
-     },
-     {
       "start": "09:00",
       "end": "10:00"
      },
      {
       "start": "18:00",
       "end": "19:00"
-     }
-    ]
-   },
-   {
-    "work_key": "s1654800",
-    "title": "الرجل الآخر",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/s1654800.webp",
-    "times": [
-     {
-      "start": "03:00",
-      "end": "04:00"
-     },
-     {
-      "start": "10:00",
-      "end": "11:00"
-     },
-     {
-      "start": "19:00",
-      "end": "20:00"
      }
     ]
    },
@@ -313,6 +207,96 @@
       "end": "00:00"
      }
     ]
+   }
+  ],
+  "2026-12-13": [
+   {
+    "work_key": "n145",
+    "title": "وجه القمر",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n145.webp",
+    "times": [
+     {
+      "start": "00:00",
+      "end": "01:00"
+     },
+     {
+      "start": "07:00",
+      "end": "08:00"
+     }
+    ]
+   },
+   {
+    "work_key": "n129",
+    "title": "الحفار",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n129.webp",
+    "times": [
+     {
+      "start": "02:00",
+      "end": "03:00"
+     },
+     {
+      "start": "09:00",
+      "end": "10:00"
+     }
+    ]
+   },
+   {
+    "work_key": "s1654800",
+    "title": "الرجل الآخر",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/s1654800.webp",
+    "times": [
+     {
+      "start": "03:00",
+      "end": "04:00"
+     },
+     {
+      "start": "10:00",
+      "end": "11:00"
+     }
+    ]
+   },
+   {
+    "work_key": "s1235226",
+    "title": "أولاد آدم",
+    "channel": "ماسبيرو زمان",
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/s1235226.webp",
+    "times": [
+     {
+      "start": "09:00",
+      "end": "10:00"
+     }
+    ]
+   },
+   {
+    "work_key": "n16",
+    "title": "خيال الظل",
+    "channel": "ماسبيرو زمان",
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n16.webp",
+    "times": [
+     {
+      "start": "10:30",
+      "end": "11:30"
+     }
+    ]
+   },
+   {
+    "work_key": "n163",
+    "title": "علي الزيبق",
+    "channel": "نايل دراما",
+    "times": [
+     {
+      "start": "12:00",
+      "end": "13:00"
+     },
+     {
+      "start": "17:00",
+      "end": "18:00"
+     }
+    ],
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/n163.webp"
    }
   ]
  }
