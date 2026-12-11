@@ -3353,12 +3353,12 @@ function czStatsExtra(){
     var w2=touched[i], c=String(w2.c||'');
     if(c){ var parts=c.split(/[،,]/); for(var j=0;j<parts.length;j++){ var nm=parts[j].trim(); if(nm.length>1) actors[nm]=(actors[nm]||0)+1 } }
   }
-  function top3(m){ var a=[]; for(var k2 in m){ if(m.hasOwnProperty(k2)) a.push([k2,m[k2]]) } a.sort(function(x,y){ return y[1]-x[1] }); return a.slice(0,3) }
+  function top5(m){ var a=[]; for(var k2 in m){ if(m.hasOwnProperty(k2)) a.push([k2,m[k2]]) } a.sort(function(x,y){ return y[1]-x[1] }); return a.slice(0,5) }
   var paint=function(){
     if(CZST.crew){ for(var t=0;t<touched.length;t++){ var dd=CZST.crew[touched[t].i]; if(!dd) continue; for(var q=0;q<dd.length;q++){ dirs[dd[q]]=(dirs[dd[q]]||0)+1 } } }
     slot.innerHTML=czStatsBox(czStatsTile(films,'أفلام شاهدتها')+czStatsTile(series,'مسلسلات شاهدتها'))
-      +czStatsList('أكتر الممثلين اللي بتتابعهم',top3(actors))
-      +czStatsList('أكتر المخرجين اللي بتتابعهم',top3(dirs));
+      +czStatsList('أكثر ٥ ممثلين بتتابعهم',top5(actors))
+      +czStatsList('أكثر ٥ مخرجين بتتابعهم',top5(dirs));
   };
   if(CZST.crew){ paint(); return }
   if(CZST.busy){ setTimeout(paint,300); return }
@@ -3388,7 +3388,6 @@ function libRender(){
       +'<div style="font-size:20px;font-weight:800;color:#e8b64a;line-height:1.15">'+n+'</div>'
       +'<div style="font-size:11px;color:#b3b9c6;margin-top:5px;white-space:nowrap">'+lab+'</div></div>' };
     st.innerHTML='<div style="display:flex;gap:8px;margin:12px 0 8px">'+tile(cW,'قائمتي')+tile(cH,'شاهدته')+tile(cR,'تقييماتي')+tile(cL,'المفضلة')+'</div>';
-    try{ czStatsExtra() }catch(e){}
     /* متوسط التقييم: من نفس السجل (cz_user_v1) — نجوم من ١ لـ٥، والصف بيختفي لو مفيش تقييمات */
     if(cR){
       var av=Math.round((rSum/cR)*10)/10;
@@ -3397,35 +3396,8 @@ function libRender(){
         +'<span style="display:inline-flex;align-items:baseline;gap:4px"><b style="font-size:19px;font-weight:800;color:#e8b64a;line-height:1">'+av+'</b><span style="font-size:11px;color:#8f9bb0;font-weight:600">/ 5</span></span>'
         +'</div></div>';
     }
-    /* RULE: «أكتر اللي بتتابعهم» من الأعمال اللي عليها «شاهدته» أو تقييم: الكاست من سطر
-       الكاست، والمخرجين من pcrew بدور «إخراج» بالظبط. السطر بيختفي لو أقل من ٣ أعمال. */
-    try{
-      if(!window.PCW&&!window.CZST1){ window.CZST1=1; try{ pcload(function(){ try{ libRender() }catch(e){} }) }catch(e){} }
-      var sAct={},sDir={},sNW=0,pcz=window.PCW||{};
-      for(i=0;i<ids.length;i++){
-        var sr=UST[ids[i]]||{}; if(!(sr.w||sr.r)) continue;
-        var sw=wfind(ids[i]); if(!sw||!sw.w) continue; sNW++;
-        var scs=String(sw.w.c||'').split('،');
-        for(var si=0;si<scs.length;si++){ var snm=scs[si].replace(/^\s+|\s+$/g,''); if(snm) sAct[snm]=(sAct[snm]||0)+1 }
-      }
-      for(var sk in pcz){ if(!pcz.hasOwnProperty(sk)) continue; var sarr=pcz[sk]||[];
-        for(var sj=0;sj<sarr.length;sj++){ var se=sarr[sj]; if(!se||se[1]!=='إخراج') continue;
-          var sr2=UST[se[0]]||{}; if(!(sr2.w||sr2.r)) continue; sDir[sk]=(sDir[sk]||0)+1 } }
-      var sTop=function(o){ var a=[]; for(var k2 in o){ if(o.hasOwnProperty(k2)) a.push([k2,o[k2]]) }
-        a.sort(function(x,y){ return y[1]-x[1] || String(x[0]).localeCompare(String(y[0]),'ar') }); return a.slice(0,5) };
-      var sName=function(k3){ try{ var z=axrec(k3); if(z&&z.name) return String(z.name) }catch(e){} return String(k3) };
-      var sLine=function(lab,arr,isDir){
-        if(!arr.length) return '';
-        var h2='<div class="czrow"><div class="czlb">'+lab+'</div><div class="czch">';
-        for(var q=0;q<arr.length;q++){ var nm2=isDir?sName(arr[q][0]):arr[q][0];
-          h2+='<span class="czc" data-pn="'+esc(nm2)+'">'+esc(nm2)+'<i>'+arr[q][1]+'</i></span>' }
-        return h2+'</div></div>';
-      };
-      if(sNW>=3){
-        var sHTML=sLine('أكتر ٥ ممثلين بتتابعهم',sTop(sAct),false)+sLine('أكتر ٥ مخرجين بتتابعهم',sTop(sDir),true);
-        if(sHTML) st.innerHTML+='<div class="czstats2">'+sHTML+'</div>';
-      }
-    }catch(e){}
+        /* RULE: بلوك واحد بس لإحصائيات المتابعة — اللي تحت ده هو الوحيد (مفيش شرايط مكررة). */
+    try{ czStatsExtra() }catch(e){}
 
   }
   var am=document.getElementById('ameta');
