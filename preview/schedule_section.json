@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T04:44:05+02:00",
+ "updated": "2026-12-11T06:02:21+02:00",
  "days": {
   "2026-12-11": [
    {
@@ -113,26 +113,6 @@
   ],
   "2026-12-12": [
    {
-    "work_key": "s1654800",
-    "title": "الرجل الآخر",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/s1654800.webp",
-    "times": [
-     {
-      "start": "03:00",
-      "end": "04:00"
-     },
-     {
-      "start": "10:00",
-      "end": "11:00"
-     },
-     {
-      "start": "19:00",
-      "end": "20:00"
-     }
-    ]
-   },
-   {
     "work_key": "n145",
     "title": "وجه القمر",
     "channel": "نايل دراما",
@@ -161,6 +141,22 @@
      {
       "start": "18:00",
       "end": "19:00"
+     }
+    ]
+   },
+   {
+    "work_key": "s1654800",
+    "title": "الرجل الآخر",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/Egyseries/p/s1654800.webp",
+    "times": [
+     {
+      "start": "10:00",
+      "end": "11:00"
+     },
+     {
+      "start": "19:00",
+      "end": "20:00"
      }
     ]
    },
@@ -223,6 +219,10 @@
      {
       "start": "07:00",
       "end": "08:00"
+     },
+     {
+      "start": "15:00",
+      "end": "16:00"
      }
     ]
    },
