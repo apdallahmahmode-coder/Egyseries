@@ -1731,7 +1731,7 @@ function yrOk(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||/^0+$/.test(s0))
 function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLowerCase()==='none'||s0.toLowerCase()==='null'||s0==='-') return ''; var n=parseInt(s0,10); if(isNaN(n)) return ''; if(n>2026) return 'قريبا'; if(n===0) return ''; return String(s0) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-11b190';
+var BUILD='2026-12-11b191';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3143,20 +3143,7 @@ document.addEventListener('click',function(e){
     setRec(id,'r',v); st.querySelector('.stf').style.width=(v/5*100)+'%'; return }
   var lb=t.closest&&t.closest('[data-like]');
   if(lb){ var i2=lb.getAttribute('data-like'); var v2=!rec(i2).l;
-    /* the shelf is five slots: the sixth is refused out loud instead of being stored and hidden */
-    if(v2){
-      var kindOf=function(idq){ var rq=libResolve(idq); return (rq&&rq.k==='song')?'song':(/^cz_song_/.test(String(idq||''))?'song':'work') };
-      var kWant=kindOf(i2), cnt=0, idsq=Object.keys(UST||{});
-      for(var zq=0;zq<idsq.length;zq++){ var rz=UST[idsq[zq]]||{}; if(rz.l&&kindOf(idsq[zq])===kWant) cnt++ }
-      if(cnt>=5){ try{
-        var tm=document.getElementById('favtoast');
-        if(!tm){ tm=document.createElement('div'); tm.id='favtoast';
-          tm.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#e8b64a;color:#1b2030;font-weight:700;font-size:13px;padding:10px 14px;border-radius:12px;z-index:99999;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:center;max-width:86vw';
-          document.body.appendChild(tm) }
-        tm.textContent='المفضلة وصلت الحد: ٥ في القسم ده. شيل حاجة عشان تضيف غيرها.';
-        tm.style.display='block'; clearTimeout(tm._t); tm._t=setTimeout(function(){ tm.style.display='none' },2800);
-      }catch(eZ){} return }
-    }
+    /* no cap: any number of favourites is accepted; the shelf shows the newest five. */
     setRec(i2,'l',v2); lb.classList.toggle('on',v2); return }
   var hd=t.closest&&t.closest('[data-heard]');
   if(hd){ var ih=hd.getAttribute('data-heard'); var rh=rec(ih); var onh=!rh.p; setRec(ih,'p',onh); setRec(ih,'ls',Math.max(0,(rh.ls||0)+(onh?1:-1))); hd.classList.toggle('on',onh); return }
@@ -3439,14 +3426,6 @@ function libRender(){
       +'<div style="font-size:20px;font-weight:800;color:#e8b64a;line-height:1.15">'+n+'</div>'
       +'<div style="font-size:11px;color:#b3b9c6;margin-top:5px;white-space:nowrap">'+lab+'</div></div>' };
     st.innerHTML='<div style="display:flex;gap:8px;margin:12px 0 8px">'+tile(cW,'قائمتي')+tile(cH,'شاهدته')+tile(cR,'تقييماتي')+tile(cL,'المفضلة')+'</div>';
-    /* متوسط التقييم: من نفس السجل (cz_user_v1) — نجوم من ١ لـ٥، والصف بيختفي لو مفيش تقييمات */
-    if(cR){
-      var av=Math.round((rSum/cR)*10)/10;
-      st.innerHTML+='<div style="display:flex;gap:8px;margin:0 0 18px"><div style="flex:1 1 0;min-width:0;background:#283042;border:1px solid #3a4358;border-radius:14px;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px">'
-        +'<span style="font-size:11.5px;color:#b3b9c6;white-space:nowrap">متوسط تقييمك</span>'
-        +'<span style="display:inline-flex;align-items:baseline;gap:4px"><b style="font-size:19px;font-weight:800;color:#e8b64a;line-height:1">'+av+'</b><span style="font-size:11px;color:#8f9bb0;font-weight:600">/ 5</span></span>'
-        +'</div></div>';
-    }
         /* RULE: بلوك واحد بس لإحصائيات المتابعة — اللي تحت ده هو الوحيد (مفيش شرايط مكررة). */
     try{ czStatsExtra() }catch(e){}
 
@@ -3831,7 +3810,7 @@ function wdraw(hit){
   var gg=((window.GD||{})[w.i]||[]);
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
   if(p) h+='<div class="wparent" data-wgo="'+esc(w.i)+'">← '+esc(w.t)+'</div>';
-  var QAR='<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(w.i)+'">＋ قائمتي</button><button class="b3" data-qact="watched" data-id="'+esc(w.i)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(w.i)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-share="'+esc(w.i)+'" aria-label="شارك">⤴ شارك</button></div>';
+  var QAR='<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(w.i)+'">＋ قائمتي</button><button class="b3" data-qact="love" data-id="'+esc(w.i)+'" aria-label="المفضلة">♡ المفضلة</button><button class="b3" data-qact="watched" data-id="'+esc(w.i)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(w.i)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-share="'+esc(w.i)+'" aria-label="شارك">⤴ شارك</button></div>';
   if(src) h+='<div class="whero"><div class="wbg"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
   var _ctp=!!(src&&w.ty!=='sahra'&&isContainP(w.i));
   h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost'+(_ctp?' ctp':'')+((w.k==='series'&&isRealP(w.i))?' pseal':'')+'">'+(src?(_ctp?'<img class="wbg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"><img class="wimg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="">':'<img loading="lazy" decoding="async" src="'+esc(src)+'" alt="">'):ph(t,y,kind))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1 data-nt="1">'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+wrtspan(w,node)+'</div>'+QAR+'</div></div>';
