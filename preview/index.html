@@ -1708,7 +1708,7 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-10b181';
+var BUILD='2026-12-10b182';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3639,8 +3639,13 @@ async function czRatPaint(id){
   var list=[];
   try{
     var F=await M.fb();
-    var snap=await F.getDocs(F.query(F.collection(M.state.db,'reviews'),F.where('workId','==',id),F.limit(50)));
-    snap.forEach(function(d){ list.push(Object.assign({_id:d.id}, d.data())) });
+    /* a work that absorbed a duplicate id can have reviews filed under the old id:
+       read the canonical id and every id that maps to it, and merge by doc id. */
+    var qids=[id].concat(waliasOf(id));
+    for(var _qi=0;_qi<qids.length;_qi++){
+      var snap=await F.getDocs(F.query(F.collection(M.state.db,'reviews'),F.where('workId','==',qids[_qi]),F.limit(50)));
+      snap.forEach(function(d){ var o=Object.assign({_id:d.id}, d.data()); if(!list.some(function(x){ return x._id===o._id })) list.push(o) });
+    }
   }catch(e){ body.innerHTML='<div class="rvempty">مقدرناش نقرأ التقييمات دلوقتي — جرّب تحديث الصفحة.</div>'; return }
   var cur0=document.getElementById('czRat'); if(!cur0||cur0.getAttribute('data-rid')!==id) return;
   var rated=list.filter(function(r){ return Math.round(+r.s)>0 });
