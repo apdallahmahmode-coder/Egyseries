@@ -1729,9 +1729,11 @@ function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<di
 /* سنة صالحة للعرض: الفاضي و0 و«0000»/«0001» مش سنة، فالسطر بيختفي بدل ما يتحوّل لتاريخ غلط */
 function yrOk(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||/^0+$/.test(s0)) return ''; var n=parseInt(s0,10); if(!isFinite(n)||n<1000||n>2100) return ''; return s0 }
 function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLowerCase()==='none'||s0.toLowerCase()==='null'||s0==='-') return ''; var n=parseInt(s0,10); if(isNaN(n)) return ''; if(n>2026) return 'قريبا'; if(n===0) return ''; return String(s0) }
-function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
+/* التطبيع العربي الموحّد لكل بحث في التطبيق: أرقام عربية→لاتينية، شيل التشكيل والتطويل،
+   توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
+function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-11b196';
+var BUILD='2026-12-12b197';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -5346,7 +5348,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-11-10"></script>
+<script type="module" src="social.js?v=2026-12-12-1"></script>
 <script type="module" src="community.js?v=2026-12-11-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{

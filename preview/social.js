@@ -1589,6 +1589,8 @@ function czFavPicker(k) {
 }
 /* تطبيع عربي للبحث: تشيل التشكيل والتطويل وتوحّد الألف والهمزات والتاء المربوطة والياء */
 function favNorm(s) {
+  /* بحث واحد لكل التطبيق: نفس التطبيع العربي بتاع norm في index.html */
+  if (typeof norm === "function") { try { return norm(s) } catch (e) {} }
   return String(s == null ? "" : s)
     .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
     .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
