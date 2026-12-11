@@ -1754,7 +1754,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-12b201';
+var BUILD='2026-12-12b202';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2795,8 +2795,17 @@ function sQcount(){
   for(var i=0;i<SV.entries.length;i++){ if(!SV.entries[i].h) n++ }
   var on=!!norm(SQ);
   if(on) box.classList.add('on'); else box.classList.remove('on');
-  if(c) c.textContent = on ? (n ? n+' نتيجة' : '') : '';
-  if(no) no.style.display = (on && !n) ? 'block' : 'none';
+  if(c) c.textContent = on ? (n ? n+' نتيجة' : '٠ نتيجة') : '';
+  /* لو لسه بنحمّل باقي أغاني المطرب، الصفر مش نهائي: نقول «بيدور» بدل «مفيش» */
+  var loading=false;
+  try{ loading=!!(SCUR&&!SX&&sxHas(SCUR.id)) }catch(eL){}
+  if(no){
+    if(on && !n){
+      no.textContent = loading ? 'بيدور… لسه بنحمّل باقي أغاني المطرب، والنتايج هتظهر لوحدها'
+        : ((SFILT&&SFILT!=='all') ? 'مفيش أغنية بالاسم ده في «'+((SFILT==='single')?'سينجل':'ألبوم')+'» — جرّب تاب «الكل»' : 'مفيش أغنية بالاسم ده');
+      no.style.display='block';
+    } else no.style.display='none';
+  }
 }
 function sRepaint(){
   var host=document.getElementById('songlist'); if(!host||!SCUR) return;
