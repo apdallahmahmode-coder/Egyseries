@@ -1754,7 +1754,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-12b200';
+var BUILD='2026-12-12b201';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2637,7 +2637,7 @@ document.getElementById('fgch').addEventListener('click',function(e){ var b=e.ta
 
 document.getElementById('fq').addEventListener('input',function(){ fq=norm(this.value); fapply(); try{ var st=navState(); st.v='films'; st.q=this.value; history.replaceState(st,'',location.hash) }catch(e){} });
 (function(){ var b=document.getElementById('flmorebtn'); if(b) b.addEventListener('click',function(){ try{ frender() }catch(e){} }); })();
-window.addEventListener('scroll',function(){ if(document.body.getAttribute('data-view')!=='films')return; kick(); if(fshown>=flist.length)return; if(window.innerHeight+window.scrollY>document.body.offsetHeight-900) frender() },{passive:true});
+window.addEventListener('scroll',function(){ if(document.body.getAttribute('data-view')!=='films')return; kick(); /* الأجنبي ليه قايمته وترقيمه؛ من غير السطر ده السكرول كان بيزوّد أعمال مصرية جوه شبكة الأجنبي */ if(window.FX&&FX.open) return; if(fshown>=flist.length)return; if(window.innerHeight+window.scrollY>document.body.offsetHeight-900) frender() },{passive:true});
 fload('film',function(){ fcounts(); fapply(); fload('series',function(){ fcounts(); gbuild(); try{ nowBuild(); }catch(e){} try{ heroPick(); }catch(e){} try{ clasBuild(); clsRailBuild(); }catch(e){} try{ ftLoad(function(){ if(document.body.getAttribute('data-view')==='films') fapply(); try{ nbuild() }catch(e){} }) }catch(e){} if(!wroute()){ if(!proute()){ try{ var hm=location.hash.match(/^#\/([a-z]+)\/?$/); if(hm && hm[1]!=='home' && document.querySelector('.view.'+hm[1])) go(hm[1]); }catch(e){} } } try{ if(window.czColdRoute) czColdRoute() }catch(e){} }) });
 gload(function(){ gbuild(); if(document.body.getAttribute('data-view')==='films') fapply() });
 try{ clasBuild() }catch(e){}
