@@ -1715,6 +1715,8 @@ function rec(id){ id=wlid(id); return UST[id]||(UST[id]={}) }
 function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<div class="np2"><div class="npi2"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div><b'+(lat?' dir="ltr" style="unicode-bidi:isolate"':'')+'>'+esc(s)+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+(k?'<em class="npk">'+esc(String(k))+'</em>':'')+'</div>' }
+/* سنة صالحة للعرض: الفاضي و0 و«0000»/«0001» مش سنة، فالسطر بيختفي بدل ما يتحوّل لتاريخ غلط */
+function yrOk(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||/^0+$/.test(s0)) return ''; var n=parseInt(s0,10); if(!isFinite(n)||n<1000||n>2100) return ''; return s0 }
 function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLowerCase()==='none'||s0.toLowerCase()==='null'||s0==='-') return ''; var n=parseInt(s0,10); if(isNaN(n)) return ''; if(n>2026) return 'قريبا'; if(n===0) return ''; return String(s0) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
@@ -2755,8 +2757,8 @@ function songSheet(id){
   var relTxt= rel==='album'?'ألبوم': rel==='single'?'سينجل': rel==='live'?'تسجيل حي': 'عمل';
   var tt=e.ar||e.t, sub=(e.ar&&e.t&&e.ar!==e.t)?e.t:'';
   var meta=relTxt;
-  if(alb&&alb.title) meta+=' · '+alb.title+(alb.year?' ('+alb.year+')':'');
-  else if(e.year) meta+=' · '+e.year;
+  if(alb&&alb.title) meta+=' · '+alb.title+(yrOk(alb.year)?' ('+yrOk(alb.year)+')':'');
+  else if(yrOk(e.year)) meta+=' · '+yrOk(e.year);
   var cr=e.cr&&typeof e.cr==='object'?e.cr:null, bits='';
   if(cr){
     if(cr.au) bits+='<div class="row"><span>كلمات</span><b>'+esc(cr.au)+'</b></div>';
@@ -2797,7 +2799,7 @@ function svRender(){
     if(e.h){ d.className='albh'; if(e.id) d.setAttribute('data-alb',e.id); var acv=(ALBD&&e.id&&ALBD.cv&&ALBD.cv[e.id])||'';
       if(e.title) d.setAttribute('data-albt',e.title);
       if(SCUR&&SCUR.name) d.setAttribute('data-albs',SCUR.name);
-      d.innerHTML=(acv?'<span class="albhcv" style="background-image:url('+esc(acv)+')"></span>':'')+'<div class="albhtx"><div class="albt">'+esc(e.title)+'</div><div class="albm">'+(e.year?e.year+' · ':'')+e.n+' أغنية</div></div>' }
+      d.innerHTML=(acv?'<span class="albhcv" style="background-image:url('+esc(acv)+')"></span>':'')+'<div class="albhtx"><div class="albt">'+esc(e.title)+'</div><div class="albm">'+(yrOk(e.year)?yrOk(e.year)+' · ':'')+e.n+' أغنية</div></div>' }
     else { d.className='srow2'; d.setAttribute('data-song',e.id); d.innerHTML=songHTML(e) }
     f.appendChild(d);
   }
@@ -2941,7 +2943,7 @@ function albPaint(x){
     if(ALBF==='studio'&&r.type==='live') continue;
     var key=r.album_id||(r.singer+'|'+r.title);
     h+='<div class="albc" data-alb="'+esc(key)+'" data-albt="'+esc(r.title||'')+'" data-albs="'+esc(r.singer||(x&&x.name)||'')+'">'+(r.cover?'<div class="albcv" style="background-image:url('+esc(r.cover)+')"></div>':albCard(r,'albcv'))
-      +'<div class="albt2">'+esc(r.title)+'</div><div class="albm2">'+(r.year?esc(String(r.year))+' · ':'')+((r.n||0)+' أغنية')+'</div></div>' }
+      +'<div class="albt2">'+esc(r.title)+'</div><div class="albm2">'+(yrOk(r.year)?esc(yrOk(r.year))+' · ':'')+((r.n||0)+' أغنية')+'</div></div>' }
   host.innerHTML=h||'<div class="albm2">مفيش ألبومات في التصنيف ده.</div>';
   sec.style.display='';
 }
@@ -2981,7 +2983,7 @@ function albumPaint(){
         var hh='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>'
           +'<div class="albhd">'+(cv?'<div class="albcv2" style="background-image:url('+esc(cv)+')"></div>':albCard({title:ca.title,singer:(SCUR&&SCUR.name)||'',year:ca.year},'albcv2'))
           +'<div class="albmeta"><div class="nm">'+esc(ca.title)+'</div>'
-          +'<div class="sub">'+(ca.year?esc(String(ca.year))+' · ':'')+ca.tracks.length+' أغنية</div>'
+          +'<div class="sub">'+(yrOk(ca.year)?esc(yrOk(ca.year))+' · ':'')+ca.tracks.length+' أغنية</div>'
           +'<div class="tyb">'+esc(alxType(ca.type))+'</div>'
           +((SCUR&&SCUR.name)?'<div class="who" data-albsing="'+esc(SCUR.name)+'">'+esc(SCUR.name)+' ←</div>':'')
           +'</div></div><div class="albsec"><h2>التراكات</h2>';
@@ -2995,7 +2997,7 @@ function albumPaint(){
   var ty=alxType(a.type), T=a.tracks||[];
   var h=hd+'<div class="albhd">'+(a.cover?'<div class="albcv2" style="background-image:url('+esc(a.cover)+')"></div>':albCard(a,'albcv2'))
     +'<div class="albmeta"><div class="nm">'+esc(a.title)+'</div>'
-    +'<div class="sub">'+(a.year?esc(String(a.year))+' · ':'')+(a.n||T.length)+' أغنية</div>'
+    +'<div class="sub">'+(yrOk(a.year)?esc(yrOk(a.year))+' · ':'')+(a.n||T.length)+' أغنية</div>'
     +'<div class="tyb">'+esc(ty)+'</div>'
     +(a.singer?'<div class="who" data-albsing="'+esc(a.singer)+'">'+esc(a.singer)+' ←</div>':'')
     +'</div></div>';
@@ -3026,7 +3028,7 @@ function trkOpen(artist,title,singer,dur){
   if(rels.length){
     h+='<div class="albsec"><h2>ظهرت في</h2>';
     for(var i=0;i<rels.length;i++){ var r=rels[i];
-      h+='<div class="relrow" data-relalb="'+esc((r.album||'')+'|'+(artist||''))+'"><span class="rt">'+esc(r.album||'')+'</span><span class="ry">'+esc(String(r.year||''))+' · '+esc(alxType(r.type))+'</span></div>' }
+      h+='<div class="relrow" data-relalb="'+esc((r.album||'')+'|'+(artist||''))+'"><span class="rt">'+esc(r.album||'')+'</span><span class="ry">'+esc(yrOk(r.year))+' · '+esc(alxType(r.type))+'</span></div>' }
     h+='</div>';
   } else h+='<div class="wempty">مفيش إصدارات مسجّلة للأغنية دي.</div>';
   host.innerHTML=h; go('trk');
