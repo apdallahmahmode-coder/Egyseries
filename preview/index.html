@@ -1711,7 +1711,7 @@ function rec(id){ id=wlid(id); return UST[id]||(UST[id]={}) }
 function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<div class="np2"><div class="npi2"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div><b'+(lat?' dir="ltr" style="unicode-bidi:isolate"':'')+'>'+esc(s)+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+(k?'<em class="npk">'+esc(String(k))+'</em>':'')+'</div>' }
-function yl(y){ var n=parseInt(y,10); if(!isNaN(n)&&n>2026) return 'قريبا'; if(y==null||y===''||n===0) return ''; return String(y) }
+function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLowerCase()==='none'||s0.toLowerCase()==='null'||s0==='-') return ''; var n=parseInt(s0,10); if(isNaN(n)) return ''; if(n>2026) return 'قريبا'; if(n===0) return ''; return String(s0) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
 var BUILD='2026-12-10b184';
@@ -2276,7 +2276,8 @@ function frender(){
     if(x.u) b+='<div class="t">'+esc(x.t)+'</div>';
     var rr=0; try{ rr=(rec(x.i)||{}).r||0 }catch(e){}
     var _ep=(x.ty||x.k==='series')?(parseInt(x.e,10)||epl(x.d)||0):0;
-    if(x.u) b+='<div class="y">'+esc(yl(x.y))+(_ep?' · '+_ep+' حلقة':'')+'</div>';
+    var _yr=yl(x.y), _eps=_ep?(_ep+' حلقة'):'';
+    if(x.u && (_yr||_eps)) b+='<div class="y">'+esc(_yr)+((_yr&&_eps)?' · ':'')+esc(_eps)+'</div>';
     b+=ftLine(x.i,'rev',x.y)+(rr?'<div class="rtg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>'+rr+'</div>':'');
     var gt=gtext(x.i); if(gt) b+='<div class="gn">'+esc(gt)+'</div>';
     b+='<div class="qa" data-id="'+esc(x.i)+'"><button data-qact="watched" data-id="'+esc(x.i)+'" aria-label="شاهدته" title="شاهدته: علّم إنك شفت العمل ده">✓</button><button data-qact="list" data-id="'+esc(x.i)+'" aria-label="أضف لقائمتي" title="أضف إلى قائمتي: بيتحفظ في قائمتك للمشاهدة بعدين">＋</button></div>';
