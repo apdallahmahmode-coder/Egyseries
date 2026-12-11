@@ -2367,8 +2367,8 @@ function heroPick(){
   add(FD.series); add(FD.film);
   if(!pool.length) return;
   /* RULE: the hero never shows a blank/white poster; pick a work that has a real one */
-  var clean=pool.filter(function(x){ return !isBlankP(x.u) && !x.ty });
-  if(!clean.length) clean=pool.filter(function(x){ return !isBlankP(x.u) });
+  var clean=pool.filter(function(x){ return !!x.u && !isBlankP(x.u) && !x.ty });
+  if(!clean.length) clean=pool.filter(function(x){ return !!x.u && !isBlankP(x.u) });
   if(clean.length) pool=clean;
   pool.sort(function(a,b){ return String(a.i)<String(b.i)?-1:1 });
   var slot=Math.floor(Date.now()/432e5)+HKOFF;
