@@ -604,8 +604,8 @@ async function deleteMyData() {
       }
     };
     try {
-      const { collectionGroup, query, where } = await fb();
-      await delWhere(query(collectionGroup(S.db, "photos"), where("uid", "==", uid), limit(50)));
+      const { query, where } = await fb();
+      await delWhere(query(collection(S.db, "queue"), where("uid", "==", uid), limit(50)));
     } catch (e) {}
     try {
       const { query, where } = await fb();
@@ -1228,7 +1228,9 @@ async function galPaint(host, k, w) {
   if (still.length !== galMine().length) galMineSave(still);
   if (cnt) { cnt.textContent = String(list.length); cnt.style.display = list.length ? "" : "none"; }
   let h = "";
-  list.forEach(x => { h += '<div class="galt" data-galopen="' + ea(x.id) + '"><img src="' + ea(x.img) + '" alt="" loading="lazy"></div>'; });
+  const adm = galIsAdmin();
+  list.forEach(x => { h += '<div class="galt" data-galopen="' + ea(x.id) + '"><img src="' + ea(x.img) + '" alt="" loading="lazy">'
+    + (adm ? '<div class="galx" data-galrmok="' + ea(x.id) + '">×</div>' : '') + '</div>'; });
   mine.forEach(x => {
     GALMAP[x.id] = x.img;
     h += '<div class="galt mine" data-galopen="' + ea(x.id) + '"><img src="' + ea(x.img) + '" alt="" loading="lazy"><div class="galw">قيد المراجعة</div><div class="galx" data-galrm="' + ea(x.id) + '">×</div></div>';
@@ -1278,20 +1280,28 @@ async function galUpload(host, k, w, file) {
   say("بنرفع الصورة…");
   try {
     const { collection, addDoc } = await fb();
-    const ref = await addDoc(collection(S.db, "works", galDoc(k, w), "photos"), {
+    /* RULE: الرفع بيروح لطابور queue، مش لصفحة العمل. الصورة بتتنقل لـworks لما المالك يوافق،
+       فمفيش أي صورة غير معتمدة ممكن حد يقراها. */
+    const up = addDoc(collection(S.db, "queue"), {
       uid: S.user.uid,
       st: "wait",
       img: data,
       nm: S.nick,
       w: String(w),
       k: k,
+      wid: galDoc(k, w),
       ts: Date.now()
     });
+    /* لو الشبكة أو القواعد رفضت، الـSDK ممكن يفضل معلّق: مؤقت ١٢ ثانية يطلّع رسالة فشل واضحة */
+    const ref = await Promise.race([
+      up,
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 12000))
+    ]);
     galMineAdd({ id: ref.id, k: k, w: String(w), img: data, ts: Date.now() });
     say("اترفعت. هتظهر للناس أول ما تتعتمد.");
     await galPaint(host, k, w);
   } catch (e) {
-    say("");
+    say("مقدرناش نرفع الصورة. جرّب تاني بعد شوية.");
     toast("مقدرناش نرفع الصورة، جرّب تاني");
   }
 }
@@ -1300,8 +1310,18 @@ async function galDel(host, k, w, id) {
   galMineDrop(id);
   try {
     const { doc, deleteDoc } = await fb();
-    await deleteDoc(doc(S.db, "works", galDoc(k, w), "photos", id));
+    await deleteDoc(doc(S.db, "queue", id));
   } catch (e) {}
+  await galPaint(host, k, w);
+}
+
+/* المالك بس: حذف صورة معتمدة من صفحة العمل */
+async function galDelOk(host, k, w, id) {
+  if (!galIsAdmin()) return;
+  try {
+    const { doc, deleteDoc } = await fb();
+    await deleteDoc(doc(S.db, "works", galDoc(k, w), "photos", id));
+  } catch (e) { toast("ماحصلش، جرّب تاني"); return; }
   await galPaint(host, k, w);
 }
 
@@ -1353,8 +1373,8 @@ async function modRender() {
   host.innerHTML = '<div class="modz"><div class="mzh">صور مستنية موافقتك</div><div class="mzc">بنجيب القائمة…</div></div>';
   let items = [];
   try {
-    const { collectionGroup, query, where, getDocs } = await fb();
-    const snap = await getDocs(query(collectionGroup(S.db, "photos"), where("st", "==", "wait")));
+    const { collection, query, where, getDocs } = await fb();
+    const snap = await getDocs(query(collection(S.db, "queue"), where("st", "==", "wait")));
     snap.forEach(d => items.push(Object.assign({ _id: d.id, _path: d.ref.path }, d.data())));
   } catch (e) {
     host.innerHTML = '<div class="modz"><div class="mzh">صور مستنية موافقتك</div><div class="mzc">مقدرناش نجيب القائمة دلوقتي.</div></div>';
@@ -1372,8 +1392,19 @@ async function modAct(path, ok) {
     for (let i = 0; i < bs.length; i++) bs[i].disabled = true;
   }
   try {
-    const { doc, updateDoc } = await fb();
-    await updateDoc(doc(S.db, path), { st: ok ? "ok" : "no", at: Date.now() });
+    const { doc, getDoc, setDoc, deleteDoc } = await fb();
+    const src = await getDoc(doc(S.db, path));
+    if (!src.exists()) throw new Error("gone");
+    const q = src.data() || {};
+    if (ok) {
+      /* الموافقة = نسخة معتمدة في مسار العمل + مسح الطابور */
+      const wid = q.wid || galDoc(q.k, q.w);
+      await setDoc(doc(S.db, "works", wid, "photos", src.id), {
+        uid: q.uid || "", st: "ok", img: q.img || "", nm: q.nm || "",
+        w: String(q.w || ""), k: q.k || "", ts: q.ts || Date.now(), at: Date.now()
+      });
+    }
+    await deleteDoc(doc(S.db, path));
     if (row && row.parentNode) {
       const gr = row.parentNode;
       gr.removeChild(row);
@@ -1709,6 +1740,12 @@ document.addEventListener("click", function (e) {
     e.stopPropagation();
     const box = c.closest(".czgal");
     if (box) galDel(box, box.getAttribute("data-galk"), box.getAttribute("data-galw"), c.getAttribute("data-galrm"));
+    return;
+  }
+  if ((c = t.closest("[data-galrmok]"))) {
+    e.stopPropagation();
+    const box = c.closest(".czgal");
+    if (box) galDelOk(box, box.getAttribute("data-galk"), box.getAttribute("data-galw"), c.getAttribute("data-galrmok"));
     return;
   }
   if ((c = t.closest("[data-galopen]"))) {
