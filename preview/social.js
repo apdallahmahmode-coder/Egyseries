@@ -706,21 +706,29 @@ async function authGoogle() {
 }
 
 /* ------------------------------------------------------------- favourites */
-function favHas(k, id) { return has(PROF.favs[k], id); }
-/* the single place the 5-item cap is enforced */
+function favHas(k, id) { return has(czFavArr(k), id); }
+/* favourites: add/remove one id, no cap. The library record (cz_user_v1) is the source
+   of truth so hearts elsewhere and the shelves here always agree. */
 function toggleFav(k, id) {
-  const a = PROF.favs[k];
-  if (!a || !id) return { ok: false };
-  const i = a.indexOf(id);
-  if (i >= 0) {
-    a.splice(i, 1);
-    saveProfile();
-    return { ok: true, on: false };
-  }
-  if (a.length >= FAVMAX) return { ok: false, full: true };
-  a.push(id);
-  saveProfile();
-  return { ok: true, on: true };
+  if (!id) return { ok: false };
+  const on = !favHas(k, id);
+  const st = favStoreGet();
+  const r0 = st[id] || {};
+  if (on) r0.l = true; else delete r0.l;
+  r0.ts = Date.now();
+  st[id] = r0;
+  favStoreSet(st);
+  try { if (window.czCloudPush) window.czCloudPush(id); } catch (e) {}
+  try {
+    const a = PROF && PROF.favs && PROF.favs[k];
+    if (Array.isArray(a)) {
+      const i = a.indexOf(id);
+      if (on && i < 0) a.push(id);
+      if (!on && i >= 0) a.splice(i, 1);
+      if (typeof saveProfile === "function") saveProfile();
+    }
+  } catch (e) {}
+  return { ok: true, on: on };
 }
 function favBtn(k, id, extra) {
   return '<button class="favb' + (extra || "") + (favHas(k, id) ? " on" : "") + '" data-fav="' + k + '" data-favid="' + ea(id) + '">★ مفضل</button>';
@@ -1480,7 +1488,7 @@ async function paintUser(uid) {
     for (let i = 0; i < arr.length; i++) { const c = favSlot(k, arr[i], true); if (c) cells.push(c); }
     if (!cells.length) return;
     while (cells.length < FAVMAX) cells.push('<div class="fvcol"><div class="fsl em' + (k === "song" ? " sg" : "") + '"></div></div>');
-    h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + arr.length + " من " + FAVMAX + "</div></div>";
+    h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + favLabel(arr.length) + "</div></div>";
     h += '<div class="fvr">' + cells.join("") + "</div></div>";
   });
   h += '<div class="urev"><div class="fvh"><div class="fvt">مراجعاته</div><div class="fvc" dir="ltr">' + revs.length + "</div></div>";
@@ -1511,7 +1519,31 @@ function goAccount() {
 }
 
 /* ---------------- مفضلة «حسابي»: ٣ خانات × ٥ مقاعد + منتقي من الكتالوج ---------------- */
-function czFavArr(k) { return (PROF.favs && Array.isArray(PROF.favs[k])) ? PROF.favs[k] : []; }
+/* ---------- المفضلة: مصدر واحد ----------
+   الرفوف هنا كانت بتقرا من بروفايل السوشيال (PROF.favs) بس، والقلوب في صفحات الأعمال
+   والأغاني بتكتب في سجل المكتبة (cz_user_v1). فالنتيجة إن اللي يتضاف بالقلب مايظهرش
+   في الرف، والـ+ في الرف مايضيفش. دلوقتي الاتنين على نفس السجل. */
+function favStoreGet() { try { return JSON.parse(localStorage.getItem("cz_user_v1") || "{}") || {}; } catch (e) { return {}; } }
+function favStoreSet(o) {
+  try { localStorage.setItem("cz_user_v1", JSON.stringify(o)); } catch (e) {}
+  try { if (window.UST) { for (const k in o) UST[k] = o[k]; } } catch (e) {}
+}
+function favKindOf(id) {
+  try { if (window.wfind) { const f = wfind(id); const w = f && (f.w || f); if (w) return (w.k === "film") ? "film" : "series"; } } catch (e) {}
+  if (/^cz_song_/.test(String(id))) return "song";
+  try { if (typeof songMeta === "function" && songMeta(id)) return "song"; } catch (e) {}
+  return null;
+}
+function favStoreIds(k) {
+  const o = favStoreGet(), out = [];
+  for (const id in o) { const r = o[id] || {}; if (r.l && favKindOf(id) === k) out.push(id); }
+  return out;
+}
+function czFavArr(k) {
+  const a = (PROF && PROF.favs && Array.isArray(PROF.favs[k])) ? PROF.favs[k].slice() : [];
+  favStoreIds(k).forEach(id => { if (a.indexOf(id) < 0) a.push(id); });
+  return a;
+}
 function czFavShelves() {
   let h = '<div class="czfavs" id="czFavs">';
   FAVKINDS.forEach(k => {
@@ -1519,7 +1551,7 @@ function czFavShelves() {
     for (let i = 0; i < arr.length; i++) { const c = favSlot(k, arr[i], false); if (c) cells.push(c); }
     const filled = cells.length;
     for (let i = filled; i < FAVMAX; i++) cells.push('<div class="fvcol"><div class="fsl em" data-favadd="' + k + '">+</div></div>');
-    h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + filled + " من " + FAVMAX + '</div></div><div class="fvr">' + cells.join("") + '</div></div>';
+    h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + favLabel(filled) + '</div></div><div class="fvr">' + cells.join("") + '</div></div>';
   });
   h += '<div class="fvn2">دوس + تختار من الكتالوج، و× تشيل. المفضلة بتتحفظ في حسابك.</div></div>';
   return h;
@@ -1532,6 +1564,7 @@ function czFavRender() {
 }
 let FVPK = null;
 function czFavClose() { const o = $("#czFvp"); if (o) o.remove(); FVPK = null; }
+function favLabel(n) { return n > FAVMAX ? ("أحدث " + FAVMAX + " من " + n) : String(n); }
 function czFavPicker(k) {
   czFavClose();
   const ttl = { film: "اختار أفلام", series: "اختار مسلسلات", song: "اختار أغاني" }[k] || "اختار";
@@ -1718,9 +1751,10 @@ document.addEventListener("click", function (e) {
   if ((c = t.closest("[data-fvpx]"))) { czFavClose(); return; }
   if ((c = t.closest("[data-fvadd]"))) {
     const k = c.getAttribute("data-fvadd"), id = c.getAttribute("data-fvid"), r = toggleFav(k, id);
-    if (r.full) { toast("الحد ٥ — شيل واحد الأول"); return; }
     if (!r.ok) { toast("ماتحفظش، جرّب تاني"); return; }
-    czFavList(); czFavRender();
+    czFavList();
+    try { czFavRender(); } catch (e) {}
+    try { if (typeof libRender === "function") libRender(); } catch (e) {}
     return;
   }
   if ((c = t.closest("[data-fempty]"))) {
