@@ -233,6 +233,24 @@ body[data-view="user"] .wrap.home{display:none}
 .modr button{font-family:Alm,serif;font-size:11.5px;font-weight:700;border-radius:9px;padding:7px 11px;cursor:pointer;border:1px solid var(--bd);background:#1b2230;color:var(--tx)}
 .modr button.ok{background:var(--ac);border-color:var(--ac);color:#0d1018}
 .modr button.no{color:#ff8a80;border-color:rgba(255,138,128,.45)}
+.czfavs{margin:16px 0 4px}
+.fvn2{font-size:10px;color:var(--mut);margin-top:9px;line-height:1.8}
+.fvp{position:fixed;inset:0;z-index:9997;background:rgba(6,8,12,.72);display:flex;align-items:flex-end;justify-content:center}
+.fvpb{width:100%;max-width:560px;max-height:84vh;background:var(--card);border:1px solid var(--bd);border-radius:16px 16px 0 0;display:flex;flex-direction:column;padding:12px 12px 0;box-sizing:border-box}
+.fvph{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.fvph b{font-family:AlmX,serif;font-size:14.5px}
+.fvpx{width:30px;height:30px;border-radius:50%;background:#1b2230;border:1px solid var(--bd);color:var(--tx);font-size:17px;line-height:1;cursor:pointer}
+.fvq{width:100%;box-sizing:border-box;background:#10141d;border:1px solid var(--bd);border-radius:11px;padding:10px 12px;color:var(--tx);font-family:Alm,serif;font-size:12.5px;margin-bottom:8px}
+.fvpl{overflow-y:auto;flex:1;padding-bottom:14px;-webkit-overflow-scrolling:touch}
+.fvrow{display:flex;align-items:center;gap:9px;border-top:1px solid rgba(58,67,88,.5);padding:8px 0}
+.fvrow:first-child{border-top:0}
+.fvrow img{width:44px;height:62px;flex:0 0 44px;border-radius:7px;object-fit:cover;background:#1b2230}
+.fvph2{width:44px;height:62px;flex:0 0 44px;border-radius:7px;background:#1b2230}
+.fvrow .fvn3{flex:1;min-width:0;font-size:12px;color:var(--tx);line-height:1.6}
+.fvrow .fvn3 small{display:block;color:var(--mut);font-size:10px}
+.fvrow button{font-family:Alm,serif;font-size:11.5px;font-weight:700;border-radius:9px;padding:7px 11px;cursor:pointer;border:1px solid var(--bd);background:#1b2230;color:var(--tx);flex:0 0 auto}
+.fvrow button.on{background:var(--ac);border-color:var(--ac);color:#0d1018}
+.fve{font-size:11.5px;color:var(--mut);padding:18px 0;text-align:center}
 `;
 
 function injectCSS() {
@@ -496,6 +514,7 @@ window.czSyncState = syncState;
 
 function renderAcct() {
   try { renderDel(); } catch (e) {}
+  try { czFavMount(); } catch (e) {}
   const host = $("#czAcct");
   if (!host) return;
   const u = S.user;
@@ -730,8 +749,12 @@ function songTitle(id, fallback) {
 function singerPic(id) {
   const m = songMeta(id);
   if (!m || !m.sg) return null;
+  const sid = m.sg.id || m.sg.i || "";
+  if (!sid) return null;
   const p = window.__PICS || {};
-  return p["cz_singer_" + m.sg.id] ? "sg/" + m.sg.id + ".webp" : null;
+  /* مفاتيح __PICS شكلها cz_singer_xxx، و id المطرب في SD.singers أصلاً بنفس الشكل،
+     فالتحقق بيكفي على الشكلين عشان الصورة متبقاش فاضية في خانة الأغاني. */
+  return (p[sid] || p["cz_singer_" + sid]) ? "sg/" + sid + ".webp" : null;
 }
 
 function favSlot(k, id, ro) {
@@ -1402,7 +1425,7 @@ async function paintUser(uid) {
     for (let i = 0; i < arr.length; i++) { const c = favSlot(k, arr[i], true); if (c) cells.push(c); }
     if (!cells.length) return;
     while (cells.length < FAVMAX) cells.push('<div class="fvcol"><div class="fsl em' + (k === "song" ? " sg" : "") + '"></div></div>');
-    h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc" dir="ltr">' + arr.length + " / " + FAVMAX + "</div></div>";
+    h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + arr.length + " من " + FAVMAX + "</div></div>";
     h += '<div class="fvr">' + cells.join("") + "</div></div>";
   });
   h += '<div class="urev"><div class="fvh"><div class="fvt">مراجعاته</div><div class="fvc" dir="ltr">' + revs.length + "</div></div>";
@@ -1430,6 +1453,85 @@ function goAccount() {
   if (v && v !== "account") S.prevView = v;
   window.go("account");
   window.scrollTo(0, 0);
+}
+
+/* ---------------- مفضلة «حسابي»: ٣ خانات × ٥ مقاعد + منتقي من الكتالوج ---------------- */
+function czFavArr(k) { return (PROF.favs && Array.isArray(PROF.favs[k])) ? PROF.favs[k] : []; }
+function czFavShelves() {
+  let h = '<div class="czfavs" id="czFavs">';
+  FAVKINDS.forEach(k => {
+    const arr = czFavArr(k).slice(0, FAVMAX), cells = [];
+    for (let i = 0; i < arr.length; i++) { const c = favSlot(k, arr[i], false); if (c) cells.push(c); }
+    const filled = cells.length;
+    for (let i = filled; i < FAVMAX; i++) cells.push('<div class="fvcol"><div class="fsl em" data-favadd="' + k + '">+</div></div>');
+    h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + filled + " من " + FAVMAX + '</div></div><div class="fvr">' + cells.join("") + '</div></div>';
+  });
+  h += '<div class="fvn2">دوس + تختار من الكتالوج، و× تشيل. المفضلة بتتحفظ في حسابك.</div></div>';
+  return h;
+}
+function czFavMount() { const el = $("#czFavHost"); if (el) el.innerHTML = czFavShelves(); }
+function czFavRender() {
+  const el = $("#czFavHost");
+  if (!el) return;
+  el.innerHTML = czFavShelves();
+}
+let FVPK = null;
+function czFavClose() { const o = $("#czFvp"); if (o) o.remove(); FVPK = null; }
+function czFavPicker(k) {
+  czFavClose();
+  const ttl = { film: "اختار أفلام", series: "اختار مسلسلات", song: "اختار أغاني" }[k] || "اختار";
+  const ov = document.createElement("div");
+  ov.className = "fvp"; ov.id = "czFvp";
+  ov.innerHTML = '<div class="fvpb"><div class="fvph"><b>' + ttl + '</b><button class="fvpx" data-fvpx>×</button></div>' +
+    '<input id="czFvq" class="fvq" placeholder="' + (k === "song" ? "اسم الأغنية أو المطرب…" : "اسم العمل…") + '">' +
+    '<div class="fvpl" id="czFvl"></div></div>';
+  document.body.appendChild(ov);
+  FVPK = k;
+  const q = ov.querySelector("#czFvq");
+  if (q) q.addEventListener("input", czFavList);
+  ov.addEventListener("click", ev => { if (ev.target === ov) czFavClose(); });
+  czFavList();
+  try { if (q) q.focus(); } catch (e) {}
+}
+function czFavRows(k, query) {
+  const q = String(query || "").trim().toLowerCase(), out = [];
+  if (k === "song") {
+    const sg = (window.SD && SD.singers) ? SD.singers : [];
+    for (let i = 0; i < sg.length && out.length < 60; i++) {
+      const s = sg[i] || {}, rows = s.s || [], sn = s.name || s.en || "";
+      for (let j = 0; j < rows.length && out.length < 60; j++) {
+        const r = rows[j]; if (!r || !r[0]) continue;
+        const t = r[3] || r[1] || "";
+        if (q && t.toLowerCase().indexOf(q) < 0 && String(r[1] || "").toLowerCase().indexOf(q) < 0 && sn.toLowerCase().indexOf(q) < 0) continue;
+        out.push({ id: r[0], t: t, sub: sn });
+      }
+    }
+  } else {
+    const list = (window.FD && (FD[k === "film" ? "film" : "series"])) || [];
+    for (let i = 0; i < list.length && out.length < 60; i++) {
+      const it = list[i]; if (!it || !it.i) continue;
+      const t = it.t || "";
+      if (q && t.toLowerCase().indexOf(q) < 0) continue;
+      out.push({ id: it.i, t: t, sub: it.y ? String(it.y) : "" });
+    }
+  }
+  return out;
+}
+function czFavList() {
+  const box = $("#czFvl"); if (!box || !FVPK) return;
+  const k = FVPK, q = (($("#czFvq") || {}).value || "");
+  const rows = czFavRows(k, q), cur = czFavArr(k);
+  if (!rows.length) { box.innerHTML = '<div class="fve">مفيش نتايج.</div>'; return; }
+  let h = "";
+  rows.forEach(r => {
+    const on = cur.indexOf(r.id) >= 0;
+    let im = "";
+    if (k === "song") { const p = singerPic(r.id); if (p) im = '<img src="' + ea(p) + '" alt="" onerror="this.remove()">'; }
+    else { const wf = window.wfind ? window.wfind(r.id) : null; const u = wf && wf.w && (wf.w.u || wf.w.v); if (u) im = '<img src="' + ea(u) + '" alt="" onerror="this.remove()">'; }
+    h += '<div class="fvrow">' + (im || '<div class="fvph2"></div>') + '<div class="fvn3">' + ea(r.t) + (r.sub ? '<small>' + ea(r.sub) + '</small>' : '') + '</div>' +
+      '<button class="' + (on ? "on" : "") + '" data-fvadd="' + k + '" data-fvid="' + ea(r.id) + '">' + (on ? "✓ مضاف" : "إضافة") + '</button></div>';
+  });
+  box.innerHTML = h;
 }
 
 /* ------------------------------------------------------------------ hooks */
@@ -1547,12 +1649,23 @@ document.addEventListener("click", function (e) {
     document.querySelectorAll('[data-fav="' + k + '"]').forEach(b => {
       if (b.getAttribute("data-favid") === id) b.classList.toggle("on", r.on);
     });
+    czFavRender();
     return;
   }
   if ((c = t.closest("[data-favrm]"))) {
     e.stopPropagation();
     toggleFav(c.getAttribute("data-favrm"), c.getAttribute("data-favid"));
     profRender();
+    czFavRender();
+    return;
+  }
+  if ((c = t.closest("[data-favadd]"))) { czFavPicker(c.getAttribute("data-favadd")); return; }
+  if ((c = t.closest("[data-fvpx]"))) { czFavClose(); return; }
+  if ((c = t.closest("[data-fvadd]"))) {
+    const k = c.getAttribute("data-fvadd"), id = c.getAttribute("data-fvid"), r = toggleFav(k, id);
+    if (r.full) { toast("الحد ٥ — شيل واحد الأول"); return; }
+    if (!r.ok) { toast("ماتحفظش، جرّب تاني"); return; }
+    czFavList(); czFavRender();
     return;
   }
   if ((c = t.closest("[data-fempty]"))) {
