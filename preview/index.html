@@ -1065,7 +1065,7 @@ body.fx #fsrtw{display:none}
 .atlw{grid-column:1/-1;min-height:190px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;text-align:right;padding:18px!important;position:relative;overflow:hidden;border-color:rgba(200,164,94,.35);background:#0d1017 url(art/lists_tile.webp) center/cover no-repeat}
 .atlw::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(9,12,19,.99) 0%,rgba(9,12,19,.97) 42%,rgba(9,12,19,.62) 64%,rgba(9,12,19,.06) 100%)}
 /* بلاطة «قوائم وترشيحات»: ثلاث بوسترات على الشمال + شارة + زرار واضح إن القسم يستاهل يتفتح */
-.atlw .atlp{position:absolute;top:0;bottom:0;inset-inline-end:0;width:50%;display:flex;align-items:center;justify-content:center;gap:7px;z-index:0;pointer-events:none}
+.atlw .atlp{position:absolute;top:0;bottom:0;inset-inline-end:0;width:43%;display:flex;align-items:center;justify-content:center;gap:7px;z-index:0;pointer-events:none}
 .atlw .atlp i{width:31%;max-width:74px;aspect-ratio:2/3;border-radius:10px;background-size:cover;background-position:center;box-shadow:0 10px 22px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.10);transform:rotate(-4deg)}
 .atlw .atlp i:nth-child(2){transform:rotate(0deg) translateY(-6px);z-index:1}
 .atlw .atlp i:nth-child(3){transform:rotate(4deg)}
@@ -1754,7 +1754,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-12b199';
+var BUILD='2026-12-12b200';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
