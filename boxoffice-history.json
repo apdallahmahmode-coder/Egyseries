@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T22:20:10+02:00",
+ "updated_at": "2026-12-11T16:14:13+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -865,6 +865,73 @@
     }
    ],
    "corroboration": "2026-12-10 evening: Al Masry Al Youm 4434545 supports Hadoota only at reported precision (2.607m daily, 192.2m cumulative, 15.4k tickets, 73 cinemas). No matching Leila report. Washwasha 514199 repeats the conflicting Film Yard series from Youm7 7649932; Leila 533,957 daily and 35.631m cumulative there vs tracker 491,691 and 15,281,128. Not published."
+  },
+  {
+   "d": "2026-12-10",
+   "captured_at": "2026-12-11T16:14:13+02:00",
+   "source": "cinema-track.com",
+   "status": "captured_not_published",
+   "total": 5844056,
+   "tickets": 35550,
+   "films": 5,
+   "rows": [
+    {
+     "d": "2026-12-10",
+     "f": "hadoota",
+     "rev": 4240206,
+     "tix": 25300,
+     "cin": 73,
+     "vs": -35.2,
+     "total": 196529604,
+     "st": "Now Playing",
+     "fetched": "2026-12-11T16:14:13+02:00"
+    },
+    {
+     "d": "2026-12-10",
+     "f": "leila-bazet-khalis",
+     "rev": 856972,
+     "tix": 5241,
+     "cin": 62,
+     "vs": -33.7,
+     "total": 16138100,
+     "st": "Now Playing",
+     "fetched": "2026-12-11T16:14:13+02:00"
+    },
+    {
+     "d": "2026-12-10",
+     "f": "wala-kan-ala-el-bal",
+     "rev": 328527,
+     "tix": 2229,
+     "cin": 42,
+     "vs": -0.4,
+     "total": 46902615,
+     "st": "Now Playing",
+     "fetched": "2026-12-11T16:14:13+02:00"
+    },
+    {
+     "d": "2026-12-10",
+     "f": "matloub-aaeleyan",
+     "rev": 309068,
+     "tix": 2115,
+     "cin": 43,
+     "vs": -1.8,
+     "total": 81737348,
+     "st": "Now Playing",
+     "fetched": "2026-12-11T16:14:13+02:00"
+    },
+    {
+     "d": "2026-12-10",
+     "f": "crybto",
+     "rev": 109283,
+     "tix": 665,
+     "cin": 14,
+     "vs": -22.9,
+     "total": 4381286,
+     "st": "Now Playing",
+     "fetched": "2026-12-11T16:14:13+02:00"
+    }
+   ],
+   "corroboration": "Awaiting independent confirmation. All five cumulative totals reconcile with the preceding capture."
   }
  ]
 }
