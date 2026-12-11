@@ -1742,6 +1742,18 @@ function isWideP(id){ return WIDEP.indexOf('|'+id+'|')>=0 }
 /* بوسترات بيضا/فاضية: مش تتحط في الهيرو */
 var BLANKP='|f1011621|f1473088|f2028438|f2052991|f2093772|n218|n220|n230|n231|n232|n233|n236|n237|n241|n244|n246|n247|n248|n251|n254|n256|n259|n260|n264|n267|n268|n269|n270|n272|n273|n275|n276|n278|n280|n281|n290|n293|n300|n302|n306|n320|n321|n323|n324|n325|n335|n341|n345|n347|n349|n350|n353|n359|n360|n369|n371|n374|n376|n377|n378|n385|n387|n390|n395|n396|n401|n403|n404|n409|n410|n411|n413|n417|n418|n419|n420|n422|n424|n425|n426|n427|n428|n429|n430|n431|n432|n433|n434|n435|n436|n437|n440|n441|n442|n444|n445|n446|n447|n448|n449|n450|n451|n452|n453|n455|n456|n457|n458|n459|n460|n461|n463|n464|n465|n467|n468|n469|n470|n471|n472|n473|n474|n475|n476|n477|n478|n479|n480|n481|n482|n483|n484|n485|n486|n487|n488|n489|n490|n491|n492|n493|n494|n495|n496|n497|n498|n499|n500|n501|n502|n506|n509|n510|n511|n512|n513|n514|n515|n516|n517|n518|n674|n675|n676|n677|n679|n680|n681|n682|n683|n685|n686|n687|n688|n689|n690|n691|n692|n693|n694|n698|n699|n700|n701|n702|n703|n704|n705|n706|n707|n708|n709|n710|n711|n712|n713|n714|n715|n716|n717|n718|n719|n720|n721|n722|n723|n724|n725|n726|n727|n728|n729|n730|n733|n734|n735|n737|n738|n740|n742|n743|n744|n745|n748|n749|n750|n751|n752|n753|n754|n755|n756|n758|n759|n760|n761|n762|n763|n764|n765|n766|n767|n768|n769|n770|n771|n772|n773|n774|n775|n776|n777|n778|n779|n780|n781|n783|n784|n785|n786|n787|n789|n790|n791|n792|n793|n794|n796|n797|n798|n800|n804|n805|n808|n811|n812|n813|n816|n825|n827|n831|n832|n833|n834|n835|n836|n837|n838|n839|n840|n841|n842|n843|n844|n845|n846|n847|n848|n849|n850|n851|n852|n853|n854|n855|n856|n857|n858|n859|n860|';
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
+/* --- أصول الصور: دومين مستقل (cz-assets) — كل مسار صورة لازم يمر من هنا --- */
+var ABASE='https://apdallahmahmode-coder.github.io/cz-assets/';
+var ARE=/^https?:\/\/apdallahmahmode-coder\.github\.io\/Egyseries\//i;
+function AZ(p){ if(!p) return p; var s=String(p);
+  if(/^https?:\/\//i.test(s)) return ARE.test(s)? s.replace(ARE,ABASE) : s;
+  s=s.replace(/^\.\.\//,'').replace(/^\.\//,'');
+  return /^(p|a|alb|foreign)\//.test(s)? ABASE+s : p }
+function czAssetsHTML(v){
+  return v.replace(/(\bsrc|\bdata-o|\bdata-src|\bhref)=(["'])(\.\.\/)?(p|a|alb|foreign)\//g,function(m,a,q,d,b){ return a+'='+q+ABASE+b+'/' })
+          .replace(/url\((["']?)(\.\.\/)?(p|a|alb|foreign)\//g,function(m,q,d,b){ return 'url('+q+ABASE+b+'/' })
+          .replace(/https?:\/\/apdallahmahmode-coder\.github\.io\/Egyseries\//g,ABASE) }
+function czHasAsset(v){ return v.indexOf('Egyseries/')>=0 || /["'(](\.\.\/)?(p|a|alb|foreign)\//.test(v) || v.indexOf('/p/')>=0 || v.indexOf('sg/')>=0 || v.indexOf('art/')>=0 }
 /* --- pth: صور مصغّرة (WebP 240w) مع الأصول كما هي --- */
 var PTH_RE=/src="((?:https?:\/\/[^"']*?\/|\.\.\/)?p\/([A-Za-z0-9_\-]+)\.webp)"/g;
 /* RULE: only ask for a thumbnail that exists in /pth. Everything else keeps its original poster, so no dead
@@ -1761,7 +1773,7 @@ function czThumbHTML(v){
     var d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
     if(!d||!d.set) return;
     Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,get:d.get,set:function(v){
-      if(typeof v==='string'&&(v.indexOf('/p/')>=0||v.indexOf('sg/')>=0||v.indexOf('art/')>=0)) v=czThumbHTML(v);
+      if(typeof v==='string'&&czHasAsset(v)) v=czThumbHTML(czAssetsHTML(v));
       d.set.call(this,v);
     }});
   }catch(e){}
@@ -1915,7 +1927,7 @@ function pmap(cb){
     .then(function(j){ if(j&&typeof j==='object'&&!(j instanceof Array)){ var o={},k,n=0; for(k in j){ if(Object.prototype.hasOwnProperty.call(j,k)&&typeof j[k]==='string'&&j[k].length>4){ o[k]=j[k]; n++ } } if(!n) throw 0; PMAP=o } else throw 0 })
     .catch(function(){ PMAP=null }).then(function(){ return fetch('posters_removed.json?v='+BUILD).then(function(r){ return r.ok?r.json():[] }).then(function(j){ if(j instanceof Array){ PRM={}; for(var q=0;q<j.length;q++) PRM[j[q]]=1 } }).catch(function(){}) }).then(function(){ return Promise.all([fetch('hidden_ids.json?v='+BUILD).then(function(r){ return r.ok?r.json():[] }).then(function(j){ if(j instanceof Array){ HID={}; for(var q=0;q<j.length;q++) HID[j[q]]=1 } }).catch(function(){}), fetch('types.json?v='+BUILD).then(function(r){ return r.ok?r.json():{} }).then(function(j){ if(j&&typeof j==='object'){ TYM={}; for(var t in j){ for(var q=0;q<j[t].length;q++) TYM[j[t][q]]=t } } }).catch(function(){})]) }).then(function(){ cb&&cb() })
 }
-function papply(m){ if(!FD[m]) return; if(HID) FD[m]=FD[m].filter(function(x){ return !HID[x.i] }); for(var k=0;k<FD[m].length;k++){ var x=FD[m][k]; if(TYM&&TYM[x.i]) x.ty=TYM[x.i]; if(PRM&&PRM[x.i]){ x.u=''; x.v=''; continue } if(isWideP(x.i)&&x.ty!=='sahra'){ x.u=''; x.v=''; continue } if(!PMAP) continue; var u=PMAP[x.i]; if(typeof u==='string'){ if(x.u&&x.v===x.u) x.v=u; x.u=u } } }
+function papply(m){ if(!FD[m]) return; if(HID) FD[m]=FD[m].filter(function(x){ return !HID[x.i] }); for(var k=0;k<FD[m].length;k++){ var x=FD[m][k]; if(TYM&&TYM[x.i]) x.ty=TYM[x.i]; if(PRM&&PRM[x.i]){ x.u=''; x.v=''; continue } if(isWideP(x.i)&&x.ty!=='sahra'){ x.u=''; x.v=''; continue } if(!PMAP) continue; var u=PMAP[x.i]; if(typeof u==='string'){ u=AZ(u); if(x.u&&x.v===x.u) x.v=u; x.u=u } } }
 var FLOAD_FAIL=0;
 function fload(m,cb){ if(m==='all'||m==='sahra'||m==='tv'){ var k=0,d=function(){ if(++k>=2) cb() }; fload('film',d); fload('series',d); return } if(FD[m]){cb();return}
   var url=(m==='film'?'films':'series')+'.json', tries=0;
@@ -2824,7 +2836,7 @@ function sPaintSorts(){
    releases) stays the fallback, so the page never depends on a file that may not ship. */
 var ALBX=null, ALBXQ=null, ALBM={}, ALBSONG={}, ALBSONGT={}, ALBD=null, ALBCUR=null, ALBCURT='', ALBCURS='', ALBF='all';
 function alxNorm(s){ return pnorm(s).replace(/\s+/g,'').toLowerCase() }
-function alxCover(c){ if(!c) return ''; var b=String(c).split('/').pop(); return b?('alb/'+b):'' }
+function alxCover(c){ if(!c) return ''; var b=String(c).split('/').pop(); return b?AZ('alb/'+b):'' }
 function alxType(t){ t=String(t||'album').toLowerCase(); return t==='live'?'حفلة':t==='single'?'سنجل':t==='ep'?'EP':'ألبوم' }
 function alxIndex(){
   ALBM={}; ALBD={cv:{}};
@@ -3450,7 +3462,7 @@ function epl(d){ if(!d) return 0; var m=String(d).match(/(\d{1,4})\s*حلق/); r
 var FPP=null,FPPD=false,FPPB=false,APBOOT=false;
 function fpload(cb){
   if(FPPD){ cb&&cb(); return }
-  fetch('foreign/people.json').then(function(r){ return r.ok?r.json():[] })
+  fetch(AZ('foreign/people.json')).then(function(r){ return r.ok?r.json():[] })
     .then(function(j){ FPP={}; (j||[]).forEach(function(id){ FPP[id]=1 }); FPPD=true; cb&&cb() })
     .catch(function(){ FPP={}; FPPD=true; cb&&cb() });
 }
@@ -3477,7 +3489,7 @@ function apaint(){
   for(var i=0;i<els.length;i++){ var el=els[i]; if(el.getAttribute('data-p')==='1') continue;
     el.setAttribute('data-p','1');
     var x=null; try{ x=axrec(pnorm(el.getAttribute('data-pn')).replace(/\s+/g,'')) }catch(e){}
-    if(x&&x.photo){ var im=document.createElement('img'); im.src=x.photo; im.alt=''; im.loading='lazy'; im.onerror=function(){ this.remove() }; el.appendChild(im) }
+    if(x&&x.photo){ var im=document.createElement('img'); im.src=AZ(x.photo); im.alt=''; im.loading='lazy'; im.onerror=function(){ this.remove() }; el.appendChild(im) }
   }
 }
 function fpaint(){
@@ -3485,7 +3497,7 @@ function fpaint(){
   var els=document.querySelectorAll('#workView .wcp[data-pq]');
   for(var i=0;i<els.length;i++){ var el=els[i]; if(el.getAttribute('data-p')==='1') continue;
     el.setAttribute('data-p','1'); var q=el.getAttribute('data-pq');
-    if(FPP&&FPP[q]){ var im=document.createElement('img'); im.src='foreign/img/'+q+'.webp'; im.alt=''; im.loading='lazy'; im.onerror=function(){ this.remove() }; el.appendChild(im) }
+    if(FPP&&FPP[q]){ var im=document.createElement('img'); im.src=AZ('foreign/img/'+q+'.webp'); im.alt=''; im.loading='lazy'; im.onerror=function(){ this.remove() }; el.appendChild(im) }
   }
 }
 document.addEventListener('click',function(e){
@@ -4010,7 +4022,7 @@ function pdraw(key){
       for(var q=0;q<e.w.length;q++) seen[norm(e.w[q].t)]=1;
       var fl=(p&&p.fl)||[];
       for(var q=0;q<fl.length;q++){ var r=fl[q], k=norm(r[1]); if(seen[k]) continue; seen[k]=1;
-        out.push({i:r[0],t:r[1],y:r[2]||0,m:(r[4]==='series'?'tv':'cinema'),f:1,u:(FXPST&&FXPST[r[0]])?'foreign/posters/'+r[0]+'.webp':''}) }
+        out.push({i:r[0],t:r[1],y:r[2]||0,m:(r[4]==='series'?'tv':'cinema'),f:1,u:(FXPST&&FXPST[r[0]])?AZ('foreign/posters/'+r[0]+'.webp'):''}) }
       PMG[key].w=out; pdraw(key);
     }) });
   }
@@ -4125,7 +4137,7 @@ function fxq(){ var q=document.getElementById('fq'); return q?String(q.value||''
 function fxload(cb){
   if(FX.idx){ cb&&cb(); return }
   if(FX.load){ FX.load.then(function(){ cb&&cb() }); return }
-  FX.load=fetch('foreign/index.json').then(function(r){ if(!r.ok) throw 0; return r.json() })
+  FX.load=fetch(AZ('foreign/index.json')).then(function(r){ if(!r.ok) throw 0; return r.json() })
     .then(function(j){ if(j&&j.films&&j.films.length){ FX.idx=j } else throw 0 })
     .catch(function(){ FX.idx=null })
     .then(function(){ cb&&cb() });
@@ -4133,13 +4145,13 @@ function fxload(cb){
 
 function fxgdLoad(){
   if(FX.gd||FX.gdl) return; FX.gdl=1;
-  fetch('foreign/genres.json').then(function(r){ return r.ok?r.json():null }).then(function(j){
+  fetch(AZ('foreign/genres.json')).then(function(r){ return r.ok?r.json():null }).then(function(j){
     if(j&&j.v){ FX.gd=j; fxgch(); if(FX.open) fxgrid(1) }
   }).catch(function(){});
 }
 function fxpLoad(){
   if(FX.pi||FX.pil) return; FX.pil=1;
-  fetch('foreign/pindex.json').then(function(r){ return r.ok?r.json():null }).then(function(j){ FX.pi=j||null }).catch(function(){});
+  fetch(AZ('foreign/pindex.json')).then(function(r){ return r.ok?r.json():null }).then(function(j){ FX.pi=j||null }).catch(function(){});
 }
 
   /* ---------- people: artists and directors in the search results ---------- */
@@ -4154,7 +4166,7 @@ function fxpLoad(){
     if(FXPST){ cb&&cb(); return }
     if(FXPSTL){ if(cb) FXPSTL.push(cb); return }
     FXPSTL=cb?[cb]:[];
-    fetch('foreign/poster_ids.json').then(function(r){ return r.ok?r.json():null })
+    fetch(AZ('foreign/poster_ids.json')).then(function(r){ return r.ok?r.json():null })
       .then(function(j){ FXPST={}; (j||[]).forEach(function(q){ FXPST[q]=1 }) })
       .catch(function(){ FXPST={} })
       .then(function(){ var q=FXPSTL||[]; FXPSTL=0; for(var i=0;i<q.length;i++) try{ q[i]() }catch(e){} });
@@ -4168,7 +4180,7 @@ function fxpLoad(){
   }
   function pplLoad(cb){
     if(PSL){ cb&&cb(); return }
-    fetch('foreign/people_search.json').then(function(r){ return r.ok?r.json():null })
+    fetch(AZ('foreign/people_search.json')).then(function(r){ return r.ok?r.json():null })
       .then(function(j){ PSL=(j&&j.length)?j:[] }).catch(function(){ PSL=[] })
       .then(function(){ PPL=null; cb&&cb() });
   }
@@ -4207,7 +4219,7 @@ function fxdirLoad(cb){
   if(FX.dir){ cb&&cb(); return }
   if(FX.dirl){ if(cb) FX.dirl.push(cb); return }
   FX.dirl=cb?[cb]:[];
-  fetch('foreign/dir.json').then(function(r){ return r.ok?r.json():null })
+  fetch(AZ('foreign/dir.json')).then(function(r){ return r.ok?r.json():null })
     .then(function(j){ FX.dir=(j&&typeof j==='object')?j:{} })
     .catch(function(){ FX.dir={} })
     .then(function(){ var q=FX.dirl||[]; FX.dirl=null; for(var i=0;i<q.length;i++){ try{ q[i]&&q[i]() }catch(e){} } });
@@ -4272,7 +4284,7 @@ function fxitems(){
 
 function fxpost(x,lazy){
   if(!x||x[6]!==1) return '';
-  var u='foreign/posters/'+esc(x[0])+'.webp';
+  var u=AZ('foreign/posters/'+esc(x[0])+'.webp');
   return lazy?'<img data-src="'+u+'" data-t="'+esc(x[1])+'" alt="" loading="lazy" decoding="async">':'<img src="'+u+'" alt="" loading="lazy">';
 }
 /* no free poster: draw a cover from the work's own data instead of a bare name card */
@@ -4343,7 +4355,7 @@ function fxshard(kind,id,cb){
   var n=parseInt(String(id).replace(/^Q/,''),10)%(kind==='f'?nf:np);
   var C=(kind==='f')?FX.sh:FX.psh;
   if(C[n]&&C[n][id]){ cb(C[n][id]); return }
-  fetch('foreign/'+kind+'/'+n+'.json').then(function(r){ if(!r.ok) throw 0; return r.json() })
+  fetch(AZ('foreign/'+kind+'/'+n+'.json')).then(function(r){ if(!r.ok) throw 0; return r.json() })
     .then(function(j){ C[n]=j; cb(j[id]||null) })
     .catch(function(){ cb(null) });
 }
@@ -4412,7 +4424,7 @@ function fpxLoad(cb){
   if(FPX){ cb&&cb(); return }
   if(FPXL){ if(cb) FPXL.push(cb); return }
   FPXL=cb?[cb]:[];
-  fetch('foreign/people_bio.json?v='+BUILD).then(function(r){ return r.ok?r.json():null })
+  fetch(AZ('foreign/people_bio.json')+'?v='+BUILD).then(function(r){ return r.ok?r.json():null })
     .then(function(j){
       var o={};
       if(j&&typeof j==='object'&&!(j instanceof Array)){
@@ -4463,7 +4475,7 @@ function fxperson(id,push){
       var x=fpxRec(id), head='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
       if(!p && !x){ host.innerHTML=head+'<div class="wempty">مش لاقيين الفنان ده.</div>'; return }
       var nm=String((x&&x.name)||(p&&p.n)||'').trim();
-      var ph=(x&&x.photo)?x.photo:((p&&p.ph)?('foreign/img/'+id+'.webp'):'');
+      var ph=(x&&x.photo)?x.photo:((p&&p.ph)?(AZ('foreign/img/'+id+'.webp')):'');
       var ax={name:nm,nationality:(x&&x.nationality)||'',birth:(x&&x.birth)||(p&&p.b)||'',death:(x&&x.death)||(p&&p.dd)||'',g:(x&&x.g)||''};
       var mt=ameta(ax), bio=String((x&&x.bio)||'').trim();
       var fl=(p&&p.fl)||[], cin=[], tv=[];
@@ -5146,7 +5158,7 @@ function listsLoad(cb){
     .then(function(){ var q=LQUE; LQUE=null; (q||[]).forEach(function(f){ f&&f() }) });
 }
 function lposter(id){ try{ var h=window.wfind?wfind(id):null; return (h&&h.w&&h.w.u)||null }catch(e){ return null } }
-function lpic(it){ if(!it) return null; var p=it.p; if(typeof p==='string'&&p){ if(/^https?:/i.test(p)) return p; if(p.indexOf('p/')===0) return '../'+p; return p } return lposter(it.i) }
+function lpic(it){ if(!it) return null; var p=it.p; if(typeof p==='string'&&p){ if(/^https?:/i.test(p)) return AZ(p); if(/^(p|a|alb|foreign)\//.test(p)) return AZ(p); return p } return lposter(it.i) }
 function listsIndex(){
   var host=document.getElementById('lgrid'); if(!host) return;
   listsLoad(function(){
@@ -5703,7 +5715,7 @@ function czCardDraw(id, cb){
   /* لو البوستر من أصل تاني، الكانفس بيتلوّث وtoDataURL بيرمي — في الحالة دي نرسم البطاقة من غير بوستر */
   var safe=function(){ try{ cv.toDataURL('image/png'); cb(cv) }catch(e){ try{ draw(null) }catch(e2){} cb(cv) } };
   var go=function(){ if(!src){ draw(null); cb(cv); return }
-    var im=new Image(); im.onload=function(){ draw(im); safe() }; im.onerror=function(){ draw(null); cb(cv) }; im.src=src };
+    var im=new Image(); try{ im.crossOrigin='anonymous' }catch(e){} im.onload=function(){ draw(im); safe() }; im.onerror=function(){ draw(null); cb(cv) }; im.src=src };
   try{ if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(go).catch(go) } else go() }catch(e){ go() }
 }
 function czShare(id){
