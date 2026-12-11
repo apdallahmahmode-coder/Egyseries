@@ -1356,14 +1356,164 @@ body[data-view="gsearch"] .wrap.home{display:none}
   <div id="gres"></div>
 </div>
 
+<style>
+/* ---------- اسمع حسب ذوقك: فلتر عقد + نوع، وقائمة أغاني بالكوفر واسم المطرب ---------- */
+.taste{margin:2px 0 14px;padding:12px;border:1px solid var(--bd);border-radius:16px;background:var(--card)}
+.tasteh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tasteh b{font:800 16px AlmX,serif;color:#f2f5fa}
+.tasteh span{font:700 11.5px Alm,sans-serif;color:var(--mut)}
+.tasterow{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-width:0}
+.tastel{flex:none;font:700 11.5px Alm,sans-serif;color:var(--mut);width:38px}
+.taste .gch{display:flex;gap:6px;overflow-x:auto;padding:1px 0;scrollbar-width:none;flex:1;min-width:0}
+.taste .gch::-webkit-scrollbar{display:none}
+.taste .gch button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:#cfd6e4;border-radius:999px;padding:6px 11px;font:700 11.5px Alm,sans-serif;cursor:pointer;white-space:nowrap}
+.taste .gch button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:#f0d79a}
+.tasteq{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;margin:4px 0 10px}
+.tasteq input{flex:1;min-width:0;background:none;border:0;outline:none;color:#e9edf6;font:600 13px Alm,sans-serif;text-align:right}
+.tastelist{display:block}
+.tzrow2{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.tzcv{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;background:#232b3b;display:flex;align-items:center;justify-content:center}
+.tzcv img{width:100%;height:100%;object-fit:cover;display:block}
+.tzcv.ph{background:#1b2130;border:1px solid rgba(58,67,88,.9)}
+.tzcv.ph .l{font:800 16px AlmX,serif;color:#e8c274}
+.tzinfo{flex:1;min-width:0;text-align:right}
+.tzt{font:700 13.5px Alm,sans-serif;color:#eef2f8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tzs{font:600 11.5px Alm,sans-serif;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tznone{padding:18px 4px;text-align:center;color:var(--mut);font:600 12.5px Alm,sans-serif}
+</style>
 <div class="wrap view singers">
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>موسيقى</h1><div class="meta" id="smeta"></div></div>
+  <div class="taste" id="taste">
+    <div class="tasteh"><b>اسمع حسب ذوقك</b><span id="tastemeta"></span></div>
+    <div class="tasterow"><span class="tastel">العقد</span><div class="gch" id="tastedec"></div></div>
+    <div class="tasterow" id="tastegenrow" style="display:none"><span class="tastel">النوع</span><div class="gch" id="tastegen"></div></div>
+    <div class="tasteq"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:#8b95a8;stroke-width:2"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="tasteq" type="search" placeholder="دوّر على أغنية أو مطرب" autocomplete="off" autocorrect="off"></div>
+    <div class="tastelist" id="tastelist"></div>
+    <div class="moreb" id="tastemore" style="display:none"><button id="tastemoreb">المزيد</button></div>
+  </div>
   <div class="srch2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="sq" type="search" placeholder="ابحث عن مطرب" autocomplete="off"></div>
   <div class="ctrls"><div class="seg2" id="mseg"><button data-m="singers" class="on">مطربون</button><button data-m="songs">أغاني</button></div><div style="flex:1"></div><div class="czfl" style="width:100%"><span>العرض</span><div class="seg2" id="sview"><button data-v="grid" class="on">شبكة</button><button data-v="row">صف</button></div><div class="seg2" id="ssize" style="margin-inline-start:8px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div></div>
   <div class="sgrid" id="sgrid"></div>
   <div class="songl" id="sglist" style="display:none"></div>
 </div>
 
+<script>
+/* ---------- اسمع حسب ذوقك: فلتر عقد + نوع على كتالوج الأغاني كله ----------
+   العقد من سنين الألبومات (واللي من غير سنة بيتحسب «بدون تاريخ»)، والنوع من
+   preview/music_genres.json (معرّف الأغنية → نوع). أي أغنية مش في الملف = «غير مصنّف».
+   القائمة بتعرض كوفر المطرب + اسم الأغنية + اسم المطرب، من غير أي لينك. */
+var TZ={rows:null,decN:null,dec:'',gen:'',q:'',shown:0,list:[],gm:null,gmTried:0};
+var TZPER=60;
+function tzDecOf(y){ return (y&&y>=1900)?(Math.floor(y/10)*10):0 }
+function tzHash(str){ var h=0, i; str=String(str||''); for(i=0;i<str.length;i++){ h=(h*31+str.charCodeAt(i))|0 } return h }
+function tzDecName(k){ return ({1950:'الخمسينات',1960:'الستينات',1970:'السبعينات',1980:'الثمانينات',1990:'التسعينات',2000:'٢٠٠٠',2010:'٢٠١٠',2020:'٢٠٢٠'})[k]||String(k) }
+function tzFmt(n){ try{ return Number(n).toLocaleString('ar-EG') }catch(e){ return String(n) } }
+function tzBuild(){
+  if(TZ.rows) return TZ.rows;
+  if(!window.SD||!SD.singers) return null;
+  var rows=[], seen={}, dec={}, i, j, k;
+  for(i=0;i<SD.singers.length;i++){
+    var g=SD.singers[i], ss=g.s||[], albs=g.albums||[], yr={};
+    for(j=0;j<albs.length;j++){
+      var a=albs[j], y=parseInt(a&&a.year,10)||0, tr=(a&&a.tracks)||[];
+      for(k=0;k<tr.length;k++){ var id=tr[k]&&tr[k][3]; if(id&&!yr[id]) yr[id]=y }
+    }
+    for(k=0;k<ss.length;k++){
+      var so=ss[k]; if(!so||!so[0]||seen[so[0]]) continue;
+      seen[so[0]]=1;
+      var yy=yr[so[0]]||0;
+      rows.push([i,k,yy]);
+      var dd=tzDecOf(yy); dec[dd]=(dec[dd]||0)+1;
+    }
+  }
+  /* ترتيب مخلوط وثابت: من غير كده أول مطرب في الكتالوج بيملا أول ٦٠ صف كلهم */
+  rows.sort(function(a,b){ return tzHash(SD.singers[a[0]].s[a[1]][0])-tzHash(SD.singers[b[0]].s[b[1]][0]) });
+  TZ.rows=rows; TZ.decN=dec;
+  return rows;
+}
+function tzLoadGenres(cb){
+  if(TZ.gm!==null||TZ.gmTried){ if(cb) cb(); return }
+  TZ.gmTried=1;
+  fetch('music_genres.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
+    .then(function(j){ TZ.gm=(j&&typeof j==='object'&&!Array.isArray(j))?j:{} })
+    .catch(function(){ TZ.gm={} })
+    .then(function(){ if(cb) cb() });
+}
+function tzSongId(r){ try{ return SD.singers[r[0]].s[r[1]][0] }catch(e){ return '' } }
+function tzGenreOf(id){ var m=TZ.gm; if(!m||!id) return ''; var v=m[id]; return (typeof v==='string'&&v)?v:'' }
+function tzDecChips(){
+  var host=document.getElementById('tastedec'); if(!host) return;
+  var d=TZ.decN||{}, out=['<button data-tzd=""'+(TZ.dec===''?' class="on"':'')+'>كل العقود</button>'];
+  [1950,1960,1970,1980,1990,2000,2010,2020].forEach(function(k){
+    var n=d[k]||0; if(!n) return;
+    out.push('<button data-tzd="'+k+'"'+(String(TZ.dec)===String(k)?' class="on"':'')+'>'+tzDecName(k)+' '+tzFmt(n)+'</button>');
+  });
+  if(d[0]) out.push('<button data-tzd="0"'+(String(TZ.dec)==='0'?' class="on"':'')+'>بدون تاريخ '+tzFmt(d[0])+'</button>');
+  host.innerHTML=out.join('');
+}
+function tzGenChips(){
+  var row=document.getElementById('tastegenrow'), host=document.getElementById('tastegen');
+  if(!row||!host||!TZ.rows) return;
+  if(!TZ.gm){ row.style.display='none'; return }
+  var cnt={}, none=0, i, r;
+  for(i=0;i<TZ.rows.length;i++){ r=TZ.rows[i]; var gg=tzGenreOf(tzSongId(r)); if(gg) cnt[gg]=(cnt[gg]||0)+1; else none++ }
+  var keys=Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a] });
+  if(!keys.length){ row.style.display='none'; return }
+  row.style.display='flex';
+  var out=['<button data-tzg=""'+(TZ.gen===''?' class="on"':'')+'>كل الأنواع</button>'];
+  keys.forEach(function(k2){ out.push('<button data-tzg="'+esc(k2)+'"'+(TZ.gen===k2?' class="on"':'')+'>'+esc(k2)+' '+tzFmt(cnt[k2])+'</button>') });
+  if(none) out.push('<button data-tzg="__none"'+(TZ.gen==='__none'?' class="on"':'')+'>غير مصنّف '+tzFmt(none)+'</button>');
+  host.innerHTML=out.join('');
+}
+function tzFilter(){
+  var rows=TZ.rows||[], q=norm(TZ.q||''), out=[], i;
+  for(i=0;i<rows.length;i++){
+    var r=rows[i], g=SD.singers[r[0]], so=(g&&g.s)?g.s[r[1]]:null; if(!so) continue;
+    if(TZ.dec!==''){ if(String(tzDecOf(r[2]))!==String(TZ.dec)) continue }
+    if(TZ.gen!==''){
+      var gg=tzGenreOf(so[0]);
+      if(TZ.gen==='__none'){ if(gg) continue } else if(gg!==TZ.gen) continue;
+    }
+    if(q){ var hay=norm((so[1]||'')+' '+(g.name||'')+' '+(g.en||'')); if(hay.indexOf(q)<0) continue }
+    out.push(r);
+  }
+  return out;
+}
+function tzRowHTML(r){
+  var g=SD.singers[r[0]], so=g.s[r[1]], y=r[2];
+  var meta=(g.name||'')+((y&&y>=1900)?(' · '+yl(y)):'');
+  return '<div class="tzrow2">'+pic(g,'tzcv')+'<div class="tzinfo"><div class="tzt">'+esc(so[1]||'')+'</div><div class="tzs">'+esc(meta)+'</div></div></div>';
+}
+function tzPaint(reset){
+  var host=document.getElementById('tastelist'); if(!host||!TZ.rows) return;
+  if(reset!==false){ TZ.list=tzFilter(); TZ.shown=TZPER }
+  var n=Math.min(TZ.shown,TZ.list.length), h='', i;
+  for(i=0;i<n;i++) h+=tzRowHTML(TZ.list[i]);
+  host.innerHTML = h || '<div class="tznone">مفيش أغاني بالفلتر ده</div>';
+  var m=document.getElementById('tastemeta');
+  if(m) m.textContent = tzFmt(TZ.list.length)+' أغنية';
+  var more=document.getElementById('tastemore');
+  if(more) more.style.display = TZ.list.length>TZ.shown ? 'flex' : 'none';
+}
+function tzInit(){
+  if(!window.SD||!SD.singers) return;
+  if(!tzBuild()) return;
+  tzDecChips();
+  if(!TZ.painted){ TZ.painted=1; tzPaint(true) }
+  if(TZ.gm===null) tzLoadGenres(function(){ tzGenChips(); tzPaint(true) });
+  else tzGenChips();
+}
+window.tzInit=tzInit;
+(function(){
+  var d=document.getElementById('tastedec'), g=document.getElementById('tastegen');
+  if(d) d.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button'); if(!b) return; TZ.dec=b.getAttribute('data-tzd')||''; tzDecChips(); tzPaint(true) });
+  if(g) g.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button'); if(!b) return; TZ.gen=b.getAttribute('data-tzg')||''; tzGenChips(); tzPaint(true) });
+  var q=document.getElementById('tasteq');
+  if(q){ var tm=null; q.addEventListener('input',function(){ TZ.q=this.value; clearTimeout(tm); tm=setTimeout(function(){ tzPaint(true) },220) }) }
+  var mb=document.getElementById('tastemoreb');
+  if(mb) mb.addEventListener('click',function(){ TZ.shown+=TZPER; tzPaint(false) });
+})();
+</script>
 <div class="wrap view box">
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>شباك التذاكر</h1><div class="meta" id="bmeta"></div></div>
   <div class="ctrls"><div class="seg2" id="bseg"><button data-b="bo" class="on">الإيرادات</button><button data-b="now">في السينما دلوقتي</button></div><div style="flex:1"></div></div>
@@ -1754,7 +1904,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-12b202';
+var BUILD='2026-12-12b203';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -1971,7 +2121,7 @@ function go(v){
   if(v==='singer'){ var sid=(SCUR&&SCUR.id)||''; if(!(cur.v==='singer'&&cur.sid===sid)) pushNav({v:'singer',sid:sid},'#/singer/'+encodeURIComponent(sid)) }
   else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'){ if(cur.v!==v) pushNav({v:v},'#/'+v) }
   document.body.setAttribute('data-view',v); if(v==='films'){ try{ frestore() }catch(e){} try{ pltload(); }catch(e){}
-  try{ rtload(function(){ try{ if(document.body.getAttribute('data-view')==='films'){ fapply(); if(window.FX&&FX.open) fxgrid(1) } }catch(e){} }) }catch(e){} try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(srender) }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
+  try{ rtload(function(){ try{ if(document.body.getAttribute('data-view')==='films'){ fapply(); if(window.FX&&FX.open) fxgrid(1) } }catch(e){} }) }catch(e){} try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
 document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('click',function(){
   var t=n.getAttribute('data-tab'); if(t==='search'){ go('gsearch'); setTimeout(function(){var g=document.getElementById('gq'); if(g)g.focus()},60); return } go(t) }) });
 document.querySelectorAll('[data-go]').forEach(function(e){ e.addEventListener('click',function(){ go(e.getAttribute('data-go')) }) });
