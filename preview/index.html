@@ -232,11 +232,11 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .fc:active .fb{transform:scale(.985)}
 /* ختم سينمازيكا على بوسترات المسلسلات (عربي وأجنبي): overlay بـCSS، مش محروق على الصور.
    ملف واحد 300px بيتكرر من الكاش، pointer-events:none عشان مايمنعش الضغط على الكارت. */
-.pseal::after{content:"";position:absolute;right:4%;bottom:4%;width:20%;min-width:38px;max-width:90px;aspect-ratio:1/1;
-  background:url(img/seal.webp) center/contain no-repeat;opacity:.85;pointer-events:none;z-index:4;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
-/* بوستر صفحة العمل أصغر من الكارت، فبياخد نسبة أقل عشان ما يغطّيش عنوان البوستر */
-.wpost.pseal::after{width:26%;min-width:34px;max-width:64px;right:5%;bottom:5%}
+.pseal::after{content:"";position:absolute;right:4%;top:4%;width:15%;min-width:30px;max-width:64px;aspect-ratio:1/1;
+  background:url(img/seal.webp) center/contain no-repeat;opacity:.7;pointer-events:none;z-index:4;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+/* بوستر صفحة العمل: نفس النسبة، فوق يمين، بعيد عن عنوان البوستر اللي تحت */
+.wpost.pseal::after{width:15%;min-width:30px;max-width:64px;right:5%;top:5%}
 .fb img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s}
 .fb img.in{opacity:1}
 .fb .fxcov,.nwf .fxcov,.cb .fxcov{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -1731,7 +1731,7 @@ function yrOk(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||/^0+$/.test(s0))
 function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLowerCase()==='none'||s0.toLowerCase()==='null'||s0==='-') return ''; var n=parseInt(s0,10); if(isNaN(n)) return ''; if(n>2026) return 'قريبا'; if(n===0) return ''; return String(s0) }
 function norm(s){return (s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-11b185';
+var BUILD='2026-12-11b186';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
