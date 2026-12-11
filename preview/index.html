@@ -362,6 +362,7 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .srow2 .l1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .srow2 .t{font-size:13px;font-weight:700;line-height:1.35}
 .srow2 .d{font-size:10.5px;color:var(--ac);white-space:nowrap}
+.jtb{display:inline-block;font:700 9.5px Alm,sans-serif;color:#0d1018;background:var(--ac);border-radius:6px;padding:2px 6px;margin-inline-start:6px;vertical-align:middle;line-height:1.5}
 .sxnote{font-size:11.5px;color:var(--ac);padding:0 2px 8px}
 .ctl{display:flex;align-items:center;gap:8px;margin-top:10px}
 .st{position:relative;display:inline-block;direction:ltr;font-size:15px;line-height:1;letter-spacing:1.5px;cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -2656,13 +2657,18 @@ document.getElementById('sq').addEventListener('input',srender);
 var SV={entries:[],shown:0,chunk:40};
 var SQ='';
 function ea(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
+/* RULE: الأغنية المشتركة بين مطربين بتفضل في قايمة الاتنين، وبتاخد شارة «مشترك» بس.
+   الخريطة جاية من songs.json -> joint = {albumId:[songId,...]}. */
+var JSET=null;
+function isJoint(id){ if(!JSET){ JSET={}; var j=(SD&&SD.joint)||{}; for(var k in j){ (j[k]||[]).forEach(function(x){ JSET[x]=1 }) } } return !!JSET[id] }
+function jtb(id){ return isJoint(id)?'<span class="jtb">مشترك</span>':'' }
 function songHTML(e){
   var r=rec(e.id), v=r.r||0, w=(v/5*100);
   var st='<div class="st" data-st="'+e.id+'"><span class="stb">★★★★★</span><span class="stf" style="width:'+w+'%">★★★★★</span></div>';
   var like='<button class="ib'+(r.l?' on':'')+'" data-like="'+e.id+'" aria-label="أحببتها"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.6-7.4-9.4a4.2 4.2 0 0 1 7.4-2.6 4.2 4.2 0 0 1 7.4 2.6c0 4.8-7.4 9.4-7.4 9.4z"/></svg></button>';
   var later='<button class="ib'+(r.w?' on':'')+'" data-later="'+e.id+'" aria-label="حفظ"><svg viewBox="0 0 24 24"><path d="M6.5 4h11v16.4l-5.5-3.7-5.5 3.7z"/></svg></button>';
   var tt=e.ar?e.ar:e.t;
-  return '<div class="sr1"><div class="t">'+esc(tt)+'</div>'+st+like+later+'</div>';
+  return '<div class="sr1"><div class="t">'+esc(tt)+jtb(e.id)+'</div>'+st+like+later+'</div>';
 }
 var SFILT='all', SVREL={};
 /* RULE: czSingRec builds each album track row as [title, durationSeconds, positionInS, songId].
@@ -2776,7 +2782,7 @@ function songSheet(id){
   var heard='<button class="ib hb'+(r.p?' on':'')+'" data-heard="'+id+'"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>تم الاستماع</button>';
   var like='<button class="ib'+(r.l?' on':'')+'" data-like="'+id+'"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.6-7.4-9.4a4.2 4.2 0 0 1 7.4-2.6 4.2 4.2 0 0 1 7.4 2.6c0 4.8-7.4 9.4-7.4 9.4z"/></svg></button>';
   var later='<button class="ib'+(r.w?' on':'')+'" data-later="'+id+'"><svg viewBox="0 0 24 24"><path d="M6.5 4h11v16.4l-5.5-3.7-5.5 3.7z"/></svg></button>';
-  var h='<div class="x">×</div><div class="songsheet"><div class="sh2">'+esc(tt)+'</div>'
+  var h='<div class="x">×</div><div class="songsheet"><div class="sh2">'+esc(tt)+jtb(id)+'</div>'
     +(sub?'<div class="sline" dir="ltr" style="text-align:right;unicode-bidi:isolate">'+esc(sub)+'</div>':'')
     +'<div class="sline">'+esc(x.name||'')+'</div>'
     +'<div class="srel">'+esc(meta)+'</div>'
@@ -3199,6 +3205,7 @@ function sdLoad(cb){
       var nm=sDisp(s.a), en=sEnOf(s.e,s.a);
       return {id:s.i,name:nm,en:en,year:s.y,initial:initialOf(nm,en),n:ss.length,albums:al,s:ss,pic:!!(window.__PICS[s.i]||s.p)}
     })};
+    SD.joint=j.joint||{};
     sdUnionV10();
     srender();
     document.getElementById('smeta').textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة';
