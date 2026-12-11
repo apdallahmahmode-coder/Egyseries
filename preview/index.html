@@ -230,6 +230,13 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .fc .qa{margin-top:auto}
 .fb{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:#232b3b;border:1px solid rgba(58,67,88,.9);box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .16s ease}
 .fc:active .fb{transform:scale(.985)}
+/* ختم سينمازيكا على بوسترات المسلسلات (عربي وأجنبي): overlay بـCSS، مش محروق على الصور.
+   ملف واحد 300px بيتكرر من الكاش، pointer-events:none عشان مايمنعش الضغط على الكارت. */
+.pseal::after{content:"";position:absolute;right:4%;bottom:4%;width:20%;min-width:38px;max-width:90px;aspect-ratio:1/1;
+  background:url(img/seal.webp) center/contain no-repeat;opacity:.85;pointer-events:none;z-index:4;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+/* بوستر صفحة العمل أصغر من الكارت، فبياخد نسبة أقل عشان ما يغطّيش عنوان البوستر */
+.wpost.pseal::after{width:26%;min-width:34px;max-width:64px;right:5%;bottom:5%}
 .fb img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s}
 .fb img.in{opacity:1}
 .fb .fxcov,.nwf .fxcov,.cb .fxcov{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -2286,7 +2293,7 @@ function frender(){
   for(var i=fshown;i<end;i++){
     var x=flist[i], c=document.createElement('div'); c.className='fc'+(x.ty==='sahra'?' land':''); c.setAttribute('data-k',i);
     var isC=(x.ty!=='sahra')&&isContainP(x.i); /* بوستر بعيد عن ٢:٣: الصورة كاملة على خلفية مبلّطة منها */
-    var b='<div class="fb'+(isC?' ctfb':'')+'">'+(x.u?(isC?'<img class="fbbg" src="'+x.u+'" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fbim" data-src="'+x.u+'" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">':'<img data-src="'+x.u+'" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">'):ph(x.t,yl(x.y),kindOf(x)))+'</div>';
+    var b='<div class="fb'+(isC?' ctfb':'')+((x.k==='series')?' pseal':'')+'">'+(x.u?(isC?'<img class="fbbg" src="'+x.u+'" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fbim" data-src="'+x.u+'" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">':'<img data-src="'+x.u+'" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">'):ph(x.t,yl(x.y),kindOf(x)))+'</div>';
     if(x.u) b+='<div class="t">'+esc(x.t)+'</div>';
     var rr=0; try{ rr=(rec(x.i)||{}).r||0 }catch(e){}
     var _ep=(x.ty||x.k==='series')?(parseInt(x.e,10)||epl(x.d)||0):0;
@@ -3808,7 +3815,7 @@ function wdraw(hit){
   var QAR='<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(w.i)+'">＋ قائمتي</button><button class="b3" data-qact="watched" data-id="'+esc(w.i)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(w.i)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-share="'+esc(w.i)+'" aria-label="شارك">⤴ شارك</button></div>';
   if(src) h+='<div class="whero"><div class="wbg"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
   var _ctp=!!(src&&w.ty!=='sahra'&&isContainP(w.i));
-  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost'+(_ctp?' ctp':'')+'">'+(src?(_ctp?'<img class="wbg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"><img class="wimg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="">':'<img loading="lazy" decoding="async" src="'+esc(src)+'" alt="">'):ph(t,y,kind))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1 data-nt="1">'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+wrtspan(w,node)+'</div>'+QAR+'</div></div>';
+  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost'+(_ctp?' ctp':'')+(w.k==='series'?' pseal':'')+'">'+(src?(_ctp?'<img class="wbg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"><img class="wimg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="">':'<img loading="lazy" decoding="async" src="'+esc(src)+'" alt="">'):ph(t,y,kind))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1 data-nt="1">'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+wrtspan(w,node)+'</div>'+QAR+'</div></div>';
   h+='<div class="wgrid"><div class="wcol1">';
   h+=wtabbar();
   h+=wpanel('cast', cast? wcastE(cast) : wnote('مفيش بيانات بطولة مسجّلة للعمل ده.'));
@@ -4391,7 +4398,7 @@ function fxcover(x){
 }
 function fxcard(x){
   var y=yl(x[2]);
-  return '<div class="fc" data-fx="'+esc(x[0])+'"><div class="fb">'+(fxpost(x,1)||fxcover(x)||ph(x[1],y,'فيلم أجنبي'))+'</div>'+
+  return '<div class="fc" data-fx="'+esc(x[0])+'"><div class="fb'+(x[3]==='series'?' pseal':'')+'">'+(fxpost(x,1)||fxcover(x)||ph(x[1],y,'فيلم أجنبي'))+'</div>'+
          '<div class="t" dir="ltr" style="unicode-bidi:isolate">'+esc(x[1])+'</div>'+
          '<div class="y">'+esc(y||'')+'</div>'+(fxgtext(x[0])?'<div class="fxgn">'+esc(fxgtext(x[0]))+'</div>':'')+'</div>';
 }
@@ -4486,7 +4493,7 @@ function fxwork(id,keep){
     var fpo=(f.po&&String(f.po))||((window.FXPST&&FXPST[id])?('posters/'+id+'.webp'):'');
     var fpu=fpo?AZ('foreign/'+fpo):'';
     if(fpu) h+='<div class="whero"><div class="wbg"><img src="'+esc(fpu)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img src="'+esc(fpu)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
-    h+='<div class="wph">'+(fpu?'<div class="wpcol"><div class="wpost"><img src="'+esc(fpu)+'" alt=""></div></div>':'')+'<div class="whead"><h1 data-nt="1" dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>'+
+    h+='<div class="wph">'+(fpu?'<div class="wpcol"><div class="wpost'+(isS?' pseal':'')+'"><img src="'+esc(fpu)+'" alt=""></div></div>':'')+'<div class="whead"><h1 data-nt="1" dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>'+
        '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div></div></div>';
     h+='<div class="wgrid"><div class="wcol1">';
     h+=wtabbar();
