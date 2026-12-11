@@ -2637,13 +2637,13 @@ function songHTML(e){
   return '<div class="sr1"><div class="t">'+esc(tt)+'</div>'+st+like+later+'</div>';
 }
 var SFILT='all', SVREL={};
-/* RULE: a singer's album rows carry track POINTERS, not objects: the 6th field of an album
-   row is a list of positions into that singer's own song list (x.s). Older shapes stored
-   [?, ?, index] objects, so read both without assuming one. */
-function trkIx(t){ return (typeof t==='number')? t : ((t&&typeof t[2]==='number')? t[2] : -1) }
+/* RULE: czSingRec builds each album track row as [title, durationSeconds, positionInS, songId].
+   Field 3 is the song id and the only stable key. Field 2 is a position inside x.s, not a
+   song id; reading a song list with it is what left every album track without a song. */
+function trkSongId(t){ return (t&&typeof t[3]==='string'&&t[3])? t[3] : '' }
 function sRelMap(x){
   var m={}, inAlb={};
-  (x.albums||[]).forEach(function(a){ (a.tracks||[]).forEach(function(t){ inAlb[trkIx(t)]=1 }) });
+  (x.albums||[]).forEach(function(a){ (a.tracks||[]).forEach(function(t){ inAlb[t[2]]=1 }) });
   for(var i=0;i<x.s.length;i++){
     var b=(x.s[i][4]||[]);
     m[i]= inAlb[i] ? 'album' : 'single';
@@ -2729,7 +2729,7 @@ function songSheet(id){
   if(i<0) return;
   var e=sRow(x,i,0), r=rec(id);
   var alb=null;
-  (x.albums||[]).forEach(function(a){ (a.tracks||[]).forEach(function(t){ if(trkIx(t)===i) alb=a }) });
+  (x.albums||[]).forEach(function(a){ (a.tracks||[]).forEach(function(t){ if(t[2]===i) alb=a }) });
   var rel=e.rel||'';
   var relTxt= rel==='album'?'ألبوم': rel==='single'?'سينجل': rel==='live'?'تسجيل حي': 'عمل';
   var tt=e.ar||e.t, sub=(e.ar&&e.t&&e.ar!==e.t)?e.t:'';
@@ -2794,7 +2794,7 @@ function sPop(e){ var r=rec(e.id); return (e.base||0)+(r.ls||0) }
 function hasPlays(){ try{ for(var k in UST){ if(UST[k]&&UST[k].ls>0) return true } }catch(e){} return false }
 function sYears(x){
   var m={};
-  x.albums.forEach(function(a){ a.tracks.forEach(function(t){ var i=trkIx(t), y=a.year||0; if(!(m[i]>=y)) m[i]=y }) });
+  x.albums.forEach(function(a){ a.tracks.forEach(function(t){ var i=t[2], y=a.year||0; if(!(m[i]>=y)) m[i]=y }) });
   return m;
 }
 function sBuild(x){
@@ -2919,7 +2919,7 @@ function albPaint(x){
     if(ALBF==='live'&&r.type!=='live') continue;
     if(ALBF==='studio'&&r.type==='live') continue;
     var key=r.album_id||(r.singer+'|'+r.title);
-    h+='<div class="albc" data-alb="'+esc(key)+'">'+(r.cover?'<div class="albcv" style="background-image:url('+esc(r.cover)+')"></div>':albCard(r,'albcv'))
+    h+='<div class="albc" data-alb="'+esc(key)+'" data-albt="'+esc(r.title||'')+'" data-albs="'+esc(r.singer||(x&&x.name)||'')+'">'+(r.cover?'<div class="albcv" style="background-image:url('+esc(r.cover)+')"></div>':albCard(r,'albcv'))
       +'<div class="albt2">'+esc(r.title)+'</div><div class="albm2">'+(r.year?esc(String(r.year))+' · ':'')+((r.n||0)+' أغنية')+'</div></div>' }
   host.innerHTML=h||'<div class="albm2">مفيش ألبومات في التصنيف ده.</div>';
   sec.style.display='';
@@ -2951,22 +2951,23 @@ function albCat(){
 }
 function albumPaint(){
   var host=document.getElementById('albumView'); if(!host) return;
-  var a=ALBM[ALBCUR];
-  if(!a){
-    var ca=albCat();
-    if(ca){
-      var x=SCUR, cv=(ALBD&&ALBD.cv&&ALBD.cv[ca.id])||'';
-      var hh='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>'
-        +'<div class="albhd">'+(cv?'<div class="albcv2" style="background-image:url('+esc(cv)+')"></div>':albCard({title:ca.title,singer:(SCUR&&SCUR.name)||'',year:ca.year},'albcv2'))
-        +'<div class="albmeta"><div class="nm">'+esc(ca.title)+'</div>'
-        +'<div class="sub">'+(ca.year?esc(String(ca.year))+' · ':'')+ca.tracks.length+' أغنية</div>'
-        +'<div class="tyb">'+esc(alxType(ca.type))+'</div>'
-        +((SCUR&&SCUR.name)?'<div class="who" data-albsing="'+esc(SCUR.name)+'">'+esc(SCUR.name)+' ←</div>':'')
-        +'</div></div><div class="albsec"><h2>التراكات</h2>';
-      for(var ci=0;ci<ca.tracks.length;ci++){ var tr=ca.tracks[ci], ti=trkIx(tr), so=(x.s&&ti>=0&&x.s[ti])||null;
-        hh+='<div class="trkrow" data-song="'+esc(so?so[0]:'')+'"'+(so?'':' data-trk="'+esc(((SCUR&&SCUR.name)||'')+'|تراك '+String(ci+1)+'|'+((SCUR&&SCUR.name)||''))+'"')+'><span class="no">'+esc(String(ci+1))+'</span>'
-          +'<span class="tt">'+esc(so?so[1]:('تراك '+String(ci+1)))+'<i>'+esc((so&&so[3])||'')+'</i></span><span class="du">'+esc(so&&so[2]?mmss(so[2]):'')+'</span></div>' }
-      host.innerHTML=hh+'</div>'; return }
+  var a=ALBM[ALBCUR], ca=albCat();
+  /* RULE: only the catalogue's own album row carries a song id per track; the YouTube album
+     listing has titles and durations only. So when the catalogue row exists its tracklist wins,
+     and every row opens the real song sheet instead of a title-only stub. */
+  if(ca&&(ca.tracks||[]).length){
+        var x=SCUR, cv=(a&&a.cover)||(ALBD&&ALBD.cv&&ALBD.cv[ca.id])||'';
+        var hh='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>'
+          +'<div class="albhd">'+(cv?'<div class="albcv2" style="background-image:url('+esc(cv)+')"></div>':albCard({title:ca.title,singer:(SCUR&&SCUR.name)||'',year:ca.year},'albcv2'))
+          +'<div class="albmeta"><div class="nm">'+esc(ca.title)+'</div>'
+          +'<div class="sub">'+(ca.year?esc(String(ca.year))+' · ':'')+ca.tracks.length+' أغنية</div>'
+          +'<div class="tyb">'+esc(alxType(ca.type))+'</div>'
+          +((SCUR&&SCUR.name)?'<div class="who" data-albsing="'+esc(SCUR.name)+'">'+esc(SCUR.name)+' ←</div>':'')
+          +'</div></div><div class="albsec"><h2>التراكات</h2>';
+        for(var ci=0;ci<ca.tracks.length;ci++){ var tr=ca.tracks[ci], sid=trkSongId(tr), ttl=(tr&&tr[0])||('تراك '+String(ci+1)), dur=(tr&&tr[1])||0;
+          hh+='<div class="trkrow"'+(sid?' data-song="'+esc(sid)+'"':' data-trk="'+esc(((SCUR&&SCUR.name)||'')+'|'+ttl+'|'+((SCUR&&SCUR.name)||''))+'"')+'><span class="no">'+esc(String(ci+1))+'</span>'
+            +'<span class="tt">'+esc(ttl)+'<i>'+esc((SCUR&&SCUR.name)||'')+'</i></span><span class="du">'+esc(dur?mmss(dur):'')+'</span></div>' }
+        host.innerHTML=hh+'</div>'; return
   }
   var hd='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>';
   if(!a){ host.innerHTML=hd+'<div class="wempty">مش لاقيين الألبوم ده.</div>'; return }
@@ -2981,7 +2982,7 @@ function albumPaint(){
     h+='<div class="albsec"><h2>التراكات</h2>';
     for(var i=0;i<T.length;i++){ var t=T[i];
       var tt=t.title_ar||t.title||'';
-      h+='<div class="trkrow" data-trk="'+esc((t.artist||a.singer||'')+'|'+tt+'|'+(a.singer||''))+'"><span class="no">'+esc(String(t.order||(i+1)))+'</span>'
+      h+='<div class="trkrow" data-trk="'+esc((t.artist||a.singer||'')+'|'+tt+'|'+(a.singer||'')+'|'+(t.duration||''))+'"><span class="no">'+esc(String(t.order||(i+1)))+'</span>'
         +'<span class="tt">'+esc(tt)+'<i>'+esc(t.artist||'')+'</i></span><span class="du">'+esc(t.duration||'')+'</span></div>' }
     h+='</div>';
   } else h+='<div class="wempty">مفيش تراكات مسجّلة للألبوم ده.</div>';
@@ -2990,7 +2991,7 @@ function albumPaint(){
 /* RULE: a track row carries the artist as the channel spells it (often Latin) while the song
    index may spell the same singer in Arabic, so the exact key misses. Fall back to the album's
    singer, then to the single song with that title. */
-function trkOpen(artist,title,singer){
+function trkOpen(artist,title,singer,dur){
   var nt=alxNorm(title||''), ns=alxNorm(artist||''), sg=alxNorm(singer||'');
   var s=ALBSONG[nt+'|'+ns]||(sg?ALBSONG[nt+'|'+sg]:null);
   if(!s){ var g=(ALBSONGT&&ALBSONGT[nt])||[];
@@ -2999,7 +3000,7 @@ function trkOpen(artist,title,singer){
       if(!s) s=g[0] } }
   var host=document.getElementById('trkView'); if(!host) return;
   var h='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الأغنية</h1></div>'
-    +'<div class="albmeta" style="margin:6px 0 14px"><div class="nm">'+esc(title)+'</div><div class="sub">'+esc(artist||'')+'</div></div>';
+    +'<div class="albmeta" style="margin:6px 0 14px"><div class="nm">'+esc(title)+'</div><div class="sub">'+esc(artist||'')+(dur?' · '+esc(dur):'')+'</div></div>';
   var rels=(s&&s.releases)||[];
   if(rels.length){
     h+='<div class="albsec"><h2>ظهرت في</h2>';
@@ -3016,7 +3017,7 @@ document.addEventListener('click',function(e){
   if(!t) return;
   if(t.hasAttribute('data-albf')){ ALBF=t.getAttribute('data-albf'); if(SCUR) albPaint(SCUR); return }
   if(t.hasAttribute('data-alb')){ e.preventDefault(); albumOpen(t.getAttribute('data-alb'),t.getAttribute('data-albs'),t.getAttribute('data-albt')); return }
-  if(t.hasAttribute('data-trk')){ e.preventDefault(); var v=t.getAttribute('data-trk').split('|'); trkOpen(v[0],v[1],v[2]); return }
+  if(t.hasAttribute('data-trk')){ e.preventDefault(); var v=t.getAttribute('data-trk').split('|'); trkOpen(v[0],v[1],v[2],v[3]||''); return }
   if(t.hasAttribute('data-relalb')){ e.preventDefault(); var w=t.getAttribute('data-relalb').split('|');
     albumOpen(null,w[1],w[0]); return }
   if(t.hasAttribute('data-albsing')){ e.preventDefault(); var nm=t.getAttribute('data-albsing');
