@@ -204,6 +204,15 @@ body.vf-singer-grid.vf-singer-small #songlist{grid-template-columns:repeat(3,1fr
 body.vf-singer-small #songlist>*{padding:8px 9px}
 body.vf-home-row .rail{grid-template-columns:1fr;gap:8px}
 body.vf-home-small .rail{grid-template-columns:repeat(6,1fr);gap:8px}
+/* كلاسيكيات: قائمة = صف لكل عمل (بوستر صغير + الاسم + السنة)، شبكة = البوسترات زي ما هي */
+body.vf-clas-row #clgrid{display:block;margin-top:2px}
+body.vf-clas-row #clgrid>.fc{flex-direction:row;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.06);padding:9px 0}
+body.vf-clas-row #clgrid>.fc .fb{width:44px;height:62px;aspect-ratio:auto;border-radius:8px;box-shadow:none;flex:none}
+body.vf-clas-row #clgrid>.fc .fb .np2{width:44px;height:62px}
+body.vf-clas-row #clgrid>.fc .fb .np2 b{font-size:8px;line-height:1.15;padding:2px}
+body.vf-clas-row #clgrid>.fc .t{flex:1 1 auto;min-height:0;font-size:13.5px;margin:0;text-align:right}
+body.vf-clas-row #clgrid>.fc .y{flex:none;min-height:0;font-size:11.5px;margin:0;color:var(--mut)}
+body.vf-clas-row #clgrid>.clmore,body.vf-clas-row #clgrid>.lempty{border:0}
 body.vf-singers-row #sgrid{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:11px;padding-bottom:10px;scroll-snap-type:x proximity}
 body.vf-singers-row #sgrid>*{flex:0 0 40%;scroll-snap-align:start}
 body.vf-singers-row.vf-singers-small #sgrid>*{flex:0 0 28%}
@@ -1277,6 +1286,7 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
 <div class="wrap view clas">
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>كلاسيكيات لا تفوتك</h1><div class="meta" id="clmeta"></div></div>
   <div class="srch2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="clq" type="search" placeholder="ابحث باسم المسلسل أو الممثل أو سنة الإنتاج" autocomplete="off"></div>
+  <div class="czfl" style="margin:2px 0 8px"><span>العرض</span><div class="seg2" id="clview"><button data-v="grid" class="on">شبكة</button><button data-v="row">قائمة</button></div></div>
   <div class="fgrid" id="clgrid"></div>
 </div>
 
@@ -1733,7 +1743,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-12b197';
+var BUILD='2026-12-12b198';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -5867,8 +5877,9 @@ document.addEventListener('click',function(e){
   var SECS=[{s:'films',v:'fview',z:'fsize',d:'grid'},{s:'singers',v:'sview',z:'ssize',d:'grid'},
             {s:'search',v:'gview',z:'gsize',d:'row'},{s:'singer',v:'svw',z:'svz',d:'row'},
             {s:'home',v:'hview',z:'hsize',d:'grid'},{s:'lists',v:'lview',z:'lsize',d:'grid'},
+            {s:'clas',v:'clview',z:'clsize',d:'grid'},
             {s:'sched',v:'cview',z:'csize',d:'row'}];
-  var MAP={fview:'films',fsize:'films',sview:'singers',ssize:'singers',gview:'search',gsize:'search',svw:'singer',svz:'singer',hview:'home',hsize:'home',lview:'lists',lsize:'lists',cview:'sched',csize:'sched'};
+  var MAP={fview:'films',fsize:'films',sview:'singers',ssize:'singers',gview:'search',gsize:'search',svw:'singer',svz:'singer',hview:'home',hsize:'home',lview:'lists',lsize:'lists',cview:'sched',csize:'sched',clview:'clas',clsize:'clas'};
   function dfn(sec){ for(var i=0;i<SECS.length;i++){ if(SECS[i].s===sec) return SECS[i] } return {d:'grid'} }
   function pref(sec){ var v=P[sec]||{}, d=dfn(sec).d; return {o:(v.o==='row'||v.o==='grid')?v.o:d, z:v.z==='small'?'small':'big'} }
   function paint(){
@@ -5884,7 +5895,7 @@ document.addEventListener('click',function(e){
   }
   function set(sec,k,val){ var v=pref(sec); v[k]=val; P[sec]=v; try{ localStorage.setItem(KEY,JSON.stringify(P)) }catch(e){} paint() }
   document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('#fview button,#fsize button,#sview button,#ssize button,#gview button,#gsize button,#svw button,#svz button,#hview button,#hsize button,#lview button,#lsize button,#cview button,#csize button'); if(!b) return;
+    var b=e.target.closest&&e.target.closest('#fview button,#fsize button,#sview button,#ssize button,#gview button,#gsize button,#svw button,#svz button,#hview button,#hsize button,#lview button,#lsize button,#cview button,#csize button,#clview button,#clsize button'); if(!b) return;
     e.preventDefault();
     var sec=MAP[b.parentNode.id]; if(!sec) return;
     if(b.hasAttribute('data-v')) set(sec,'o',b.getAttribute('data-v'));
