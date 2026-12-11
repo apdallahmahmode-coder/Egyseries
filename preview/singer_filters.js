@@ -99,7 +99,7 @@
     var out = [['all', 'الكل']];
     if (c.album) out.push(['album', 'ألبومات']);
     if (c.single) out.push(['single', 'سينجل']);
-    if (c.live) out.push(['live', 'حفلات']);
+    /* «حفلات» اتشالت بقرار المستخدم: شريحة مالهاش محتوى بتوهم الزائر. الأغاني نفسها لسه في «الكل». */
     return out.map(function (q) {
       return '<button data-sf="' + q[0] + '"' + (cur === q[0] ? ' class="on"' : '') + '>' + q[1] + '</button>';
     }).join('');

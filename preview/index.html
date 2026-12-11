@@ -2766,8 +2766,7 @@ function songSheet(id){
     if(cr.ar) bits+='<div class="row"><span>توزيع</span><b>'+esc(cr.ar)+'</b></div>';
     if(cr.pc) bits+='<div class="row"><span>شركة الإنتاج</span><b>'+esc(cr.pc)+'</b></div>';
   }
-  var credits = bits ? '<div class="scr">'+bits+'</div>'
-    : '<div class="sempty">لسه مفيش بيانات حقوق مسجّلة للأغنية دي: المؤلف والملحن والموزع وشركة الإنتاج بتتضاف أول ما تبقى متاحة من المصدر.</div>';
+  var credits = bits ? '<div class="scr">'+bits+'</div>' : '';
   var st='<div class="st" data-st="'+id+'"><span class="stb">★★★★★</span><span class="stf" style="width:'+((r.r||0)/5*100)+'%">★★★★★</span></div>';
   var heard='<button class="ib hb'+(r.p?' on':'')+'" data-heard="'+id+'"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>تم الاستماع</button>';
   var like='<button class="ib'+(r.l?' on':'')+'" data-like="'+id+'"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.4-4.6-7.4-9.4a4.2 4.2 0 0 1 7.4-2.6 4.2 4.2 0 0 1 7.4 2.6c0 4.8-7.4 9.4-7.4 9.4z"/></svg></button>';
