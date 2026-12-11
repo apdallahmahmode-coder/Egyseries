@@ -125,9 +125,10 @@
     return arNum(d.getDate()) + "/" + arNum(d.getMonth() + 1) + "/" + arNum(d.getFullYear());
   }
 
-  async function fbmods() { return await window.czSocial.fb(); }
-  function me() { return window.czSocial.state.user; }
-  function myNick() { return window.czSocial.state.nick || ""; }
+  async function fbmods() { const s = soc(); if (!s) throw new Error("social not ready"); return await s.fb(); }
+  function soc() { return window.czSocial || null; }
+  function me() { const s = soc(); return s && s.state ? s.state.user : null; }
+  function myNick() { const s = soc(); return (s && s.state && s.state.nick) || ""; }
 
   /* ---------------- images ---------------- */
   function shrink(img) {
@@ -196,9 +197,13 @@
 
   function renderFeed() {
     if (!C.host) return;
-    let h = composer();
-    if (C.list.length) h += C.list.map(postCard).join("");
-    else h += '<div class="czempty">لسه مفيش بوستات. ابدأ إنت.</div>';
+    let h = "";
+    try { h = composer(); } catch (e) { h = '<div class="czempty">الصفحة لسه بتحمّل… جرّب تقفل وتفتح تاب «مجتمع» تاني.</div>'; }
+    try {
+      if (C.list.length) h += C.list.map(postCard).join("");
+      else h += '<div class="czempty">لسه مفيش بوستات — كن أول واحد ينشر.</div>';
+    } catch (e) {}
+    if (!C.list.length) h += '<div class="czempty" style="padding-top:0">القسم بيتفتح للكل أول ما النشر يشتغل.</div>';
     if (C.more) h += '<div class="czmore"><button id="czMore">حمّل المزيد</button></div>';
     C.host.innerHTML = h;
     bindComposer();
