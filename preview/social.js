@@ -245,6 +245,10 @@ body[data-view="user"] .wrap.home{display:none}
 .fvrow{display:flex;align-items:center;gap:9px;border-top:1px solid rgba(58,67,88,.5);padding:8px 0}
 .fvrow:first-child{border-top:0}
 .fvrow img{width:44px;height:62px;flex:0 0 44px;border-radius:7px;object-fit:cover;background:#1b2230}
+/* صف الاختيار: كارت الاسم المصمم (np2) لو ظهر مكان صورة فاشلة لازم يفضل بحجم المصغّرة،
+   وإلا بياخد حجم الشاشة كلها ويغطّي الاختيار (ده اللي كان بيخلي الاختيار يبان مهنج). */
+.fvrow .np2{width:44px;height:62px;flex:0 0 44px;border-radius:7px;overflow:hidden;padding:0;margin:0;display:flex;align-items:center;justify-content:center;background:#1b2230}
+.fvrow .np2 b,.fvrow .np2 i,.fvrow .np2 em,.fvrow .np2 .npi2{display:none}
 .fvph2{width:44px;height:62px;flex:0 0 44px;border-radius:7px;background:#1b2230}
 .fvrow .fvn3{flex:1;min-width:0;font-size:12px;color:var(--tx);line-height:1.6}
 .fvrow .fvn3 small{display:block;color:var(--mut);font-size:10px}
