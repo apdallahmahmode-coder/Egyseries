@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T16:14:13+02:00",
+ "updated_at": "2026-12-11T16:14:35+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -870,7 +870,7 @@
    "d": "2026-12-10",
    "captured_at": "2026-12-11T16:14:13+02:00",
    "source": "cinema-track.com",
-   "status": "captured_not_published",
+   "status": "published",
    "total": 5844056,
    "tickets": 35550,
    "films": 5,
@@ -931,7 +931,7 @@
      "fetched": "2026-12-11T16:14:13+02:00"
     }
    ],
-   "corroboration": "Awaiting independent confirmation. All five cumulative totals reconcile with the preceding capture."
+   "corroboration": "Cinema Track and Washwasha 514292 (quoting distributor Mahmoud El Dafrawy) agree exactly on daily take, admissions and cumulative for all five films. Cinema counts and week-on-week changes are Cinema Track only."
   }
  ]
 }
