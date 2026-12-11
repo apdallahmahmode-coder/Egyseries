@@ -178,6 +178,8 @@
       + '<div class="err" id="czCmpErr"></div></div>';
   }
 
+  const ADMIN_UID = "JB340C9sQ2XMJk3Hte4keuJuCLc2";
+  function canDel(p) { const u = me(); return !!(u && (u.uid === p.uid || u.uid === ADMIN_UID)); }
   function postCard(p) {
     const imgs = Array.isArray(p.imgs) ? p.imgs : [];
     let ig = "";
@@ -192,6 +194,7 @@
       + ig
       + '<div class="act"><button data-cmlike="' + esc(p.id) + '">♡ <b>' + arNum(p.lk || 0) + '</b></button>'
       + '<button data-cmcmt="' + esc(p.id) + '">💬 <b>' + arNum(p.cm || 0) + '</b></button>'
+      + (canDel(p) ? '<button class="rep" data-cmdel="' + esc(p.id) + '">حذف</button>' : '')
       + '<button class="rep" data-cmrep="' + esc(p.id) + '">بلاغ</button></div></div>';
   }
 
@@ -351,6 +354,8 @@
       const db = window.czSocial.state.db;
       await addDoc(collection(db, "posts", C.pid, "comments"), { uid: me().uid, nm: myNick(), text: text, ts: Date.now() });
       try { await updateDoc(doc(db, "posts", C.pid), { cm: increment(1) }) } catch (e) {}
+      const pp = C.list.find(x => x.id === C.pid);
+      if (pp) { pp.cm = (pp.cm || 0) + 1; renderFeed(); }
       await openComments(C.pid);
     } catch (e) {
       window.czSocial.toast("مقدرناش نبعت التعليق.");
@@ -369,6 +374,18 @@
     } catch (e) {
       window.czSocial.toast("مقدرناش نسجّل البلاغ.");
     }
+  }
+
+  async function delPost(pid) {
+    const p = C.list.find(x => x.id === pid);
+    if (!p || !canDel(p)) return;
+    try {
+      const { doc, deleteDoc } = await fbmods();
+      await deleteDoc(doc(window.czSocial.state.db, "posts", pid));
+      C.list = C.list.filter(x => x.id !== pid);
+      renderFeed();
+      window.czSocial.toast("اتشال");
+    } catch (e) { window.czSocial.toast("مقدرناش نحذف البوست."); }
   }
 
   /* ---------------- open / close ---------------- */
@@ -392,6 +409,7 @@
       if (t.closest && t.closest("[data-cmrm]")) { DRAFT.imgs.splice(+t.getAttribute("data-cmrm"), 1); paintDraft(); return; }
       if (t.closest && t.closest("[data-cmlike]")) { like(t.closest("[data-cmlike]").getAttribute("data-cmlike")); return; }
       if (t.closest && t.closest("[data-cmcmt]")) { openComments(t.closest("[data-cmcmt]").getAttribute("data-cmcmt")); return; }
+      if (t.closest && t.closest("[data-cmdel]")) { delPost(t.closest("[data-cmdel]").getAttribute("data-cmdel")); return; }
       if (t.closest && t.closest("[data-cmrep]")) { report("post", t.closest("[data-cmrep]").getAttribute("data-cmrep")); return; }
       if (t.closest && t.closest("[data-cmcrep]")) { report("comment", t.closest("[data-cmcrep]").getAttribute("data-cmcrep")); return; }
       if (t.closest && t.closest("#czMore")) { loadFeed(false); return; }
