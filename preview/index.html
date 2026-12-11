@@ -1064,10 +1064,19 @@ body.fx #fsrtw{display:none}
 /* بلاطة القسم في «من الأرشيف»: بعرض العمودين وبغلاف القسم الرأسي */
 .atlw{grid-column:1/-1;min-height:190px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;text-align:right;padding:18px!important;position:relative;overflow:hidden;border-color:rgba(200,164,94,.35);background:#0d1017 url(art/lists_tile.webp) center/cover no-repeat}
 .atlw::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(9,12,19,.99) 0%,rgba(9,12,19,.97) 42%,rgba(9,12,19,.62) 64%,rgba(9,12,19,.06) 100%)}
-.atlw .atla{position:absolute;bottom:16px;inset-inline-start:16px;z-index:1;width:26px;height:26px;border-radius:50%;border:1px solid rgba(200,164,94,.5);color:var(--ac);display:flex;align-items:center;justify-content:center;font:700 15px/1 Alm,sans-serif}
+/* بلاطة «قوائم وترشيحات»: ثلاث بوسترات على الشمال + شارة + زرار واضح إن القسم يستاهل يتفتح */
+.atlw .atlp{position:absolute;top:0;bottom:0;inset-inline-end:0;width:50%;display:flex;align-items:center;justify-content:center;gap:7px;z-index:0;pointer-events:none}
+.atlw .atlp i{width:31%;max-width:74px;aspect-ratio:2/3;border-radius:10px;background-size:cover;background-position:center;box-shadow:0 10px 22px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.10);transform:rotate(-4deg)}
+.atlw .atlp i:nth-child(2){transform:rotate(0deg) translateY(-6px);z-index:1}
+.atlw .atlp i:nth-child(3){transform:rotate(4deg)}
+.atlw::after{background:linear-gradient(0deg,rgba(8,8,10,.70) 0%,rgba(8,8,10,.52) 42%,rgba(8,8,10,.18) 100%)}
+.atlw .atle,.atlw .atlb,.atlw .n,.atlw .s{z-index:2}
+.atlw .atle{position:relative;z-index:2;display:inline-block;font:800 10.5px Alm,sans-serif;letter-spacing:.4px;color:#f0d79a;background:rgba(232,194,116,.12);border:1px solid rgba(232,194,116,.38);border-radius:999px;padding:4px 10px;margin-bottom:8px}
+.atlw .atlb{position:relative;z-index:1;display:inline-flex;align-items:center;gap:5px;margin-top:12px;background:#e8c274;color:#12161f;font:800 12.5px Alm,sans-serif;border-radius:999px;padding:8px 14px}
+.atlw .atlb svg{width:14px;height:14px;fill:none;stroke:#12161f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .atlw .n,.atlw .s{position:relative;z-index:1}
-.atlw .n{font-size:24px;line-height:1.2;color:#f1ece2;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.atlw .s{font:600 13.5px Alm,sans-serif;color:#cfc7b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:3px}
+.atlw .n{font-size:24px;line-height:1.2;color:#fff;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.atlw .s{font:800 13.5px Alm,sans-serif;color:#f0d79a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:3px}
 /* الهيرو أعلى صفحة القوائم */
 .lhero{margin:2px 0 16px;border-radius:16px;overflow:hidden;border:1px solid rgba(200,164,94,.28);background:#12161f;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .lhero img{display:block;width:100%;height:auto}
@@ -1239,9 +1248,11 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
   <div class="lsts" id="decades"><div class="lcard" data-lst="1940"><div class="ln">الأربعينات</div><div class="lc">321 عمل</div></div><div class="lcard" data-lst="1950"><div class="ln">الخمسينات</div><div class="lc">526 عمل</div></div><div class="lcard" data-lst="1960"><div class="ln">الستينات</div><div class="lc">596 عمل</div></div><div class="lcard" data-lst="1970"><div class="ln">السبعينات</div><div class="lc">812 عمل</div></div><div class="lcard" data-lst="1980"><div class="ln">الثمانينات</div><div class="lc">1,253 عمل</div></div><div class="lcard" data-lst="1990"><div class="ln">التسعينات</div><div class="lc">1,102 عمل</div></div></div>
   <div class="archtiles">
     <div class="at atl atlw" data-go="lists">
-      <span class="atla">‹</span>
+      <div class="atlp"><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n203.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n207.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n208.webp)"></i></div>
+      <span class="atle">مختارة بعناية</span>
       <div class="n">قوائم وترشيحات</div>
       <div class="s">١٠ قوائم · ٤٨٤ عمل</div>
+      <span class="atlb">افتح القوائم<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
     </div>
     <div class="at atf" data-go="films"><div class="clg"><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n203.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n207.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n208.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n209.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n304.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n507.webp)"></i></div><div class="ftx"><div class="n">الأفلام والمسلسلات</div><div class="s">8,538 عمل · 2,845 ببوستر</div></div></div>
     
@@ -1743,7 +1754,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-12b198';
+var BUILD='2026-12-12b199';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
