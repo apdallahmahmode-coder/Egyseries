@@ -930,6 +930,18 @@ body.fx #fgch{display:none!important}
 .trc .trk{position:absolute;top:8px;inset-inline-start:8px;background:rgba(18,20,26,.82);border:1px solid rgba(232,182,74,.55);color:var(--ac);border-radius:999px;padding:3px 8px;font:700 10.5px Alm,sans-serif}
 .trc .trt{font:700 13px Alm,sans-serif;margin-top:9px;line-height:1.35;color:#fff;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:34px}
 .trc .tra{font:600 11.5px Alm,sans-serif;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* الأكثر رواجاً الآن: شارت ١٥ أغنية، أول حاجة في قسم الموسيقى */
+.trnow{margin:6px 0 14px}
+.trnow .rh{margin:0 2px 9px}
+.trngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tnx{cursor:pointer;min-width:0;display:block;text-align:right}
+.tnx .tnxb{position:relative;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#161a23;border:1px solid rgba(232,182,74,.18)}
+.tnx .tnxb img{width:100%;height:100%;object-fit:cover;display:block}
+.tnx .tnxr{position:absolute;top:6px;inset-inline-start:6px;background:rgba(18,20,26,.82);border:1px solid rgba(232,182,74,.55);color:var(--ac);border-radius:999px;padding:2px 7px;font:700 10px Alm,sans-serif;line-height:1.5;direction:ltr}
+.tnx .tnxt{font:700 11.5px Alm,sans-serif;margin-top:6px;line-height:1.3;color:#fff;overflow:hidden;white-space:normal;word-break:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:30px;max-height:30px}
+.tnx .tnxa{font:600 10.5px Alm,sans-serif;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(min-width:700px){.trngrid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:360px){.trngrid{grid-template-columns:repeat(2,1fr)}}
 .hero .hyt{display:inline-flex;align-items:center;gap:6px;background:rgba(232,182,74,.14);border:1px solid rgba(232,182,74,.55);color:var(--ac);border-radius:11px;padding:11px 16px;font:700 13px Alm,sans-serif;text-decoration:none}
 .hero .hyt svg{width:14px;height:14px;fill:currentColor;flex:0 0 14px}
 @media(max-width:700px){.hero .in .btns .hyt{grid-column:1/-1;justify-content:center;padding:13px 4px;white-space:nowrap}}
@@ -1383,6 +1395,10 @@ body[data-view="gsearch"] .wrap.home{display:none}
 </style>
 <div class="wrap view singers">
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>موسيقى</h1><div class="meta" id="smeta"></div></div>
+  <div class="trnow" id="trnow" style="display:none">
+    <div class="rh"><h2>الأكثر رواجاً الآن</h2><span class="allb" id="trnmeta"></span></div>
+    <div class="trngrid" id="trngrid"></div>
+  </div>
   <div class="taste" id="taste">
     <div class="tasteh"><b>اسمع حسب ذوقك</b><span id="tastemeta"></span></div>
     <div class="tasterow"><span class="tastel">العقد</span><div class="gch" id="tastedec"></div></div>
@@ -1904,7 +1920,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-12b205';
+var BUILD='2026-12-12b206';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2121,7 +2137,7 @@ function go(v){
   if(v==='singer'){ var sid=(SCUR&&SCUR.id)||''; if(!(cur.v==='singer'&&cur.sid===sid)) pushNav({v:'singer',sid:sid},'#/singer/'+encodeURIComponent(sid)) }
   else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'){ if(cur.v!==v) pushNav({v:v},'#/'+v) }
   document.body.setAttribute('data-view',v); if(v==='films'){ try{ frestore() }catch(e){} try{ pltload(); }catch(e){}
-  try{ rtload(function(){ try{ if(document.body.getAttribute('data-view')==='films'){ fapply(); if(window.FX&&FX.open) fxgrid(1) } }catch(e){} }) }catch(e){} try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
+  try{ rtload(function(){ try{ if(document.body.getAttribute('data-view')==='films'){ fapply(); if(window.FX&&FX.open) fxgrid(1) } }catch(e){} }) }catch(e){} try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ trnLoad() }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
 document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('click',function(){
   var t=n.getAttribute('data-tab'); if(t==='search'){ go('gsearch'); setTimeout(function(){var g=document.getElementById('gq'); if(g)g.focus()},60); return } go(t) }) });
 document.querySelectorAll('[data-go]').forEach(function(e){ e.addEventListener('click',function(){ go(e.getAttribute('data-go')) }) });
@@ -2715,6 +2731,36 @@ function trPaint(){
   if(h){ if(nt) nt.textContent='مصر · النهارده'; if(rh) rh.style.display=''; host.style.display='' }
   else { if(rh) rh.style.display='none'; host.style.display='none' }
 }
+
+/* ---------- الأكثر رواجاً الآن (شارت ١٥ أغنية، يتحدّث من trending_now.json) ---------- */
+var TRN=null, TRNL=0;
+function trnLoad(){
+  var host=document.getElementById('trngrid'); if(!host) return;
+  if(TRN){ trnPaint(); return }
+  if(TRNL) return; TRNL=1;
+  fetch('trending_now.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
+    .then(function(j){ TRN=(j&&j.items)||[]; TRNL=0; trnPaint() })
+    .catch(function(){ TRN=[]; TRNL=0; trnPaint() });
+}
+function trnPaint(){
+  var host=document.getElementById('trngrid'), box=document.getElementById('trnow'); if(!host) return;
+  var a=TRN||[], h='';
+  /* RULE: الشارت بيترتب من فوق لتحت بالترتيب اللي جاي في الملف (١ لـ١٥)،
+     وكل كارت لازم يكون معاه صورة كوفر حقيقية واسم أغنية واسم مطرب. */
+  for(var i=0;i<a.length;i++){ var x=a[i];
+    if(!x||!x.cv||!x.t) continue;
+    h+='<div class="tnx" data-trn="'+i+'"><div class="tnxb"><img src="'+esc(x.cv)+'" alt="" loading="lazy" decoding="async"><span class="tnxr">#'+esc(String(x.r||(i+1)))+'</span></div><div class="tnxt">'+esc(x.t)+'</div><div class="tnxa">'+esc(x.a||'')+'</div></div>';
+  }
+  host.innerHTML=h;
+  if(box) box.style.display=h?'':'none';
+}
+document.addEventListener('click',function(e){
+  var c=e.target.closest&&e.target.closest('.tnx'); if(!c) return;
+  var a=TRN||[], x=a[+c.getAttribute('data-trn')]; if(!x) return;
+  if(x.sid&&x.sg){ try{ libOpenSong(x.sg,x.sid) }catch(err){} return }
+  if(x.sg&&window.SD){ for(var i=0;i<SD.singers.length;i++){ if(SD.singers[i].id===x.sg){ try{ singerPage(SD.singers[i]) }catch(err){} return } } }
+});
+
 
 var CLPER=60, CLPAGE=0, CLKEY=null;
 function clMore(){ CLPAGE++; clRender(true); }

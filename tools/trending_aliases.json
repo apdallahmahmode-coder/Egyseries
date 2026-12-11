@@ -1,0 +1,35 @@
+{
+ "_comment": "استثناءات مطابقة: لما الأغنية موجودة في الكتالوج بس العنوان في الشارت مكتوب بطريقة تانية (ترانسليتريشن/اختصار). المفتاح = norm(عنوان الشارت)|norm(مطرب الشارت).",
+ "kelma|ramy sabry": {
+  "sid": "cz_song_4824ce291b55",
+  "sg": "cz_singer_da903b5fd6eb"
+ },
+ "garee2a awy - a colors show|tul8te": {
+  "sid": "cz_song_5dc7db3b8aa5",
+  "sg": "cz_singer_d332cd461ba8"
+ },
+ "garee2a awy|tul8te": {
+  "sid": "cz_song_5dc7db3b8aa5",
+  "sg": "cz_singer_d332cd461ba8"
+ },
+ "اخوك جايبها م الصفر|hamo el morshedy": {
+  "sid": "cz_song_06f2dcbf44dd",
+  "sg": "cz_singer_27c793358481"
+ },
+ "khalik maaya|amr diab": {
+  "sid": "cz_song_74007ac67014",
+  "sg": "cz_singer_00bcb4199918"
+ },
+ "masla7jiya|saint levant": {
+  "sid": "cz_song_b7376ceba5d3",
+  "sg": "cz_singer_9ea501d1c3dd"
+ },
+ "masla7jiya / مصلحجية|saint levant": {
+  "sid": "cz_song_b7376ceba5d3",
+  "sg": "cz_singer_9ea501d1c3dd"
+ },
+ "men gheir kalam|tul8te": {
+  "sid": "cz_song_33e4dd7f4b8f",
+  "sg": "cz_singer_d332cd461ba8"
+ }
+}
