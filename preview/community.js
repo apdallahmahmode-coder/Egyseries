@@ -115,14 +115,19 @@
     return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
   function arNum(n) { return String(n == null ? 0 : n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[+d]); }
+  /* الوقت النسبي بيتكتب بلغة الواجهة نفسها: طبقة الترجمة بتترجم أي نص عربي بالكامل،
+     فلو كتبناه عربي في الوضع الإنجليزي بيطلع «out of 5 min». */
+  function isEn() { try { return window.czLang && window.czLang() === 'en'; } catch (e) { return false; } }
   function when(ts) {
     if (!ts) return "";
-    const d = new Date(ts), now = Date.now(), diff = (now - ts) / 1000;
-    if (diff < 60) return "الآن";
-    if (diff < 3600) return "من " + arNum(Math.floor(diff / 60)) + " دقيقة";
-    if (diff < 86400) return "من " + arNum(Math.floor(diff / 3600)) + " ساعة";
-    if (diff < 604800) return "من " + arNum(Math.floor(diff / 86400)) + " يوم";
-    return arNum(d.getDate()) + "/" + arNum(d.getMonth() + 1) + "/" + arNum(d.getFullYear());
+    const d = new Date(ts), diff = (Date.now() - ts) / 1000, en = isEn();
+    const n = x => en ? String(x) : arNum(x);
+    if (diff < 60) return en ? "now" : "الآن";
+    if (diff < 3600) return en ? n(Math.floor(diff / 60)) + "m" : "من " + n(Math.floor(diff / 60)) + " دقيقة";
+    if (diff < 86400) return en ? n(Math.floor(diff / 3600)) + "h" : "من " + n(Math.floor(diff / 3600)) + " ساعة";
+    if (diff < 604800) return en ? n(Math.floor(diff / 86400)) + "d" : "من " + n(Math.floor(diff / 86400)) + " يوم";
+    const mm = d.getMonth() + 1, dd = d.getDate(), yy = d.getFullYear();
+    return en ? (mm + "/" + dd + "/" + yy) : (arNum(dd) + "/" + arNum(mm) + "/" + arNum(yy));
   }
 
   async function fbmods() { const s = soc(); if (!s) throw new Error("social not ready"); return await s.fb(); }
