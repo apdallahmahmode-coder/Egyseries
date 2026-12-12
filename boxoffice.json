@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T16:14:35+02:00",
+ "updated_at": "2026-12-12T16:15:30+02:00",
  "days": [
   {
    "d": "2026-11-30",
@@ -82,9 +82,28 @@
    "tickets": 35550,
    "films": 5,
    "src": "Cinema Track and Washwasha 514292 (quoting distributor Mahmoud El Dafrawy) agree exactly on daily take, admissions and cumulative for all five films. Cinema counts and week-on-week changes are Cinema Track only."
+  },
+  {
+   "d": "2026-12-11",
+   "published": true,
+   "total": 7874436,
+   "tickets": 48962,
+   "films": 5,
+   "src": "figures: cinema-track.com (captured 2026-12-12T16:13). corroborated: Dar El Hilal 2026-12-12 13:05-13:57 printed the full set to the pound (Hadoota 5,850,903; Leila 1,084,978 with 6,747 tickets; Matloub Aaeleyan 404,545 with 2,799 tickets, cumulative 82,141,893; Wala Kan Ala El-Bal 398,308, cumulative 47,300,923; Crybto 135,702 with 847 tickets, cumulative 4,516,988); almasryalyoum 4435918 and egypttelegraph 305028 give Hadoota 5.85m, 35.8k tickets, 73 cinemas, cumulative 202,380,000, and almasryalyoum 4435927 gives Leila 6,747 tickets, 62 cinemas, cumulative 17,223,000. All five cumulatives equal the published 10 Dec cumulative plus this day's take. rejected: dostor 182111623 (total 7,963,505 / 50,326 tickets, Hadoota 5,982,050 / 37,196 tickets / cumulative 206,307,203) which cannot follow from 196,529,604 + 5,982,050 = 202,511,654, the Film Yard series. Cinema counts and week-on-week change are Cinema Track only."
   }
  ],
  "rows": [
+  {
+   "d": "2026-11-30",
+   "f": "crybto",
+   "rev": 105969,
+   "tix": 814,
+   "cin": 18,
+   "vs": -54.3,
+   "total": 3571132,
+   "st": "Now Playing",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
   {
    "d": "2026-11-30",
    "f": "hadoota",
@@ -93,6 +112,17 @@
    "cin": 73,
    "vs": -32.8,
    "total": 167582418,
+   "st": "Now Playing",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-11-30",
+   "f": "khally-balak-min-nafsak",
+   "rev": 428,
+   "tix": 4,
+   "cin": 1,
+   "vs": -42.9,
+   "total": 90839241,
    "st": "Now Playing",
    "fetched": "2026-12-04T20:47:39+02:00"
   },
@@ -109,34 +139,12 @@
   },
   {
    "d": "2026-11-30",
-   "f": "wala-kan-ala-el-bal",
-   "rev": 270900,
-   "tix": 2136,
-   "cin": 46,
-   "vs": -27.2,
-   "total": 44871269,
-   "st": "Now Playing",
-   "fetched": "2026-12-04T20:47:39+02:00"
-  },
-  {
-   "d": "2026-11-30",
    "f": "matloub-aaeleyan",
    "rev": 154338,
    "tix": 1144,
    "cin": 52,
    "vs": -43.7,
    "total": 80103522,
-   "st": "Now Playing",
-   "fetched": "2026-12-04T20:47:39+02:00"
-  },
-  {
-   "d": "2026-11-30",
-   "f": "crybto",
-   "rev": 105969,
-   "tix": 814,
-   "cin": 18,
-   "vs": -54.3,
-   "total": 3571132,
    "st": "Now Playing",
    "fetched": "2026-12-04T20:47:39+02:00"
   },
@@ -153,56 +161,12 @@
   },
   {
    "d": "2026-11-30",
-   "f": "khally-balak-min-nafsak",
-   "rev": 428,
-   "tix": 4,
-   "cin": 1,
-   "vs": -42.9,
-   "total": 90839241,
-   "st": "Now Playing",
-   "fetched": "2026-12-04T20:47:39+02:00"
-  },
-  {
-   "d": "2026-12-01",
-   "f": "hadoota",
-   "rev": 3630755,
-   "tix": 22664,
-   "cin": 73,
-   "vs": -35.0,
-   "total": 167582418,
-   "st": "Now Playing",
-   "fetched": "2026-12-04T20:47:39+02:00"
-  },
-  {
-   "d": "2026-12-01",
-   "f": "leila-bazet-khalis",
-   "rev": 836820,
-   "tix": 5394,
-   "cin": 67,
-   "vs": null,
-   "total": 10372312,
-   "st": "Now Playing",
-   "fetched": "2026-12-04T20:47:39+02:00"
-  },
-  {
-   "d": "2026-12-01",
    "f": "wala-kan-ala-el-bal",
-   "rev": 251265,
-   "tix": 1744,
+   "rev": 270900,
+   "tix": 2136,
    "cin": 46,
-   "vs": -31.4,
+   "vs": -27.2,
    "total": 44871269,
-   "st": "Now Playing",
-   "fetched": "2026-12-04T20:47:39+02:00"
-  },
-  {
-   "d": "2026-12-01",
-   "f": "matloub-aaeleyan",
-   "rev": 154588,
-   "tix": 1043,
-   "cin": 52,
-   "vs": -38.8,
-   "total": 80103522,
    "st": "Now Playing",
    "fetched": "2026-12-04T20:47:39+02:00"
   },
@@ -219,6 +183,17 @@
   },
   {
    "d": "2026-12-01",
+   "f": "hadoota",
+   "rev": 3630755,
+   "tix": 22664,
+   "cin": 73,
+   "vs": -35.0,
+   "total": 167582418,
+   "st": "Now Playing",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-01",
    "f": "khally-balak-min-nafsak",
    "rev": 926,
    "tix": 14,
@@ -230,12 +205,56 @@
   },
   {
    "d": "2026-12-01",
+   "f": "leila-bazet-khalis",
+   "rev": 836820,
+   "tix": 5394,
+   "cin": 67,
+   "vs": null,
+   "total": 10372312,
+   "st": "Now Playing",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-01",
+   "f": "matloub-aaeleyan",
+   "rev": 154588,
+   "tix": 1043,
+   "cin": 52,
+   "vs": -38.8,
+   "total": 80103522,
+   "st": "Now Playing",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-01",
    "f": "naseeb",
    "rev": 329,
    "tix": 5,
    "cin": 2,
    "vs": -83.9,
    "total": 4391769,
+   "st": "Now Playing",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-01",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 251265,
+   "tix": 1744,
+   "cin": 46,
+   "vs": -31.4,
+   "total": 44871269,
+   "st": "Now Playing",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-02",
+   "f": "crybto",
+   "rev": 89143,
+   "tix": 552,
+   "cin": 18,
+   "vs": -44.3,
+   "total": 3571132,
    "st": "Now Playing",
    "fetched": "2026-12-04T20:47:39+02:00"
   },
@@ -263,34 +282,12 @@
   },
   {
    "d": "2026-12-02",
-   "f": "wala-kan-ala-el-bal",
-   "rev": 240310,
-   "tix": 1630,
-   "cin": 46,
-   "vs": -17.3,
-   "total": 44871269,
-   "st": "Now Playing",
-   "fetched": "2026-12-04T20:47:39+02:00"
-  },
-  {
-   "d": "2026-12-02",
    "f": "matloub-aaeleyan",
    "rev": 168417,
    "tix": 1123,
    "cin": 52,
    "vs": -29.3,
    "total": 80103522,
-   "st": "Now Playing",
-   "fetched": "2026-12-04T20:47:39+02:00"
-  },
-  {
-   "d": "2026-12-02",
-   "f": "crybto",
-   "rev": 89143,
-   "tix": 552,
-   "cin": 18,
-   "vs": -44.3,
-   "total": 3571132,
    "st": "Now Playing",
    "fetched": "2026-12-04T20:47:39+02:00"
   },
@@ -306,46 +303,13 @@
    "fetched": "2026-12-04T20:47:39+02:00"
   },
   {
-   "d": "2026-12-03",
-   "f": "hadoota",
-   "rev": 6545144,
-   "tix": 40527,
-   "cin": 73,
-   "vs": -21.9,
-   "total": 167582418,
-   "st": "Now Playing",
-   "fetched": "2026-12-04T20:47:39+02:00"
-  },
-  {
-   "d": "2026-12-03",
-   "f": "leila-bazet-khalis",
-   "rev": 1291636,
-   "tix": 8181,
-   "cin": 67,
-   "vs": -14.2,
-   "total": 10372312,
-   "st": "Now Playing",
-   "fetched": "2026-12-04T20:47:39+02:00"
-  },
-  {
-   "d": "2026-12-03",
+   "d": "2026-12-02",
    "f": "wala-kan-ala-el-bal",
-   "rev": 329747,
-   "tix": 2249,
+   "rev": 240310,
+   "tix": 1630,
    "cin": 46,
-   "vs": -12.8,
+   "vs": -17.3,
    "total": 44871269,
-   "st": "Now Playing",
-   "fetched": "2026-12-04T20:47:39+02:00"
-  },
-  {
-   "d": "2026-12-03",
-   "f": "matloub-aaeleyan",
-   "rev": 314736,
-   "tix": 2120,
-   "cin": 52,
-   "vs": -19.1,
-   "total": 80103522,
    "st": "Now Playing",
    "fetched": "2026-12-04T20:47:39+02:00"
   },
@@ -362,12 +326,45 @@
   },
   {
    "d": "2026-12-03",
+   "f": "hadoota",
+   "rev": 6545144,
+   "tix": 40527,
+   "cin": 73,
+   "vs": -21.9,
+   "total": 167582418,
+   "st": "Now Playing",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-03",
    "f": "khally-balak-min-nafsak",
    "rev": 963,
    "tix": 9,
    "cin": 1,
    "vs": 80.0,
    "total": 90839241,
+   "st": "Now Playing",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-03",
+   "f": "leila-bazet-khalis",
+   "rev": 1291636,
+   "tix": 8181,
+   "cin": 67,
+   "vs": -14.2,
+   "total": 10372312,
+   "st": "Now Playing",
+   "fetched": "2026-12-04T20:47:39+02:00"
+  },
+  {
+   "d": "2026-12-03",
+   "f": "matloub-aaeleyan",
+   "rev": 314736,
+   "tix": 2120,
+   "cin": 52,
+   "vs": -19.1,
+   "total": 80103522,
    "st": "Now Playing",
    "fetched": "2026-12-04T20:47:39+02:00"
   },
@@ -383,48 +380,15 @@
    "fetched": "2026-12-04T20:47:39+02:00"
   },
   {
-   "d": "2026-12-04",
-   "f": "hadoota",
-   "rev": 8298848,
-   "tix": 51766,
-   "cin": 73,
-   "vs": -15.9,
-   "total": 175881266,
-   "st": "Now Playing",
-   "fetched": "2026-12-07T10:05:00+02:00"
-  },
-  {
-   "d": "2026-12-04",
-   "f": "leila-bazet-khalis",
-   "rev": 1532573,
-   "tix": 9813,
-   "cin": 67,
-   "vs": -15.9,
-   "total": 11904885,
-   "st": "Now Playing",
-   "fetched": "2026-12-07T10:05:00+02:00"
-  },
-  {
-   "d": "2026-12-04",
+   "d": "2026-12-03",
    "f": "wala-kan-ala-el-bal",
-   "rev": 446335,
-   "tix": 3008,
-   "cin": 41,
-   "vs": -5.7,
-   "total": null,
+   "rev": 329747,
+   "tix": 2249,
+   "cin": 46,
+   "vs": -12.8,
+   "total": 44871269,
    "st": "Now Playing",
-   "fetched": "2026-12-07T10:05:00+02:00"
-  },
-  {
-   "d": "2026-12-04",
-   "f": "matloub-aaeleyan",
-   "rev": 427863,
-   "tix": 2930,
-   "cin": 45,
-   "vs": -14.7,
-   "total": null,
-   "st": "Now Playing",
-   "fetched": "2026-12-07T10:05:00+02:00"
+   "fetched": "2026-12-04T20:47:39+02:00"
   },
   {
    "d": "2026-12-04",
@@ -434,6 +398,17 @@
    "cin": 19,
    "vs": -22.7,
    "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-07T10:05:00+02:00"
+  },
+  {
+   "d": "2026-12-04",
+   "f": "hadoota",
+   "rev": 8298848,
+   "tix": 51766,
+   "cin": 73,
+   "vs": -15.9,
+   "total": 175881266,
    "st": "Now Playing",
    "fetched": "2026-12-07T10:05:00+02:00"
   },
@@ -450,6 +425,28 @@
   },
   {
    "d": "2026-12-04",
+   "f": "leila-bazet-khalis",
+   "rev": 1532573,
+   "tix": 9813,
+   "cin": 67,
+   "vs": -15.9,
+   "total": 11904885,
+   "st": "Now Playing",
+   "fetched": "2026-12-07T10:05:00+02:00"
+  },
+  {
+   "d": "2026-12-04",
+   "f": "matloub-aaeleyan",
+   "rev": 427863,
+   "tix": 2930,
+   "cin": 45,
+   "vs": -14.7,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-07T10:05:00+02:00"
+  },
+  {
+   "d": "2026-12-04",
    "f": "naseeb",
    "rev": 676,
    "tix": 7,
@@ -460,6 +457,28 @@
    "fetched": "2026-12-07T10:05:00+02:00"
   },
   {
+   "d": "2026-12-04",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 446335,
+   "tix": 3008,
+   "cin": 41,
+   "vs": -5.7,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-07T10:05:00+02:00"
+  },
+  {
+   "d": "2026-12-05",
+   "f": "crybto",
+   "rev": 106043,
+   "tix": 19,
+   "cin": 19,
+   "vs": -27.5,
+   "total": 3918403,
+   "st": "Now Playing",
+   "fetched": "2026-12-07T09:52:00+02:00"
+  },
+  {
    "d": "2026-12-05",
    "f": "hadoota",
    "rev": 4765685,
@@ -467,6 +486,17 @@
    "cin": 73,
    "vs": -20.4,
    "total": 180646951,
+   "st": "Now Playing",
+   "fetched": "2026-12-07T09:52:00+02:00"
+  },
+  {
+   "d": "2026-12-05",
+   "f": "khally-balak-min-nafsak",
+   "rev": 427,
+   "tix": 4,
+   "cin": 2,
+   "vs": -39.8,
+   "total": 90841173,
    "st": "Now Playing",
    "fetched": "2026-12-07T09:52:00+02:00"
   },
@@ -483,34 +513,12 @@
   },
   {
    "d": "2026-12-05",
-   "f": "wala-kan-ala-el-bal",
-   "rev": 287561,
-   "tix": 2012,
-   "cin": 41,
-   "vs": -13.2,
-   "total": 45605165,
-   "st": "Now Playing",
-   "fetched": "2026-12-07T09:52:00+02:00"
-  },
-  {
-   "d": "2026-12-05",
    "f": "matloub-aaeleyan",
    "rev": 247079,
    "tix": 1762,
    "cin": 45,
    "vs": 0.8,
    "total": 80778464,
-   "st": "Now Playing",
-   "fetched": "2026-12-07T09:52:00+02:00"
-  },
-  {
-   "d": "2026-12-05",
-   "f": "crybto",
-   "rev": 106043,
-   "tix": 19,
-   "cin": 19,
-   "vs": -27.5,
-   "total": 3918403,
    "st": "Now Playing",
    "fetched": "2026-12-07T09:52:00+02:00"
   },
@@ -527,14 +535,25 @@
   },
   {
    "d": "2026-12-05",
-   "f": "khally-balak-min-nafsak",
-   "rev": 427,
-   "tix": 4,
-   "cin": 2,
-   "vs": -39.8,
-   "total": 90841173,
+   "f": "wala-kan-ala-el-bal",
+   "rev": 287561,
+   "tix": 2012,
+   "cin": 41,
+   "vs": -13.2,
+   "total": 45605165,
    "st": "Now Playing",
    "fetched": "2026-12-07T09:52:00+02:00"
+  },
+  {
+   "d": "2026-12-07",
+   "f": "crybto",
+   "rev": 92021,
+   "tix": 774,
+   "cin": 19,
+   "vs": -13.2,
+   "total": 4113742,
+   "st": "Now Playing",
+   "fetched": "2026-12-08T16:15:00+02:00"
   },
   {
    "d": "2026-12-07",
@@ -544,6 +563,17 @@
    "cin": 73,
    "vs": -23.2,
    "total": 187065842,
+   "st": "Now Playing",
+   "fetched": "2026-12-08T16:15:00+02:00"
+  },
+  {
+   "d": "2026-12-07",
+   "f": "khally-balak-min-nafsak",
+   "rev": 87,
+   "tix": 2,
+   "cin": 1,
+   "vs": -79.7,
+   "total": 90842099,
    "st": "Now Playing",
    "fetched": "2026-12-08T16:15:00+02:00"
   },
@@ -560,34 +590,12 @@
   },
   {
    "d": "2026-12-07",
-   "f": "wala-kan-ala-el-bal",
-   "rev": 259371,
-   "tix": 2182,
-   "cin": 41,
-   "vs": -4.3,
-   "total": 46130837,
-   "st": "Now Playing",
-   "fetched": "2026-12-08T16:15:00+02:00"
-  },
-  {
-   "d": "2026-12-07",
    "f": "matloub-aaeleyan",
    "rev": 164219,
    "tix": 1193,
    "cin": 45,
    "vs": 6.4,
    "total": 81142137,
-   "st": "Now Playing",
-   "fetched": "2026-12-08T16:15:00+02:00"
-  },
-  {
-   "d": "2026-12-07",
-   "f": "crybto",
-   "rev": 92021,
-   "tix": 774,
-   "cin": 19,
-   "vs": -13.2,
-   "total": 4113742,
    "st": "Now Playing",
    "fetched": "2026-12-08T16:15:00+02:00"
   },
@@ -604,14 +612,25 @@
   },
   {
    "d": "2026-12-07",
-   "f": "khally-balak-min-nafsak",
-   "rev": 87,
-   "tix": 2,
-   "cin": 1,
-   "vs": -79.7,
-   "total": 90842099,
+   "f": "wala-kan-ala-el-bal",
+   "rev": 259371,
+   "tix": 2182,
+   "cin": 41,
+   "vs": -4.3,
+   "total": 46130837,
    "st": "Now Playing",
    "fetched": "2026-12-08T16:15:00+02:00"
+  },
+  {
+   "d": "2026-12-08",
+   "f": "crybto",
+   "rev": 88161,
+   "tix": 645,
+   "cin": 19,
+   "vs": -16.9,
+   "total": 4201903,
+   "st": "Now Playing",
+   "fetched": "2026-12-09T16:12:00+02:00"
   },
   {
    "d": "2026-12-08",
@@ -637,34 +656,12 @@
   },
   {
    "d": "2026-12-08",
-   "f": "wala-kan-ala-el-bal",
-   "rev": 224216,
-   "tix": 1581,
-   "cin": 41,
-   "vs": -10.8,
-   "total": 46355053,
-   "st": "Now Playing",
-   "fetched": "2026-12-09T16:12:00+02:00"
-  },
-  {
-   "d": "2026-12-08",
    "f": "matloub-aaeleyan",
    "rev": 147169,
    "tix": 950,
    "cin": 45,
    "vs": -4.8,
    "total": 81289306,
-   "st": "Now Playing",
-   "fetched": "2026-12-09T16:12:00+02:00"
-  },
-  {
-   "d": "2026-12-08",
-   "f": "crybto",
-   "rev": 88161,
-   "tix": 645,
-   "cin": 19,
-   "vs": -16.9,
-   "total": 4201903,
    "st": "Now Playing",
    "fetched": "2026-12-09T16:12:00+02:00"
   },
@@ -678,6 +675,28 @@
    "total": 4395064,
    "st": "Now Playing",
    "fetched": "2026-12-09T16:12:00+02:00"
+  },
+  {
+   "d": "2026-12-08",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 224216,
+   "tix": 1581,
+   "cin": 41,
+   "vs": -10.8,
+   "total": 46355053,
+   "st": "Now Playing",
+   "fetched": "2026-12-09T16:12:00+02:00"
+  },
+  {
+   "d": "2026-12-10",
+   "f": "crybto",
+   "rev": 109283,
+   "tix": 665,
+   "cin": 14,
+   "vs": -22.9,
+   "total": 4381286,
+   "st": "Now Playing",
+   "fetched": "2026-12-11T16:14:13+02:00"
   },
   {
    "d": "2026-12-10",
@@ -703,17 +722,6 @@
   },
   {
    "d": "2026-12-10",
-   "f": "wala-kan-ala-el-bal",
-   "rev": 328527,
-   "tix": 2229,
-   "cin": 42,
-   "vs": -0.4,
-   "total": 46902615,
-   "st": "Now Playing",
-   "fetched": "2026-12-11T16:14:13+02:00"
-  },
-  {
-   "d": "2026-12-10",
    "f": "matloub-aaeleyan",
    "rev": 309068,
    "tix": 2115,
@@ -725,14 +733,69 @@
   },
   {
    "d": "2026-12-10",
-   "f": "crybto",
-   "rev": 109283,
-   "tix": 665,
-   "cin": 14,
-   "vs": -22.9,
-   "total": 4381286,
+   "f": "wala-kan-ala-el-bal",
+   "rev": 328527,
+   "tix": 2229,
+   "cin": 42,
+   "vs": -0.4,
+   "total": 46902615,
    "st": "Now Playing",
    "fetched": "2026-12-11T16:14:13+02:00"
+  },
+  {
+   "d": "2026-12-11",
+   "f": "crybto",
+   "rev": 135702,
+   "tix": 847,
+   "cin": 15,
+   "vs": -43.7,
+   "total": 4516988,
+   "st": "Now Playing",
+   "fetched": "2026-12-12T16:13:03+02:00"
+  },
+  {
+   "d": "2026-12-11",
+   "f": "hadoota",
+   "rev": 5850903,
+   "tix": 35855,
+   "cin": 73,
+   "vs": -29.5,
+   "total": 202380507,
+   "st": "Now Playing",
+   "fetched": "2026-12-12T16:13:03+02:00"
+  },
+  {
+   "d": "2026-12-11",
+   "f": "leila-bazet-khalis",
+   "rev": 1084978,
+   "tix": 6747,
+   "cin": 62,
+   "vs": -29.2,
+   "total": 17223078,
+   "st": "Now Playing",
+   "fetched": "2026-12-12T16:13:03+02:00"
+  },
+  {
+   "d": "2026-12-11",
+   "f": "matloub-aaeleyan",
+   "rev": 404545,
+   "tix": 2799,
+   "cin": 43,
+   "vs": -5.4,
+   "total": 82141893,
+   "st": "Now Playing",
+   "fetched": "2026-12-12T16:13:03+02:00"
+  },
+  {
+   "d": "2026-12-11",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 398308,
+   "tix": 2714,
+   "cin": 42,
+   "vs": -10.8,
+   "total": 47300923,
+   "st": "Now Playing",
+   "fetched": "2026-12-12T16:13:03+02:00"
   }
  ],
  "films": {
