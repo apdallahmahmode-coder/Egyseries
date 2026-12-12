@@ -1239,6 +1239,9 @@ body.an #anseg{display:flex}body.an #angch{display:flex;gap:6px;overflow-x:auto;
    الأنمي مالوش فيها حاجة، فبتتخفي وقت ما القسم شغال وترتيبه وتصنيفاته بتاخد مكانهم. */
 body.an #fsrt{display:none}
 body.an #fdchw,body.an #fdurw,body.an #fplatw,body.an #fbww{display:none!important}
+/* صفحة العمل المصرية فيها بانر (whero) فوق البوستر، فقاعدة الصفحة اللي بتسحب .wph لفوق بـ٥٠px مالهاش مقابل في صفحة الأنمي
+   وكانت بتغطّي شريط العنوان وزرار الرجوع. صفحة الأنمي بتبدأ من تحت الشريط على طول. */
+body[data-view="work"] .wph.anwph{margin-top:2px}
 </style>
 </head>
 <body data-view="home">
@@ -1950,7 +1953,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-12b214';
+var BUILD='2026-12-12b215';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -5169,7 +5172,7 @@ function anwork(id,keep){
     if(!f){ host.innerHTML='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>العمل</h1></div><div class="wempty">مش لاقيين العمل ده.</div>'; return }
     var isS=f.k==='series',ar=f.ar||'',h='';
     h+='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
-    h+='<div class="wph"><div class="wpcol"><div class="wpost">'+(f.po?'<img src="anime/'+esc(f.po)+'" alt="">':ancover([f.id,f.t,f.y,f.k,0,['JP'],0,ar]))+'</div></div>'+
+    h+='<div class="wph anwph"><div class="wpcol"><div class="wpost">'+(f.po?'<img src="anime/'+esc(f.po)+'" alt="">':ancover([f.id,f.t,f.y,f.k,0,['JP'],0,ar]))+'</div></div>'+
       '<div class="whead">'+(ar?'<h1 dir="auto">'+esc(ar)+'</h1><div class="analt" dir="ltr">'+esc(f.t)+'</div>':'<h1 dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>')+
       '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أنمي':'فيلم أنمي')+'</span>'+(f.y?'<span class="wy">'+esc(String(yl(f.y)))+'</span>':'')+(isS&&f.eps?'<span class="wy">'+esc(String(f.eps))+' حلقة</span>':'')+'</div></div></div>';
     h+='<div class="anqa"><button data-qact="watched" data-id="'+esc(f.id)+'">✓ شاهدته</button><button class="b3star" data-qact="rate" data-id="'+esc(f.id)+'">★ قيّم</button><button data-qact="list" data-id="'+esc(f.id)+'">＋ قائمتي</button></div>';
