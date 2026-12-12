@@ -1210,6 +1210,35 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
 .schrail .ccard .cb{width:100%}
 .schrail .ct{font-size:13px}
 }
+/* ---------- أنمي: قسم مستقل جوه الأعمال ---------- */
+body.an #fseg,body.an #fonly,body.an #fdch,body.an #fgch,body.an #fctychip,body.an #fxgch,body.an #fxsrt,body.an #fxhits{display:none!important}
+#anseg,#angch,#ansrt{display:none}
+body.an #anseg{display:flex}body.an #angch{display:flex;gap:6px;overflow-x:auto;width:100%;padding:2px 0;scrollbar-width:none}body.an #angch::-webkit-scrollbar{display:none}body.an #ansrt{display:flex}
+#angch button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 11px;font:700 11.5px Alm,sans-serif;cursor:pointer;white-space:nowrap}
+#angch button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
+#ansrt{justify-content:flex-end;gap:8px;margin:2px 0 6px}
+#ansrt button{background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:10px;padding:7px 12px;font:700 11.5px Alm,sans-serif;cursor:pointer}
+#ansrt button.on{color:var(--ac);border-color:var(--ac)}
+#anchip.on{background:#c8a45e;color:#12161f;border-color:#c8a45e}
+.anb{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#232b3b;border:1px solid rgba(58,67,88,.9);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.anb img{width:100%;height:100%;object-fit:cover;display:block}
+.ant{font-size:13px;margin-top:6px;font-weight:700;line-height:1.35}
+.ant2{font-size:11px;color:var(--mut);direction:ltr;text-align:right;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ang{font-size:11px;color:var(--mut);margin-top:2px}
+.antc{width:100%;height:100%;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;color:#f0e2b6;font-family:Georgia,serif}
+.antc b{font-size:15px;line-height:1.3}
+.antc span{font-size:10.5px;color:#cbb98a;margin-top:5px;direction:ltr}
+.antc em{font-size:11px;font-style:normal;color:#d8c27a;margin-top:7px;letter-spacing:2px}
+.antc i{width:34px;height:2px;background:#c8a45e;margin-top:10px;display:block}
+.anqa{display:flex;gap:8px;margin:12px 0 4px}
+.anqa button{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--tx);border-radius:11px;padding:9px;font:700 12px Alm,sans-serif;cursor:pointer}
+.anqa button.on{border-color:var(--ac);color:var(--ac)}
+.analt{font-size:12px;color:var(--mut);direction:ltr;text-align:right;margin:-4px 0 10px}
+.wpost .antc{min-height:260px}
+/* الصفحة اللايف فيها ترتيب الأعمال المصرية ظاهر فوق الشبكة، وصفوف العقد/المدة/فين تشوفه ظاهرة في لوحة الفلتر؛
+   الأنمي مالوش فيها حاجة، فبتتخفي وقت ما القسم شغال وترتيبه وتصنيفاته بتاخد مكانهم. */
+body.an #fsrt{display:none}
+body.an #fdchw,body.an #fdurw,body.an #fplatw,body.an #fbww{display:none!important}
 </style>
 </head>
 <body data-view="home">
@@ -1288,8 +1317,8 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
   <div class="czfl"><span>النوع</span><div class="fline"><div class="seg2" id="fseg"><button data-m="all" class="on">الكل</button><button data-m="film">أفلام</button><button data-m="series">مسلسلات</button><button data-m="tv">سهرات وأفلام تلفزيونية</button><button data-m="toon">كرتون</button><button data-m="plays">مسرحيات</button></div>
   <div class="chip2" id="fxchip">أجنبي</div></div></div>
   <div class="chip2" id="fctychip" style="display:none"></div>
-  <div class="czfl"><span>العقد</span><div class="dch" id="fdch"><button data-d="0" class="on">كل السنوات</button><button data-d="1940">الأربعينات</button><button data-d="1950">الخمسينات</button><button data-d="1960">الستينات</button><button data-d="1970">السبعينات</button><button data-d="1980">الثمانينات</button><button data-d="1990">التسعينات</button><button data-d="2000">2000</button><button data-d="2010">2010</button></div></div>
-  <div class="czfl"><span>المدة</span><div id="fdur"><button data-du="" class="on">كل المدد</button><button data-du="lt60">أقل من ٦٠</button><button data-du="60-90">من ٦٠ لـ٩٠</button><button data-du="90-120">من ٩٠ لـ١٢٠</button><button data-du="120-150">من ١٢٠ لـ١٥٠</button><button data-du="gt150">أكتر من ١٥٠</button></div></div>
+  <div class="czfl" id="fdchw"><span>العقد</span><div class="dch" id="fdch"><button data-d="0" class="on">كل السنوات</button><button data-d="1940">الأربعينات</button><button data-d="1950">الخمسينات</button><button data-d="1960">الستينات</button><button data-d="1970">السبعينات</button><button data-d="1980">الثمانينات</button><button data-d="1990">التسعينات</button><button data-d="2000">2000</button><button data-d="2010">2010</button></div></div>
+  <div class="czfl" id="fdurw"><span>المدة</span><div id="fdur"><button data-du="" class="on">كل المدد</button><button data-du="lt60">أقل من ٦٠</button><button data-du="60-90">من ٦٠ لـ٩٠</button><button data-du="90-120">من ٩٠ لـ١٢٠</button><button data-du="120-150">من ١٢٠ لـ١٥٠</button><button data-du="gt150">أكتر من ١٥٠</button></div></div>
   <div class="fdurn" id="fdurn" style="display:none"></div>
   <div class="czfl" id="fplatw" style="display:none"><span>فين تشوفه</span><div id="fplat"></div></div>
   <!-- RULE: bw.json covers 712 of 9,090 works, so the black-and-white chip stays out of the UI
@@ -1921,7 +1950,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-12b213';
+var BUILD='2026-12-12b214';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4991,6 +5020,291 @@ function cartOpen(id,push){
   if(push!==false){ try{ history.pushState({toon:id,d:(navState().d||0)+1},'','#/toon/'+encodeURIComponent(id)) }catch(e){} }
   window.scrollTo(0,0);
 }
+
+/* ---------- anime catalogue inside the app (preview/anime) ----------
+   A section of its own beside الأجنبي: same works grid, same work and person
+   pages, ratings through the same quick actions. Data comes from preview/anime/
+   and is never modified here; if it is missing the app behaves exactly as before. */
+var AN={idx:null,load:null,sh:{},psh:{},open:false,page:0,gd:null,pi:null,gen:null,sort:'new',tab:'all',q:'',list:null,cur:null,pstack:null,back:null};
+var ANPER=60,ANRN={a:'أداء صوتي',d:'إخراج',w:'سيناريو',m:'موسيقى',c:'تصميم شخصيات',o:'قصة أصلية'};
+function anload(cb){
+  if(AN.idx){ cb&&cb(); return }
+  if(AN.load){ AN.load.then(function(){ cb&&cb() }); return }
+  AN.load=fetch('anime/index.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json() })
+    .then(function(j){ if(j&&j.films&&j.films.length){ AN.idx=j } else throw 0 })
+    .catch(function(){ AN.idx=null })
+    .then(function(){ cb&&cb() });
+}
+function angdLoad(){
+  if(AN.gd||AN.gdl) return; AN.gdl=1;
+  fetch('anime/genres.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){
+    if(j&&j.v){ AN.gd=j; angch(); if(AN.open) angrid(1) }
+  }).catch(function(){});
+}
+function anpiLoad(){
+  if(AN.pi||AN.pil) return; AN.pil=1;
+  fetch('anime/pindex.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ AN.pi=j||null }).catch(function(){});
+}
+function angtext(id){
+  if(!AN.gd) return '';
+  var g=AN.gd.w[id]; if(!g) return '';
+  var ks=g.split(','),out=[];
+  for(var i=0;i<ks.length&&i<2;i++) out.push(AN.gd.ar[ks[i]]||ks[i]);
+  return out.join(' · ');
+}
+function angch(){
+  var host=document.getElementById('angch'); if(!host) return;
+  if(!AN.gd){ host.innerHTML=''; return }
+  var v=AN.gd.v||[],ar=AN.gd.ar||{},c=AN.gd.c||{},h='';
+  h+='<button data-ang=""'+(AN.gen?'':' class="on"')+'>كل التصنيفات</button>';
+  for(var i=0;i<v.length;i++){ var kk=v[i],n=c[kk]||0;
+    h+='<button data-ang="'+kk+'"'+(AN.gen===kk?' class="on"':'')+'>'+(ar[kk]||kk)+(n?' '+n.toLocaleString('en-US'):'')+'</button>';
+  }
+  host.innerHTML=h;
+}
+function anitems(){
+  var a=(AN.idx?AN.idx.films:[]).filter(function(x){ return AN.tab==='all'||x[3]===AN.tab });
+  if(AN.gen&&AN.gd) a=a.filter(function(x){ var g=AN.gd.w[x[0]]; return !!(g&&g.split(',').indexOf(AN.gen)>=0) });
+  var s=(AN.q||'').toLowerCase();
+  if(s){
+    var num=/^\d{4}$/.test(s),people=null;
+    if(!num&&AN.pi){ people={}; for(var nm in AN.pi){ if(nm.indexOf(s)>=0){ var ids=AN.pi[nm].split(' '); for(var z=0;z<ids.length;z++) people[ids[z]]=1 } } }
+    a=a.filter(function(x){
+      if(num) return String(x[2]||'')===s;
+      if(String(x[1]||'').toLowerCase().indexOf(s)>=0) return true;
+      if(x[7]&&String(x[7]).indexOf(s)>=0) return true;
+      return !!(people&&people[x[0]]);
+    });
+  }
+  var sort=AN.sort||'new';
+  a=a.slice().sort(function(p,q){
+    if(sort==='pop'){ var cp=p[8]||0,cq=q[8]||0; if(cq!==cp) return cq-cp; }
+    var py=p[2]||0,qy=q[2]||0;
+    if(sort==='old'){ if(py!==qy) return py-qy }
+    else if(sort!=='pop'){ if(qy!==py) return qy-py }
+    return String(p[1]).localeCompare(String(q[1]),'en');
+  });
+  return a;
+}
+function anpost(x,lazy){
+  if(!x||x[6]!==1) return '';
+  var u='anime/posters/'+esc(x[0])+'.jpg';
+  return lazy?'<img data-src="'+u+'" alt="" loading="lazy" decoding="async">':'<img src="'+u+'" alt="" loading="lazy">';
+}
+function anhue(s){ var h=0; for(var i=0;i<String(s).length;i++) h=(h*31+String(s).charCodeAt(i))%360; return h }
+function ancover(x){
+  var h=anhue(x[0]||x[1]),t=x[7]||x[1]||'',o=(x[7]&&x[1])?x[1]:'',y=x[2]||'';
+  return '<div class="antc" style="background:linear-gradient(160deg,hsl('+h+',40%,26%),hsl('+((h+38)%360)+',48%,13%))">'+
+    '<b dir="auto">'+esc(t)+'</b>'+(o?'<span dir="ltr">'+esc(o)+'</span>':'')+'<em>'+esc(String(y))+'</em><i></i></div>';
+}
+function ancard(x){
+  var ar=x[7]||'',t=x[1]||'';
+  return '<div class="fc anc" data-anf="'+esc(x[0])+'"><div class="anb">'+(anpost(x,1)||ancover(x))+'</div>'+
+    (ar?'<div class="ant" dir="auto">'+esc(ar)+'</div><div class="ant2" dir="ltr">'+esc(t)+'</div>':'<div class="ant" dir="ltr" style="unicode-bidi:isolate">'+esc(t)+'</div>')+
+    '<div class="y">'+esc(String(yl(x[2])||''))+(x[3]==='film'?' · فيلم':'')+'</div>'+(angtext(x[0])?'<div class="ang">'+esc(angtext(x[0]))+'</div>':'')+'</div>';
+}
+function angrid(reset){
+  var host=document.getElementById('fgrid'); if(!host) return;
+  if(reset!==0) AN.page=0;
+  if(!AN.idx){ host.innerHTML='<div class="wempty" style="grid-column:1/-1">بيانات الأنمي مش محمّلة.</div>'; return }
+  var a=anitems(); AN.list=a;
+  var n=Math.min((AN.page+1)*ANPER,a.length),h='';
+  for(var i=0;i<n;i++) h+=ancard(a[i]);
+  host.innerHTML=h; AN.page=Math.floor((n-1)/ANPER);
+  var fm=document.getElementById('fmeta'); if(fm) fm.textContent=a.length.toLocaleString('en-US')+' عمل أنمي';
+  kick();
+}
+function anmore(){
+  if(!AN.open||!AN.idx||!AN.list) return;
+  if((AN.page+1)*ANPER>=AN.list.length) return;
+  AN.page++; var host=document.getElementById('fgrid'); if(!host) return;
+  var n=Math.min((AN.page+1)*ANPER,AN.list.length),h='';
+  for(var i=AN.page*ANPER;i<n;i++) h+=ancard(AN.list[i]);
+  host.insertAdjacentHTML('beforeend',h);
+}
+function anapply(){ if(AN.open) angrid(0) }
+function ansync(){
+  var c=document.getElementById('anchip'); if(c) c.classList.toggle('on',!!AN.open);
+  document.body.classList.toggle('an',!!AN.open);
+  var g=document.getElementById('anseg'); if(g){ var bs=g.querySelectorAll('button'); for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i].getAttribute('data-anm')===AN.tab) }
+}
+function anopen(on){
+  AN.open=!!on;
+  if(AN.open){ try{ if(FX.open) fxopen(false) }catch(e){} try{ go('films') }catch(e){} }
+  ansync();
+  var q=document.getElementById('fq'); if(q) q.setAttribute('placeholder',AN.open?'ابحث باسم الأنمي أو الفنان أو السنة':'ابحث في الأفلام والمسلسلات');
+  if(AN.open){ anload(function(){ angrid(1) }); angdLoad(); anpiLoad(); } else { try{ fapply() }catch(e){} }
+}
+function anshard(kind,id,cb){
+  var nf=(AN.idx&&AN.idx.nf)||64,np=(AN.idx&&AN.idx.np)||256;
+  var n=parseInt(String(id).replace(/\D/g,''),10)%(kind==='f'?nf:np);
+  var C=(kind==='f')?AN.sh:AN.psh;
+  if(C[n]&&C[n][id]){ cb(C[n][id]); return }
+  fetch('anime/'+kind+'/'+n+'.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json() })
+    .then(function(j){ C[n]=j; cb(j[id]||null) }).catch(function(){ cb(null) });
+}
+function anpeople(list){
+  if(!list||!list.length) return '';
+  var out=[];
+  for(var i=0;i<list.length;i++) out.push('<a class="cp" data-anp="'+esc(list[i][0])+'">'+esc(list[i][1])+'</a>');
+  return out.join('، ');
+}
+function ancast(list){
+  var out='';
+  for(var i=0;i<list.length;i++){
+    var c=list[i]; if(!c||!c[0]) continue;
+    var vas=c[1]||[],v=vas[0];
+    out+='<a class="wcrl" '+(v?'data-anp="'+esc(v[0])+'"':'')+'><span class="wcp">'+(v?'<i>'+esc(String(v[1]||'?').slice(0,1))+'</i>':'<i>؟</i>')+'</span>'+
+      '<span class="wcn"><b dir="ltr" style="unicode-bidi:isolate;text-align:right">'+esc(c[0])+'</b>'+(v?'<i>'+esc(v[1])+'</i>':'')+'</span></a>';
+  }
+  return out||'<div class="wnote">مفيش بيانات بطولة مسجّلة للعمل ده.</div>';
+}
+function anwork(id,keep){
+  var host=document.getElementById('workView'); if(!host) return;
+  if(!keep){ AN.back={v:document.body.getAttribute('data-view')||'films'}; AN.pstack=null }
+  AN.cur=id;
+  host.innerHTML='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div><div class="wempty">بيتحمّل…</div>';
+  go('work'); window.scrollTo(0,0);
+  anshard('f',id,function(f){
+    if(!f){ host.innerHTML='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>العمل</h1></div><div class="wempty">مش لاقيين العمل ده.</div>'; return }
+    var isS=f.k==='series',ar=f.ar||'',h='';
+    h+='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
+    h+='<div class="wph"><div class="wpcol"><div class="wpost">'+(f.po?'<img src="anime/'+esc(f.po)+'" alt="">':ancover([f.id,f.t,f.y,f.k,0,['JP'],0,ar]))+'</div></div>'+
+      '<div class="whead">'+(ar?'<h1 dir="auto">'+esc(ar)+'</h1><div class="analt" dir="ltr">'+esc(f.t)+'</div>':'<h1 dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>')+
+      '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أنمي':'فيلم أنمي')+'</span>'+(f.y?'<span class="wy">'+esc(String(yl(f.y)))+'</span>':'')+(isS&&f.eps?'<span class="wy">'+esc(String(f.eps))+' حلقة</span>':'')+'</div></div></div>';
+    h+='<div class="anqa"><button data-qact="watched" data-id="'+esc(f.id)+'">✓ شاهدته</button><button class="b3star" data-qact="rate" data-id="'+esc(f.id)+'">★ قيّم</button><button data-qact="list" data-id="'+esc(f.id)+'">＋ قائمتي</button></div>';
+    h+=wtabbar();
+    h+=wpanel('cast',(f.cast&&f.cast.length)?ancast(f.cast):'<div class="wnote">مفيش بيانات بطولة مسجّلة للعمل ده.</div>');
+    var crew='<div class="wrowc"><span>بلد الإنتاج</span>اليابان</div>';
+    if(f.co&&f.co.length) crew+='<div class="wrow"><span>الاستوديو</span><b>'+esc(f.co.join('، '))+'</b></div>';
+    if(f.dir&&f.dir.length) crew+='<div class="wrow"><span>الإخراج</span><b>'+anpeople(f.dir)+'</b></div>';
+    if(f.wr&&f.wr.length) crew+='<div class="wrow"><span>السيناريو</span><b>'+anpeople(f.wr)+'</b></div>';
+    if(f.mu&&f.mu.length) crew+='<div class="wrow"><span>الموسيقى</span><b>'+anpeople(f.mu)+'</b></div>';
+    if(f.cd&&f.cd.length) crew+='<div class="wrow"><span>تصميم الشخصيات</span><b>'+anpeople(f.cd)+'</b></div>';
+    if(f.oc&&f.oc.length) crew+='<div class="wrow"><span>القصة الأصلية</span><b>'+anpeople(f.oc)+'</b></div>';
+    h+=wpanel('crew',crew);
+    var gs=(AN.gd&&AN.gd.w&&AN.gd.w[f.id])?AN.gd.w[f.id].split(','):[];
+    h+=wpanel('gen',gs.length?('<div class="wgch">'+gs.map(function(k){return '<a class="chip2" data-ang="'+esc(k)+'">'+esc((AN.gd.ar&&AN.gd.ar[k])||k)+'</a>'}).join('')+'</div>'):'<div class="wnote">مفيش تصنيفات مسجّلة للعمل ده.</div>');
+    var facts='';
+    if(f.y) facts+='<div class="wrow"><span>سنة العرض</span><b dir="ltr">'+esc(String(f.y))+'</b></div>';
+    if(isS&&f.eps) facts+='<div class="wrow"><span>عدد الحلقات</span><b dir="ltr">'+esc(String(f.eps))+'</b></div>';
+    if(facts) h+='<div class="wsec"><h2>بيانات</h2>'+facts+'</div>';
+    host.innerHTML=h; try{ paintAllQA() }catch(e){}
+  });
+}
+function anperson(id){
+  var host=document.getElementById('personView'); if(!host) return;
+  host.innerHTML='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div><div class="wempty">بيتحمّل…</div>';
+  var prev=document.body.getAttribute('data-view')||'work';
+  AN.pstack={work:(prev==='work'?AN.cur:null)};
+  go('person'); window.scrollTo(0,0);
+  anshard('p',id,function(p){
+    var head='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
+    if(!p){ host.innerHTML=head+'<div class="wempty">مش لاقيين الفنان ده.</div>'; return }
+    var h=head+'<div class="aphd"><div class="fxpic">'+(p.ph?'<img src="anime/img/'+esc(id)+'.jpg" alt="" loading="lazy">':'<span>'+esc(String(p.n||'?').slice(0,1))+'</span>')+'</div>'+
+      '<div class="apcol"><div class="apnm" dir="ltr" style="text-align:right">'+esc(p.n||'')+'</div><div class="apcnt">'+((p.fl||[]).length)+' عمل</div></div></div>';
+    var fl=p.fl||[],rows='';
+    for(var i=0;i<fl.length;i++){
+      var r=fl[i],roles=String(r[3]||'').split('').map(function(c){ return ANRN[c]||'' }).filter(Boolean).join('، ');
+      rows+='<div class="arow" data-anf="'+esc(r[0])+'"><span class="at2" dir="ltr">'+esc(r[1])+'</span><span class="ay">'+esc(String(r[2]||''))+'</span><span class="fxr">'+esc(roles)+(r[4]==='film'?' · فيلم':'')+'</span></div>';
+    }
+    if(rows) h+='<div class="agrp"><div class="agh"><h2>الأعمال</h2><span class="agc">'+fl.length+'</span></div>'+rows+'</div>';
+    else h+='<div class="agrp"><div class="wempty">مفيش أعمال مسجّلة للفنان ده.</div></div>';
+    host.innerHTML=h;
+  });
+}
+/* ---- wiring ---- */
+(function(){
+  var ctrls=document.getElementById('fxchip');
+  if(ctrls){
+    var chip=document.createElement('div'); chip.className='chip2'; chip.id='anchip'; chip.textContent='أنمي';
+    ctrls.parentNode.insertBefore(chip,ctrls.nextSibling);
+    chip.addEventListener('click',function(){ anopen(!AN.open) });
+    ctrls.addEventListener('click',function(){ if(AN.open){ AN.open=false; ansync() } },true);
+  }
+  var seg=document.getElementById('fseg');
+  if(seg){
+    var s=document.createElement('div'); s.className='seg2'; s.id='anseg';
+    s.innerHTML='<button data-anm="all">الكل</button><button data-anm="series">مسلسلات</button><button data-anm="film">أفلام</button>';
+    seg.parentNode.insertBefore(s,seg);
+  }
+  /* صفوف الأجنبي مقفولة غير لما قسمه شغال، فتصنيفات الأنمي بتتحط في صف «التصنيف» الظاهر،
+     وترتيبه في صف الترتيب الظاهر فوق الشبكة، والاتنين بيتخفوا لوحدهم في الأقسام التانية. */
+  var gch=document.getElementById('fgch');
+  if(gch){ var ag=document.createElement('div'); ag.className='gch'; ag.id='angch'; gch.parentNode.insertBefore(ag,gch) }
+  var srt=document.getElementById('fsrt');
+  if(srt){ var as=document.createElement('div'); as.id='ansrt'; as.innerHTML='<button data-ans="new" class="on">الأحدث</button><button data-ans="old">الأقدم</button><button data-ans="pop">الأكثر شعبية</button>'; srt.parentNode.insertBefore(as,srt) }
+  var fq=document.getElementById('fq');
+  if(fq) fq.addEventListener('input',function(){ AN.q=String(this.value||'').trim(); if(AN.open){ angrid(1) } });
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    var w=t.closest&&t.closest('[data-anf]');
+    if(w){ e.preventDefault(); anwork(w.getAttribute('data-anf')); return }
+    var p=t.closest&&t.closest('[data-anp]');
+    if(p){ e.preventDefault(); anperson(p.getAttribute('data-anp')); return }
+    var g=t.closest&&t.closest('[data-ang]');
+    if(g){ e.preventDefault(); AN.gen=g.getAttribute('data-ang')||null; angch(); if(document.body.getAttribute('data-view')!=='films'){ go('films') } angrid(1); window.scrollTo(0,0); return }
+    var b=t.closest&&t.closest('[data-anback]');
+    if(b){ e.preventDefault(); var v=document.body.getAttribute('data-view');
+      if(v==='person'&&AN.pstack&&AN.pstack.work){ var pw=AN.pstack.work; AN.pstack=null; anwork(pw,1); return }
+      go((AN.back&&AN.back.v)||'films'); anapply(); return }
+    var s=t.closest&&t.closest('#anseg button');
+    if(s){ AN.tab=s.getAttribute('data-anm'); ansync(); angrid(1); return }
+    var so=t.closest&&t.closest('#ansrt button');
+    if(so){ AN.sort=so.getAttribute('data-ans'); var bs=document.querySelectorAll('#ansrt button'); for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i]===so); angrid(1); return }
+  });
+  window.addEventListener('scroll',function(){
+    if(!AN.open) return;
+    if(document.body.getAttribute('data-view')!=='films') return;
+    if(window.innerHeight+window.pageYOffset>=document.body.offsetHeight-500) anmore();
+  });
+  try{
+    var _fa=window.fapply; window.fapply=function(){ if(AN.open) return; return _fa.apply(this,arguments) };
+    var _fr=window.frender; window.frender=function(){ if(AN.open) return; return _fr.apply(this,arguments) };
+  }catch(e){}
+  try{ (window.requestIdleCallback||function(f){ setTimeout(f,1200) })(function(){ try{ anload() }catch(e){} }) }catch(e){}
+})();
+
+/* ---- رفّي: أعمال الأنمي (والأجنبي) تتقيّم وتظهر في المكتبة زي المصري ---- */
+(function(){
+  function anFind(id){
+    if(!AN.idx) return null;
+    var a=AN.idx.films;
+    for(var i=0;i<a.length;i++) if(a[i][0]===id){ var x=a[i];
+      return {k:'anime',id:id,x:{t:(x[7]||x[1]),y:x[2],i:'f'},img:(x[6]===1?('anime/posters/'+id+'.jpg'):null)} }
+    return null;
+  }
+  function fxFind(id){
+    if(!window.FX||!FX.idx) return null;
+    var a=FX.idx.films;
+    for(var i=0;i<a.length;i++) if(a[i][0]===id){ var x=a[i];
+      return {k:'foreign',id:id,x:{t:x[1],y:x[2],i:'f'},img:(x[6]===1?('foreign/posters/'+id+'.jpg'):null)} }
+    return null;
+  }
+  try{
+    var _lr=window.libResolve;
+    window.libResolve=function(id){
+      var r=_lr.apply(this,arguments); if(r) return r;
+      if(/^n\d+$/.test(id)) return anFind(id);
+      if(/^Q\d+$/.test(id)) return fxFind(id);
+      return null;
+    };
+    var _lrend=window.libRender;
+    window.libRender=function(){
+      var self=this,args=arguments;
+      try{ if(!AN.idx) anload(function(){ try{ _lrend.apply(self,args) }catch(e){} }) }catch(e){}
+      try{ if(window.FX&&!FX.idx) fxload() }catch(e){}
+      return _lrend.apply(self,args);
+    };
+    document.addEventListener('click',function(e){
+      var c=e.target.closest&&e.target.closest('.lgc');
+      if(!c) return;
+      var k=c.getAttribute('data-lk'),id=c.getAttribute('data-lid');
+      if(k==='anime'){ e.preventDefault(); e.stopPropagation(); anwork(id) }
+      else if(k==='foreign'){ e.preventDefault(); e.stopPropagation(); if(window.fxwork) fxwork(id) }
+    },true);
+  }catch(e){}
+})();
 
 /* ---------- شباك التذاكر (يقرأ boxoffice.json) ---------- */
 /* ---------- مسرحيات: works inside قسم الأعمال, fed by preview/plays.json ---------- */
