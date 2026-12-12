@@ -12,7 +12,7 @@
    ٤) الصور اللي بتفشل أوفلاين بترجع فشل عادي، والتطبيق بيرسم كارت العنوان
       المصمم بدالها (أحسن من صورة مكسورة).
    ------------------------------------------------------------------ */
-var VER='cz2-33';
+var VER='cz2-34';
 var SHELL='cz2-shell-'+VER, ASSET='cz2-asset-'+VER;
 var SHELL_FILES=['./','./index.html','./offline.html','./manifest.json',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',

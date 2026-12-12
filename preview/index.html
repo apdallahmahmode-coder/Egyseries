@@ -416,6 +416,7 @@ body[data-view="work"] .wrap.home{display:none}
 .wsec h2{font-family:AlmX,serif;font-weight:800;font-size:14px;margin:0 0 9px}
 .wcast{font-size:12.5px;line-height:1.85;color:#d7dbe4}
 .wdesc{font-size:13px;line-height:1.95;color:#d7dbe4;white-space:pre-line}
+.wen{font:600 12.5px Alm,sans-serif;color:var(--mut);margin-top:4px;letter-spacing:.2px}
 .wempty{font-size:12.5px;color:var(--mut);line-height:1.8}
 .wpart{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
 .wpart:active{transform:scale(.99)}
@@ -1920,7 +1921,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-12b212';
+var BUILD='2026-12-12b213';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4721,7 +4722,9 @@ function fxwork(id,keep){
     var fpo=(f.po&&String(f.po))||((window.FXPST&&FXPST[id])?('posters/'+id+'.webp'):'');
     var fpu=fpo?AZ('foreign/'+fpo):'';
     if(fpu) h+='<div class="whero"><div class="wbg"><img src="'+esc(fpu)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img src="'+esc(fpu)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
-    h+='<div class="wph">'+(fpu?'<div class="wpcol"><div class="wpost'+((isS&&fpu)?' pseal':'')+'"><img src="'+esc(fpu)+'" alt=""></div></div>':'')+'<div class="whead"><h1 data-nt="1" dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>'+
+    /* الاسم العربي لو موجود (f.ta) هو العنوان، والاسم الأصلي بيتكتب تحته */
+    var fti=f.ta?esc(f.ta):esc(f.t), fori=f.ta?'<div class="wen" dir="ltr" style="unicode-bidi:isolate">'+esc(f.t)+'</div>':'';
+    h+='<div class="wph">'+(fpu?'<div class="wpcol"><div class="wpost'+((isS&&fpu)?' pseal':'')+'"><img src="'+esc(fpu)+'" alt=""></div></div>':'')+'<div class="whead"><h1 data-nt="1"'+(f.ta?' style="text-align:right"':' dir="ltr" style="text-align:right"')+'>'+fti+'</h1>'+fori+
        '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div></div></div>';
     h+='<div class="wgrid"><div class="wcol1">';
     h+=wtabbar();
@@ -4739,6 +4742,7 @@ function fxwork(id,keep){
     if(!isS&&f.g) facts+='<div class="wrow"><span>الإيرادات</span><b dir="ltr">'+fxmoney(f.g)+'</b></div>';
     if(!isS&&f.b) facts+='<div class="wrow"><span>الميزانية</span><b dir="ltr">'+fxmoney(f.b)+'</b></div>';
     if(facts) h+='<div class="wsec"><h2>بيانات</h2>'+facts+'</div>';
+    if(f.ds) h+='<div class="wsec"><h2>نبذة</h2><div class="wdesc">'+esc(f.ds)+'</div></div>';
     h+='</div></div>';
     host.innerHTML=h; try{ ctypaint(); apaint(); fpaint() }catch(e){}
   });
