@@ -127,7 +127,7 @@ function stale(rec){
 /* ملفات الأنمي (preview/anime/*.json) صغيرة ومحتواها بيتصلّح كتير (أسماء، بوسترات،
    ترتيب)، ولو عرضناها من الكاش الأول المستخدم بيشوف نسخة قديمة في أول فتحة بعد كل
    نشر. فبنجيبها من الشبكة الأول زي الملفات اليومية، والكاش بديل لو النت قطع. */
-var FRESH=/(^|\/)(now|boxoffice|film_totals|schedule_section|recent|trending)\.json$|(^|\/)anime\/(index|genres|pindex|search|f\/\d+|p\/\d+)\.json$/i;
+var FRESH=/(^|\/)(now|boxoffice|film_totals|schedule_section|recent|trending)\.json$|(^|\/)anime\/(index|genres|pindex|search|f\/\d+|p\/\d+)\.json$|(^|\/)foreign\/(index|genres|pindex|poster_ids|search|dir|f\/\d+|p\/\d+)\.json$/i;
 function netFirst(k,input,init){
   /* cache:'no-store' مهم: من غيره المتصفح بيرد من كاش HTTP بتاعه (transferSize=0)
      ويفضل يعرض نسخة قديمة لحد ما الـmax-age يخلص. إحنا عايزين الشبكة بجد. */
