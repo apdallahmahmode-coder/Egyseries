@@ -232,7 +232,7 @@ def main():
             pass
 
     os.makedirs(os.path.join("preview", "trn"), exist_ok=True)
-    items, added, existed = [], 0, 0
+    items, added, existed, kept = [], 0, 0, []
     for i, d in enumerate(picks, 1):
         hit = d["hit"]
         sid = hit[0] if hit else None
@@ -247,7 +247,11 @@ def main():
             if art:
                 name = "trn/%s.jpg" % (slug(d["title"]) or slug(d["artist"]) or "track")
                 dest = os.path.join("preview", name)
-                if not args.dry and download(art, dest):
+                if os.path.exists(dest):
+                    # never overwrite a cover already on the site: keep it, report it
+                    cv = name
+                    kept.append(name)
+                elif not args.dry and download(art, dest):
                     cv = name
                 elif args.dry:
                     cv = name
@@ -259,6 +263,9 @@ def main():
         items.append({"r": i, "t": disp, "a": d["artist"], "cv": cv,
                       "sid": sid, "sg": sg, "new": 0 if (sid or sg) else 1,
                       "p": dict(sorted(d["p"].items()))})
+
+    if kept:
+        print("تحذير: أغلفة موجودة على الموقع وما اتبدلتش (%d): %s" % (len(kept), ", ".join(kept)))
 
     doc = {"dv": args.date or __import__("datetime").date.today().isoformat(),
            "snapshot": "kworb.net Apple Music charts (Top 100), 7 Arab markets",
