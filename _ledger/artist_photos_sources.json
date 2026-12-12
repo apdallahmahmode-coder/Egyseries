@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-12",
  "about": "Internal provenance ledger for preview/a/*.webp (artist photos). Not shown on the site: no credit line is displayed anywhere.",
  "fields": {
   "pkg": "delivery package the file came from",
@@ -67225,6 +67225,650 @@
    "source": "https://media0110.elcinema.com/uploads/b1b812ca335186992a054318c839af110ae382288f602a71aa8e4e9bb0b3f6d3.jpg",
    "added": "71290423a",
    "date": "2026-12-10"
+  },
+  "a/1007480.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "مجديفكري",
+   "elcinema_id": "1007480",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1054717.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "منسيفهمي",
+   "elcinema_id": "1054717",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1095217.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمد أباظة",
+   "elcinema_id": "1095217",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1039904.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "بسمه",
+   "elcinema_id": "1039904",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1077537.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "سعاداحمد",
+   "elcinema_id": "1077537",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1075529.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "شروق",
+   "elcinema_id": "1075529",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2007636.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمود حجازي",
+   "elcinema_id": "2007636",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1009591.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "شريفسلامه",
+   "elcinema_id": "1009591",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1029551.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "عليعبدالعال",
+   "elcinema_id": "1029551",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1017534.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "هاجرحمدي",
+   "elcinema_id": "1017534",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1033635.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "مدحتغالي",
+   "elcinema_id": "1033635",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1017293.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "احمدالحداد",
+   "elcinema_id": "1017293",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1040820.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "نبيلهكرم",
+   "elcinema_id": "1040820",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1068587.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "احمددياب",
+   "elcinema_id": "1068587",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1035172.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "مهااحمد",
+   "elcinema_id": "1035172",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1017112.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "سعيدالصالح",
+   "elcinema_id": "1017112",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1094675.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمد عبدالرحمن",
+   "elcinema_id": "1094675",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1053450.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "مروهالخطيب",
+   "elcinema_id": "1053450",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1049278.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمودالتوني",
+   "elcinema_id": "1049278",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1008272.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمودعامر",
+   "elcinema_id": "1008272",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1060134.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "مجديعبدالحليم",
+   "elcinema_id": "1060134",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1001962.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمدناجي",
+   "elcinema_id": "1001962",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1103498.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "حازمسمير",
+   "elcinema_id": "1103498",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1023044.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمدمرزبان",
+   "elcinema_id": "1023044",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1105076.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "عادلخلف",
+   "elcinema_id": "1105076",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1036066.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "ماهرسليم",
+   "elcinema_id": "1036066",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1996554.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمدنصر",
+   "elcinema_id": "1996554",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1998995.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمدانور",
+   "elcinema_id": "1998995",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1090597.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "أحمد حجازي",
+   "elcinema_id": "1090597",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2129233.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "دنياسامي",
+   "elcinema_id": "2129233",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1088993.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "مجديامام",
+   "elcinema_id": "1088993",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1103231.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "سماحالسعيد",
+   "elcinema_id": "1103231",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2088119.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "ميرنانورالدين",
+   "elcinema_id": "2088119",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2056321.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمدحاتم",
+   "elcinema_id": "2056321",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1019900.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "راقيهابراهيم",
+   "elcinema_id": "1019900",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1035465.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "فوادجعفر",
+   "elcinema_id": "1035465",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2111105.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمد عبدالسلام",
+   "elcinema_id": "2111105",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1064438.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "عليهعلي",
+   "elcinema_id": "1064438",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2087975.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "جميلهعوض",
+   "elcinema_id": "2087975",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2082969.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "حازمايهاب",
+   "elcinema_id": "2082969",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1019232.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "عزالديناسلام",
+   "elcinema_id": "1019232",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1027524.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "علارشدي",
+   "elcinema_id": "1027524",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1066289.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "فيفيسعيد",
+   "elcinema_id": "1066289",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1113188.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "مومننور",
+   "elcinema_id": "1113188",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1105189.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "تحيهحافظ",
+   "elcinema_id": "1105189",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1067765.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "سهيررضا",
+   "elcinema_id": "1067765",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1981636.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "ايمنقنديل",
+   "elcinema_id": "1981636",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2019619.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "الهامعبدالبديع",
+   "elcinema_id": "2019619",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1107948.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "خالد عليش",
+   "elcinema_id": "1107948",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1029090.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "رشادفرج",
+   "elcinema_id": "1029090",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1095472.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "طوسونمعتمد",
+   "elcinema_id": "1095472",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1100455.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "عمروالقاضي",
+   "elcinema_id": "1100455",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1014194.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "فوادفهيم",
+   "elcinema_id": "1014194",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1086237.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "فرجالنحاس",
+   "elcinema_id": "1086237",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1022239.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "قدريهقدري",
+   "elcinema_id": "1022239",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2016019.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "ميالقاضي",
+   "elcinema_id": "2016019",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1043987.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "هالهالشواربي",
+   "elcinema_id": "1043987",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1097382.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "هندعبدالحليم",
+   "elcinema_id": "1097382",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1010562.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "زكرياسليمان",
+   "elcinema_id": "1010562",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1008814.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "متوليعلوان",
+   "elcinema_id": "1008814",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1066373.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محبكاسر",
+   "elcinema_id": "1066373",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1106526.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "محمدابوالوفا",
+   "elcinema_id": "1106526",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1026032.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "ممدوحزايد",
+   "elcinema_id": "1026032",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1005243.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "حمديسالم",
+   "elcinema_id": "1005243",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1090135.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "احمدعبدالحليم",
+   "elcinema_id": "1090135",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1108915.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "حسنشبل",
+   "elcinema_id": "1108915",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1041746.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "احمدالحلواني",
+   "elcinema_id": "1041746",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1048981.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "ايمنالشيوي",
+   "elcinema_id": "1048981",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1013066.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "فاطمهعماره",
+   "elcinema_id": "1013066",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1089323.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "مصطفيحشيش",
+   "elcinema_id": "1089323",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2118476.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "عصامعمر",
+   "elcinema_id": "2118476",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1005775.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "صالحهقاصين",
+   "elcinema_id": "1005775",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1005363.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "فاتنانور",
+   "elcinema_id": "1005363",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1978832.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "ابراهيمالسمان",
+   "elcinema_id": "1978832",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1073465.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "سلويعلام",
+   "elcinema_id": "1073465",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1020677.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "ايناسنور",
+   "elcinema_id": "1020677",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1105009.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "احمدبالي",
+   "elcinema_id": "1105009",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1100343.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "حسناءسيفالدين",
+   "elcinema_id": "1100343",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1094035.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "فخريعازر",
+   "elcinema_id": "1094035",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1011917.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "وهبهحسبالله",
+   "elcinema_id": "1011917",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1041062.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "ياسمين",
+   "elcinema_id": "1041062",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1111298.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "دالياشوقي",
+   "elcinema_id": "1111298",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1038958.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "عادلهلال",
+   "elcinema_id": "1038958",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2003463.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "جناعمرو",
+   "elcinema_id": "2003463",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1066278.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "عليالزفتاوي",
+   "elcinema_id": "1066278",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/2068236.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "صافيناز",
+   "elcinema_id": "2068236",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1977465.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "مروة جبريل",
+   "elcinema_id": "1977465",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1007240.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "خالدتاجا",
+   "elcinema_id": "1007240",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1982477.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "عدنان الرمحي",
+   "elcinema_id": "1982477",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1101861.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "حياهالفهد",
+   "elcinema_id": "1101861",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1009570.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "فتحيالهداوي",
+   "elcinema_id": "1009570",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
+  },
+  "a/1101809.webp": {
+   "pkg": "elcinema-scrape-2026-12-12",
+   "artist": "عبدالرحمنالعقل",
+   "elcinema_id": "1101809",
+   "source": "elcinema person page",
+   "date": "2026-12-12"
   }
  }
 }
