@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T16:14:35+02:00",
+ "updated_at": "2026-12-12T16:13:03+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -932,6 +932,72 @@
     }
    ],
    "corroboration": "Cinema Track and Washwasha 514292 (quoting distributor Mahmoud El Dafrawy) agree exactly on daily take, admissions and cumulative for all five films. Cinema counts and week-on-week changes are Cinema Track only."
+  },
+  {
+   "d": "2026-12-11",
+   "captured_at": "2026-12-12T16:13:03+02:00",
+   "source": "cinema-track.com",
+   "status": "captured_not_published",
+   "total": 7874436,
+   "tickets": 48962,
+   "films": 5,
+   "rows": [
+    {
+     "d": "2026-12-11",
+     "f": "hadoota",
+     "rev": 5850903,
+     "tix": 35855,
+     "cin": 73,
+     "vs": -29.5,
+     "total": 202380507,
+     "st": "Now Playing",
+     "fetched": "2026-12-12T16:13:03+02:00"
+    },
+    {
+     "d": "2026-12-11",
+     "f": "leila-bazet-khalis",
+     "rev": 1084978,
+     "tix": 6747,
+     "cin": 62,
+     "vs": -29.2,
+     "total": 17223078,
+     "st": "Now Playing",
+     "fetched": "2026-12-12T16:13:03+02:00"
+    },
+    {
+     "d": "2026-12-11",
+     "f": "wala-kan-ala-el-bal",
+     "rev": 398308,
+     "tix": 2714,
+     "cin": 42,
+     "vs": -10.8,
+     "total": 47300923,
+     "st": "Now Playing",
+     "fetched": "2026-12-12T16:13:03+02:00"
+    },
+    {
+     "d": "2026-12-11",
+     "f": "matloub-aaeleyan",
+     "rev": 404545,
+     "tix": 2799,
+     "cin": 43,
+     "vs": -5.4,
+     "total": 82141893,
+     "st": "Now Playing",
+     "fetched": "2026-12-12T16:13:03+02:00"
+    },
+    {
+     "d": "2026-12-11",
+     "f": "crybto",
+     "rev": 135702,
+     "tix": 847,
+     "cin": 15,
+     "vs": -43.7,
+     "total": 4516988,
+     "st": "Now Playing",
+     "fetched": "2026-12-12T16:13:03+02:00"
+    }
+   ]
   }
  ]
 }
