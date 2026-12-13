@@ -1506,7 +1506,9 @@ body[data-view="gsearch"] .wrap.home{display:none}
 
 /* RULE (مراجعة): فلتر الباك دروب لازم يشتغل على الموبايل كمان — النسخة اللي كانت جوه
    @media(min-width:900px) ماكانتش بتطبق تحت ٩٠٠px فالنص المطبوع في البوستر كان بيبان شبح. */
-img.wbg,.wbg img{filter:blur(34px) brightness(.62) saturate(.95);transform:scale(1.2)}
+/* RULE (مراجعة): الباك دروب كان بيتعمّى لدرجة إنه يبان فاضي — تخفيف التعتيم + طبقة لون من هوية التطبيق */
+img.wbg,.wbg img{filter:blur(24px) brightness(.95) saturate(1.1);transform:scale(1.18)}
+.whero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(135deg,rgba(232,182,74,.16),rgba(232,182,74,0) 58%)}
 </style>
 <div class="wrap view singers">
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>موسيقى</h1><div class="meta" id="smeta"></div></div>
@@ -2035,7 +2037,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b319';
+var BUILD='2026-12-13b320';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
