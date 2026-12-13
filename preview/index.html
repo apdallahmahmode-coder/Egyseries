@@ -2038,7 +2038,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b323';
+var BUILD='2026-12-13b324';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3533,7 +3533,16 @@ function albumPaint(){
     try{
       var _sn=(a.singer||(SCUR&&SCUR.name)||'');
       var _more=[];
-      if(window.ALBX&&_sn){ for(var _q=0;_q<ALBX.length&&_more.length<6;_q++){ var _al=ALBX[_q]; if(!_al||!_al.album_id||_al.album_id===id) continue; if(String(_al.artist||'')!==String(_sn)) continue; _more.push(_al) } }
+      /* الفهرس (CZALBIDX) هو المصدر الموثوق: [singer_id, singer_name, title, year, type] */
+      if(window.CZALBIDX&&_sn){
+        var _ks=Object.keys(CZALBIDX);
+        for(var _q=0;_q<_ks.length&&_more.length<6;_q++){
+          var _e=CZALBIDX[_ks[_q]];
+          if(!_e||_ks[_q]===id) continue;
+          if(String(_e[1]||'')!==String(_sn)) continue;
+          _more.push({album_id:_ks[_q], title:_e[2]||'', year:_e[3]||''});
+        }
+      }
       if(_more.length){
         h+='<div class="albsec"><h2>ألبومات تانية لـ'+esc(_sn)+'</h2><div class="albstrip">';
         for(var _j=0;_j<Math.min(3,_more.length);_j++){ var _m=_more[_j];
@@ -3956,7 +3965,9 @@ function czStatsExtra(){
   for(i=0;i<FD.series.length;i++) byId[FD.series[i].i]=FD.series[i];
   var touched=[], films=0, series=0;
   for(var k in UST){ if(!UST.hasOwnProperty(k)) continue;
-    var r=UST[k]||{}; if(!(r.w||r.r)) continue;
+    /* RULE (مراجعة): نفس حقل «شاهدته» بالظبط — قبل كده كان بيعدّ قائمتي والتقييم كمان
+       فالرقم كان بيختلف عن تايل «شاهدته» في نفس الشاشة. */
+    var r=UST[k]||{}; if(!r.h) continue;
     var w=byId[wlid(k)]; if(!w) continue;
     touched.push(w);
     if(w.k==='film') films++; else series++;
