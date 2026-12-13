@@ -2042,7 +2042,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b338';
+var BUILD='2026-12-13b339';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3549,7 +3549,25 @@ function albumPaint(){
   var hd='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>';
   if(!a){ host.innerHTML=hd+'<div class="wempty">مش لاقيين الألبوم ده.</div>'; return }
   var ty=alxType(a.type), T=a.tracks||[]; var _aix=(window.CZALBIDX&&window.CZALBIDX[ALBCUR])||null; var _ayear=(_aix&&_aix[3])?_aix[3]:a.year;
-  var h=hd+'<div class="albhd">'+(a.cover?'<div class="albcv2" style="background-image:url('+esc(a.cover)+')"></div>':albCard(a,'albcv2'))
+  /* RULE (مراجعة): الغلاف ممكن يكون في ALBD/ACV ولسه ما وصلش وقت الرسم — بندوّر عليه في كل مصدر
+     وبنعيد الرسم لما يوصل، بدل ما مكان الغلاف يفضل فاضي. */
+  var _acv='';
+  try{ _acv=a.cover||(ALBD&&ALBD.cv&&ALBD.cv[ALBCUR])||'' }catch(e){}
+  if(!_acv&&ALBX){
+    var _nm2=alxNorm(a.title||''), _sg2=alxNorm(a.singer||'');
+    for(var _bi=0;_bi<ALBX.length;_bi++){ var _br=ALBX[_bi];
+      if(_br.cover&&alxNorm(_br.title||'')===_nm2&&(!_sg2||alxNorm(_br.singer||'')===_sg2)){ _acv=alxCover(_br.cover); break } }
+  }
+  if(!_acv&&!(window._albCvRetry>0)){
+    window._albCvRetry=1; var _ct=0;
+    var _ctick=function(){ _ct++;
+      var now=''; try{ now=(ALBD&&ALBD.cv&&ALBD.cv[ALBCUR])||'' }catch(e){}
+      if(now||_ct>=12){ window._albCvRetry=0; if(now){ try{ albumPaint() }catch(e){} } return }
+      setTimeout(_ctick,500);
+    };
+    setTimeout(_ctick,500);
+  }
+  var h=hd+'<div class="albhd">'+(_acv?'<div class="albcv2" style="background-image:url('+esc(_acv)+')"></div>':albCard(a,'albcv2'))
     +'<div class="albmeta"><div class="nm">'+esc(czLatT(a.title))+'</div>'
     +'<div class="sub">'+(yrOk(_ayear)?esc(yrOk(_ayear))+' · ':'')+(a.n||T.length)+' أغنية</div>'
     +'<div class="tyb">'+esc(ty)+'</div>'
@@ -4468,8 +4486,11 @@ async function czRatPaint(id){
     var dragging=false;
     /* RTL: المنطقة ١ (أقصى اليمين) = ١، ٢ = ٠.٥، ٣ = ٢، ٤ = ١.٥ … ١٠ = ٤.٥ */
     var at=function(x){
-      var rc=pick.getBoundingClientRect();
-      var ratio=(rc.right-x)/Math.max(1,rc.width);
+      /* النجوم نفسها مش بتاخد عرض الصف كله (٥ أزرار ٣٥px على اليمين)، فالقياس على امتدادها هي */
+      var bs=pick.querySelectorAll('[data-rs]'), L=1e9, R=-1e9;
+      for(var i=0;i<bs.length;i++){ var b2=bs[i].getBoundingClientRect(); if(b2.left<L)L=b2.left; if(b2.right>R)R=b2.right }
+      if(!(R>L)){ var rc0=pick.getBoundingClientRect(); L=rc0.left; R=rc0.right }
+      var ratio=(R-x)/Math.max(1,(R-L));
       var k=Math.ceil(ratio*10); if(k<1)k=1; if(k>10)k=10;
       return Math.ceil(k/2)-(k%2===0?0.5:0);
     };
