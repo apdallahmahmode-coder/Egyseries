@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-14-0030';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-14-0045';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -913,6 +913,7 @@ body.fx #fgch{display:none!important}
 .rvpick{display:flex;gap:6px;margin-top:10px}
 .rvpick button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#6b6b6b;border-radius:9px;font-size:17px;line-height:1;padding:6px 9px;cursor:pointer}
 .rvpick button.on{color:#e8b64a;border-color:rgba(232,182,74,.6);background:rgba(232,182,74,.14)}
+.rvpick button.half{color:transparent;background:linear-gradient(90deg,transparent 50%,#e8b64a 50%);-webkit-background-clip:text;background-clip:text;border-color:rgba(232,182,74,.6)}
 .rvlk{background:none;border:0;color:rgba(243,236,224,.66);font:600 11.5px Alm,sans-serif;padding:0;margin-top:8px;cursor:pointer}
 .rvlk.on{color:#e8b64a}
 .rvhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 11px;gap:10px}
@@ -2042,7 +2043,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b344';
+var BUILD='2026-12-14b345';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3747,23 +3748,38 @@ function stApply(st, clientX, commit){
 }
 /* زر «امسح تقييمي» بيظهر تحت الصف بس لما يكون فيه تقييم */
 function stSyncClear(root){
-  var nodes=(root||document).querySelectorAll('[data-st]');
-  for(var i=0;i<nodes.length;i++){
-    var st=nodes[i], id=st.getAttribute('data-st'); if(!id) continue;
-    var v=+rec(id).r||0;
-    var nx=st.nextElementSibling;
-    var has=nx&&nx.getAttribute&&nx.getAttribute('data-stclear')!==null;
+  var r0=root||document, nodes=r0.querySelectorAll('[data-st]'), i, st, id, v, nx, has, b;
+  for(i=0;i<nodes.length;i++){
+    st=nodes[i]; id=st.getAttribute('data-st'); if(!id) continue;
+    v=+rec(id).r||0;
+    nx=st.nextElementSibling;
+    has=nx&&nx.getAttribute&&nx.getAttribute('data-stclear')!==null;
     if(v>0){
       if(!has){
-        var b=document.createElement('button');
+        b=document.createElement('button');
         b.className='stclr'; b.setAttribute('data-stclear', id); b.textContent='امسح تقييمي';
+        st.parentNode.insertBefore(b, st.nextSibling);
+      }
+    } else if(has){ nx.parentNode.removeChild(nx) }
+  }
+  /* RULE (مراجعة): صف فورم المراجعة بيستخدم [data-stars] مش [data-st]،
+     فكان من غير زر مسح. بنعمله نفس الزر، وضغطه بيرجّع قيمة الصف لصفر. */
+  var forms=r0.querySelectorAll('[data-stars]');
+  for(i=0;i<forms.length;i++){
+    st=forms[i]; v=+st.getAttribute('data-stars')||0;
+    nx=st.nextElementSibling;
+    has=nx&&nx.getAttribute&&nx.getAttribute('data-stclearform')!==null;
+    if(v>0){
+      if(!has){
+        b=document.createElement('button');
+        b.className='stclr'; b.setAttribute('data-stclearform','1'); b.textContent='امسح تقييمي';
         st.parentNode.insertBefore(b, st.nextSibling);
       }
     } else if(has){ nx.parentNode.removeChild(nx) }
   }
 }
 /* الصفوف بترسم في أماكن كتير، فبنزامن زر «امسح تقييمي» مع الرسم الحالي كل ١.٥ ثانية (رخيص: عناصر قليلة) */
-try{ setInterval(function(){ try{ if(document.querySelector('[data-st]')) stSyncClear() }catch(e){} }, 1500) }catch(e){}
+try{ setInterval(function(){ try{ if(document.querySelector('[data-st],[data-stars]')) stSyncClear() }catch(e){} }, 1500) }catch(e){}
 var _stDrag=null;
 document.addEventListener('pointerdown', function(e){
   var st=e.target.closest&&e.target.closest('[data-st]'); if(!st) return;
@@ -3787,6 +3803,11 @@ document.addEventListener('click',function(e){
        اللمس/الماوس بيتعالج في pointerdown/move/up؛ ده fallback للكيبورد والبيئات القديمة. */
     if(st._pd) return;
     stApply(st, e.clientX, true); return }
+  var stcf=t.closest&&t.closest('[data-stclearform]');
+  if(stcf){ var fbox=stcf.previousElementSibling;
+    if(fbox&&fbox.getAttribute('data-stars')!==null){ fbox.setAttribute('data-stars','0');
+      fbox.querySelectorAll('[data-star]').forEach(function(x){ x.classList.remove('on'); x.classList.remove('half') }) }
+    stSyncClear(); return }
   var stc=t.closest&&t.closest('[data-stclear]');
   if(stc){ var cid=stc.getAttribute('data-stclear');
     var cst=document.querySelector('[data-st="'+cid+'"]');
@@ -4291,11 +4312,11 @@ function czRvSend(btn){
   var M=window.czSocial; if(!M) return;
   try{
     if(M.user&&M.user()){
-      if(!M.nick()){ M.toast('اكتب اسمك في صفحة حسابي الأول'); M.goAccount(); return }
+      /* RULE (مراجعة): مفيش رفض صامت — لو مفيش اسم بننشر باسم «مستخدم» ونقول للمستخدم يظبطه من حسابي */
       var U=M.user(), r=rec(id)||{}, stars=Math.round(+r.r||0);
       var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
       btn.disabled=true;
-      M.saveReview(rid,{uid:U.uid,workId:id,kind:'film',name:M.nick(),s:stars,t:v,ts:Date.now()})
+      M.saveReview(rid,{uid:U.uid,workId:id,kind:'film',name:(M.nick&&M.nick())||'مستخدم',s:stars,t:v,ts:Date.now()})
         .then(function(){ M.toast('نشرت مراجعتك'); btn.disabled=false })
         .catch(function(){ M.toast('المراجعة اتحفظت على جهازك، والنشر جرّب تاني'); btn.disabled=false });
       return;
@@ -4475,8 +4496,10 @@ async function czRatPaint(id){
   body.innerHTML=h;
   var mine=null; try{ var U=M.user(); if(U) mine=list.filter(function(r){ return r.uid===U.uid })[0]||null }catch(e){}
   var cur=mine?(+mine.s||0):0;
+  /* RULE (مراجعة): التقييم بيتحفظ في المكتبة المحلية كمان، فلو السيرفر لسه مارجّعش التقييم بنقرأ المحلي */
+  var curL=+rec(id).r||0; if(!cur&&curL>0) cur=curL;
   var pick=document.createElement('div'); pick.id='czRvPick'; pick.className='rvpick'; pick.style.display='none';
-  var ph=''; for(var i=1;i<=5;i++) ph+='<button data-rs="'+i+'" class="'+(i<=Math.ceil(cur)?'on':'')+'">★</button>';
+  var ph=''; for(var i=1;i<=5;i++) ph+='<button data-rs="'+i+'" class="'+(cur>=i?'on':(cur>=i-0.5?'half':''))+'">★</button>';
   pick.innerHTML=ph; body.appendChild(pick);
   document.getElementById('czRvBtn').onclick=function(){ pick.style.display=(pick.style.display==='none'?'block':'none') };
   /* RULE: المنتقي كمان بنص نجمة — يمين النجمة i = i، شمالها = i−٠.٥، والسحب على الصف بيغيّر */
@@ -4500,7 +4523,8 @@ async function czRatPaint(id){
       /* RTL: النص اليمين = N−٠.٥ والنص الشمال = N — المنطقة k من اليمين = k/2 */
       return k/2;
     };
-    var paint=function(v){ pick.querySelectorAll('[data-rs]').forEach(function(b){ b.classList.toggle('on', +b.getAttribute('data-rs')<=Math.ceil(v)) }) };
+    /* RULE (مراجعة): المنتقي بيرسم نص نجمة زي باقي التطبيق — ٣.٥ تبان ٣ ونص مش ٤ */
+    var paint=function(v){ pick.querySelectorAll('[data-rs]').forEach(function(b){ var i=+b.getAttribute('data-rs'); b.classList.toggle('on', v>=i); b.classList.toggle('half', v>=i-0.5 && v<i) }) };
     pick.addEventListener('pointerdown', function(ev){ dragging=true; try{ pick.setPointerCapture(ev.pointerId) }catch(_e){}; paint(at(ev.clientX)) });
     pick.addEventListener('pointermove', function(ev){ if(dragging) paint(at(ev.clientX)) });
     pick.addEventListener('pointerup', function(ev){ if(!dragging) return; dragging=false; var v=at(ev.clientX); pick._pd=1; setTimeout(function(){ pick._pd=0 },500); czRatePick(id, v) });
@@ -4534,14 +4558,21 @@ async function czRatePick(id,stars,force){
     var M=window.czSocial; if(!M){ return }
     if(!force){ var _c=(window._czMine||{})[id]||0; if(_c>0&&Math.abs(_c-stars)<0.01){ M.toast('تقييمك زي ما هو'); return } }
     if(!M.user()){ M.toast('سجّل دخولك الأول'); M.goAccount(); return }
-    if(!M.nick()){ M.toast('اكتب اسمك في صفحة حسابي الأول'); M.goAccount(); return }
     var host=document.getElementById('czRevWork');
     var kind=(host&&host.getAttribute('data-kind'))||'film';
     var U=M.user();
     var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
+    /* RULE (مراجعة): التقييم بالنجوم مش محتاج اسم — الاسم بيتطلب للمراجعة المكتوبة بس.
+       قبل كده كان بيرفض الحفظ ويرجّع الزائر لحسابي، فالتقييم كان بيضيع. */
+    var nm=(M.nick&&M.nick())||'مستخدم';
     /* RULE: الحفظ بـREST (PATCH) — نفس مسار social.js */
-    await M.saveReview(rid,{uid:U.uid,workId:id,kind:kind,name:M.nick(),s:stars,ts:Date.now()});
-    M.toast('اتسجّل تقييمك');
+    await M.saveReview(rid,{uid:U.uid,workId:id,kind:kind,name:nm,s:stars,ts:Date.now()});
+    /* RULE (مراجعة): نفس التقييم بيتكتب في المكتبة المحلية كمان، عشان زرار الهيدر
+       «★ قيّم» و«مكتبتي» والإحصائيات كلهم يقرأوا قيمة واحدة. */
+    setRec(id,'r',stars||0);
+    try{ paintAllQA() }catch(_e){}
+    try{ if(typeof libRender==='function') libRender() }catch(_e){}
+    M.toast(stars>0?'اتسجّل تقييمك':'اتمسح تقييمك');
     try{ if(host) M.paintReviews(host,id,kind) }catch(e){}
     czRatPaint(id);
   }catch(e){ try{ window.czSocial.toast('مقدرناش نحفظ التقييم، جرّب تاني') }catch(x){} }
@@ -4679,7 +4710,12 @@ document.addEventListener('click',function(e){
   var id=b.getAttribute('data-id'); if(!id) return;
   e.preventDefault(); e.stopPropagation();
   var k=b.getAttribute('data-qact'), r=rec(id);
-  if(k==='rate'){ var v=(r.r||0); v=(v>=5)?0:v+1; setRec(id,'r',v) }
+  if(k==='rate'){
+    /* RULE (مراجعة): التقييم من مكان واحد — الزرار بيفتح منتقي نص النجمة،
+       ومش بيعمل زيادة محلية تانية كانت بتخلي الهيدر والمنتقي يختلفوا. */
+    try{ var _b=document.getElementById('czRvBtn'); if(_b){ _b.click() } var _pk=document.getElementById('czRvPick'); if(_pk){ _pk.scrollIntoView({block:'center'}) } }catch(_e){}
+    return;
+  }
   else if(k==='watched') setRec(id,'h',!r.h);
   else if(k==='love'){
     /* RULE (مراجعة): الزائر مايقدرش يفضّل — بيطلع له تسجيل الدخول. ولازم إحساس فوري: نص + توست + عدّادات. */
@@ -6161,7 +6197,9 @@ function boNowHtml(){
     try{
       var rr=rec(SID)||{};
       if(act==='love') setRec(SID,'l',!rr.l);
-      else if(act==='rate'){ var v=rr.r||0; v=(v>=5)?0:v+1; setRec(SID,'r',v) }
+      /* RULE (مراجعة): التقييم مصدر واحد — الزرار بيفتح صفحة العمل عند منتقي نص النجمة،
+         مش زيادة محلية بتتضارب معاه ولا إطفاء بالضغط المتكرر على نفس النجمة. */
+      else if(act==='rate'){ closeSheet(); try{ openFid(SID) }catch(_e){} return }
     }catch(err){}
     try{ paintAllQA() }catch(err){}
     var r={}; try{ r=rec(SID)||{} }catch(err){}
@@ -6481,7 +6519,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2031-12-13-7"></script>
+<script type="module" src="social.js?v=2026-12-14-1"></script>
 <script type="module" src="community.js?v=2026-12-11-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{

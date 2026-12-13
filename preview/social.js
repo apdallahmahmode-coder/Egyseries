@@ -175,6 +175,8 @@ body[data-view="user"] .wrap.home{display:none}
 .czst button{border:0;background:none;color:#4a5468;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
 .czst button.on{color:var(--ac)}
 .czst button.half{color:transparent;background:linear-gradient(90deg,transparent 50%,var(--ac) 50%);-webkit-background-clip:text;background-clip:text}
+.cznickhint{font:600 10.5px Alm,sans-serif;color:#8b93a7;margin:2px 0 6px;line-height:1.7}
+.cznickhint button{background:none;border:0;padding:0;font:inherit;color:var(--ac);text-decoration:underline;cursor:pointer}
 .czrw .pub{font-family:Alm,serif;font-size:12.5px;font-weight:700;color:#0d1018;background:var(--ac);border:0;border-radius:11px;padding:9px 18px;cursor:pointer;margin-top:10px}
 .czrw .pub[disabled]{opacity:.5}
 .czrq{font-size:12px;color:var(--mut);line-height:1.9;border-top:1px solid rgba(58,67,88,.65);padding-top:12px;margin-top:6px}
@@ -1184,6 +1186,8 @@ function revBlock(workId, kind, list, lk) {
     h += '<div class="czst" data-stars="' + (mine ? mine.s || 0 : 0) + '">';
     for (let i = 1; i <= 5; i++) h += '<button data-star="' + i + '" class="' + (mine && mine.s >= i ? "on" : "") + '">★</button>';
     h += "</div>";
+    /* RULE (مراجعة): مفيش رفض صامت — النشر بيشتغل باسم «مستخدم» وبنقول للمستخدم يظبط الاسم */
+    if (!S.nick) h += '<div class="cznickhint">هتنشر باسم «مستخدم» — تقدر تحط اسمك من <button type="button" data-goacct="1">حسابي</button></div>';
     h += '<button class="pub" id="czRevPub">' + (mine ? "حدّث المراجعة" : "انشر المراجعة") + "</button>";
     h += "</div>";
   } else {
@@ -1240,7 +1244,6 @@ async function paintReviews(host, workId, kind) {
 
 async function publishReview(host, workId, kind) {
   if (!S.user) { toast("سجّل دخولك الأول"); return; }
-  if (!S.nick) { toast("اكتب اسمك في صفحة حسابي الأول"); goAccount(); return; }
   const txt = ($("#czRevTxt", host) || {}).value || "";
   const stEl = $(".czst", host);
   const stars = stEl ? (+stEl.getAttribute("data-stars") || 0) : 0;
@@ -1251,8 +1254,11 @@ async function publishReview(host, workId, kind) {
   try {
     const rid = (S.user.uid + "_" + workId).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 160) + "-" + hash36(workId);
     /* RULE: الكتابة بـREST (PATCH) — الـSDK مش مستخدم في المسار المشترك */
-    await saveReview(rid, { uid: S.user.uid, workId: workId, kind: kind, name: S.nick, s: stars, t: t, ts: Date.now() });
-    toast("نشرت مراجعتك");
+    const nm = S.nick || "مستخدم";
+    await saveReview(rid, { uid: S.user.uid, workId: workId, kind: kind, name: nm, s: stars, t: t, ts: Date.now() });
+    /* RULE (مراجعة): مصدر واحد للتقييم — النجمة اللي بتتنشر بتتكتب في المكتبة المحلية كمان */
+    mirrorRating(workId, stars);
+    toast(S.nick ? "نشرت مراجعتك" : "نشرت مراجعتك باسم «مستخدم» — تحب تحط اسمك من حسابي؟");
     await paintReviews(host, workId, kind);
     refreshReviews();
     try { if (typeof window.czRatPaint === "function") window.czRatPaint(workId); } catch (e) {}
@@ -1408,7 +1414,6 @@ async function galUpload(host, k, w, file) {
   const note = $("[data-galnote]", host);
   const say = m => { if (note) { note.setAttribute("data-keep", "1"); note.textContent = m; } };
   if (!S.user) { toast("سجّل دخولك الأول"); goAccount(); return; }
-  if (!S.nick) { toast("اكتب اسمك في صفحة حسابي الأول"); goAccount(); return; }
   if (!file || !/^image\//.test(file.type || "")) { toast("اختار ملف صورة"); return; }
   say("بنجهّز الصورة…");
   const img = await new Promise(res => {
@@ -1434,7 +1439,7 @@ async function galUpload(host, k, w, file) {
       uid: S.user.uid,
       st: "wait",
       img: data,
-      nm: S.nick,
+      nm: S.nick || "مستخدم",
       w: String(w),
       k: k,
       wid: galDoc(k, w),
@@ -1641,6 +1646,22 @@ function goAccount() {
    الرفوف هنا كانت بتقرا من بروفايل السوشيال (PROF.favs) بس، والقلوب في صفحات الأعمال
    والأغاني بتكتب في سجل المكتبة (cz_user_v1). فالنتيجة إن اللي يتضاف بالقلب مايظهرش
    في الرف، والـ+ في الرف مايضيفش. دلوقتي الاتنين على نفس السجل. */
+/* RULE (مراجعة): التقييم بيتكتب في مكانين مع بعض دايماً — cz_user_v1 (المحلي) وreviews (السيرفر).
+   أي مسار بيحفظ تقييم لازم يعدّي من هنا، عشان الهيدر والمكتبة والمنتقي مايختلفوش. */
+function mirrorRating(id, stars) {
+  if (!id) return;
+  try {
+    const st = favStoreGet();
+    const r = st[id] || {};
+    r.r = +stars || 0;
+    r.ts = Date.now();
+    st[id] = r;
+    favStoreSet(st);
+  } catch (e) {}
+  try { if (window.czCloudPush) window.czCloudPush(id); } catch (e) {}
+  try { if (typeof window.paintAllQA === "function") window.paintAllQA(); } catch (e) {}
+  try { if (typeof window.libRender === "function") window.libRender(); } catch (e) {}
+}
 function favStoreGet() { try { return JSON.parse(localStorage.getItem("cz_user_v1") || "{}") || {}; } catch (e) { return {}; } }
 function favStoreSet(o) {
   try { localStorage.setItem("cz_user_v1", JSON.stringify(o)); } catch (e) {}
@@ -1922,6 +1943,9 @@ document.addEventListener("click", function (e) {
     toggleFav(c.getAttribute("data-favrm"), c.getAttribute("data-favid"));
     profRender();
     czFavRender();
+    /* RULE (مراجعة): الإزالة بـ× لازم تحدّث عدّادات حسابي فورًا، مش بعد reload */
+    try { if (typeof window.libRender === "function") window.libRender(); } catch (e) {}
+    try { if (typeof window.paintAllQA === "function") window.paintAllQA(); } catch (e) {}
     return;
   }
   if ((c = t.closest("[data-favadd]"))) { czFavPicker(c.getAttribute("data-favadd")); return; }
