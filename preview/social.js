@@ -119,7 +119,7 @@ body[data-view="user"] .wrap.home{display:none}
    دلوقتي العمود متوسّط، وعلى الشاشات الكبيرة بياخد عرض أوسع. */
 /* RULE (مراجعة): الصف بيتقلّص على عدد البطاقات — كان ٥ أعمدة ثابتة، فرف فيه بطاقة
    واحدة كان بيسيب ٣ أعمدة فاضية جواه ويبان مكسور. */
-.fvs{margin:20px auto 0;text-align:right;width:fit-content;max-width:100%}
+.fvs{margin:20px 0 0 auto;text-align:right;width:fit-content;max-width:100%}
 .fvr{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-start}
 .fvcol{flex:0 0 clamp(58px,calc((100vw - 60px)/5),150px);min-width:0}
 .fvh{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 9px}
@@ -1652,7 +1652,7 @@ function czFavShelves() {
     /* RULE (مراجعة): الرف الفاضي مايتعرضش كشبكة خانات — سطر واحد قصير وزرار واحد.
        شبكة الـ«+» كانت بتتقري كأن فيها محتوى ناقص، والرفوف الفاضية كانت بتاخد نص الشاشة. */
     if (!filled) {
-      h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + favLabel(0) + '</div></div>'
+      h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc"></div></div>'
          + '<div class="fvn0"><span>لسه مفيش ' + (k === "song" ? "أغاني" : "أعمال") + ' هنا.</span>'
          + '<button type="button" class="fvnb" data-favadd="' + k + '">اختار من الكتالوج</button></div></div>';
       return;
@@ -1664,11 +1664,26 @@ function czFavShelves() {
   h += '<div class="fvn2">دوس + تختار من الكتالوج، و× تشيل. المفضلة بتتحفظ في حسابك.</div></div>';
   return h;
 }
-function czFavMount() { const el = $("#czFavHost"); if (el) el.innerHTML = czFavShelves(); }
+/* RULE (مراجعة): الرفوف كلها على عرض واحد = أوسع رف، والكتلة مثبّتة على اليمين،
+   فحروف العناوين على عمود واحد. الصف نفسه بيفضل متقلّص على عدد بطاقاته. */
+function czFavAlign() {
+  const host = $("#czFavHost"); if (!host) return;
+  const shelves = [...host.querySelectorAll(".fvs")];
+  if (!shelves.length) return;
+  shelves.forEach(s => { s.style.width = "" });
+  let mx = 0;
+  shelves.forEach(s => {
+    const r = s.querySelector(".fvr") || s.querySelector(".fvn0");
+    if (r) mx = Math.max(mx, r.getBoundingClientRect().width);
+  });
+  if (mx > 0) shelves.forEach(s => { s.style.width = Math.ceil(mx) + "px" });
+}
+function czFavMount() { const el = $("#czFavHost"); if (el) { el.innerHTML = czFavShelves(); try { czFavAlign() } catch (e) {} } }
 function czFavRender() {
   const el = $("#czFavHost");
   if (!el) return;
   el.innerHTML = czFavShelves();
+  try { czFavAlign() } catch (e) {}
 }
 let FVPK = null;
 function czFavClose() { const o = $("#czFvp"); if (o) o.remove(); FVPK = null; }
