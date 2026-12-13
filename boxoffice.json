@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T16:15:30+02:00",
+ "updated_at": "2026-12-13T16:12:40+02:00",
  "days": [
   {
    "d": "2026-11-30",
@@ -90,6 +90,14 @@
    "tickets": 48962,
    "films": 5,
    "src": "figures: cinema-track.com (captured 2026-12-12T16:13). corroborated: Dar El Hilal 2026-12-12 13:05-13:57 printed the full set to the pound (Hadoota 5,850,903; Leila 1,084,978 with 6,747 tickets; Matloub Aaeleyan 404,545 with 2,799 tickets, cumulative 82,141,893; Wala Kan Ala El-Bal 398,308, cumulative 47,300,923; Crybto 135,702 with 847 tickets, cumulative 4,516,988); almasryalyoum 4435918 and egypttelegraph 305028 give Hadoota 5.85m, 35.8k tickets, 73 cinemas, cumulative 202,380,000, and almasryalyoum 4435927 gives Leila 6,747 tickets, 62 cinemas, cumulative 17,223,000. All five cumulatives equal the published 10 Dec cumulative plus this day's take. rejected: dostor 182111623 (total 7,963,505 / 50,326 tickets, Hadoota 5,982,050 / 37,196 tickets / cumulative 206,307,203) which cannot follow from 196,529,604 + 5,982,050 = 202,511,654, the Film Yard series. Cinema counts and week-on-week change are Cinema Track only."
+  },
+  {
+   "d": "2026-12-12",
+   "published": true,
+   "total": 4463743,
+   "tickets": 27481,
+   "films": 5,
+   "src": "figures: cinema-track.com (captured 2026-12-13T16:11). corroborated: Egypt Telegraph 305270 (2026-12-13 12:59) gives Hadoota 3,277,449 and cumulative 205,657,956 to the pound; Masr Times 788398 (12:54) prints the whole day (4,463,743 EGP / 27,481 tickets; Leila 645,284; Wala 247,270; Matloub 216,146; Crybto 77,594; cumulatives 205,657,956 / 47,548,193 / 82,358,039); almasryalyoum 4436700 (Hadoota 3.277m, 19.6k tickets, 73 cinemas, cumulative 205.657m) and 4436886 (Leila 645.2k, 4,118 tickets, 62 cinemas, cumulative 17.868m, credited to distributor Mahmoud El Dafrawy). All five cumulatives equal the published 11 Dec cumulative plus this day's take. rejected: the Film Yard series carried by youm7 7653680 and sahafah24 (Hadoota 3,396,388, Leila 704,957, cumulatives 210m / 38m), arithmetically impossible against the published 11 Dec cumulatives. alraeesnews 351854 rounds Hadoota to '4 million', loose rounding it also used on 11 Dec. Cinema counts and week-on-week change are Cinema Track only."
   }
  ],
  "rows": [
@@ -796,6 +804,61 @@
    "total": 47300923,
    "st": "Now Playing",
    "fetched": "2026-12-12T16:13:03+02:00"
+  },
+  {
+   "d": "2026-12-12",
+   "f": "crybto",
+   "rev": 77594,
+   "tix": 491,
+   "cin": 15,
+   "vs": -26.8,
+   "total": 4594582,
+   "st": "Now Playing",
+   "fetched": "2026-12-13T16:11:30+02:00"
+  },
+  {
+   "d": "2026-12-12",
+   "f": "hadoota",
+   "rev": 3277449,
+   "tix": 19615,
+   "cin": 73,
+   "vs": -31.2,
+   "total": 205657956,
+   "st": "Now Playing",
+   "fetched": "2026-12-13T16:11:30+02:00"
+  },
+  {
+   "d": "2026-12-12",
+   "f": "leila-bazet-khalis",
+   "rev": 645284,
+   "tix": 4118,
+   "cin": 62,
+   "vs": -33.3,
+   "total": 17868362,
+   "st": "Now Playing",
+   "fetched": "2026-12-13T16:11:30+02:00"
+  },
+  {
+   "d": "2026-12-12",
+   "f": "matloub-aaeleyan",
+   "rev": 216146,
+   "tix": 1542,
+   "cin": 43,
+   "vs": -12.5,
+   "total": 82358039,
+   "st": "Now Playing",
+   "fetched": "2026-12-13T16:11:30+02:00"
+  },
+  {
+   "d": "2026-12-12",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 247270,
+   "tix": 1715,
+   "cin": 42,
+   "vs": -14.0,
+   "total": 47548193,
+   "st": "Now Playing",
+   "fetched": "2026-12-13T16:11:30+02:00"
   }
  ],
  "films": {
