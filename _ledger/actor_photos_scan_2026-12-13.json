@@ -1127,5 +1127,12 @@
   "query_by_work_title": "searching '<name> <work title>' returns pages about the film, not the person; 0 name matches in 12 tries.",
   "dhliz_and_google": "dhliz.com answers 429 to plain requests, Google/Bing serve JS shells, DuckDuckGo blocks. A browser session could reach them but only at a few dozen names per run.",
   "remaining_shape": "of the 3,715 still missing: 721 have 0 catalogue works, 2,218 have 1-2, 578 have 3-9, 135 have 10-29, 63 have 30+."
+ },
+ "top198_pass": {
+  "scope": "the 198 artists with 10+ catalogue works",
+  "dhliz_com": "the only structured Arabic film database that answered a browser session. search is https://dhliz.com/search?query=<name>, artist pages are /artist/<slug>/, and the page title states the work count, which lines up with our catalogue (تركي الهواري 135, محمد الطباخ 142, كمال كريم 158, صلاح عبد الرازق 129, البير نجيب 118, محمود سماحة 103). That makes dhliz a strong identity anchor.",
+  "photo_coverage": "of the first 12 checked, 11 have an artist page and all 11 show the no-pic placeholder. One had no page.",
+  "full_check": "a browser job over all 198 names was still running when the run ended. Lease L-q5tejhnqmtbbdwdtgtp72bimmq6gsrvj (config-c, expires 15:48Z) holds job handle jsjob-6; collect it with cloud_browser execute-js --collect-handle jsjob-6 before releasing the lease.",
+  "search_engines": "yandex image results are reachable from the sandbox but name matching produced homonyms (15 of 16 checked); google/bing serve JS shells; duckduckgo and public searx instances block; dhliz answers 429 to plain requests but works in the browser."
  }
 }
