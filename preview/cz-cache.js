@@ -143,6 +143,27 @@ function netFirst(k,input,init){
 
 /* ---------- التحديث في الخلفية ---------- */
 var inflight={};
+
+/* ---------- إعادة تحقق خفيفة في كل فتحة ----------
+   المشكلة اللي بتحلها: لو النشر لسه طازة والـCDN لسه بيرجّع النسخة القديمة،
+   النسخة القديمة كانت بتتحفظ برقم البناء الجديد، فـstale() بترجّع false
+   والملف يفضل قديم لحد ٢٤ ساعة. هنا بنبعت طلب شرطي (If-None-Match) مرة واحدة
+   لكل ملف في كل فتحة: لو الملف زي ما هو (304) مفيش أي تحميل، ولو اتغيّر
+   بنستبدل المحفوظ فورًا. الطلب الشرطي كلفته بايتات قليلة حتى على ملف ٣ ميجا. */
+var revaled={};
+function reval(k,href,rec){
+  if(revaled[k]) return;
+  revaled[k]=1;
+  if(navigator.onLine===false) return;
+  if(slowNet()) return;
+  var h={};
+  try{ if(rec.e) h['If-None-Match']=rec.e; else if(rec.l) h['If-Modified-Since']=rec.l; }catch(e){}
+  origFetch(withVer(href),{cache:'no-store',headers:h}).then(function(r){
+    if(!r) return;
+    if(r.status===304){ putIdx(k,{s:(rec.b&&rec.b.byteLength)||0,u:Date.now()}); return }
+    if(r.ok) return storeResp(k,r);
+  }).catch(function(){});
+}
 function refresh(k,href,rec){
   if(inflight[k]) return inflight[k];
   if(navigator.onLine===false) return Promise.resolve();
@@ -178,6 +199,7 @@ window.fetch=function(input,init){
     if(rec){
       putIdx(k,{s:(rec.b&&rec.b.byteLength)||0,u:Date.now()});
       if(stale(rec)) refresh(k,url,rec);      /* الجديد ينزل في الخلفية */
+      else reval(k,url,rec);                  /* فتحة جديدة: تحقق شرطي رخيص بدل انتظار ٢٤ ساعة */
       return cachedResponse(rec);
     }
     return origFetch(input,init).then(function(r){
