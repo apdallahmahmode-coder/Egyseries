@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-0830';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-0835';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1980,7 +1980,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b264';
+var BUILD='2026-12-13b265';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4076,8 +4076,10 @@ function wrtspan(w,node){
   try{ m=(node&&node.runtime)||(w&&w.runtime)||(window.RT&&RT[w.i])||null }catch(e){ m=null }
   if(typeof m!=='number'||!m||m<=0) return '';
   var isSer=!!((w&&w.k==='series')||(node&&node.k==='series'));
-  if(isSer){ if(m>120) return ''; return '<span>'+m+' دقيقة للحلقة</span>' }
-  return '<span>'+m+' دقيقة</span>';
+  /* RULE (مراجعة): المدة في الوضع الإنجليزي لازم تطلع إنجليزي وبأرقام لاتينية، مش عربي بأرقام هندية */
+  var en=false; try{ en=(window.czLang&&window.czLang()==='en') }catch(e){}
+  if(isSer){ if(m>120) return ''; return en? '<span>'+m+' min/episode</span>' : '<span>'+m+' دقيقة للحلقة</span>' }
+  return en? '<span>'+m+' min</span>' : '<span>'+m+' دقيقة</span>';
 }
 /* ---------- التقييم والمراجعات: المصدر Firestore (مجموعة reviews) ----------
    كل الأرقام بتتحسب من نجوم المراجعات نفسها (حقل s) للعمل ده — مفيش ملف تقييمات منفصل.
