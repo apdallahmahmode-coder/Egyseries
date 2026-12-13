@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-14-0045';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-14-0141';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -2033,7 +2033,7 @@ window.czApplyRemote=function(map){
 czOldMerge();
 /* fill the singers tile counts after the page is interactive, never before */
 function rec(id){ id=wlid(id); return UST[id]||(UST[id]={}) }
-function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} }
+function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} /* RULE (مراجعة): أي تغيير في ♥ بيعيد بناء مرآة favs في مستند المستخدم — مصدر واحد + مزامنة */ if(k==='l'){ try{ if(window.czFavMirror) window.czFavMirror() }catch(_e){} } }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<div class="np2"><div class="npi2"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div><b'+(lat?' dir="ltr" style="unicode-bidi:isolate"':'')+'>'+esc(s)+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+(k?'<em class="npk">'+esc(String(k))+'</em>':'')+'</div>' }
 /* سنة صالحة للعرض: الفاضي و0 و«0000»/«0001» مش سنة، فالسطر بيختفي بدل ما يتحوّل لتاريخ غلط */
@@ -2043,7 +2043,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b345';
+var BUILD='2026-12-14b346';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4085,6 +4085,19 @@ function czStatsExtra(){
 function libRender(){
   /* RULE (مراجعة): العدد لازم يطلع من نفس البيانات كل مرة — لو الفهارس لسه بتحمّل بنستنى مش بنعد ناقص */
   if(!(window.FD&&FD.film&&FD.series&&window.SD&&SD.singers)){ if(!libRender._q){ libRender._q=1; setTimeout(function(){ libRender._q=0; try{ libRender() }catch(e){} },400) } return }
+  /* RULE (مراجعة): العدّاد والرف من نفس القايمة — أي id مش موجود في الكتالوج (زي Q-id قديم)
+     بيتشال من المكتبة ومن مرآة favs، عشان مايبقاش فيه عدّاد بيعدّ حاجة الرف مش قادر يرسمها. */
+  try{
+    var _ids=Object.keys(UST||{}), _gone=[], _gi;
+    for(_gi=0;_gi<_ids.length;_gi++){ if(!libResolve(_ids[_gi])) _gone.push(_ids[_gi]) }
+    if(_gone.length){
+      for(_gi=0;_gi<_gone.length;_gi++){ try{ delete UST[_gone[_gi]] }catch(_e){} }
+      try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(_e){}
+      try{ if(window.czFavMirror) window.czFavMirror() }catch(_e){}
+      try{ if(window.czSocial&&window.czSocial.toast) window.czSocial.toast('اتشال '+rvNum(_gone.length)+' عنصر مش موجود في الكتالوج من مكتبتك') }catch(_e){}
+    }
+  }catch(e){}
+
   var hostF=document.getElementById('libfilms'), hostS=document.getElementById('libsongs');
   if(!hostF||!hostS) return;
   var items=[], songs=[], ids=Object.keys(UST||{}), i, id, r, res;
@@ -4433,7 +4446,7 @@ function wrtspan(w,node){
    كل الأرقام بتتحسب من نجوم المراجعات نفسها (حقل s) للعمل ده — مفيش ملف تقييمات منفصل.
    الكتابة بتستخدم نفس مستند المستخدم اللي الفورم القديم بيكتب فيه (uid_workId-hash36). */
 function rvStars(n){ n=Math.round(Number(n)||0); var s='',i; for(i=1;i<=5;i++) s+=(i<=n?'★':'☆'); return s }
-function rvNum(n){ var s=String(n==null?'':n); return s.replace(/[0-9]/g,function(d){ return String.fromCharCode(1632+(+d)) }) }
+function rvNum(n){ var s=String(n==null?'':n); s=s.replace(/,/g,'٬').replace(/\./g,'٫'); return s.replace(/[0-9]/g,function(d){ return String.fromCharCode(1632+(+d)) }) }
 function rvHash(uid){ var s=String(uid==null?'':uid),h=0,i; for(i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))%100003; return Math.abs(h)%3 }
 function rvWhen(rv){
   var t=(rv&&rv.ts)?Number(rv.ts):null;
@@ -4460,6 +4473,51 @@ function wrate(id){
    + '<div class="rvhead" id="czRvHead" style="display:none"><h2 id="czRvCount"></h2><span class="rvall" id="czRvAll" style="display:none">شوف الكل</span></div>'
    + '<div id="czRvList"></div></div>';
 }
+/* RULE (قرار ٦ ديسمبر): التقييم بنص نجمة — بنعدّ ٠.٥ كتقييم صحيح ونحسب المتوسط بالنص.
+   الأرقام بقت في دالة واحدة عشان نقدر نحدّثها فورًا بعد الحفظ قبل ما السيرفر يرد. */
+function czRatNums(list){
+  var rated=(list||[]).filter(function(r){ return (+r.s)>0 });
+  var cnt=rated.length, sum=0, dist={1:0,2:0,3:0,4:0,5:0};
+  rated.forEach(function(r){ var v=+r.s; if(!(v>0&&v<=5)) return; sum+=v; dist[Math.ceil(v)]++ });
+  if(!cnt) return '<div class="rvnums"><div class="rvempty">لسه محدش قيّم — كن أول واحد</div></div>';
+  var avg=sum/cnt, mx=0,k, h='<div class="rvnums"><div class="rvtop"><div class="rvavg">'+esc(rvNum(avg.toFixed(1)))+'<small>من ٥</small></div><div><div class="rvstars">'+rvStars(avg)+'</div><div class="rvcnt">'+esc(rvNum(cnt))+' مقيّم</div></div></div><div class="rvdist">';
+  for(k=1;k<=5;k++) if(dist[k]>mx) mx=dist[k];
+  for(k=5;k>=1;k--){ var wd=mx?Math.round(dist[k]/mx*100):0;
+    h+='<div class="rvrow"><span class="rvl">'+esc(rvNum(k))+' نجوم</span><span class="rvbar"><i style="width:'+wd+'%"></i></span><span class="rvn">'+esc(rvNum(dist[k]))+'</span></div>' }
+  return h+'</div></div>';
+}
+/* RULE (مراجعة): المستخدم مش المفروض يشوف رقم قديم بعد ما داس — بنحسب المتوسط في الواجهة
+   على طول من القيمة الجديدة، وبعدها إعادة القراءة من السيرفر بتصحّحه لو اختلف. */
+function czRatBump(id, newStars){
+  try{
+    var cache=(window._czRatCache||{})[id]; if(!cache) return;
+    var U=null; try{ U=window.czSocial&&window.czSocial.user&&window.czSocial.user() }catch(e){}
+    var rows=cache.filter(function(r){ return !(U&&r.uid===U.uid) });
+    if(newStars>0) rows.push({uid:U?U.uid:'me', s:newStars, ts:Date.now()});
+    window._czRatCache[id]=rows;
+    var body=document.getElementById('czRatBody'); if(!body) return;
+    var old=body.querySelector('.rvnums'); if(!old) return;
+    var box=document.createElement('div'); box.innerHTML=czRatNums(rows);
+    if(box.firstChild) old.parentNode.replaceChild(box.firstChild, old);
+  }catch(e){}
+}
+/* RULE (مراجعة): حذف المراجعة — بيتمسح السجل من reviews، والتقييم والنص من المكتبة والمرآة،
+   والمتوسط والعدد بيتحدّثوا على طول. */
+async function czRevDelete(id){
+  var M=window.czSocial; if(!M) return;
+  var U=M.user(); if(!U){ M.toast('سجّل دخولك الأول'); return }
+  var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
+  try{
+    await M.fsDel('reviews/'+encodeURIComponent(rid));
+  }catch(e){ M.toast('مقدرناش نمسح المراجعة، جرّب تاني'); return }
+  try{ setRec(id,'r',0); setRec(id,'rv',''); setRec(id,'t','') }catch(e){}
+  try{ paintAllQA() }catch(e){}
+  try{ if(typeof libRender==='function') libRender() }catch(e){}
+  M.toast('اتمسحت مراجعتك');
+  try{ var host=document.getElementById('czRevWork'); if(host) M.paintReviews(host,id,host.getAttribute('data-kind')||'film') }catch(e){}
+  try{ czRatBump(id, 0) }catch(e){}
+  setTimeout(function(){ try{ czRatPaint(id) }catch(e){} }, 1200);
+}
 async function czRatPaint(id){
   var host=document.getElementById('czRat'); if(!host) return;
   var body=document.getElementById('czRatBody'); if(!body) return;
@@ -4479,19 +4537,8 @@ async function czRatPaint(id){
     }
   }catch(e){ body.innerHTML='<div class="rvempty">مش قادر أوصل للسيرفر دلوقتي — التقييمات هتظهر أول ما الاتصال يرجع. <button class="ib" id="czRvRetry">جرّب تاني</button></div>'; var _rb=document.getElementById('czRvRetry'); if(_rb) _rb.onclick=function(){ try{ czRatPaint(id) }catch(_e){} }; return }
   var cur0=document.getElementById('czRat'); if(!cur0||cur0.getAttribute('data-rid')!==id) return;
-  /* RULE (قرار ٦ ديسمبر): التقييم بنص نجمة — بنعدّ ٠.٥ كتقييم صحيح ونحسب المتوسط بالنص */
-  var rated=list.filter(function(r){ return (+r.s)>0 });
-  var cnt=rated.length, sum=0, dist={1:0,2:0,3:0,4:0,5:0};
-  rated.forEach(function(r){ var v=+r.s; if(!(v>0&&v<=5)) return; sum+=v; dist[Math.ceil(v)]++ });
-  var h='';
-  if(!cnt){ h+='<div class="rvempty">لسه محدش قيّم — كن أول واحد</div>' }
-  else{
-    var avg=sum/cnt, mx=0,k; for(k=1;k<=5;k++) if(dist[k]>mx) mx=dist[k];
-    h+='<div class="rvtop"><div class="rvavg">'+esc(rvNum(avg.toFixed(1)))+'<small>من ٥</small></div><div><div class="rvstars">'+rvStars(avg)+'</div><div class="rvcnt">'+esc(rvNum(cnt))+' مقيّم</div></div></div><div class="rvdist">';
-    for(k=5;k>=1;k--){ var wd=mx?Math.round(dist[k]/mx*100):0;
-      h+='<div class="rvrow"><span class="rvl">'+esc(rvNum(k))+' نجوم</span><span class="rvbar"><i style="width:'+wd+'%"></i></span><span class="rvn">'+esc(rvNum(dist[k]))+'</span></div>' }
-    h+='</div>';
-  }
+  try{ window._czRatCache=window._czRatCache||{}; window._czRatCache[id]=list.slice() }catch(e){}
+  var h=czRatNums(list);
   h+='<div class="rvbtns"><button class="rvb1" id="czRvBtn">قيّم العمل</button><button class="rvb2" id="czRvWrite">اكتب مراجعة</button><span class="rvmine" id="czRvMine"></span></div>';
   body.innerHTML=h;
   var mine=null; try{ var U=M.user(); if(U) mine=list.filter(function(r){ return r.uid===U.uid })[0]||null }catch(e){}
@@ -4541,6 +4588,20 @@ async function czRatPaint(id){
       _cb.onclick=function(){ try{ czRatePick(id,0,true) }catch(_e){} };
     }
   }
+  /* RULE (مراجعة): حذف المراجعة بزر منفصل بتأكيد — مفيش مسح بالغلط */
+  if(mine){
+    var _bt2=body.querySelector('.rvbtns');
+    if(_bt2){
+      var _db=document.createElement('button');
+      _db.type='button'; _db.className='stclr'; _db.id='czRevDel'; _db.textContent='امسح مراجعتي';
+      _bt2.appendChild(_db);
+      var _armed=0;
+      _db.onclick=function(){
+        if(!_armed){ _armed=1; _db.textContent='متأكد؟ امسح'; setTimeout(function(){ if(_armed===1){ _armed=0; _db.textContent='امسح مراجعتي' } },4000); return }
+        czRevDelete(id);
+      };
+    }
+  }
   document.getElementById('czRvWrite').onclick=function(){ var t=document.getElementById('czRevTxt'); if(t){ try{ t.scrollIntoView({block:'center',behavior:'smooth'}) }catch(e){} try{ t.focus() }catch(e){} } };
   var revs=list.filter(function(r){ return String(r.t||'').trim().length>0 });
   var head=document.getElementById('czRvHead'), cl=document.getElementById('czRvCount'), lh=document.getElementById('czRvList');
@@ -4573,8 +4634,10 @@ async function czRatePick(id,stars,force){
     try{ paintAllQA() }catch(_e){}
     try{ if(typeof libRender==='function') libRender() }catch(_e){}
     M.toast(stars>0?'اتسجّل تقييمك':'اتمسح تقييمك');
+    try{ czRatBump(id, stars) }catch(_e){}
     try{ if(host) M.paintReviews(host,id,kind) }catch(e){}
-    czRatPaint(id);
+    /* القراءة من السيرفر بتتأخر لحظة: الاستعلام بيرجع الحالة القديمة لحظة الكتابة */
+    setTimeout(function(){ try{ czRatPaint(id) }catch(_e){} }, 1600);
   }catch(e){ try{ window.czSocial.toast('مقدرناش نحفظ التقييم، جرّب تاني') }catch(x){} }
 }
 function wdraw(hit){
@@ -4694,7 +4757,7 @@ function castlinks(cast){ var parts=String(cast||'').split(/[،,]/); var out=[];
 /* proute بيتم نداؤه من czPop لما الهاش يبقى #/a/ */
 function paintBtn(b){
   var id=b.getAttribute('data-id'); if(!id) return; var r=rec(id), k=b.getAttribute('data-qact');
-  if(k==='rate'){ b.classList.toggle('on',!!r.r); b.innerHTML=(b.classList.contains('b3star')?('★'+(r.r?' <i>'+r.r+'</i>':'')+' قيّم'):('★'+(r.r?'<i>'+r.r+'</i>':'')));
+  if(k==='rate'){ b.classList.toggle('on',!!r.r); var _rn=r.r?rvNum(r.r):''; b.innerHTML=(b.classList.contains('b3star')?('★'+(r.r?' <i>'+_rn+'</i>':'')+' قيّم'):('★'+(r.r?'<i>'+_rn+'</i>':'')));
     b.title='تقييمك من ٥ نجوم — دوس على نص النجمة تحدد المستوى، أو اسحب على الصف' }
   else if(k==='watched'){ b.classList.toggle('on',!!r.h);
     b.title=r.h?'شاهدته — الرقم ده معناه إنه اتسجّل في مشاهَداتك. دوس تاني عشان تشيله':'شاهدته: علّم إنك شفت العمل ده' }
@@ -6519,7 +6582,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-1"></script>
+<script type="module" src="social.js?v=2026-12-14-2"></script>
 <script type="module" src="community.js?v=2026-12-11-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{

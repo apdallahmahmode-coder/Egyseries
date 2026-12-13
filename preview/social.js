@@ -830,15 +830,9 @@ function toggleFav(k, id) {
   st[id] = r0;
   favStoreSet(st);
   try { if (window.czCloudPush) window.czCloudPush(id); } catch (e) {}
-  try {
-    const a = PROF && PROF.favs && PROF.favs[k];
-    if (Array.isArray(a)) {
-      const i = a.indexOf(id);
-      if (on && i < 0) a.push(id);
-      if (!on && i >= 0) a.splice(i, 1);
-      if (typeof saveProfile === "function") saveProfile();
-    }
-  } catch (e) {}
+  /* RULE (مراجعة): الكتابة في المخزنين مع بعض — المكتبة المحلية (فوق) وfavs في المستند (هنا)،
+     والمرآة بتتبني من المكتبة عشان ماتفضلش فيها مفضلات اتشالت. */
+  try { favsMirrorFromStore(); } catch (e) {}
   return { ok: true, on: on };
 }
 function favBtn(k, id, extra) {
@@ -1679,10 +1673,28 @@ function favStoreIds(k) {
   return out;
 }
 function czFavArr(k) {
-  const a = (PROF && PROF.favs && Array.isArray(PROF.favs[k])) ? PROF.favs[k].slice() : [];
-  favStoreIds(k).forEach(id => { if (a.indexOf(id) < 0) a.push(id); });
+  /* RULE (مراجعة): مصدر واحد للمفضلة — cz_user_v1. قايمة favs في المستند بقت مرآة بتتحدّث
+     عند كل تغيير (favsMirrorFromStore) مش مخزن مستقل بيتقرأ منه الرف. */
+  const st = favStoreGet(), a = favStoreIds(k);
+  a.sort((x, y) => ((st[y] || {}).ts || 0) - ((st[x] || {}).ts || 0));
   return a;
 }
+/* المرآة: بتتبني من المكتبة المحلية بالكامل وبتتحفظ في مستند المستخدم، فالمزامنة بين
+   الأجهزة تفضل شغالة والقوايم ماتتقادمش (كانت بتفضل فيها مفضلات قديمة اتشالت). */
+function favsMirrorFromStore() {
+  const st = favStoreGet(), on = Object.keys(st).filter(id => st[id] && st[id].l);
+  const out = { film: [], series: [], song: [] };
+  on.sort((a, b) => ((st[b] || {}).ts || 0) - ((st[a] || {}).ts || 0));
+  on.forEach(id => {
+    let k = "film";
+    try { const r = window.libResolve ? window.libResolve(id) : null; if (r && r.k === "song") k = "song"; else if (r && r.k === "series") k = "series"; } catch (e) {}
+    FAVKINDS.forEach(kk => { if ((PROF.favs[kk] || []).indexOf(id) >= 0) k = kk; });
+    if (out[k].indexOf(id) < 0) out[k].push(id);
+  });
+  PROF.favs = out;
+  try { if (typeof saveProfile === "function") saveProfile(); } catch (e) {}
+}
+window.czFavMirror = favsMirrorFromStore;
 function czFavShelves() {
   let h = '<div class="czfavs" id="czFavs">';
   FAVKINDS.forEach(k => {
