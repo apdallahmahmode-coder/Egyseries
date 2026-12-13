@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1115';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1120';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -21,6 +21,9 @@ window.czLatT=function(t){ var v=String(t||'');
   if(la>ar){ v=v.replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660) });
     v=v.replace(/\b(Vol|No|Pt|Part|Chapter)\.(?=\S)/gi,'$1. ') }
   return v };
+/* RULE (مراجعة): خريطة الـalbum ids القديمة → الجديدة، ملف صغير بيتحمّل مرة واحدة */
+window.CZALBMAP=null;
+try{ fetch('album_id_map.json?v='+window.CZV).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j) window.CZALBMAP=j }).catch(function(){}) }catch(e){}
 window.czBootRoute=function(){ if(window.__czBootDone) return; window.__czBootDone=1;
   var d=false; try{ if(typeof wroute==='function') d=wroute() }catch(e){}
   if(!d){ try{ if(typeof proute==='function') d=proute() }catch(e){} }
@@ -2002,7 +2005,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b277';
+var BUILD='2026-12-13b278';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4630,7 +4633,7 @@ document.addEventListener('click',function(e){
 });
 
 function proute(){ var ma=location.hash.match(/^#\/album\/(.+)$/);
-  if(ma){ var ak=decodeURIComponent(ma[1]); try{ if(typeof alxLoad==='function'){ alxLoad(function(){ try{ albumOpen(ak,'','',false) }catch(e){} }) } else albumOpen(ak,'','',false) }catch(e){} return true }
+  if(ma){ var ak=decodeURIComponent(ma[1]); try{ var _am=window.CZALBMAP; if(_am&&_am.map&&_am.map[ak]) ak=_am.map[ak] }catch(e){} try{ if(typeof alxLoad==='function'){ alxLoad(function(){ try{ albumOpen(ak,'','',false) }catch(e){} }) } else albumOpen(ak,'','',false) }catch(e){} return true }
   var m=location.hash.match(/^#\/a\/(.+)$/); if(!m) return false; popen(decodeURIComponent(m[1]),false); return true }
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('[data-wgo-p]'); if(a){ e.preventDefault(); popen(a.getAttribute('data-wgo-p'),true); return }
