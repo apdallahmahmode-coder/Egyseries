@@ -454,6 +454,8 @@ async function onUser(u) {
     return;
   }
   try { localStorage.setItem(LSK_ON, "1"); } catch (e) {}
+  /* RULE (مراجعة): شريط «مكتبتك على الجهاز بس» كان بيفضل ظاهر بعد تسجيل الدخول — بيتشال هنا */
+  try { const _sb = document.getElementById("czSignBar"); if (_sb) _sb.remove(); } catch (e) {}
   S.gone = false; S.delAsk = false;
   try {
     const { doc, getDoc } = await fb();
@@ -474,14 +476,29 @@ async function onUser(u) {
   } catch (e) {}
   /* the signed-in library lives in users/{uid}/items: pull it in so another device shows it */
   if (window.czApplyRemote) {
+    let map = null;
+    /* RULE (مراجعة): قراءة المكتبة من السيرفر بقت على REST كمان (الـSDK كان بيفشل في الصامت
+       فالعدّادات كانت بتفضل صفر على أي جهاز تاني). لو REST فشل بنرجع للـSDK. */
     try {
-      const { collection, getDocs } = await fb();
-      const its = await getDocs(collection(S.db, "users", u.uid, "items"));
-      const map = {};
-      its.forEach(x => { map[x.id] = x.data() || {}; });
-      window.czApplyRemote(map);
+      const j = await fsReq("/users/" + encodeURIComponent(u.uid) + "/items?pageSize=300", { auth: true });
+      map = {};
+      ((j && j.documents) || []).forEach(d => {
+        const id = String(d.name || "").split("/").pop();
+        if (id) map[id] = fsDecFields(d.fields || {});
+      });
+    } catch (e) { map = null; }
+    if (!map) {
+      try {
+        const { collection, getDocs } = await fb();
+        const its = await getDocs(collection(S.db, "users", u.uid, "items"));
+        map = {};
+        its.forEach(x => { map[x.id] = x.data() || {}; });
+      } catch (e) { map = null; }
+    }
+    if (map) {
+      try { window.czApplyRemote(map); } catch (e) {}
       try { await pushNewer(map); } catch (e) {}
-    } catch (e) {}
+    }
   }
   renderAcct();
   profRender();
@@ -568,10 +585,20 @@ function itemPayload(id) {
   };
 }
 window.czCloudPushNow = async function (id) {
-  if (!S.user || !S.db) { syncState("local"); return false; }
-  const { doc, setDoc } = await fb();
-  await setDoc(doc(S.db, "users", S.user.uid, "items", String(id)), itemPayload(id), { merge: true });
-  return true;
+  if (!S.user) { syncState("local"); return false; }
+  const payload = itemPayload(id);
+  /* RULE (مراجعة): مزامنة المكتبة بقت على REST — نفس مسار المراجعات اللي بيثبت إنه شغال.
+     الـSDK كان بيقول «Could not reach Cloud Firestore backend» والكتابة كانت بتضيع،
+     فأي مستخدم يمسح بيانات المتصفح كان يفقد مكتبته كلها. */
+  try {
+    await fsSave("users/" + encodeURIComponent(S.user.uid) + "/items/" + encodeURIComponent(String(id)), payload);
+    return true;
+  } catch (e) {
+    if (!S.db) throw e;
+    const { doc, setDoc } = await fb();
+    await setDoc(doc(S.db, "users", S.user.uid, "items", String(id)), payload, { merge: true });
+    return true;
+  }
 };
 window.czCloudPush = function (id) {
   if (!S.user || !S.db) { syncState("local"); return; }
@@ -663,10 +690,13 @@ function renderAcct() {
   host.innerHTML = h;
   $("#czNickSave").onclick = async () => {
     const v = ($("#czNick").value || "").trim().slice(0, 30);
-    if (!v) { S.err = "اكتب اسم الأول."; S.msg = ""; renderAcct(); return; }
+    /* RULE (مراجعة): مفيش رفض صامت ولا إجباري — الاسم اختياري، ومسحه بيتحفظ فعلاً
+       (والمراجعات بتتنشر باسم «مستخدم» لحد ما يكتب اسم). */
     S.nick = v;
-    await saveProfileNow({ nick: v });
-    S.msg = "تم حفظ الاسم."; S.err = "";
+    try { await saveProfileNow({ nick: v }); }
+    catch (e) { S.err = "مقدرناش نحفظ الاسم، جرّب تاني."; S.msg = ""; renderAcct(); return; }
+    S.msg = v ? "تم حفظ الاسم." : "اتمسح الاسم — هتظهر باسم «مستخدم» لحد ما تكتب واحد.";
+    S.err = "";
     renderAcct();
   };
   $("#czOut").onclick = async () => {

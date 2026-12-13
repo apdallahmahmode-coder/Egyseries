@@ -204,6 +204,8 @@
   }
 
   function renderFeed() {
+    /* RULE (مراجعة): الهوست بيتمسك من الصفحة لو ضاع، والقسم مايفضلش فاضي أبداً */
+    if (!C.host) C.host = document.getElementById("czCommBody");
     if (!C.host) return;
     let h = "";
     try { h = composer(); } catch (e) { h = '<div class="czempty">الصفحة لسه بتحمّل… جرّب تقفل وتفتح تاب «مجتمع» تاني.</div>'; }
@@ -220,6 +222,8 @@
   async function loadFeed(reset) {
     if (C.busy) return;
     C.busy = true;
+    /* حالة تحميل واضحة بدل شاشة فاضية */
+    try { if (C.host && !C.host.innerHTML.trim()) C.host.innerHTML = '<div class="czempty">بيتحمّل…</div>'; } catch (e) {}
     try {
       const { collection, query, orderBy, limit, getDocs, startAfter } = await fbmods();
       const db = window.czSocial.state.db;
@@ -395,12 +399,22 @@
 
   /* ---------------- open / close ---------------- */
   function open() {
-    if (!C.on) { C.on = true; document.getElementById("czComm").classList.add("on"); loadFeed(true); }
-    else document.getElementById("czComm").classList.add("on");
+    if (!C.host) C.host = document.getElementById("czCommBody");
+    const box = document.getElementById("czComm");
+    if (box) box.classList.add("on");
+    /* RULE (مراجعة): تاب «مجتمع» لازم يبان فيه حاجة على طول — لو القايمة فاضية بنحمّل،
+       ولو لسه بتحمّل بنكتب حالة واضحة بدل شاشة فاضية */
+    if (!C.host || !C.host.innerHTML.trim() || (!C.list.length && !C.busy)) { if (!C.busy) loadFeed(true); }
+    if (!C.on) C.on = true;
+    /* الرابط يعكس المكان اللي المستخدم فيه */
+    try { if (location.hash !== "#/community") history.replaceState(null, "", "#/community"); } catch (e) {}
   }
   function close() {
-    document.getElementById("czComm").classList.remove("on");
-    document.getElementById("czCmts").classList.remove("on");
+    const box = document.getElementById("czComm");
+    if (box) box.classList.remove("on");
+    const cm = document.getElementById("czCmts");
+    if (cm) cm.classList.remove("on");
+    try { if (location.hash === "#/community") history.replaceState(null, "", "#/home"); } catch (e) {}
   }
 
   function boot() {
