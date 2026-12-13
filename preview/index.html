@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-0950';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-0955';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -2000,7 +2000,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b270';
+var BUILD='2026-12-13b271';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2139,6 +2139,7 @@ function czColdRoute(){
     /* RULE: أي view موجود في الصفحة لازم يفتح من الهاش. القايمة اليدوية القديمة كانت بتسيب
        gsearch/toons/artone/listone/trk/person/work/album/user يرجعوا للرئيسية. */
     if(V==='toons'){ try{ go('toons') }catch(e){} return true }
+    if(V==='album'){ try{ go('singers') }catch(e){} return true }
     var PARAM={album:1,singer:1,work:1,trk:1,person:1,listone:1,artone:1,user:1,toon:1,toons:1};
     if(!PARAM[V] && document.querySelector('.wrap.view.'+V)){ try{ go(V) }catch(e){} return true }
   }
@@ -3378,7 +3379,9 @@ function albResolve(key,singer,title){
     if(k1) return k1; if(k2) return k2 }
   return key;
 }
-function albumOpen(key,singer,title){ ALBCUR=albResolve(key,singer,title); ALBCURT=title||''; ALBCURS=singer||''; albumPaint(); go('album') }
+function albumOpen(key,singer,title,push){ ALBCUR=albResolve(key,singer,title); ALBCURT=title||''; ALBCURS=singer||''; albumPaint(); go('album');
+  /* RULE (مراجعة): الألبوم له رابط #/album/<album_id> زي #/w/<id> */
+  if(push!==false&&key){ try{ history.pushState({a:key,d:(navState().d||0)+1},'','#/album/'+encodeURIComponent(key)) }catch(e){} } }
 /* RULE: a catalogue album that never got a YouTube release has no record in the album list,
    so its header would dead-end. Fall back to the catalogue's own album row and list its songs
    from the singer's song index; a row opens the same song sheet as everywhere else. */
@@ -4586,7 +4589,7 @@ function popen(name,push){
   var draw=function(){ artxLoad(function(){ pdraw(key); go('person'); window.scrollTo(0,0) }) };
   if(!FD.film||!FD.series){ var n=0, d=function(){ if(++n>=2) draw() }; fload('film',d); fload('series',d); }
   else draw();
-  if(push!==false){ try{ history.pushState({p:key,d:(navState().d||0)+1},'',  '#/album/'+encodeURIComponent(key)) }catch(e){} }
+  if(push!==false){ try{ history.pushState({p:key,d:(navState().d||0)+1},'',  '#/a/'+encodeURIComponent(key)) }catch(e){} }
 }
 
 /* singer cross-link: artist keys are compact (no spaces), so compare compacted */
@@ -4607,7 +4610,9 @@ document.addEventListener('click',function(e){
   singerPage(sg); go('singer');
 });
 
-function proute(){ var m=location.hash.match(/^#\/(?:album|a)\/(.+)$/); if(!m) return false; popen(decodeURIComponent(m[1]),false); return true }
+function proute(){ var ma=location.hash.match(/^#\/album\/(.+)$/);
+  if(ma){ var ak=decodeURIComponent(ma[1]); try{ if(typeof alxLoad==='function'){ alxLoad(function(){ try{ albumOpen(ak,'','',false) }catch(e){} }) } else albumOpen(ak,'','',false) }catch(e){} return true }
+  var m=location.hash.match(/^#\/a\/(.+)$/); if(!m) return false; popen(decodeURIComponent(m[1]),false); return true }
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('[data-wgo-p]'); if(a){ e.preventDefault(); popen(a.getAttribute('data-wgo-p'),true); return }
   var gc=e.target.closest&&e.target.closest('[data-gcast]'); if(gc){ e.preventDefault(); popen(gc.getAttribute('data-gcast'),true); return }
