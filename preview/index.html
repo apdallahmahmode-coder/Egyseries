@@ -406,7 +406,7 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .ctl{display:flex;align-items:center;gap:8px;margin-top:10px}
 .st{position:relative;display:inline-block;direction:ltr;font-size:15px;line-height:1;letter-spacing:1.5px;cursor:pointer;-webkit-user-select:none;user-select:none}
 .st .stb{color:#4a5468}
-.st .stf{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--ac)}.stclr{display:block;margin-top:4px;background:none;border:0;padding:0;font:600 10.5px Alm,sans-serif;color:#8b93a7;text-decoration:underline;cursor:pointer}
+.st .stf{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--ac)}#czUpd{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;align-items:center;justify-content:center;gap:10px;background:#e8b64a;color:#10141d;font:800 12.5px Alm,sans-serif;padding:9px 12px;box-shadow:0 2px 10px rgba(0,0,0,.4)}#czUpd button{background:#10141d;color:#f6e3b4;border:0;border-radius:8px;padding:6px 14px;font:800 12px Alm,sans-serif;cursor:pointer}.stclr{display:block;margin-top:4px;background:none;border:0;padding:0;font:600 10.5px Alm,sans-serif;color:#8b93a7;text-decoration:underline;cursor:pointer}
 .spacer2{flex:1}
 .ib{background:none;border:0;padding:3px 4px;cursor:pointer;color:#6b7590;display:flex;align-items:center;line-height:0}
 .ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round}
@@ -2038,7 +2038,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b326';
+var BUILD='2026-12-13b327';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2196,6 +2196,36 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
 }catch(e){} })();
 /* RULE: تغيير الهاش بعد التحميل لازم يفتح الصفحة بتاعته (deep links والرجوع من المتصفح
    والـAPK). بنتخطاه لما الـview الحالي هو نفسه الهدف ومن غير id، عشان مايحصلش رسم مرتين. */
+/* RULE (مراجعة): الشل القديم — أي نسخة جديدة لازم تعلن عن نفسها بشريط واضح،
+   والزرار بياخد النسخة الجديدة فعلاً (يمسح الكاش ويسجّل الـSW من جديد ويعيد التحميل). */
+(function(){
+  try{
+    if(!navigator.serviceWorker) return;
+    window.czShowUpdate=function(){
+      if(document.getElementById('czUpd')) return;
+      var d=document.createElement('div'); d.id='czUpd';
+      d.innerHTML='<span>فيه نسخة جديدة من التطبيق</span><button type="button" id="czUpdBtn">حدّث</button>';
+      document.body.appendChild(d);
+      document.getElementById('czUpdBtn').onclick=function(){
+        var b=document.getElementById('czUpdBtn'); if(b){ b.disabled=true; b.textContent='بيحدّث…' }
+        (async function(){
+          try{ var ks=await caches.keys(); await Promise.all(ks.map(function(k){ return caches.delete(k) })) }catch(e){}
+          try{ var rs=await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function(r){ return r.unregister() })) }catch(e){}
+          location.reload();
+        })();
+      };
+    };
+    navigator.serviceWorker.addEventListener('message',function(e){ var d=e.data||{}; if(d&&d.t==='czShellNew') window.czShowUpdate() });
+    navigator.serviceWorker.ready.then(function(reg){
+      if(reg.waiting&&navigator.serviceWorker.controller) window.czShowUpdate();
+      reg.addEventListener('updatefound',function(){
+        var nw=reg.installing; if(!nw) return;
+        nw.addEventListener('statechange',function(){ if(nw.state==='installed'&&navigator.serviceWorker.controller) window.czShowUpdate() });
+      });
+      setInterval(function(){ try{ reg.update() }catch(e){} }, 600000);
+    }).catch(function(){});
+  }catch(e){}
+})();
 /* RULE: لو الـservice worker نزّل نسخة جديدة من التطبيق والصفحة اللي مفتوحة قديمة، ولينك
    عميق مستني، بنعمل reload واحد عشان الهاش يتحل بالكود الجديد. محمي بفاصل ٦٠ ثانية. */
 try{ if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message',function(e){
