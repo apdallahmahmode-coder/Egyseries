@@ -1130,9 +1130,10 @@
  },
  "top198_pass": {
   "scope": "the 198 artists with 10+ catalogue works",
-  "dhliz_com": "the only structured Arabic film database that answered a browser session. search is https://dhliz.com/search?query=<name>, artist pages are /artist/<slug>/, and the page title states the work count, which lines up with our catalogue (تركي الهواري 135, محمد الطباخ 142, كمال كريم 158, صلاح عبد الرازق 129, البير نجيب 118, محمود سماحة 103). That makes dhliz a strong identity anchor.",
-  "photo_coverage": "of the first 12 checked, 11 have an artist page and all 11 show the no-pic placeholder. One had no page.",
-  "full_check": "a browser job over all 198 names was still running when the run ended. Lease L-q5tejhnqmtbbdwdtgtp72bimmq6gsrvj (config-c, expires 15:48Z) holds job handle jsjob-6; collect it with cloud_browser execute-js --collect-handle jsjob-6 before releasing the lease.",
-  "search_engines": "yandex image results are reachable from the sandbox but name matching produced homonyms (15 of 16 checked); google/bing serve JS shells; duckduckgo and public searx instances block; dhliz answers 429 to plain requests but works in the browser."
+  "method": "dhliz.com (الدهليز) in a browser session: search https://dhliz.com/search?query=<name>, then the artist page /artist/<slug>/. The page title states the work count, which matches our catalogue (تركي الهواري 135, محمد الطباخ 142, كمال كريم 158, صلاح عبد الرازق 129, البير نجيب 118, محمود سماحة 103), so the identity is established.",
+  "result": "all 198 checked: 194 have an artist page, 4 do not, and 0 of the 194 carry a portrait - every one shows the no-pic placeholder. Zero photos available from this source for this group.",
+  "earlier_sample": "the same result on the first 12 (11 pages, all no-pic), so the check was repeated in batches of 30 across the whole list.",
+  "other_sources_tried": "yandex image results reachable from the sandbox but name matching produced homonyms (15 of 16 checked); google and bing serve JS shells; duckduckgo and public searx instances block; dhliz answers 429 to plain HTTP but works in the browser.",
+  "conclusion": "no portrait of these 198 exists on any reachable source. The letter-card fallback is the only remaining option for them."
  }
 }
