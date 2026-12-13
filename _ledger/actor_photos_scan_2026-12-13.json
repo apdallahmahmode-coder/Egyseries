@@ -1092,5 +1092,32 @@
    }
   ]
  },
- "batch_status": "No photo was published in this pass."
+ "batch_status": "No photo was published in this pass.",
+ "published": {
+  "batch1": {
+   "count": 103,
+   "source": "elcinema portraits from the 2026-12-12 not_verified list",
+   "commit_assets": "4bb06c03",
+   "commit_app": "bcdad03",
+   "verified": "all 104 files HTTP 200, image/webp, 320x479"
+  },
+  "batch2": {
+   "count": 6,
+   "source": "2 Wikimedia (CC BY 3.0 / CC BY-SA 3.0, no credit line by his decision) + 5 elcinema alternate pages",
+   "commit_app": "eb6857c",
+   "verified": "all 7 files HTTP 200, 320x479"
+  },
+  "catalog_after": {
+   "with_photo": 8303,
+   "of": 12018
+  }
+ },
+ "measured_yields": {
+  "elcinema_primary_pages": "0 - the 3,500 pages carry no portrait (og:image is blank_photos/320x.jpg); 20/20 sample confirmed, no false negatives",
+  "elcinema_alternate_same_name_pages": "5 of 600 names re-searched had another exact-name page with a real portrait that also shares works with our catalogue credits",
+  "wikidata_arab_8754_people": "100 exact-name matches among the 3,824, 15 with a portrait, 1 passing identity",
+  "ar_wikipedia_search_2280_spaced_names": "6 matched and verified, 1 with a usable image",
+  "conclusion": "With elcinema + Wikimedia only, the remaining ~3,700 have no obtainable photo. Ceiling is about 8,300 of 12,018 unless the source rules change."
+ },
+ "next_step": "The elcinema alternate-page pass stopped at 600 of 3,500 names (about 0.8% acceptance; elcinema throttled at 8 parallel requests). Resuming would add roughly 15-25 photos. Nothing else in the allowed sources is left."
 }
