@@ -2038,7 +2038,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b325';
+var BUILD='2026-12-13b326';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3537,13 +3537,13 @@ function albumPaint(){
       /* الفهرس ممكن يكون لسه ما نزلش وقت الرسم — نعيد الرسم مرة واحدة بعد ما يوصل */
       if(_sn&&(!window.CZALBIDX||!Object.keys(CZALBIDX).length)&&!window._albIdxRetry){
         window._albIdxRetry=1;
-        setTimeout(function(){ window._albIdxRetry=0; try{ czAlbumOpen(id,0) }catch(e){} }, 900);
+        setTimeout(function(){ window._albIdxRetry=0; try{ albumPaint() }catch(e){} }, 900);
       }
       if(window.CZALBIDX&&_sn){
         var _ks=Object.keys(CZALBIDX);
         for(var _q=0;_q<_ks.length&&_more.length<6;_q++){
           var _e=CZALBIDX[_ks[_q]];
-          if(!_e||_ks[_q]===id) continue;
+          if(!_e||_ks[_q]===ALBCUR) continue;
           if(String(_e[1]||'')!==String(_sn)) continue;
           _more.push({album_id:_ks[_q], title:_e[2]||'', year:_e[3]||''});
         }
