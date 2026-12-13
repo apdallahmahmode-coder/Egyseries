@@ -2039,7 +2039,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b328';
+var BUILD='2026-12-13b329';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2202,7 +2202,7 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
 (function(){
   try{
     if(!navigator.serviceWorker) return;
-    try{ var vn=document.getElementById('czVerN'); if(vn) vn.textContent=String(BUILD||'').replace(/^\d{4}-\d{2}-\d{2}/,'') }catch(e){}
+    (function(vt){ var n=0; vt=setInterval(function(){ n++; var vn=document.getElementById('czVerN'); var b=(typeof BUILD!=='undefined')?BUILD:(window.BUILD||''); if(vn&&b){ vn.textContent=String(b); clearInterval(vt) } if(n>60) clearInterval(vt) },250) })();
     window.czShowUpdate=function(){
       if(document.getElementById('czUpd')) return;
       var d=document.createElement('div'); d.id='czUpd';
