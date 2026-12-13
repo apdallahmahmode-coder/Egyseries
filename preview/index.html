@@ -346,7 +346,10 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .albph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px;text-align:center;background:linear-gradient(158deg,#2b3346 0%,#1a202c 46%,#0f1219 100%)!important;border:1px solid rgba(58,67,88,.9)!important;overflow:hidden}
 .albph .alph-i{width:22px;height:22px;color:#8b93a5;opacity:.7;margin-bottom:3px;flex:none}
 .albph .alph-s{font-size:10px;line-height:1.25;font-weight:700;color:#e6d3a3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.albstrip{display:flex;gap:10px;overflow-x:auto}.albmini{width:104px;flex:none;cursor:pointer}.albmini .albcv2{width:104px;height:104px}.albmini .albt2{font-size:10.5px;max-height:2.6em}.albcv2.albph .alph-i{width:28px;height:28px}
+.albstrip{display:flex;gap:10px;overflow-x:auto}.albmini{width:104px;flex:none;cursor:pointer}.albmini .skl{display:inline-block;border-radius:6px;background:linear-gradient(90deg,#232b3b,#2e3849,#232b3b);background-size:200% 100%;animation:sklsh 1.2s linear infinite}
+.albsk{width:104px;height:104px;border-radius:12px;background:linear-gradient(90deg,#232b3b,#2e3849,#232b3b);background-size:200% 100%;animation:sklsh 1.2s linear infinite}
+@keyframes sklsh{0%{background-position:0 0}100%{background-position:-200% 0}}
+.albcv2{width:104px;height:104px}.albmini .albt2{font-size:10.5px;max-height:2.6em}.albcv2.albph .alph-i{width:28px;height:28px}
 .albcv2.albph .alph-s{font-size:12px}
 .albt2{font:800 11.5px Alm,sans-serif;color:#e9e4d8;margin-top:6px;line-height:1.35;max-height:2.7em;overflow:hidden}
 .albm2{font:400 10px Alm,sans-serif;color:#8f8778;margin-top:3px}
@@ -2039,7 +2042,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b336';
+var BUILD='2026-12-13b337';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3567,9 +3570,16 @@ function albumPaint(){
       var _more=[];
       /* الفهرس (CZALBIDX) هو المصدر الموثوق: [singer_id, singer_name, title, year, type] */
       /* الفهرس ممكن يكون لسه ما نزلش وقت الرسم — نعيد الرسم مرة واحدة بعد ما يوصل */
-      if(_sn&&(!window.CZALBIDX||!Object.keys(CZALBIDX).length)&&!window._albIdxRetry){
+      if(_sn&&(!window.CZALBIDX||!Object.keys(CZALBIDX).length)&&!(window._albIdxRetry>0)){
         window._albIdxRetry=1;
-        setTimeout(function(){ window._albIdxRetry=0; try{ albumPaint() }catch(e){} }, 900);
+        var _tries=0;
+        var _tick=function(){
+          _tries++;
+          if(window.CZALBIDX&&Object.keys(CZALBIDX).length){ window._albIdxRetry=0; try{ albumPaint() }catch(e){} return }
+          if(_tries>=20){ window._albIdxRetry=0; return }
+          setTimeout(_tick,500);
+        };
+        setTimeout(_tick,500);
       }
       if(window.CZALBIDX&&_sn){
         var _ks=Object.keys(CZALBIDX);
@@ -4909,8 +4919,19 @@ function trkCount(n){
   if(n>=3&&n<=10) return w[n];
   return n+' أغنية';
 }
+/* RULE (مراجعة): فتح الألبوم على كاش نضيف كان بياخد ٧–١٠ ثواني والصفحة الرئيسية تفضل ظاهرة
+   كأن حاجة غلط حصلت. دلوقتي بنقفل على وضع الألبوم فورًا ونرسم هيكل مؤقت، والمحتوى يحل مكانه. */
+function albSkel(){
+  var host=document.getElementById('albumView'); if(!host) return;
+  var rows='';
+  for(var i=0;i<6;i++) rows+='<div class="trkrow"><span class="no"><i class="skl" style="width:14px;height:12px"></i></span><span class="tt"><i class="skl" style="width:'+(120+((i*37)%90))+'px;height:12px"></i></span><span class="du"><i class="skl" style="width:34px;height:12px"></i></span></div>';
+  host.innerHTML='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>'
+    +'<div class="albhd"><div class="albcv2 albsk"></div><div class="albmeta"><i class="skl" style="width:150px;height:18px;display:block"></i><i class="skl" style="width:90px;height:12px;display:block;margin-top:10px"></i><i class="skl" style="width:64px;height:12px;display:block;margin-top:8px"></i></div></div>'
+    +'<div class="albsec"><i class="skl" style="width:70px;height:14px;display:block;margin-bottom:12px"></i>'+rows+'</div>';
+}
 function czAlbumOpen(ak,tries){
   tries=tries||0;
+  try{ if(!ALBM[ak]){ go('album'); albSkel() } }catch(e){}
   var paint=function(ix){ try{ albumOpen(ak,(ix&&ix[1])||'',(ix&&ix[2])||'',false) }catch(e){} };
   var ix0=window.CZALBIDX&&window.CZALBIDX[ak];
   /* RULE (مراجعة): الخريطة تتنفذ بس على id مش موجود في الداتا — الألبوم الشغال مايتحوّلش */
