@@ -316,7 +316,9 @@ function fb() {
       ]);
       const a = app.initializeApp(CFG);
       S.au = au.getAuth(a);
-      S.db = fs.getFirestore(a);
+      /* RULE (مراجعة): WebChannel streaming بيعلّق في بعض الشبكات/البيئات — long polling بيفضل شغّال */
+      try { S.db = fs.initializeFirestore(a, { experimentalForceLongPolling: true }); }
+      catch (e) { S.db = fs.getFirestore(a); }
       FB = Object.assign({ app: a }, au, fs);
       au.onAuthStateChanged(S.au, onUser);
       return FB;
@@ -376,9 +378,14 @@ async function probePublic() {
   if (S.pub !== null) return S.pub;
   try {
     const { collection, query, limit, getDocs } = await fb();
-    await getDocs(query(collection(S.db, "reviews"), limit(1)));
+    /* RULE (مراجعة): مفيش انتظار مفتوح — ٨ ثواني وبعدها نرجع false، والفشل مش بيتخزّن عشان «جرّب تاني» يعيد المحاولة */
+    await Promise.race([
+      getDocs(query(collection(S.db, "reviews"), limit(1))),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cz-timeout")), 8000))
+    ]);
     S.pub = true;
   } catch (e) {
+    if (e && e.message === "cz-timeout") return false;
     S.pub = false;
   }
   return S.pub;
