@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-0630';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-0640';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -268,6 +268,9 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .sb img{width:100%;height:100%;object-fit:cover;display:block}
 .ph{background:var(--card)}
 .ph .l{font-family:system-ui,"Segoe UI",sans-serif;font-weight:700;line-height:1;color:#c2c8d4;font-size:55px;font-size:70cqw}
+/* RULE: كارت المطرب من غير صورة بيعرض حرف واحد في دايرة صغيرة وسط الكارت — مش حرف
+   بحجم الكارت (70cqw) اللي كان بيطلع مقصوص ومش مقروء. */
+.sc2 .sb.ph .l{font-family:AlmX,serif;font-weight:800;color:#dfe4ee;font-size:26cqw;width:52cqw;height:52cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid rgba(58,67,88,.95)}
 .disc{position:relative;width:88%;aspect-ratio:1;border-radius:50%;
  background:repeating-radial-gradient(circle at 50% 50%,rgba(232,182,74,.13) 0 1px,rgba(232,182,74,0) 1px 6px),
             radial-gradient(circle at 50% 50%,#202836 0 58%,#1b2230 58% 100%);
@@ -1961,7 +1964,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b247';
+var BUILD='2026-12-13b248';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2927,7 +2930,13 @@ function spicSrc(id){ var P=window.__PICS||{}; var v=P[id]; return (typeof v==='
   return '<div class="'+cls+' ph"><span class="l">'+esc(x.initial)+'</span></div>';
 }
 var LATIN_INITIALS={'Tul8te':'T','Uzu':'U','Dizzy DROS':'D','Siilawy':'S','Ahmed Figo':'F','Massari':'M','Bosaina':'B','Zeyne':'Z'};
-function initialOf(n,en){ if(en&&LATIN_INITIALS[en]) return LATIN_INITIALS[en]; n=(n||'').trim(); n=n.replace(/^(الشابة|الشاب|الشيخ|الشيخة|الأستاذ)\s+/,''); n=n.replace(/^(ال|أبو|ابو)\s+/,''); if(!n) return '؟'; var AL='أإآٱا'; var i=0; while(i<n.length && AL.indexOf(n.charAt(i))>=0) i++; while(i<n.length && /\s/.test(n.charAt(i))) i++; var ch=i<n.length ? n.charAt(i) : n.charAt(0); return /[a-z]/.test(ch) ? ch.toUpperCase() : ch }
+function initialOf(n,en){ if(en&&LATIN_INITIALS[en]) return LATIN_INITIALS[en];
+  n=(n||'').trim(); n=n.replace(/^(الشابة|الشاب|الشيخ|الشيخة|الأستاذ)\s+/,''); n=n.replace(/^(أبو|ابو)\s+/,'');
+  /* RULE: أول حرف من أول كلمة بعد شيل أداة التعريف «ال» الملزوقة — وممنوع نعدّي على الألف
+     نفسها: «أديل» لازم تطلع «أ» مش «د». */
+  if(/^ال[\u0621-\u064A]/.test(n)) n=n.slice(2);
+  n=n.trim(); if(!n) return '؟';
+  var ch=n.charAt(0); return /[a-z]/.test(ch) ? ch.toUpperCase() : ch }
 function wkCount(n){ n=+n||0; if(n===1) return 'عمل واحد'; if(n===2) return 'عملين'; if(n>=3&&n<=10) return n+' أعمال'; return n+' عمل' }
 var SFGROUP='all';
 function srender(){
