@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-0416';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-0424';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1961,7 +1961,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b241';
+var BUILD='2026-12-13b242';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2928,6 +2928,7 @@ function spicSrc(id){ var P=window.__PICS||{}; var v=P[id]; return (typeof v==='
 }
 var LATIN_INITIALS={'Tul8te':'T','Uzu':'U','Dizzy DROS':'D','Siilawy':'S','Ahmed Figo':'F','Massari':'M','Bosaina':'B','Zeyne':'Z'};
 function initialOf(n,en){ if(en&&LATIN_INITIALS[en]) return LATIN_INITIALS[en]; n=(n||'').trim(); n=n.replace(/^(الشابة|الشاب|الشيخ|الشيخة|الأستاذ)\s+/,''); n=n.replace(/^(ال|أبو|ابو)\s+/,''); if(!n) return '؟'; var AL='أإآٱا'; var i=0; while(i<n.length && AL.indexOf(n.charAt(i))>=0) i++; while(i<n.length && /\s/.test(n.charAt(i))) i++; var ch=i<n.length ? n.charAt(i) : n.charAt(0); return /[a-z]/.test(ch) ? ch.toUpperCase() : ch }
+function wkCount(n){ n=+n||0; if(n===1) return 'عمل واحد'; if(n===2) return 'عملين'; if(n>=3&&n<=10) return n+' أعمال'; return n+' عمل' }
 var SFGROUP='all';
 function srender(){
   if(!SD){ sdLoad(srender); return }
@@ -2945,7 +2946,7 @@ function srender(){
   fg.sort(function(a,b){ return (a.ix||0)-(b.ix||0) });
   arr=eg.concat(fg);
   arr.forEach(function(x,i){
-    var mt=x.fx?((x.wk&&x.wk.length)?x.wk.length+' عمل':'مطرب أجنبي'):(x.n?x.n+' أغنية':'لسه من غير أغاني');
+    var mt=x.fx?((x.wk&&x.wk.length)?wkCount(x.wk.length):'مطرب أجنبي'):(x.n?x.n+' أغنية':'لسه من غير أغاني');
     out.push('<div class="sc2'+((x.n||x.fx)?'':' m0')+'" data-i="'+i+'">'+pic(x,'sb')+'<div class="t">'+esc(x.name)+'</div><div class="m">'+mt+'</div></div>');
   });
   g.innerHTML=out.join(''); g.setAttribute('data-list',JSON.stringify(arr.map(function(x){return x.id})));
