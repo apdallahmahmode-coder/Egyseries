@@ -115,7 +115,11 @@ body[data-view="user"] .wrap.home{display:none}
 .pavs img{width:46px;height:46px;border-radius:50%;cursor:pointer;border:2px solid transparent;object-fit:cover}
 .pavs img.cur{border-color:var(--ac)}
 
-.fvs{margin-top:20px;text-align:right;max-width:560px}
+/* RULE (مراجعة): رفوف «حسابي» كانت ملزوقة على يمين الشاشة في عمود ٥٦٠px والفراغ كله شمالها.
+   دلوقتي العمود متوسّط، وعلى الشاشات الكبيرة بياخد عرض أوسع. */
+.fvs{margin:20px auto 0;text-align:right;max-width:560px}
+@media(min-width:900px){.fvs{max-width:720px}}
+@media(min-width:1200px){.fvs{max-width:860px}}
 .fvh{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 9px}
 .fvt{font-family:AlmX,serif;font-weight:800;font-size:15px}
 .fvc{font-size:11px;color:var(--mut)}
