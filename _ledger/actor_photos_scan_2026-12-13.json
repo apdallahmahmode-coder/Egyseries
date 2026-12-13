@@ -1119,5 +1119,13 @@
   "ar_wikipedia_search_2280_spaced_names": "6 matched and verified, 1 with a usable image",
   "conclusion": "With elcinema + Wikimedia only, the remaining ~3,700 have no obtainable photo. Ceiling is about 8,300 of 12,018 unless the source rules change."
  },
- "next_step": "The elcinema alternate-page pass stopped at 600 of 3,500 names (about 0.8% acceptance; elcinema throttled at 8 parallel requests). Resuming would add roughly 15-25 photos. Nothing else in the allowed sources is left."
+ "next_step": "Best remaining option for the 198 artists with 10+ works is a browser-driven image search with the work-title gate and a visual check, a few dozen per run. The other 3,500 are background names with no findable portrait.",
+ "open_web_pass": {
+  "note": "After his decision that any web source is allowed, tested search-engine image results with an identity gate.",
+  "yandex_images": "works from the sandbox: 30 results per name. 136 names scanned, 18 (13%) had a name-matching image, but 15 of those 16 checked were homonyms (a sheikh, an ambassador, an executive) - name match alone is not enough.",
+  "with_work_gate": "169 names scanned end to end with the gate (source page must contain one of the artist's catalogue works): 1 passed (البيرنجيب, أين حبي 1968).",
+  "query_by_work_title": "searching '<name> <work title>' returns pages about the film, not the person; 0 name matches in 12 tries.",
+  "dhliz_and_google": "dhliz.com answers 429 to plain requests, Google/Bing serve JS shells, DuckDuckGo blocks. A browser session could reach them but only at a few dozen names per run.",
+  "remaining_shape": "of the 3,715 still missing: 721 have 0 catalogue works, 2,218 have 1-2, 578 have 3-9, 135 have 10-29, 63 have 30+."
+ }
 }
