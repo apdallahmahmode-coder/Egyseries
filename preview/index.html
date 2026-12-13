@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1530';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1540';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1240,6 +1240,9 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
 .wcp i{color:#f6e8c6!important;font-weight:800}
 .fxpic{background:linear-gradient(160deg,hsl(var(--h,215),44%,34%),hsl(calc(var(--h,215) + 38),48%,19%))!important;border:1px solid rgba(232,182,74,.22)}
 .fxpic span{color:#f6e8c6!important;font-weight:800}
+
+.lrstars{color:#e8b64a;font-size:12px;letter-spacing:1px;margin-top:2px}
+.lrtext{font-size:12px;color:#b3b9c6;margin-top:3px;line-height:1.6}
 </style><style>
 .schrail{display:block;padding:0 16px;margin-top:2px}
 .schrail .schch{font:700 11px Alm,sans-serif;color:#e9b54a;margin-top:3px;opacity:.95}
@@ -2028,7 +2031,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b298';
+var BUILD='2026-12-13b299';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3937,6 +3940,15 @@ function libRender(){
     }
   }
   hostF.innerHTML=h;
+  /* RULE (مراجعة): صفحة حسابي لازم تعرض مراجعات المستخدم نفسها — العنوان والنجوم والنص */
+  try{ var _revs=[]; for(var _ri=0;_ri<ids.length;_ri++){ var _rid=ids[_ri], _rr=UST[_rid]||{}; if(!(_rr.rv||_rr.t)) continue;
+    var _rres=libResolve(_rid); if(!_rres) continue; _revs.push({r:_rr,res:_rres,ts:_rr.ts||0}) }
+    if(_revs.length){ _revs.sort(function(a,b){ return b.ts-a.ts });
+      var _rh='<div class="libhd" style="margin-top:20px"><div class="libt">مراجعاتي</div><div class="libc">'+_revs.length+'</div></div>';
+      _revs.forEach(function(e){ var x=e.res.x, st=e.r.r||0, stars=''; for(var si=0;si<st;si++) stars+='★';
+        _rh+='<div class="lrow" data-lid="'+esc(e.res.id||'')+'" data-lk="'+e.res.k+'"><div class="lt"><b>'+esc(x.t)+'</b><span>'+esc(String(x.y||''))+'</span></div>'
+          +'<div class="lrstars">'+stars+'</div><div class="lrtext">'+esc(String(e.r.rv||e.r.t||'').slice(0,160))+'</div></div>' });
+      hostF.innerHTML=h+_rh; } }catch(e){}
   var g='<div class="libhd"><div class="libt">الأغاني</div><div class="libc">'+songs.length+'</div></div>';
   if(!songs.length){
     g+='<div class="lempty"><b>رفّ فاضي</b>ما تقيّمه أو تحبه أو تحفظه من الأغاني يظهر هنا.</div>';
