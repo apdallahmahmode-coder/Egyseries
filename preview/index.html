@@ -2042,7 +2042,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b339';
+var BUILD='2026-12-13b340';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3734,7 +3734,7 @@ function stVal(st, clientX){
   var r=st.getBoundingClientRect();
   var ratio=(r.right-clientX)/Math.max(1,r.width);
   var k=Math.ceil(ratio*10); if(k<1)k=1; if(k>10)k=10;
-  return Math.ceil(k/2)-(k%2===0?0.5:0);
+  return k/2;
 }
 function stPaint(st, v){ var f=st.querySelector('.stf'); if(f) f.style.width=(v/5*100)+'%' }
 function stApply(st, clientX, commit){
@@ -4478,8 +4478,8 @@ async function czRatPaint(id){
   pick.querySelectorAll('[data-rs]').forEach(function(b){ b.onclick=function(ev){
     if(pick._pd) return;
     var rc=b.getBoundingClientRect(), i=+b.getAttribute('data-rs');
-    /* RTL: النص اليمين = i، والنص الشمال = i−٠.٥ */
-    var v=((rc.right-ev.clientX)<rc.width/2)? i : i-0.5;
+    /* RTL: النص اليمين = i−٠.٥، والنص الشمال = i */
+    var v=((rc.right-ev.clientX)<rc.width/2)? i-0.5 : i;
     czRatePick(id, Math.max(0.5, v));
   } });
   (function(){
@@ -4492,7 +4492,8 @@ async function czRatPaint(id){
       if(!(R>L)){ var rc0=pick.getBoundingClientRect(); L=rc0.left; R=rc0.right }
       var ratio=(R-x)/Math.max(1,(R-L));
       var k=Math.ceil(ratio*10); if(k<1)k=1; if(k>10)k=10;
-      return Math.ceil(k/2)-(k%2===0?0.5:0);
+      /* RTL: النص اليمين = N−٠.٥ والنص الشمال = N — المنطقة k من اليمين = k/2 */
+      return k/2;
     };
     var paint=function(v){ pick.querySelectorAll('[data-rs]').forEach(function(b){ b.classList.toggle('on', +b.getAttribute('data-rs')<=Math.ceil(v)) }) };
     pick.addEventListener('pointerdown', function(ev){ dragging=true; try{ pick.setPointerCapture(ev.pointerId) }catch(_e){}; paint(at(ev.clientX)) });
