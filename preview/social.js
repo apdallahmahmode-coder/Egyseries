@@ -174,6 +174,7 @@ body[data-view="user"] .wrap.home{display:none}
 .czst{display:flex;gap:4px;margin:9px 0 2px}
 .czst button{border:0;background:none;color:#4a5468;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
 .czst button.on{color:var(--ac)}
+.czst button.half{color:transparent;background:linear-gradient(90deg,transparent 50%,var(--ac) 50%);-webkit-background-clip:text;background-clip:text}
 .czrw .pub{font-family:Alm,serif;font-size:12.5px;font-weight:700;color:#0d1018;background:var(--ac);border:0;border-radius:11px;padding:9px 18px;cursor:pointer;margin-top:10px}
 .czrw .pub[disabled]{opacity:.5}
 .czrq{font-size:12px;color:var(--mut);line-height:1.9;border-top:1px solid rgba(58,67,88,.65);padding-top:12px;margin-top:6px}
@@ -1205,14 +1206,32 @@ async function paintReviews(host, workId, kind) {
     host.querySelectorAll(".czrlk[data-rid]").forEach(b => { b.onclick = () => likeToggle(b); });
     const pub = $("#czRevPub", host);
     if (pub) pub.onclick = () => publishReview(host, workId, kind);
-    host.querySelectorAll("[data-star]").forEach(b => {
-      b.onclick = () => {
-        const box = b.parentNode, v = +b.getAttribute("data-star");
-        const cur = +box.getAttribute("data-stars");
-        const nv = cur === v ? 0 : v;
-        box.setAttribute("data-stars", nv);
-        box.querySelectorAll("[data-star]").forEach(x => x.classList.toggle("on", +x.getAttribute("data-star") <= nv));
+    /* RULE (مراجعة): نفس قاعدة النجوم في كل التطبيق — نص نجمة، RTL: النص اليمين = N−٠.٥
+       والنص الشمال = N، ومفيش إطفاء بالضغط على نفس النجمة. */
+    host.querySelectorAll("[data-stars]").forEach(box => {
+      const bs = [...box.querySelectorAll("[data-star]")];
+      const paintRow = v => {
+        box.setAttribute("data-stars", String(v));
+        bs.forEach(x => {
+          const i = +x.getAttribute("data-star");
+          x.classList.toggle("on", v >= i);
+          x.classList.toggle("half", v >= i - 0.5 && v < i);
+        });
       };
+      const valAt = x => {
+        let L = 1e9, R = -1e9;
+        bs.forEach(b2 => { const r = b2.getBoundingClientRect(); if (r.left < L) L = r.left; if (r.right > R) R = r.right });
+        const ratio = (R - x) / Math.max(1, (R - L));
+        let k = Math.ceil(ratio * 10); if (k < 1) k = 1; if (k > 10) k = 10;
+        return k / 2;
+      };
+      let down = false;
+      box.addEventListener("pointerdown", ev => { down = true; try { box.setPointerCapture(ev.pointerId) } catch (e) {} paintRow(valAt(ev.clientX)) });
+      box.addEventListener("pointermove", ev => { if (down) paintRow(valAt(ev.clientX)) });
+      box.addEventListener("pointerup", ev => { if (!down) return; down = false; paintRow(valAt(ev.clientX)) });
+      box.addEventListener("pointercancel", () => { down = false });
+      bs.forEach(b => { b.onclick = ev => { paintRow(valAt(ev.clientX)) } });
+      paintRow(+box.getAttribute("data-stars") || 0);
     });
   } catch (e) {
     host.innerHTML = "";
