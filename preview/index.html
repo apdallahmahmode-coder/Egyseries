@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1555';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1625';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -353,7 +353,7 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .albsec{margin:14px 0 4px}
 .albsec h2{font:800 13.5px Alm,sans-serif;color:#e9e4d8;margin:0 0 8px}
 .albhd{display:flex;gap:14px;align-items:flex-start;margin:8px 0 16px}
-.albcv2{width:132px;height:132px;flex:none;border-radius:12px;background:#1a1f2b center/cover no-repeat;border:1px solid rgba(255,255,255,.08)}
+.albcv2{width:132px;height:132px;flex:none;border-radius:12px;background:#1a1f2b center/cover no-repeat;background-size:cover;background-position:center;animation:none;border:1px solid rgba(255,255,255,.08)}
 .albmeta{min-width:0;flex:1}
 .albmeta .nm{font:800 18px Alm,sans-serif;color:#f4efe4;line-height:1.35}
 .albmeta .sub{font:400 12px Alm,sans-serif;color:#a49c90;margin-top:6px;line-height:1.6}
@@ -1221,7 +1221,7 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
 @media (prefers-reduced-motion:reduce){#czSplash{animation-duration:.01s;animation-delay:.01s}}
 
 /* skeleton: a poster box keeps its size and shows a soft sheen until its image paints */
-.fb,.anb,.wpost,.albcv2{background-image:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.06) 50%,rgba(255,255,255,0) 70%);background-size:220% 100%;background-repeat:no-repeat;animation:czsh 1.5s linear infinite}
+.fb,.anb,.wpost{background-image:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.06) 50%,rgba(255,255,255,0) 70%);background-size:220% 100%;background-repeat:no-repeat;animation:czsh 1.5s linear infinite}
 .fb img,.anb img,.wpost img{position:relative;z-index:1}
 @keyframes czsh{0%{background-position:120% 0}100%{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){.fb,.anb,.wpost,.albcv2{animation:none}}
@@ -2035,7 +2035,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b302';
+var BUILD='2026-12-13b307';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4247,16 +4247,18 @@ async function czRatPaint(id){
   var ok=false; try{ ok=await M.probePublic() }catch(e){ ok=false }
   if(!ok){ body.innerHTML='<div class="rvempty">المراجعات المشتركة لسه متفعّلتش على السيرفر، فمفيش تقييمات تتعرض دلوقتي.</div>'; return }
   var list=[];
+  /* RULE (مراجعة): قراءة Firestore ممكن تعلّق — لازم timeout ورسالة واضحة بدل «…» للأبد */
+  var _to=function(pr,ms){ return Promise.race([pr, new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('timeout')) }, ms||8000) })]) };
   try{
-    var F=await M.fb();
+    var F=await _to(M.fb(),8000);
     /* a work that absorbed a duplicate id can have reviews filed under the old id:
        read the canonical id and every id that maps to it, and merge by doc id. */
     var qids=[id].concat(waliasOf(id));
     for(var _qi=0;_qi<qids.length;_qi++){
-      var snap=await F.getDocs(F.query(F.collection(M.state.db,'reviews'),F.where('workId','==',qids[_qi]),F.limit(50)));
+      var snap=await _to(F.getDocs(F.query(F.collection(M.state.db,'reviews'),F.where('workId','==',qids[_qi]),F.limit(50))),8000);
       snap.forEach(function(d){ var o=Object.assign({_id:d.id}, d.data()); if(!list.some(function(x){ return x._id===o._id })) list.push(o) });
     }
-  }catch(e){ body.innerHTML='<div class="rvempty">مقدرناش نقرأ التقييمات دلوقتي — جرّب تحديث الصفحة.</div>'; return }
+  }catch(e){ body.innerHTML='<div class="rvempty">مش قادر أوصل للسيرفر دلوقتي — التقييمات هتظهر أول ما الاتصال يرجع. <button class="ib" id="czRvRetry">جرّب تاني</button></div>'; var _rb=document.getElementById('czRvRetry'); if(_rb) _rb.onclick=function(){ try{ czRatPaint(id) }catch(_e){} }; return }
   var cur0=document.getElementById('czRat'); if(!cur0||cur0.getAttribute('data-rid')!==id) return;
   var rated=list.filter(function(r){ return Math.round(+r.s)>0 });
   var cnt=rated.length, sum=0, dist={1:0,2:0,3:0,4:0,5:0};
@@ -5722,7 +5724,11 @@ function boTotLine(t){
   return '<div class="nctot">'+esc(Number(t.v).toLocaleString('en-US')+' ج.م')+'<i>'+esc(lab)+'</i></div>';
 }
 function paintNowTotals(){
-  var host=document.getElementById('cnow'); if(!host||!BO) return null;
+  /* RULE: الأرقام تظهر من أول تحميل — لو الكروت لسه ما اتبنتش أو الداتا لسه ما وصلتش، نعيد المحاولة
+     بدل ما الكارت يفضل من غير سطر الفلوس لحد ما المستخدم يعمل ريفريش. */
+  var _again=function(){ var t=(paintNowTotals._t=(paintNowTotals._t||0)+1); if(t<=14) setTimeout(function(){ try{ paintNowTotals() }catch(e){} },350) };
+  var host=document.getElementById('cnow');
+  if(!host||!BO){ _again(); return null }
   /* RULE: revenue shows on a card only while the box-office data is current - latest published day not older than yesterday.
      Stale data = card without any money line; the archive (section الإيرادات) keeps the numbers. */
   var fresh=boFresh();
@@ -5740,13 +5746,19 @@ function paintNowTotals(){
     if(nd){
       var dv=(fresh&&k)?dayByName[k]:null;
       if(dv==null){ nd.style.display='none'; nd.textContent='' }
-      else { nd.textContent=Number(dv).toLocaleString('en-US')+' جنيه'; nd.style.display='block' }
+      else {
+        /* RULE: الرقم اليومي لازم يبقى معاه اسم اليوم اللي بيخصه، مقروء من آخر يوم منشور في boxoffice.json */
+        var _pd=boPub().d||'', _pm=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(_pd));
+        var _lab=_pm?('إيراد يوم '+(+_pm[3])+' '+(BOARM[+_pm[2]-1]||'')):'إيراد آخر يوم منشور';
+        nd.textContent=_lab+' · '+Number(dv).toLocaleString('en-US')+' جنيه'; nd.style.display='block'
+      }
     }
     var e=k?byName[k]:null;
     if(!e) return;
     hit++; c.insertAdjacentHTML('beforeend',boTotLine(e));
   });
   window.__nowTot={hit:hit,tot:tot};
+  if(tot===0||hit===0){ _again() } else { paintNowTotals._t=0 }
   return window.__nowTot;
 }
 function boUpd(){ var u=document.getElementById('csupd'); if(!u||!BO||!BO.updated_at) return; var d=new Date(BO.updated_at); if(isNaN(d)) return; var mo=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']; u.textContent='آخر تحديث '+d.getDate()+' '+mo[d.getMonth()] }
