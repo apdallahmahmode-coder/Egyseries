@@ -1384,7 +1384,7 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
   <div class="czfl" id="fdchw"><span>العقد</span><div class="dch" id="fdch"><button data-d="0" class="on">كل السنوات</button><button data-d="1940">الأربعينات</button><button data-d="1950">الخمسينات</button><button data-d="1960">الستينات</button><button data-d="1970">السبعينات</button><button data-d="1980">الثمانينات</button><button data-d="1990">التسعينات</button><button data-d="2000">2000</button><button data-d="2010">2010</button></div></div>
   <div class="czfl" id="fdurw"><span>المدة</span><div id="fdur"><button data-du="" class="on">كل المدد</button><button data-du="lt60">أقل من ٦٠</button><button data-du="60-90">من ٦٠ لـ٩٠</button><button data-du="90-120">من ٩٠ لـ١٢٠</button><button data-du="120-150">من ١٢٠ لـ١٥٠</button><button data-du="gt150">أكتر من ١٥٠</button></div></div>
   <div class="fdurn" id="fdurn" style="display:none"></div>
-  <div class="czfl" id="fplatw" style="display:none"><span>فين تشوفه</span><div id="fplat"></div></div>
+  <div class="czfl" id="fplatw" style="display:none"><span>فين تشوفه</span><div id="fplat" data-nonum></div></div>
   <!-- RULE: bw.json covers 712 of 9,090 works, so the black-and-white chip stays out of the UI
        until that coverage is real. Showing it now would read as "these 606 are every black-and-white
        title we have", which is wrong. The data stays in bw.json, unused. -->
@@ -2039,7 +2039,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b334';
+var BUILD='2026-12-13b335';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4459,7 +4459,18 @@ async function czRatPaint(id){
     pick.addEventListener('pointermove', function(ev){ if(dragging) paint(at(ev.clientX)) });
     pick.addEventListener('pointerup', function(ev){ if(!dragging) return; dragging=false; var v=at(ev.clientX); pick._pd=1; setTimeout(function(){ pick._pd=0 },500); czRatePick(id, v) });
   })();
+  try{ window._czMine=window._czMine||{}; window._czMine[id]=cur }catch(e){}
   if(cur){ var mm=document.getElementById('czRvMine'); if(mm) mm.innerHTML='★ تقييمك: '+rvNum(Number(cur).toFixed(1))+' من ٥' }
+  /* RULE (مراجعة): الإزالة بزر منفصل «امسح تقييمي» — مش بضغط تاني على نفس النجمة */
+  if(cur){
+    var _bt=body.querySelector('.rvbtns');
+    if(_bt){
+      var _cb=document.createElement('button');
+      _cb.type='button'; _cb.className='stclr'; _cb.id='czRvClear'; _cb.textContent='امسح تقييمي';
+      _bt.appendChild(_cb);
+      _cb.onclick=function(){ try{ czRatePick(id,0,true) }catch(_e){} };
+    }
+  }
   document.getElementById('czRvWrite').onclick=function(){ var t=document.getElementById('czRevTxt'); if(t){ try{ t.scrollIntoView({block:'center',behavior:'smooth'}) }catch(e){} try{ t.focus() }catch(e){} } };
   var revs=list.filter(function(r){ return String(r.t||'').trim().length>0 });
   var head=document.getElementById('czRvHead'), cl=document.getElementById('czRvCount'), lh=document.getElementById('czRvList');
@@ -4472,9 +4483,10 @@ async function czRatPaint(id){
   var all=document.getElementById('czRvAll');
   if(all){ all.style.display=(revs.length>3?'inline':'none'); all.onclick=function(){ lh.querySelectorAll('.rvc.hid').forEach(function(n){ n.classList.remove('hid') }); all.style.display='none' } }
 }
-async function czRatePick(id,stars){
+async function czRatePick(id,stars,force){
   try{
     var M=window.czSocial; if(!M){ return }
+    if(!force){ var _c=(window._czMine||{})[id]||0; if(_c>0&&Math.abs(_c-stars)<0.01){ M.toast('تقييمك زي ما هو'); return } }
     if(!M.user()){ M.toast('سجّل دخولك الأول'); M.goAccount(); return }
     if(!M.nick()){ M.toast('اكتب اسمك في صفحة حسابي الأول'); M.goAccount(); return }
     var host=document.getElementById('czRevWork');
