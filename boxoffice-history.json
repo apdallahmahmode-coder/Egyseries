@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T16:11:30+02:00",
+ "updated_at": "2026-12-13T16:12:40+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -1004,7 +1004,7 @@
    "d": "2026-12-12",
    "captured_at": "2026-12-13T16:11:30+02:00",
    "source": "cinema-track.com",
-   "status": "captured_not_published",
+   "status": "published",
    "total": 4463743,
    "tickets": 27481,
    "films": 5,
@@ -1064,7 +1064,8 @@
      "st": "Now Playing",
      "fetched": "2026-12-13T16:11:30+02:00"
     }
-   ]
+   ],
+   "corroboration": "Egypt Telegraph 305270 (2026-12-13 12:59): Hadoota 3,277,449 / cumulative 205,657,956 exact. Masr Times 788398 (12:54): full day set matching the tracker for all five films and the 4,463,743 / 27,481 day totals (Hadoota printed 3,277,499, a 50-pound digit slip). Al Masry Al Youm 4436700: Hadoota 3.277m, 19.6k tickets, 73 cinemas, cumulative 205.657m. Al Masry Al Youm 4436886: Leila 645.2k, 4,118 tickets, 62 cinemas, cumulative 17.868m, credited to distributor Mahmoud El Dafrawy. Rejected: Film Yard set via youm7 7653680 / sahafah24 (Hadoota 3,396,388, Leila 704,957, cumulatives 210m and 38m) - impossible against the published 11 Dec cumulatives. alraeesnews 351854 rounds Hadoota to 4 million. Tickets for Wala and cinema counts are tracker-only."
   }
  ]
 }
