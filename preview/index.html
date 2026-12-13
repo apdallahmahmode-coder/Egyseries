@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-0825';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-0830';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -484,7 +484,7 @@ body.fx .decw{display:none}
 body[data-view="work"] .wph{position:relative;z-index:2;margin-top:-50px}
 @media(min-width:900px){
   .whero{height:340px;margin:0 -16px 0;border-radius:0 0 20px 20px}
-  .wbg img{object-position:center top;filter:blur(26px) brightness(.72) saturate(1.18);transform:scale(1.14)}
+  .wbg img{object-position:center top;filter:blur(38px) brightness(.46) saturate(.9);transform:scale(1.22)}
   .wbgface{display:block;position:absolute;top:0;left:0;height:100%;overflow:hidden}
   .wbgface img{height:185%;width:auto;display:block;-webkit-mask-image:linear-gradient(to right,#000 56%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to right,#000 56%,rgba(0,0,0,0) 100%)}
   body[data-view="work"] .wph{margin-top:-84px;gap:22px}
@@ -1980,7 +1980,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b263';
+var BUILD='2026-12-13b264';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4582,9 +4582,18 @@ document.addEventListener('click',function(e){
 
 /* deep link #/a/<key>: the catalogue fetch finishes after boot and can flip the view back */
 function deepRetry(n){
-  if(!/^#\/a\//.test(location.hash)) return;
-  if(document.body.getAttribute('data-view')!=='person'){ try{ proute() }catch(e){} }
-  if(n<6) setTimeout(function(){ deepRetry(n+1) },500);
+  /* RULE (مراجعة): أي لينك عميق لازم يفتح مهما كان توقيت تحميل الداتا. على جهاز بكاش
+     بارد، wroute/proute بيشتغلوا قبل ما الملفات توصل، فالصفحة بتفضل على الرئيسية والـhash
+     بيفضل صح. هنا بنعيد المحاولة لحد ٨ ثواني لحد ما الـview يطابق الهاش. */
+  var h=location.hash||'', want=null;
+  if(/^#\/a\//.test(h)) want='person';
+  else if(/^#\/w\//.test(h)) want='work';
+  else if(/^#\/singer\//.test(h)) want='singer';
+  else if(/^#\/fxp\//.test(h)) want='person';
+  else if(/^#\/fx\//.test(h)) want='work';
+  if(!want) return;
+  if(document.body.getAttribute('data-view')!==want){ try{ czColdRoute() }catch(e){} }
+  if(n<16) setTimeout(function(){ deepRetry(n+1) },500);
 }
 window.addEventListener('load',function(){ setTimeout(function(){ deepRetry(0) },300) });
 /* ---------- foreign catalogue inside the app (preview/foreign) ----------
