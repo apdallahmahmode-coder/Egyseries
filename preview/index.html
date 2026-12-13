@@ -3033,14 +3033,26 @@ function srender(){
   arr=eg.concat(fg);
   /* RULE (مراجعة): عدّاد المطربين يقرأ من النتيجة المفلترة، مش الإجمالي */
   try{ var _sm=document.getElementById('smeta'); if(_sm){ var _flt=(SFGROUP&&SFGROUP!=='all')||q; _sm.textContent=_flt?(arr.length+' مطرب في الفلتر'):(SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة') } }catch(e){}
-  arr.forEach(function(x,i){
-    var mt=x.fx?((x.wk&&x.wk.length)?wkCount(x.wk.length):'مطرب أجنبي'):(x.n?x.n+' أغنية':'لسه من غير أغاني');
-    out.push('<div class="sc2'+((x.n||x.fx)?'':' m0')+'" data-i="'+i+'">'+pic(x,'sb')+'<div class="t">'+esc(x.name)+'</div><div class="m">'+mt+'</div></div>');
-  });
-  g.innerHTML=out.join(''); g.setAttribute('data-list',JSON.stringify(arr.map(function(x){return x.id})));
-  window._sarr=arr;
+  /* RULE (مراجعة): صفحة الموسيقى كانت بترسم ١٤٥٦ كارت مرة واحدة (٦٠٩ ألف عنصر DOM) وبتوقّع الصفحة.
+     بقت بترسم ٦٠ كارت + زرار «المزيد». */
+  window._sarr=arr; window._sshown=0;
+  var CH=60;
+  function paintChunk(n){
+    var end=Math.min(arr.length,window._sshown+n), buf='';
+    for(var si=window._sshown;si<end;si++){ var x=arr[si];
+      var mt=x.fx?((x.wk&&x.wk.length)?wkCount(x.wk.length):'مطرب أجنبي'):(x.n?x.n+' أغنية':'لسه من غير أغاني');
+      buf+='<div class="sc2'+((x.n||x.fx)?'':' m0')+'" data-i="'+si+'">'+pic(x,'sb')+'<div class="t">'+esc(x.name)+'</div><div class="m">'+mt+'</div></div>';
+    }
+    window._sshown=end;
+    var w=document.getElementById('smorewrap'); if(w) w.remove();
+    g.insertAdjacentHTML('beforeend',buf);
+    if(arr.length>window._sshown) g.insertAdjacentHTML('beforeend','<div id="smorewrap" style="grid-column:1/-1;text-align:center;margin:16px 0"><button class="b3" id="smore" type="button">المزيد ('+(arr.length-window._sshown)+')</button></div>');
+  }
+  window._spaint=paintChunk;
+  g.innerHTML=''; paintChunk(CH);
+  g.setAttribute('data-list',JSON.stringify(arr.map(function(x){return x.id})));
 }
-document.getElementById('sgrid').addEventListener('click',function(e){ var c=e.target.closest('.sc2'); if(c) singerPage(window._sarr[+c.getAttribute('data-i')]) });
+document.getElementById('sgrid').addEventListener('click',function(e){ if(e.target.closest('#smore')){ try{ window._spaint(60) }catch(x){}; return } var c=e.target.closest('.sc2'); if(c) singerPage(window._sarr[+c.getAttribute('data-i')]) });
 document.getElementById('sq').addEventListener('input',srender);
 (function(){ var fg=document.getElementById('sfseg'); if(fg) fg.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
   this.querySelectorAll('button').forEach(function(q){ q.classList.remove('on') }); b.classList.add('on'); SFGROUP=b.getAttribute('data-f'); srender(); }) })();
