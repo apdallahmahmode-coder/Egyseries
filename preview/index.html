@@ -4665,6 +4665,8 @@ function czAlbumOpen(ak,tries){
     return;
   }
   if(!ALBM[ak]&&ix){ ALBM[ak]={title:ix[2],singer:ix[1],year:ix[3],type:ix[4],cover:(window.ACV&&ACV[ak])||'',n:0,tracks:[]} }
+  /* RULE (مراجعة): السنة من songs.json هي الأصل؛ صف v10 بيملأ الناقص بس */
+  if(ix&&ALBM[ak]&&ix[3]){ try{ ALBM[ak].year=ix[3] }catch(e){} }
   if(withSinger(ix)) return;
   paint(ix);
 }
