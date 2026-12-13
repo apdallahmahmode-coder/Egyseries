@@ -3029,6 +3029,8 @@ function srender(){
   var fg=arr.filter(function(x){ return !!x.fx });
   fg.sort(function(a,b){ return (a.ix||0)-(b.ix||0) });
   arr=eg.concat(fg);
+  /* RULE (مراجعة): عدّاد المطربين يقرأ من النتيجة المفلترة، مش الإجمالي */
+  try{ var _sm=document.getElementById('smeta'); if(_sm){ var _flt=(SFGROUP&&SFGROUP!=='all')||q; _sm.textContent=_flt?(arr.length+' مطرب في الفلتر'):(SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة') } }catch(e){}
   arr.forEach(function(x,i){
     var mt=x.fx?((x.wk&&x.wk.length)?wkCount(x.wk.length):'مطرب أجنبي'):(x.n?x.n+' أغنية':'لسه من غير أغاني');
     out.push('<div class="sc2'+((x.n||x.fx)?'':' m0')+'" data-i="'+i+'">'+pic(x,'sb')+'<div class="t">'+esc(x.name)+'</div><div class="m">'+mt+'</div></div>');
