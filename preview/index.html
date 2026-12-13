@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-0700';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-0708';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1964,7 +1964,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b251';
+var BUILD='2026-12-13b252';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2094,7 +2094,10 @@ function czColdRoute(){
   if(m){
     var V=m[1];
     if(V==='search'){ try{ go('films'); setTimeout(function(){ var q=document.getElementById('fq'); if(q) q.focus() },90) }catch(e){} return true }
-    if(V==='home'||V==='films'||V==='singers'||V==='account'||V==='box'||V==='clas'||V==='lists'||V==='art'){ try{ go(V) }catch(e){} return true }
+    /* RULE: أي view موجود في الصفحة لازم يفتح من الهاش. القايمة اليدوية القديمة كانت بتسيب
+       gsearch/toons/artone/listone/trk/person/work/album/user يرجعوا للرئيسية. */
+    var PARAM={album:1,singer:1,work:1,trk:1,person:1,listone:1,artone:1,user:1,toon:1};
+    if(!PARAM[V] && document.querySelector('.wrap.view.'+V)){ try{ go(V) }catch(e){} return true }
   }
   return false;
 }
@@ -2104,6 +2107,16 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
   var run=function(){ try{ czColdRoute() }catch(e){} };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else setTimeout(run,60);
 }catch(e){} })();
+/* RULE: تغيير الهاش بعد التحميل لازم يفتح الصفحة بتاعته (deep links والرجوع من المتصفح
+   والـAPK). بنتخطاه لما الـview الحالي هو نفسه الهدف ومن غير id، عشان مايحصلش رسم مرتين. */
+window.addEventListener('hashchange',function(){
+  try{
+    var h=location.hash||'', m=h.match(/^#\/([a-z]+)/);
+    var want=m?m[1]:'home', cur=document.body.getAttribute('data-view')||'home';
+    if(want===cur && !/^#\/[a-z]+\/.+/.test(h)) return;
+    czColdRoute();
+  }catch(e){}
+});
 /* --- any image that fails shows the designed title card, not a broken image --- */
 function czCardFor(im){
   var card=im.closest?im.closest('[data-fid],.pc,.fc,.fb,.lrp,.arc,.wpost,.lhero,[data-wgo],[data-fxf]'):null;
