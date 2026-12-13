@@ -6,14 +6,28 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-0925';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-0935';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
     if(/\.json($|\?)/.test(u)&&u.indexOf('v=')<0&&u.indexOf('t=')<0){ u+=q<0?'?v='+window.CZV:'&v='+window.CZV }
   }
 }catch(e){}
-return f.call(this,u,o)}})();</script>
+return f.call(this,u,o)}})();
+/* RULE (مراجعة b269): كل دالة بتتنادى من كولباك تحميل لازم تكون معرّفة في أول بلوك،
+   لأن تعريف الدوال مش بيترفع بين بلوكات <script> المختلفة، والكولباك ممكن يسبق البلوك اللي بعده. */
+window.czLatT=function(t){ var v=String(t||'');
+  var ar=(v.match(/[\u0600-\u06FF]/g)||[]).length, la=(v.match(/[A-Za-z]/g)||[]).length;
+  if(la>ar){ v=v.replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660) });
+    v=v.replace(/\b(Vol|No|Pt|Part|Chapter)\.(?=\S)/gi,'$1. ') }
+  return v };
+window.czBootRoute=function(){ if(window.__czBootDone) return; window.__czBootDone=1;
+  var d=false; try{ if(typeof wroute==='function') d=wroute() }catch(e){}
+  if(!d){ try{ if(typeof proute==='function') d=proute() }catch(e){} }
+  if(!d && window.czColdRoute){ try{ czColdRoute() }catch(e){} } };
+document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ try{
+  if(!window.__czRouted && location.hash && location.hash.length>2 && location.hash!=='#/home') window.czBootRoute();
+}catch(e){} }, 500) });</script>
 <script src="cz-cache.js?v=5"></script>
 <script src="i18n.js?v=2026-12-13-1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1372,7 +1386,8 @@ body[data-view="gsearch"] .wrap.home{display:none}
 .gfil button{font:700 12px Alm,sans-serif;color:var(--mut);background:none;border:0;cursor:pointer}
 .gsec{margin:14px 0 2px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .gsec h2{margin:0;font:800 15px AlmX,serif;color:#f2f5fa}
-.gsec span{font:700 12px Alm,sans-serif;color:var(--mut)}
+.gsec span{font:700 12px Alm,sans-serif;color:var(--mut);flex:0 0 auto;white-space:nowrap;padding-inline-end:2px}
+.gsec h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gmore{font:800 12px Alm,sans-serif;color:#e8c274;background:none;border:0;cursor:pointer;padding:6px 0}
 .grow{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}
 .gth{flex:none;width:42px;height:60px;border-radius:8px;background:#1a1f2b center/cover no-repeat;display:flex;align-items:center;justify-content:center;font:800 15px AlmX,serif;color:#8b93a5}
@@ -1984,7 +1999,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b268';
+var BUILD='2026-12-13b269';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2933,7 +2948,7 @@ document.getElementById('fgch').addEventListener('click',function(e){ var b=e.ta
 document.getElementById('fq').addEventListener('input',function(){ fq=norm(this.value); fapply(); try{ var st=navState(); st.v='films'; st.q=this.value; history.replaceState(st,'',location.hash) }catch(e){} });
 (function(){ var b=document.getElementById('flmorebtn'); if(b) b.addEventListener('click',function(){ try{ frender() }catch(e){} }); })();
 window.addEventListener('scroll',function(){ if(document.body.getAttribute('data-view')!=='films')return; kick(); /* الأجنبي ليه قايمته وترقيمه؛ من غير السطر ده السكرول كان بيزوّد أعمال مصرية جوه شبكة الأجنبي */ if(window.FX&&FX.open) return; if(fshown>=flist.length)return; if(window.innerHeight+window.scrollY>document.body.offsetHeight-900) frender() },{passive:true});
-fload('film',function(){ fcounts(); fapply(); fload('series',function(){ fcounts(); gbuild(); try{ nowBuild(); }catch(e){} try{ heroPick(); }catch(e){} try{ clasBuild(); clsRailBuild(); }catch(e){} try{ ftLoad(function(){ if(document.body.getAttribute('data-view')==='films') fapply(); try{ nbuild() }catch(e){} }) }catch(e){} if(!wroute()){ if(!proute()){ try{ var hm=location.hash.match(/^#\/([a-z]+)\/?$/); if(hm && hm[1]!=='home' && document.querySelector('.view.'+hm[1])) go(hm[1]); }catch(e){} } } try{ if(window.czColdRoute) czColdRoute() }catch(e){} }) });
+fload('film',function(){ var __czBoot=function(){ fcounts(); fapply(); fload('series',function(){ try{ fcounts(); gbuild(); try{ nowBuild(); }catch(e){} try{ heroPick(); }catch(e){} try{ clasBuild(); clsRailBuild(); }catch(e){} try{ ftLoad(function(){ if(document.body.getAttribute('data-view')==='films') fapply(); try{ nbuild() }catch(e){} }) }catch(e){} var __rw=false; try{ if(typeof wroute==='function') __rw=wroute() }catch(e){} if(!__rw){ var __rp=false; try{ if(typeof proute==='function') __rp=proute() }catch(e){} if(__rw||__rp){ window.__czRouted=1 } if(!__rp){ try{ var hm=location.hash.match(/^#\/([a-z]+)\/?$/); if(hm && hm[1]!=='home' && document.querySelector('.view.'+hm[1])) go(hm[1]); }catch(e){} } } else { window.__czRouted=1 } try{ if(window.czColdRoute) czColdRoute() }catch(e){} }catch(e){ try{ console.warn('cz boot',e&&e.message) }catch(_){} } }) }; if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ try{ __czBoot() }catch(e){} },0) }) } else { try{ __czBoot() }catch(e){} } });
 gload(function(){ gbuild(); if(document.body.getAttribute('data-view')==='films') fapply() });
 try{ clasBuild() }catch(e){}
 try{ setTimeout(function(){ try{ homeTidy() }catch(e){} },1200); setTimeout(function(){ try{ homeTidy() }catch(e){} },3600) }catch(e){}
@@ -3188,7 +3203,7 @@ function svRender(){
     if(e.h){ d.className='albh'; if(e.id) d.setAttribute('data-alb',e.id); var acv=(ALBD&&e.id&&ALBD.cv&&ALBD.cv[e.id])||'';
       if(e.title) d.setAttribute('data-albt',e.title);
       if(SCUR&&SCUR.name) d.setAttribute('data-albs',SCUR.name);
-      d.innerHTML=(acv?'<span class="albhcv" style="background-image:url('+esc(acv)+')"></span>':'')+'<div class="albhtx"><div class="albt">'+esc(e.title)+albBadge(e.ty)+'</div><div class="albm">'+(yrOk(e.year)?yrOk(e.year)+' · ':'')+e.n+' أغنية</div></div>' }
+      d.innerHTML=(acv?'<span class="albhcv" style="background-image:url('+esc(acv)+')"></span>':'')+'<div class="albhtx"><div class="albt">'+esc(czLatT(e.title))+' '+albBadge(e.ty)+'</div><div class="albm">'+(yrOk(e.year)?yrOk(e.year)+' · ':'')+e.n+' أغنية</div></div>' }
     else { d.className='srow2'; d.setAttribute('data-song',e.id); d.innerHTML=songHTML(e) }
     f.appendChild(d);
   }
@@ -3344,7 +3359,7 @@ function albPaint(x){
     if(ALBF==='studio'&&r.type==='live') continue;
     var key=r.album_id||(r.singer+'|'+r.title);
     h+='<div class="albc" data-alb="'+esc(key)+'" data-albt="'+esc(r.title||'')+'" data-albs="'+esc(r.singer||(x&&x.name)||'')+'">'+(r.cover?'<div class="albcv" style="background-image:url('+esc(r.cover)+')"></div>':albCard(r,'albcv'))
-      +'<div class="albt2">'+esc(r.title)+albBadge(r.type)+'</div><div class="albm2">'+(yrOk(r.year)?esc(yrOk(r.year))+' · ':'')+((r.n||0)+' أغنية')+'</div></div>' }
+      +'<div class="albt2">'+esc(czLatT(r.title))+' '+albBadge(r.type)+'</div><div class="albm2">'+(yrOk(r.year)?esc(yrOk(r.year))+' · ':'')+((r.n||0)+' أغنية')+'</div></div>' }
   host.innerHTML=h||'<div class="albm2">مفيش ألبومات في التصنيف ده.</div>';
   sec.style.display='';
 }
@@ -6687,7 +6702,7 @@ document.addEventListener('click',function(e){
       if(u){ el.style.backgroundImage=u; el.removeAttribute(A); el.setAttribute('data-lz-done','1') }
       io.unobserve(el);
     }
-  },{rootMargin:'400px 0px 400px 0px',threshold:0});
+  },{rootMargin:'1200px 0px 1200px 0px',threshold:0});
   function hold(el){
     if(!el||el.nodeType!==1||!el.style) return;
     var bg=el.style.backgroundImage;
