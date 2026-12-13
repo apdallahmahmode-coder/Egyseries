@@ -406,7 +406,7 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .ctl{display:flex;align-items:center;gap:8px;margin-top:10px}
 .st{position:relative;display:inline-block;direction:ltr;font-size:15px;line-height:1;letter-spacing:1.5px;cursor:pointer;-webkit-user-select:none;user-select:none}
 .st .stb{color:#4a5468}
-.st .stf{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--ac)}
+.st .stf{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--ac)}.stclr{display:block;margin-top:4px;background:none;border:0;padding:0;font:600 10.5px Alm,sans-serif;color:#8b93a7;text-decoration:underline;cursor:pointer}
 .spacer2{flex:1}
 .ib{background:none;border:0;padding:3px 4px;cursor:pointer;color:#6b7590;display:flex;align-items:center;line-height:0}
 .ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round}
@@ -2037,7 +2037,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b320';
+var BUILD='2026-12-13b321';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3646,17 +3646,29 @@ function stApply(st, clientX, commit){
   var id=st&&st.getAttribute&&st.getAttribute('data-st'); if(!id) return;
   var v=stVal(st, clientX), cur=+rec(id).r||0;
   if(!commit){ stPaint(st, v); return }
-  if(Math.abs(cur-v)<0.01){
-    if(!st.getAttribute('data-arm')){
-      st.setAttribute('data-arm','1');
-      try{ window.czSocial&&window.czSocial.toast('اضغط تاني عشان تشيل تقييمك') }catch(_e){}
-      setTimeout(function(){ st.removeAttribute('data-arm') },3000);
-      stPaint(st, cur); return;
-    }
-    v=0; st.removeAttribute('data-arm');
-  } else { st.removeAttribute('data-arm') }
-  setRec(id, 'r', v); stPaint(st, v);
+  /* RULE (مراجعة): ضغط على نفس المستوى مايعملش حاجة — الإزالة بزر منفصل «امسح تقييمي» تحت الصف */
+  if(Math.abs(cur-v)<0.01){ stPaint(st, cur); return }
+  setRec(id, 'r', v); stPaint(st, v); stSyncClear(st.parentNode);
 }
+/* زر «امسح تقييمي» بيظهر تحت الصف بس لما يكون فيه تقييم */
+function stSyncClear(root){
+  var nodes=(root||document).querySelectorAll('[data-st]');
+  for(var i=0;i<nodes.length;i++){
+    var st=nodes[i], id=st.getAttribute('data-st'); if(!id) continue;
+    var v=+rec(id).r||0;
+    var nx=st.nextElementSibling;
+    var has=nx&&nx.getAttribute&&nx.getAttribute('data-stclear')!==null;
+    if(v>0){
+      if(!has){
+        var b=document.createElement('button');
+        b.className='stclr'; b.setAttribute('data-stclear', id); b.textContent='امسح تقييمي';
+        st.parentNode.insertBefore(b, st.nextSibling);
+      }
+    } else if(has){ nx.parentNode.removeChild(nx) }
+  }
+}
+/* الصفوف بترسم في أماكن كتير، فبنزامن زر «امسح تقييمي» مع الرسم الحالي كل ١.٥ ثانية (رخيص: عناصر قليلة) */
+try{ setInterval(function(){ try{ if(document.querySelector('[data-st]')) stSyncClear() }catch(e){} }, 1500) }catch(e){}
 var _stDrag=null;
 document.addEventListener('pointerdown', function(e){
   var st=e.target.closest&&e.target.closest('[data-st]'); if(!st) return;
@@ -3678,6 +3690,10 @@ document.addEventListener('click',function(e){
        اللمس/الماوس بيتعالج في pointerdown/move/up؛ ده fallback للكيبورد والبيئات القديمة. */
     if(st._pd) return;
     stApply(st, e.clientX, true); return }
+  var stc=t.closest&&t.closest('[data-stclear]');
+  if(stc){ var cid=stc.getAttribute('data-stclear');
+    var cst=document.querySelector('[data-st="'+cid+'"]');
+    setRec(cid,'r',0); if(cst) stPaint(cst,0); stSyncClear(); return }
   var lb=t.closest&&t.closest('[data-like]');
   if(lb){ var i2=lb.getAttribute('data-like'); var v2=!rec(i2).l;
     /* no cap: any number of favourites is accepted; the shelf shows the newest five. */
