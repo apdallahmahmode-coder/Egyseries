@@ -235,6 +235,9 @@ body[data-view="user"] .wrap.home{display:none}
 .modr button.no{color:#ff8a80;border-color:rgba(255,138,128,.45)}
 .czfavs{margin:16px 0 4px}
 .fvn2{font-size:10px;color:var(--mut);margin-top:9px;line-height:1.8}
+.fvn0{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--bd);border-radius:12px;padding:11px 12px;margin-top:8px}
+.fvn0 span{font:600 12px Alm,sans-serif;color:var(--mut)}
+.fvnb{background:none;border:1px solid var(--bd);color:#f6e3b4;border-radius:9px;padding:7px 12px;font:800 12px Alm,sans-serif;cursor:pointer}
 .fvp{position:fixed;inset:0;z-index:9997;background:rgba(6,8,12,.72);display:flex;align-items:flex-end;justify-content:center}
 .fvpb{width:100%;max-width:560px;max-height:84vh;background:var(--card);border:1px solid var(--bd);border-radius:16px 16px 0 0;display:flex;flex-direction:column;padding:12px 12px 0;box-sizing:border-box}
 .fvph{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
@@ -1640,8 +1643,15 @@ function czFavShelves() {
     const arr = czFavArr(k).slice(0, FAVMAX), cells = [];
     for (let i = 0; i < arr.length; i++) { const c = favSlot(k, arr[i], false); if (c) cells.push(c); }
     const filled = cells.length;
-    /* RULE: الحد الأقصى للمفضلة اتشال، بس خانات الـ«+» مش تتناسب معاه — بتتحسب على عدد المفضلة الفعلي (٥ على الأقل) */
-    const padTo = Math.min(FAVMAX, Math.max(filled, 5));
+    /* RULE (مراجعة): الرف الفاضي مايتعرضش كشبكة خانات — سطر واحد قصير وزرار واحد.
+       شبكة الـ«+» كانت بتتقري كأن فيها محتوى ناقص، والرفوف الفاضية كانت بتاخد نص الشاشة. */
+    if (!filled) {
+      h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + favLabel(0) + '</div></div>'
+         + '<div class="fvn0"><span>لسه مفيش ' + (k === "song" ? "أغاني" : "أعمال") + ' هنا.</span>'
+         + '<button type="button" class="fvnb" data-favadd="' + k + '">اختار من الكتالوج</button></div></div>';
+      return;
+    }
+    const padTo = Math.min(FAVMAX, filled + 1);
     for (let i = filled; i < padTo; i++) cells.push('<div class="fvcol"><div class="fsl em" data-favadd="' + k + '">+</div></div>');
     h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + favLabel(filled) + '</div></div><div class="fvr">' + cells.join("") + '</div></div>';
   });
