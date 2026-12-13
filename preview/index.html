@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1540';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1545';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -52,7 +52,7 @@ body{background:var(--bg);color:var(--tx);font-family:Alm,serif;direction:rtl;-w
 .dt{font-size:11px;color:var(--mut)}
 .ico{width:22px;height:22px;stroke:var(--tx);fill:none;stroke-width:1.7;stroke-linecap:round}
 .hero{position:relative;border-radius:20px;overflow:hidden;min-height:0;display:flex;align-items:center;gap:14px;padding:16px;background:#141824;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:-30px;background-image:var(--hkb,none);background-size:cover;background-position:center;filter:blur(18px) brightness(.42) saturate(.9);transform:scale(1.18);z-index:0}
+.hero::before{content:"";position:absolute;inset:-30px;background-image:var(--hkb,none);background-size:cover;background-position:center;filter:blur(18px) brightness(.58) saturate(1.05);transform:scale(1.18);z-index:0}
 .hero img{position:relative;z-index:1;flex:0 0 auto;width:42%;max-width:190px;aspect-ratio:2/3;height:auto;object-fit:contain;border-radius:14px;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 44px rgba(0,0,0,.6);background:#0b0e15}
 .hero .sc{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(16,20,30,.45) 0%,rgba(16,20,30,.72) 58%,rgba(16,20,30,.9) 100%)}
 .hero.lit::before{filter:blur(18px) brightness(.34) saturate(.85)}
@@ -504,7 +504,7 @@ body.fx .decw{display:none}
 body[data-view="work"] .wph{position:relative;z-index:2;margin-top:-50px}
 @media(min-width:900px){
   .whero{height:340px;margin:0 -16px 0;border-radius:0 0 20px 20px}
-  .wbg img{object-position:center top;filter:blur(38px) brightness(.46) saturate(.9);transform:scale(1.22)}
+  .wbg img{object-position:center top;filter:blur(34px) brightness(.62) saturate(1.05);transform:scale(1.22)}
   .wbgface{display:block;position:absolute;top:0;left:0;height:100%;overflow:hidden}
   .wbgface img{height:185%;width:auto;display:block;-webkit-mask-image:linear-gradient(to right,#000 56%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to right,#000 56%,rgba(0,0,0,0) 100%)}
   body[data-view="work"] .wph{margin-top:-84px;gap:22px}
@@ -1243,6 +1243,10 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
 
 .lrstars{color:#e8b64a;font-size:12px;letter-spacing:1px;margin-top:2px}
 .lrtext{font-size:12px;color:#b3b9c6;margin-top:3px;line-height:1.6}
+
+.albph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(160deg,hsl(var(--h,215),44%,32%),hsl(calc(var(--h,215) + 38),48%,17%));border:1px solid rgba(232,182,74,.22)}
+.alph-l{font:800 34px AlmX,sans-serif;color:#f6e8c6;text-shadow:0 1px 2px rgba(0,0,0,.45);line-height:1}
+.alph-s{font:600 10px Alm,sans-serif;color:#d8cdb0;text-align:center;padding:0 6px;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style><style>
 .schrail{display:block;padding:0 16px;margin-top:2px}
 .schrail .schch{font:700 11px Alm,sans-serif;color:#e9b54a;margin-top:3px;opacity:.95}
@@ -2031,7 +2035,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b299';
+var BUILD='2026-12-13b300';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2601,7 +2605,12 @@ function decSummary(dec){
   }
   return h+'</div>';
 }
-function fsrtStart(){ try{ var r=document.getElementById('fsrt'); if(!r) return; r.scrollLeft=0; var f=r.firstElementChild; if(!f) return; var cr=r.getBoundingClientRect(), fr=f.getBoundingClientRect(); if(fr.left<cr.left-1||fr.right>cr.right+1){ try{ f.scrollIntoView({block:'nearest',inline:'nearest'}) }catch(e){} } }catch(e){} }
+function fsrtStart(){ try{ var r=document.getElementById('fsrt'); if(!r) return;
+  var f=r.firstElementChild; if(!f) return;
+  var inside=function(){ var cr=r.getBoundingClientRect(), fr=f.getBoundingClientRect(); return fr.left>=cr.left-1 && fr.right<=cr.right+1 };
+  var tries=[0, r.scrollWidth, -r.scrollWidth];
+  for(var i=0;i<tries.length;i++){ r.scrollLeft=tries[i]; if(inside()) return }
+ }catch(e){} }
 function fapply(){
     /* RULE: مفيش عدّاد ولا قايمة قبل ما films.json وseries.json يوصلوا — رقم غلط أسوأ من انتظار */
     if(fmode!=='toon'&&fmode!=='plays'&&(!FD.film||!FD.series)){
@@ -3409,12 +3418,10 @@ function alxLoad(cb){
 /* RULE: the strip under a singer is the channel releases that have no songs in our catalogue
    yet; studio and live never sit mixed, and the chips say how many of each there are. */
 /* كارت بديل لغلاف الألبوم: الاسم + المطرب + السنة، بنفس روح كارت العمل */
-function albCard(r,cls){
-  var sg=(r&&(r.singer||r.s))||'';
-  return '<div class="'+cls+' albph">'
-    +'<svg class="alph-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.4V6.3l8.6-1.8v10.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.7" cy="17.5" r="2.4" fill="currentColor"/><circle cx="15.3" cy="15.6" r="2.4" fill="currentColor"/></svg>'
-    +(sg?'<div class="alph-s">'+esc(sg)+'</div>':'')
-    +'</div>';
+function albCard(r,cls){   var sg=(r&&(r.singer||r.s))||''; var ttl=(r&&(r.title||r.t))||'';
+  var letter=String(ttl||sg||'?').trim().charAt(0);
+  return '<div class="'+cls+' albph" style="--h:'+anhue(sg||ttl)+'"><b class="alph-l">'+esc(letter)+'</b>'
+    +(sg?'<div class="alph-s">'+esc(sg)+'</div>':'')+'</div>';
 }
 function albPaint(x){
   if(!x) return;
