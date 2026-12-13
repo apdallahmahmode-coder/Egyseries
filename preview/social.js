@@ -18,7 +18,7 @@ const CFG = {
 };
 const FBV = "https://www.gstatic.com/firebasejs/12.6.0/";
 
-const FAVMAX = 5;
+const FAVMAX = 100000; /* RULE: المفضلة من غير حد أقصى (رجوع لقرار عبدالله) */
 const AVN = 6;
 const FAVKINDS = ["film", "series", "song"];
 const FAVTITLE = { film: "أفلامي المفضلة", series: "مسلسلاتي المفضلة", song: "أغانيّ المفضلة" };
@@ -809,8 +809,8 @@ function profRender() {
   h += '</div><input type="file" id="pfile" accept="image/*" style="display:none"><div class="pavs" id="pavs">';
   for (let a = 0; a < AVN; a++) h += '<img src="avatars/a' + (a + 1) + '.svg" alt="" data-pav="' + a + '" class="' + (!PROF.photo && PROF.av === a ? "cur" : "") + '">';
   h += '</div><div class="pnote">' + (signed
-    ? "الصورة والمفضلة محفوظة في حسابك، وبتظهر لأي حد يفتح صفحتك."
-    : "الصورة والمفضلة محفوظة على الجهاز ده بس. سجّل دخولك عشان تفضل معاك على أي جهاز وتظهر في صفحتك.") + '</div></div>';
+    ? "الصورة والمفضلة محفوظة في حسابك."
+    : "الصورة والمفضلة محفوظة على الجهاز ده بس. سجّل دخولك عشان تفضل معاك على أي جهاز.") + '</div></div>';
   /* البلوكات التلاتة (أفلامي / مسلسلاتي / أغانيّ المفضلة) اتشالت من صفحة «حسابي»
      بطلب المستخدم: كانت بتظهر كلها أصفار وتكرر نفس المعلومة. منطق المفضلة نفسه زي ما هو. */
   host.innerHTML = h;
@@ -1491,7 +1491,7 @@ async function paintUser(uid) {
     const cells = [];
     for (let i = 0; i < arr.length; i++) { const c = favSlot(k, arr[i], true); if (c) cells.push(c); }
     if (!cells.length) return;
-    while (cells.length < FAVMAX) cells.push('<div class="fvcol"><div class="fsl em' + (k === "song" ? " sg" : "") + '"></div></div>');
+    while (cells.length < Math.min(FAVMAX, 5)) cells.push('<div class="fvcol"><div class="fsl em' + (k === "song" ? " sg" : "") + '"></div></div>');
     h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + favLabel(arr.length) + "</div></div>";
     h += '<div class="fvr">' + cells.join("") + "</div></div>";
   });

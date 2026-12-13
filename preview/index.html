@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-0935';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-0950';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1326,7 +1326,7 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
     <div class="at atf" data-go="films"><div class="clg"><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n203.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n207.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n208.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n209.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n304.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n507.webp)"></i></div><div class="ftx"><div class="n">الأفلام والمسلسلات</div><div class="s">8,538 عمل · 2,845 ببوستر</div></div></div>
     <div class="at atf" data-go="toons"><div class="clg"><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t01.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t02.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t03.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t04.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t05.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t06.webp)"></i></div><div class="ftx"><div class="n">كرتون</div><div class="s">22 عمل · رسوم متحركة</div></div></div>
     
-    <div class="at ats" data-go="singers"><div class="clg"><i style="background-image:url(../pth/sg/cz_singer_91fc351f79b9.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_74f231899bcd.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_f22c635e1d57.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_e176419ee653.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_f2481a7f9b00.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_d1f74b90b16f.webp)"></i></div><div class="ftx"><div class="n">الموسيقى</div><div class="s">259 مطرب · 19,855 أغنية</div></div></div>
+    <div class="at ats" data-go="singers"><div class="clg"><i style="background-image:url(../pth/sg/cz_singer_91fc351f79b9.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_74f231899bcd.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_f22c635e1d57.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_e176419ee653.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_f2481a7f9b00.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_d1f74b90b16f.webp)"></i></div><div class="ftx"><div class="n">الموسيقى</div><div class="s" id="musmeta">1456 مطرب · 1212 صورة</div></div></div>
     
   </div>
 </div>
@@ -1388,6 +1388,7 @@ body[data-view="gsearch"] .wrap.home{display:none}
 .gsec h2{margin:0;font:800 15px AlmX,serif;color:#f2f5fa}
 .gsec span{font:700 12px Alm,sans-serif;color:var(--mut);flex:0 0 auto;white-space:nowrap;padding-inline-end:2px}
 .gsec h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.albmeta .nm,.albt,.albt2{unicode-bidi:plaintext;text-align:start}
 .gmore{font:800 12px Alm,sans-serif;color:#e8c274;background:none;border:0;cursor:pointer;padding:6px 0}
 .grow{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}
 .gth{flex:none;width:42px;height:60px;border-radius:8px;background:#1a1f2b center/cover no-repeat;display:flex;align-items:center;justify-content:center;font:800 15px AlmX,serif;color:#8b93a5}
@@ -1999,7 +2000,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b269';
+var BUILD='2026-12-13b270';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3398,7 +3399,7 @@ function albumPaint(){
         var x=SCUR, cv=(a&&a.cover)||(ALBD&&ALBD.cv&&ALBD.cv[ca.id])||'';
         var hh='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>'
           +'<div class="albhd">'+(cv?'<div class="albcv2" style="background-image:url('+esc(cv)+')"></div>':albCard({title:ca.title,singer:(SCUR&&SCUR.name)||'',year:ca.year},'albcv2'))
-          +'<div class="albmeta"><div class="nm">'+esc(ca.title)+'</div>'
+          +'<div class="albmeta"><div class="nm">'+esc(czLatT(ca.title))+'</div>'
           +'<div class="sub">'+(yrOk(ca.year)?esc(yrOk(ca.year))+' · ':'')+ca.tracks.length+' أغنية</div>'
           +'<div class="tyb">'+esc(alxType(ca.type))+'</div>'
           +((SCUR&&SCUR.name)?'<div class="who" data-albsing="'+esc(SCUR.name)+'">'+esc(SCUR.name)+' ←</div>':'')
@@ -3412,7 +3413,7 @@ function albumPaint(){
   if(!a){ host.innerHTML=hd+'<div class="wempty">مش لاقيين الألبوم ده.</div>'; return }
   var ty=alxType(a.type), T=a.tracks||[];
   var h=hd+'<div class="albhd">'+(a.cover?'<div class="albcv2" style="background-image:url('+esc(a.cover)+')"></div>':albCard(a,'albcv2'))
-    +'<div class="albmeta"><div class="nm">'+esc(a.title)+'</div>'
+    +'<div class="albmeta"><div class="nm">'+esc(czLatT(a.title))+'</div>'
     +'<div class="sub">'+(yrOk(a.year)?esc(yrOk(a.year))+' · ':'')+(a.n||T.length)+' أغنية</div>'
     +'<div class="tyb">'+esc(ty)+'</div>'
     +(a.singer?'<div class="who" data-albsing="'+esc(a.singer)+'">'+esc(a.singer)+' ←</div>':'')
@@ -3595,7 +3596,7 @@ function sdUnionV10(){
     if(have[k]||seen[k]) continue; seen[k]=1; add.push({id:'v10:'+k,name:nm,en:'',year:'',initial:nm.charAt(0),n:0,albums:[],s:[],pic:false}) }
   if(!add.length) return 0;
   SD.singers=SD.singers.concat(add);
-  if(document.getElementById('smeta')) document.getElementById('smeta').textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة';
+  if(document.getElementById('smeta')) document.getElementById('smeta').textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة'; var _mm=document.getElementById('musmeta'); if(_mm) _mm.textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة';
   try{ srender() }catch(e){}
   return add.length;
 }
@@ -3620,7 +3621,7 @@ function sdLoad(cb){
     SD.joint=j.joint||{};
     sdUnionV10();
     srender();
-    document.getElementById('smeta').textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة';
+    document.getElementById('smeta').textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة'; var _mm=document.getElementById('musmeta'); if(_mm) _mm.textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة';
     var atile=document.querySelector('.at[data-go="singers"] .s');
     var q=SDQ; SDQ=null; (q||[]).forEach(function(f){ if(f){ try{ f() }catch(e){} } });
   }).catch(function(){ SDQ=null; toast('مقدرناش نحمّل الأغاني، جرّب تاني'); });
@@ -4585,7 +4586,7 @@ function popen(name,push){
   var draw=function(){ artxLoad(function(){ pdraw(key); go('person'); window.scrollTo(0,0) }) };
   if(!FD.film||!FD.series){ var n=0, d=function(){ if(++n>=2) draw() }; fload('film',d); fload('series',d); }
   else draw();
-  if(push!==false){ try{ history.pushState({p:key,d:(navState().d||0)+1},'',  '#/a/'+encodeURIComponent(key)) }catch(e){} }
+  if(push!==false){ try{ history.pushState({p:key,d:(navState().d||0)+1},'',  '#/album/'+encodeURIComponent(key)) }catch(e){} }
 }
 
 /* singer cross-link: artist keys are compact (no spaces), so compare compacted */
@@ -4606,7 +4607,7 @@ document.addEventListener('click',function(e){
   singerPage(sg); go('singer');
 });
 
-function proute(){ var m=location.hash.match(/^#\/a\/(.+)$/); if(!m) return false; popen(decodeURIComponent(m[1]),false); return true }
+function proute(){ var m=location.hash.match(/^#\/(?:album|a)\/(.+)$/); if(!m) return false; popen(decodeURIComponent(m[1]),false); return true }
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('[data-wgo-p]'); if(a){ e.preventDefault(); popen(a.getAttribute('data-wgo-p'),true); return }
   var gc=e.target.closest&&e.target.closest('[data-gcast]'); if(gc){ e.preventDefault(); popen(gc.getAttribute('data-gcast'),true); return }
