@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1655';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1745';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -705,7 +705,7 @@ body.fx #fgch{display:none!important}
 
 .fxhits{margin:0 0 14px}
 .fxhh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
-.fxhh h2{font:800 15px AlmX,sans-serif;color:#f4efe4;margin:0}
+.fsngt{cursor:pointer}.fsngt .fsngx{font-style:normal;font:700 11px Alm,sans-serif;color:#e8b64a;margin-inline-start:8px}.fxhh h2{font:800 15px AlmX,sans-serif;color:#f4efe4;margin:0}
 .fxhh span{font:700 12px Alm,sans-serif;color:#c8a45e;margin-right:6px}
 .fxhr{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .fxhr::-webkit-scrollbar{display:none}
@@ -2035,7 +2035,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b315';
+var BUILD='2026-12-13b316';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2420,11 +2420,19 @@ function fsongs(host,s){
     var o=document.getElementById('fsng'); if(o) o.parentNode.removeChild(o);
     if(!hits.length&&!v10.length) return;
     var tot=hits.length+v10.length;
-    var h='<div class="fxhh"><h2>أغاني <span>'+(tot>=60?'٦٠+':tot)+'</span></h2></div><div>';
+    /* RULE (مراجعة): بلوك الأغاني في البحث مطوي افتراضيًا — كان بيدفع نتائج الأعمال
+       لتحت الشاشة (٢٨٦px). العنوان زرار يفتح ويقفل. */
+    var h='<div class="fxhh fsngt" id="fsngt"><h2>أغاني <span>'+(tot>=60?'٦٠+':tot)+'</span> <i class="fsngx">اعرض</i></h2></div><div id="fsngb" hidden>';
     for(var i=0;i<Math.min(6,hits.length);i++){ var sg=hits[i][0], r=hits[i][1]; h+='<div class="srow3" data-sing="'+esc(sg.id)+'" data-sid="'+esc(r[0])+'"><div class="st3">'+esc(r[1])+'</div><div class="ss3">'+esc(sg.name)+'</div></div>' }
     for(var j=0;j<Math.min(Math.max(0,6-hits.length),v10.length);j++){ var v=v10[j]; h+='<div class="srow3" data-singname="'+esc(v.artist)+'" data-salbum="'+esc(v.album_id||'')+'"><div class="st3">'+esc(v.title)+'</div><div class="ss3">'+esc(v.artist)+'</div></div>' }
     h+='</div>';
     var d=document.createElement('div'); d.id='fsng'; d.innerHTML=h; host.appendChild(d); host.style.display='';
+    var _t=document.getElementById('fsngt');
+    if(_t) _t.onclick=function(){
+      var b=document.getElementById('fsngb'); if(!b) return;
+      b.hidden=!b.hidden;
+      var x=_t.querySelector('.fsngx'); if(x) x.textContent=b.hidden?'اعرض':'اقفل';
+    };
   });
 }
 /* v10 song hits for the search: ALBX carries every release and its tracks */
