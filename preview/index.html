@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-0725';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-0730';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1310,6 +1310,7 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
       <span class="atlb">افتح القوائم<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></span>
     </div>
     <div class="at atf" data-go="films"><div class="clg"><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n203.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n207.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n208.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n209.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n304.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/n507.webp)"></i></div><div class="ftx"><div class="n">الأفلام والمسلسلات</div><div class="s">8,538 عمل · 2,845 ببوستر</div></div></div>
+    <div class="at atf" data-go="toons"><div class="clg"><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t01.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t02.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t03.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t04.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t05.webp)"></i><i style="background-image:url(https://apdallahmahmode-coder.github.io/Egyseries/p/t06.webp)"></i></div><div class="ftx"><div class="n">كرتون</div><div class="s">22 عمل · رسوم متحركة</div></div></div>
     
     <div class="at ats" data-go="singers"><div class="clg"><i style="background-image:url(../pth/sg/cz_singer_91fc351f79b9.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_74f231899bcd.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_f22c635e1d57.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_e176419ee653.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_f2481a7f9b00.webp)"></i><i style="background-image:url(../pth/sg/cz_singer_d1f74b90b16f.webp)"></i></div><div class="ftx"><div class="n">الموسيقى</div><div class="s">259 مطرب · 19,855 أغنية</div></div></div>
     
@@ -1964,7 +1965,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b255';
+var BUILD='2026-12-13b256';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2102,7 +2103,8 @@ function czColdRoute(){
     if(V==='search'){ try{ go('films'); setTimeout(function(){ var q=document.getElementById('fq'); if(q) q.focus() },90) }catch(e){} return true }
     /* RULE: أي view موجود في الصفحة لازم يفتح من الهاش. القايمة اليدوية القديمة كانت بتسيب
        gsearch/toons/artone/listone/trk/person/work/album/user يرجعوا للرئيسية. */
-    var PARAM={album:1,singer:1,work:1,trk:1,person:1,listone:1,artone:1,user:1,toon:1};
+    if(V==='toons'){ try{ go('toons') }catch(e){} return true }
+    var PARAM={album:1,singer:1,work:1,trk:1,person:1,listone:1,artone:1,user:1,toon:1,toons:1};
     if(!PARAM[V] && document.querySelector('.wrap.view.'+V)){ try{ go(V) }catch(e){} return true }
   }
   return false;
@@ -2197,6 +2199,9 @@ function czPop(){
 }
 window.addEventListener('popstate',czPop);
 function go(v){
+  /* RULE: «كرتون» مش شاشة لوحدها في الكود — بياناتها في cartoons.json وبتتعرض جوه أرشيف
+     الأعمال على وضع «كرتون». فالراوت بيروح هناك ويفتح الوضع، بدل صفحة بيضا. */
+  if(v==='toons'){ try{ go('films'); setTimeout(function(){ var b=document.querySelector('#fseg button[data-m="toon"]'); if(b) b.click() },140) }catch(e){} return }
   var cur=navState();
   if(v==='singer'){ var sid=(SCUR&&SCUR.id)||''; if(!(cur.v==='singer'&&cur.sid===sid)) pushNav({v:'singer',sid:sid},'#/singer/'+encodeURIComponent(sid)) }
   else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'){ if(cur.v!==v) pushNav({v:v},'#/'+v) }
