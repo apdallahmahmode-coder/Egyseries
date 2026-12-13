@@ -327,6 +327,107 @@ function fb() {
   return fbP;
 }
 
+
+/* ---------------------------------------------------------------------------
+   Firestore REST — المسارات المشتركة (تقييمات/إعجابات/فحص الاتصال) مبتعديش
+   عن الـSDK خالص: الـWebChannel بتاعه بيعلّق في شبكات كتير. كل حاجة fetch مباشر.
+   --------------------------------------------------------------------------- */
+const FSR = "https://firestore.googleapis.com/v1/projects/cinemazika/databases/(default)/documents";
+const FS_T = 20000;
+
+function fsEnc(v) {
+  if (v === null || v === undefined) return { nullValue: null };
+  if (typeof v === "number") return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+  if (typeof v === "boolean") return { booleanValue: v };
+  if (Array.isArray(v)) return { arrayValue: { values: v.map(fsEnc) } };
+  if (typeof v === "object") return { mapValue: { fields: fsFields(v) } };
+  return { stringValue: String(v) };
+}
+function fsFields(o) { const f = {}; Object.keys(o).forEach(k => { if (o[k] !== undefined) f[k] = fsEnc(o[k]) }); return f }
+function fsDec(v) {
+  if (!v || typeof v !== "object") return null;
+  if ("stringValue" in v) return v.stringValue;
+  if ("integerValue" in v) return Number(v.integerValue);
+  if ("doubleValue" in v) return Number(v.doubleValue);
+  if ("booleanValue" in v) return !!v.booleanValue;
+  if ("timestampValue" in v) return v.timestampValue;
+  if ("nullValue" in v) return null;
+  if ("arrayValue" in v) return ((v.arrayValue && v.arrayValue.values) || []).map(fsDec);
+  if ("mapValue" in v) return fsDecFields((v.mapValue && v.mapValue.fields) || {});
+  return null;
+}
+function fsDecFields(f) { const o = {}; Object.keys(f || {}).forEach(k => { o[k] = fsDec(f[k]) }); return o }
+
+async function fsTok() {
+  if (!S.user) return null;
+  try { return await S.user.getIdToken(); } catch (e) { return null }
+}
+async function fsReq(path, opt) {
+  opt = opt || {};
+  const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), opt.timeout || FS_T) : 0;
+  const headers = { "Content-Type": "application/json" };
+  if (opt.auth) {
+    const t = await fsTok();
+    if (!t) { if (timer) clearTimeout(timer); throw new Error("no-auth") }
+    headers.Authorization = "Bearer " + t;
+  }
+  try {
+    const r = await fetch(FSR + path, {
+      method: opt.method || "GET",
+      headers,
+      body: opt.body ? JSON.stringify(opt.body) : undefined,
+      cache: "no-store",
+      signal: ctl ? ctl.signal : undefined
+    });
+    const j = await r.json().catch(() => null);
+    if (!r.ok) { const e = new Error((j && j.error && j.error.status) || ("http-" + r.status)); e.status = r.status; e.body = j; throw e }
+    return j;
+  } finally { if (timer) clearTimeout(timer) }
+}
+
+async function fsRunQuery(collectionId, field, value, lim) {
+  const sq = {
+    structuredQuery: {
+      from: [{ collectionId: collectionId }],
+      where: { fieldFilter: { field: { fieldPath: field }, op: "EQUAL", value: fsEnc(value) } },
+      limit: lim || 50
+    }
+  };
+  const res = await fsReq(":runQuery", { method: "POST", body: sq });
+  const out = [];
+  (res || []).forEach(row => {
+    if (!row || !row.document) return;
+    const id = String(row.document.name || "").split("/").pop();
+    out.push(Object.assign({ _id: id }, fsDecFields(row.document.fields || {})));
+  });
+  return out;
+}
+async function fsSave(path, obj) {
+  const mask = Object.keys(obj).filter(k => obj[k] !== undefined).map(k => "updateMask.fieldPaths=" + encodeURIComponent(k)).join("&");
+  return fsReq("/" + path + (mask ? "?" + mask : ""), { method: "PATCH", auth: true, body: { fields: fsFields(obj) } });
+}
+async function fsDel(path) { return fsReq("/" + path, { method: "DELETE", auth: true }) }
+
+async function listReviews(workId) {
+  try { return await fsRunQuery("reviews", "workId", workId, 50) } catch (e) { return null }
+}
+async function saveReview(rid, payload) {
+  await fsSave("reviews/" + encodeURIComponent(rid), payload);
+  return rid;
+}
+async function probePublicREST() {
+  if (S.pub !== null) return S.pub;
+  try {
+    await fsReq("/reviews?pageSize=1&mask.fieldPaths=workId", { timeout: FS_T });
+    S.pub = true;
+  } catch (e) {
+    if (e && (e.status === 403 || e.status === 401)) S.pub = false;
+    else return false; /* timeout/شبكة: مش بنخزّن، عشان «جرّب تاني» يعيد المحاولة */
+  }
+  return S.pub;
+}
+
 async function onUser(u) {
   S.user = u || null;
   if (!u) {
@@ -374,22 +475,7 @@ async function onUser(u) {
   modRender();
 }
 
-async function probePublic() {
-  if (S.pub !== null) return S.pub;
-  try {
-    const { collection, query, limit, getDocs } = await fb();
-    /* RULE (مراجعة): مفيش انتظار مفتوح — ٢٠ ثانية سقف أقصى (قراءة Firestore الباردة بتاخد ١٤ ثانية على long polling) وبعدها نرجع false، والفشل مش بيتخزّن عشان «جرّب تاني» يعيد المحاولة */
-    await Promise.race([
-      getDocs(query(collection(S.db, "reviews"), limit(1))),
-      new Promise((_, rej) => setTimeout(() => rej(new Error("cz-timeout")), 20000))
-    ]);
-    S.pub = true;
-  } catch (e) {
-    if (e && e.message === "cz-timeout") return false;
-    S.pub = false;
-  }
-  return S.pub;
-}
+async function probePublic() { return probePublicREST() }
 
 /* ---------------------------------------------------------------- account */
 function acctErrText(e) {
@@ -1019,19 +1105,21 @@ async function likeState(ids) {
   const list = (ids || []).filter(Boolean);
   if (!list.length) return out;
   try {
-    const { collection, query, where, getDocs } = await fb();
+    /* RULE: عدّ الإعجابات بـREST — مفيش SDK على مسار مشترك */
     for (let i = 0; i < list.length; i += 10) {
       const chunk = list.slice(i, i + 10);
-      const snap = await getDocs(query(collection(S.db, "rlikes"), where("rid", "in", chunk)));
-      snap.forEach(d => {
-        const v = d.data() || {};
+      const sq = { structuredQuery: { from: [{ collectionId: "rlikes" }], where: { fieldFilter: { field: { fieldPath: "rid" }, op: "IN", value: { arrayValue: { values: chunk.map(v => ({ stringValue: v })) } } } }, limit: 100 } };
+      const res = await fsReq(":runQuery", { method: "POST", body: sq });
+      (res || []).forEach(row => {
+        if (!row || !row.document) return;
+        const v = fsDecFields(row.document.fields || {});
         const rid = v.rid;
         if (!rid || !out[rid]) return;
         out[rid].n++;
         if (S.user && v.uid === S.user.uid) out[rid].on = true;
       });
     }
-  } catch (e) { /* rules not ready yet: counts stay 0, likes stay local, no error shown */ }
+  } catch (e) { /* مفيش أخطاء بتتعرض: العدّ يفضل ٠ والإعجاب يفضل محلي */ }
   return out;
 }
 
@@ -1050,9 +1138,9 @@ async function likeToggle(btn) {
   lkSave(local);
   const docId = (rid + "_" + S.user.uid).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 300);
   try {
-    const { doc, setDoc, deleteDoc } = await fb();
-    if (wasOn) await deleteDoc(doc(S.db, "rlikes", docId));
-    else await setDoc(doc(S.db, "rlikes", docId), { rid: rid, uid: S.user.uid, ts: Date.now() });
+    /* RULE: الإعجاب بـREST */
+    if (wasOn) await fsDel("rlikes/" + encodeURIComponent(docId));
+    else await fsSave("rlikes/" + encodeURIComponent(docId), { rid: rid, uid: S.user.uid, ts: Date.now() });
   } catch (e) { /* quiet: the local state above is what the user sees */ }
 }
 
@@ -1098,11 +1186,8 @@ async function paintReviews(host, workId, kind) {
   const ok = await probePublic();
   if (!ok) { host.innerHTML = ""; return; }
   try {
-    const { collection, query, where, limit, getDocs } = await fb();
-    const q = query(collection(S.db, "reviews"), where("workId", "==", workId), limit(50));
-    const snap = await getDocs(q);
-    const list = [];
-    snap.forEach(d => list.push(Object.assign({ _id: d.id }, d.data())));
+    /* RULE: قراءة المراجعات بـREST مباشرة — مفيش SDK على مسار مشترك */
+    const list = (await listReviews(workId)) || [];
     list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
     const lk = await likeState(list.slice(0, 8).map(r => r._id));
     host.innerHTML = revBlock(workId, kind, list, lk);
@@ -1134,17 +1219,9 @@ async function publishReview(host, workId, kind) {
   const btn = $("#czRevPub", host);
   if (btn) btn.disabled = true;
   try {
-    const { doc, setDoc } = await fb();
     const rid = (S.user.uid + "_" + workId).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 160) + "-" + hash36(workId);
-    await setDoc(doc(S.db, "reviews", rid), {
-      uid: S.user.uid,
-      workId: workId,
-      kind: kind,
-      name: S.nick,
-      s: stars,
-      t: t,
-      ts: Date.now()
-    }, { merge: true });
+    /* RULE: الكتابة بـREST (PATCH) — الـSDK مش مستخدم في المسار المشترك */
+    await saveReview(rid, { uid: S.user.uid, workId: workId, kind: kind, name: S.nick, s: stars, t: t, ts: Date.now() });
     toast("نشرت مراجعتك");
     await paintReviews(host, workId, kind);
     refreshReviews();
@@ -1915,6 +1992,7 @@ else boot();
    those entry points; nothing else changes. */
 window.czSocial = {
   fb, probePublic, likeState, likeToggle, paintReviews, hash36, toast, goAccount, paintUser,
+  listReviews, saveReview, fsReq, fsRunQuery, fsSave, fsDel,
   state: S,
   user: () => S.user,
   nick: () => S.nick

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1650';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1655';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1097,7 +1097,7 @@ body.fx #fsrtw{display:none}
 .songsheet .scr .row b{color:#e8edf5;font-weight:700;text-align:left}
 .songsheet .sempty{margin-top:12px;border-top:1px solid rgba(58,67,88,.7);padding-top:11px;font:600 12px Alm,sans-serif;color:#7d8899;line-height:1.8}
 .songsheet .sctl{display:flex;align-items:center;gap:10px;margin-top:14px}
-.songsheet .rv{width:100%;margin-top:12px;background:#1b2230;border:1px solid var(--bd);border-radius:10px;color:#e8edf5;font:600 12px Alm,sans-serif;padding:9px 11px}
+.songsheet .rv{width:100%;margin-top:12px;background:#1b2230;border:1px solid var(--bd);border-radius:10px;color:#e8edf5;font:600 12px Alm,sans-serif;padding:9px 11px};min-height:38px;resize:vertical;line-height:1.5;font-family:inherit}.rvsend{margin-top:8px;display:inline-block;padding:8px 18px;border-radius:9px;border:1px solid rgba(232,182,74,.55);background:rgba(232,182,74,.14);color:#f0d59a;font:800 12.5px Alm,sans-serif;cursor:pointer}.rvsend:disabled{opacity:.6}
 /* ---------- قوائم وترشيحات ---------- */
 /* بلاطة القسم في «من الأرشيف»: بعرض العمودين وبغلاف القسم الرأسي */
 .atlw{grid-column:1/-1;min-height:190px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;text-align:right;padding:18px!important;position:relative;overflow:hidden;border-color:rgba(200,164,94,.35);background:#0d1017 url(art/lists_tile.webp) center/cover no-repeat}
@@ -2035,7 +2035,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b310';
+var BUILD='2026-12-13b312';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3623,9 +3623,20 @@ document.addEventListener('click',function(e){
   var t=e.target;
   var st=t.closest&&t.closest('[data-st]');
   if(st){ var id=st.getAttribute('data-st'); var r=st.getBoundingClientRect();
-    var ratio=(e.clientX-r.left)/r.width; var v=Math.min(5,Math.max(0.5,Math.ceil(ratio*10)/2));
-    var cur=rec(id).r||0; if(Math.abs(cur-v)<0.01) v=0;
-    setRec(id,'r',v); st.querySelector('.stf').style.width=(v/5*100)+'%'; return }
+    /* RULE (مراجعة): نجوم كاملة بس. ضغطة على النجمة N بتحط N، ونفس الرقم تاني بيسأل قبل المسح
+       (٣ ثواني مهلة) — مفيش مسح مفاجئ ولا زيادة نجمة مع كل ضغطة. */
+    var ratio=(e.clientX-r.left)/Math.max(1,r.width); var v=Math.min(5,Math.max(1,Math.ceil(ratio*5)));
+    var cur=+rec(id).r||0;
+    if(Math.abs(cur-v)<0.01){
+      if(!st.getAttribute('data-arm')){
+        st.setAttribute('data-arm','1');
+        try{ window.czSocial&&window.czSocial.toast('اضغط تاني عشان تشيل تقييمك') }catch(_e){}
+        setTimeout(function(){ st.removeAttribute('data-arm') },3000);
+        return;
+      }
+      v=0; st.removeAttribute('data-arm');
+    } else { st.removeAttribute('data-arm') }
+    setRec(id,'r',v); var f=st.querySelector('.stf'); if(f) f.style.width=(v/5*100)+'%'; return }
   var lb=t.closest&&t.closest('[data-like]');
   if(lb){ var i2=lb.getAttribute('data-like'); var v2=!rec(i2).l;
     /* no cap: any number of favourites is accepted; the shelf shows the newest five. */
@@ -4104,6 +4115,28 @@ document.addEventListener('click',function(e){
 },true);
 
 function czRvSync(el){ try{ var o=document.getElementById('czRvOut'); if(o) o.textContent=el.value }catch(e){} }
+/* RULE (مراجعة): الحقل بياخد سطرين وبيطول مع الكتابة، وفيه زرار نشر واضح تحته */
+function czRvGrow(el){ try{ el.style.height='auto'; el.style.height=Math.min(160,Math.max(38,el.scrollHeight))+'px' }catch(e){} }
+function czRvSend(btn){
+  var id=btn&&btn.getAttribute('data-rv'); if(!id) return;
+  var ta=document.getElementById('czRvIn'); if(!ta) return;
+  var v=String(ta.value||'').slice(0,400);
+  setRec(id,'rv',v); setRec(id,'t',v);
+  var M=window.czSocial; if(!M) return;
+  try{
+    if(M.user&&M.user()){
+      if(!M.nick()){ M.toast('اكتب اسمك في صفحة حسابي الأول'); M.goAccount(); return }
+      var U=M.user(), r=rec(id)||{}, stars=Math.round(+r.r||0);
+      var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
+      btn.disabled=true;
+      M.saveReview(rid,{uid:U.uid,workId:id,kind:'film',name:M.nick(),s:stars,t:v,ts:Date.now()})
+        .then(function(){ M.toast('نشرت مراجعتك'); btn.disabled=false })
+        .catch(function(){ M.toast('المراجعة اتحفظت على جهازك، والنشر جرّب تاني'); btn.disabled=false });
+      return;
+    }
+    M.toast('المراجعة اتحفظت على جهازك — سجّل دخولك عشان تظهر للناس');
+  }catch(e){}
+}
 function czRepBind(id,title,year){
   var b=document.getElementById('czRepBtn'), box=document.getElementById('czRepBox');
   if(!b||!box) return;
@@ -4250,13 +4283,12 @@ async function czRatPaint(id){
   /* RULE (مراجعة): قراءة Firestore ممكن تعلّق — لازم timeout ورسالة واضحة بدل «…» للأبد */
   var _to=function(pr,ms){ return Promise.race([pr, new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('timeout')) }, ms||20000) })]) };
   try{
-    var F=await _to(M.fb(),20000);
-    /* a work that absorbed a duplicate id can have reviews filed under the old id:
-       read the canonical id and every id that maps to it, and merge by doc id. */
+    /* RULE: قراءة المراجعات بـREST من social.js — مفيش SDK على مسار مشترك */
     var qids=[id].concat(waliasOf(id));
     for(var _qi=0;_qi<qids.length;_qi++){
-      var snap=await _to(F.getDocs(F.query(F.collection(M.state.db,'reviews'),F.where('workId','==',qids[_qi]),F.limit(50))),20000);
-      snap.forEach(function(d){ var o=Object.assign({_id:d.id}, d.data()); if(!list.some(function(x){ return x._id===o._id })) list.push(o) });
+      var _rows=await _to(M.listReviews(qids[_qi]),20000);
+      if(_rows===null) throw new Error('rest');
+      _rows.forEach(function(o){ if(!list.some(function(x){ return x._id===o._id })) list.push(o) });
     }
   }catch(e){ body.innerHTML='<div class="rvempty">مش قادر أوصل للسيرفر دلوقتي — التقييمات هتظهر أول ما الاتصال يرجع. <button class="ib" id="czRvRetry">جرّب تاني</button></div>'; var _rb=document.getElementById('czRvRetry'); if(_rb) _rb.onclick=function(){ try{ czRatPaint(id) }catch(_e){} }; return }
   var cur0=document.getElementById('czRat'); if(!cur0||cur0.getAttribute('data-rid')!==id) return;
@@ -4301,10 +4333,10 @@ async function czRatePick(id,stars){
     if(!M.nick()){ M.toast('اكتب اسمك في صفحة حسابي الأول'); M.goAccount(); return }
     var host=document.getElementById('czRevWork');
     var kind=(host&&host.getAttribute('data-kind'))||'film';
-    var F=await M.fb();
     var U=M.user();
     var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
-    await F.setDoc(F.doc(M.state.db,'reviews',rid),{uid:U.uid,workId:id,kind:kind,name:M.nick(),s:stars,ts:Date.now()},{merge:true});
+    /* RULE: الحفظ بـREST (PATCH) — نفس مسار social.js */
+    await M.saveReview(rid,{uid:U.uid,workId:id,kind:kind,name:M.nick(),s:stars,ts:Date.now()});
     M.toast('اتسجّل تقييمك');
     try{ if(host) M.paintReviews(host,id,kind) }catch(e){}
     czRatPaint(id);
@@ -4333,7 +4365,7 @@ function wdraw(hit){
     h+='</div>'; }
   h+='</div><div class="wcol2">';
   if(desc) h+='<div class="wsec"><h2>القصة</h2><div class="wdesc">'+esc(desc)+'</div></div>';
-  h+='<div class="wsec"><h2>مراجعتك</h2><input class="rv" id="czRvIn" type="text" data-rv="'+esc(w.i)+'" value="'+ea(rec(w.i).rv||'')+'" placeholder="اكتب مراجعتك — بتتحفظ مع تقييمك" maxlength="400" autocomplete="off" oninput="czRvSync(this)"><div class="wdesc" id="czRvOut" style="margin-top:10px">'+esc(rec(w.i).rv||'')+'</div></div>';
+  h+='<div class="wsec"><h2>مراجعتك</h2><textarea class="rv" id="czRvIn" rows="2" data-rv="'+esc(w.i)+'" placeholder="اكتب مراجعتك — بتتحفظ مع تقييمك" maxlength="400" autocomplete="off" oninput="czRvSync(this);czRvGrow(this)">'+ea(rec(w.i).rv||'')+'</textarea><button class="ib rvsend" id="czRvSend" data-rv="'+esc(w.i)+'" onclick="czRvSend(this)">انشر</button><div class="wdesc" id="czRvOut" style="margin-top:10px">'+esc(rec(w.i).rv||'')+'</div></div>';
   h+='<div class="wsec"><button class="rbtn" id="czRepBtn">بلّغ عن غلطة في الصفحة دي</button><div class="rbox" id="czRepBox"></div></div>';
   h+='</div></div>';
   h+=wrate(w.i);
@@ -6221,7 +6253,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-13-3"></script>
+<script type="module" src="social.js?v=2026-12-13-5"></script>
 <script type="module" src="community.js?v=2026-12-11-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{
