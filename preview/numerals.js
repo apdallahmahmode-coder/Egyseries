@@ -9,14 +9,15 @@
     if(!/[0-9]/.test(s)) return s;
     return s.replace(/[0-9]+(?:[,.][0-9]+)*/g,function(m,off,str){
       /* RULE (مراجعة): أي رقم جوّه عنوان لاتيني يفضل لاتيني — «Nawader, Vol. 1» مش «Vol. ١».
-         بنبص على الكلمة اللي جنبه (مش الحرف بس) عشان «Pt. 2» و«Vol. 1» ميتحوّلوش. */
-      var b=off; while(b>0&&str.charAt(b-1)!==' '&&str.charAt(b-1)!=='\n') b--;
-      var a=off+m.length; while(a<str.length&&str.charAt(a)!==' '&&str.charAt(a)!=='\n') a++;
-      var lw=str.slice(b,off), rw=str.slice(off+m.length,a);
+         بنبص على الكلمة اللي قبل الرقم واللي بعده (مش الحرف الملزوق بس)،
+         عشان «Pt. 2» و«Vol. 1» و«Apollo 13» ميتحوّلوش. */
+      var i2=off-1; while(i2>=0&&str.charAt(i2)===' ') i2--;
+      var e2=i2+1; while(i2>=0&&str.charAt(i2)!==' '&&str.charAt(i2)!=='\n') i2--;
+      var lw=str.slice(i2+1,e2);
+      var j2=off+m.length; while(j2<str.length&&str.charAt(j2)===' ') j2++;
+      var s2=j2; while(j2<str.length&&str.charAt(j2)!==' '&&str.charAt(j2)!=='\n') j2++;
+      var rw=str.slice(s2,j2);
       if(LAT.test(lw)||LAT.test(rw)) return m;
-      var p1=off-1; while(p1>=0&&str.charAt(p1)===' ') p1--;
-      var p2=off+m.length; while(p2<str.length&&str.charAt(p2)===' ') p2++;
-      if((p1>=0&&LAT.test(str.charAt(p1)))||(p2<str.length&&LAT.test(str.charAt(p2)))) return m;
       /* a bare dotted number like 1.5 or 2.1.3 next to Latin is skipped above; here only plain numbers */
       return m.replace(/,/g,'٬').replace(/\./g,'٫').replace(/[0-9]/g,function(c){ return D.charAt(+c) });
     });
