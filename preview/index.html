@@ -1117,7 +1117,7 @@ body.fx #fsrtw{display:none}
 .atlw .s{font:800 13.5px Alm,sans-serif;color:#f0d79a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:3px}
 /* الهيرو أعلى صفحة القوائم */
 .lhero{margin:2px 0 16px;border-radius:16px;overflow:hidden;border:1px solid rgba(200,164,94,.28);background:#12161f;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.lhero img{display:block;width:100%;height:auto}
+.lhero{position:relative}.lhero img{display:block;width:100%;height:auto}.lhero .lherot{position:absolute;inset:auto 0 0 0;z-index:2;padding:14px 16px;font:800 18px Alm,serif;color:#f4e6c3;background:linear-gradient(0deg,rgba(8,10,15,.92),rgba(8,10,15,.15));text-align:right}
 /* كروت القوائم: تدرّج من تحت وعنوان على سطرين */
 .lc2 .lcv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,15,0) 45%,rgba(8,10,15,.55) 100%);pointer-events:none}
 .lc2 .lt2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -1681,7 +1681,7 @@ window.tzInit=tzInit;
 <div class="wrap view lists" id="listsView">
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>قوائم وترشيحات</h1><div class="meta" id="lmeta"></div></div>
   <div class="czfl" style="margin:2px 0 10px"><span>العرض</span><div class="seg2" id="lview"><button data-v="grid" class="on">شبكة</button><button data-v="row">صف</button></div><div class="seg2" id="lsize" style="margin-inline-start:8px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div>
-  <div class="lhero"><img src="../pth/ls_hero.webp" data-o="https://apdallahmahmode-coder.github.io/Egyseries/p/ls_hero.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.getAttribute('data-o')" alt="" loading="lazy"></div>
+  <div class="lhero"><div class="lherot">القوائم المختارة</div><img src="../pth/ls_hero.webp" data-o="https://apdallahmahmode-coder.github.io/Egyseries/p/ls_hero.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.getAttribute('data-o')" alt="" loading="lazy"></div>
   <div class="lgrid" id="lgrid"></div>
 </div>
 
@@ -2035,7 +2035,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b312';
+var BUILD='2026-12-13b314';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2164,6 +2164,11 @@ function czColdRoute(){
   if(m){ try{ fxwork(decodeURIComponent(m[1]),false) }catch(e){} return true }
   m=h.match(/^#\/fxp\/(.+)$/);
   if(m){ try{ fxperson(decodeURIComponent(m[1]),false) }catch(e){} return true }
+  /* RULE: المقال والقائمة ليهم رابط بالـid — أي لينك يتبعت لحد يفتح على كولد لود */
+  m=h.match(/^#\/art\/(.+)$/);
+  if(m){ try{ arOpen(decodeURIComponent(m[1])) }catch(e){} return true }
+  m=h.match(/^#\/list\/(.+)$/);
+  if(m){ try{ listOpen(decodeURIComponent(m[1])) }catch(e){} return true }
   m=h.match(/^#\/toon(?:\/(.+))?$/);
   if(m){ try{ if(m[1]) cartOpen(decodeURIComponent(m[1]),false); else go('films') }catch(e){} return true }
   /* every view hash that go() writes must render on a cold load: #/singers, #/films, #/account, #/box, #/clas, #/lists, #/art */
@@ -6116,7 +6121,9 @@ function arOpen(id){
     h+='</div>';
   }
   host.innerHTML=h;
-  go('artone'); window.scrollTo(0,0);
+  go('artone');
+  try{ history.replaceState(null,'','#/art/'+encodeURIComponent(a.i)) }catch(e){}
+  window.scrollTo(0,0);
   /* الأعمال المذكورة في المقال: مطابقة حرفية بعد التطبيع، وللمتون الطويلة الفريدة بس */
   arWorks(a,function(hits){
     if(!hits.length) return;
@@ -6229,7 +6236,8 @@ function listOpen(id){
         listSheet(it);
       });
     });
-    go('listone'); window.scrollTo(0,0);
+    go('listone');
+    try{ history.replaceState(null,'','#/list/'+encodeURIComponent(id)) }catch(e){}; window.scrollTo(0,0);
   });
 }
 function listSheet(it){
@@ -6253,7 +6261,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-13-5"></script>
+<script type="module" src="social.js?v=2026-12-13-7"></script>
 <script type="module" src="community.js?v=2026-12-11-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{

@@ -391,6 +391,8 @@ async function fsRunQuery(collectionId, field, value, lim) {
     structuredQuery: {
       from: [{ collectionId: collectionId }],
       where: { fieldFilter: { field: { fieldPath: field }, op: "EQUAL", value: fsEnc(value) } },
+      /* RULE: بنطلب الحقول اللي بنستخدمها بس — المستند الكامل بيقصّر الاستجابة على الموبايل */
+      select: { fields: ["uid", "workId", "kind", "name", "s", "t", "ts"].map(f => ({ fieldPath: f })) },
       limit: lim || 50
     }
   };
