@@ -2035,7 +2035,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b307';
+var BUILD='2026-12-13b308';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3486,7 +3486,7 @@ function albumPaint(){
         var hh='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>'
           +'<div class="albhd">'+(cv?'<div class="albcv2" style="background-image:url('+esc(cv)+')"></div>':albCard({title:ca.title,singer:(SCUR&&SCUR.name)||'',year:ca.year},'albcv2'))
           +'<div class="albmeta"><div class="nm">'+esc(czLatT(ca.title))+'</div>'
-          +'<div class="sub">'+(yrOk(_cay)?esc(yrOk(_cay))+' · ':'')+ca.tracks.length+' أغنية</div>'
+          +'<div class="sub">'+(yrOk(_cay)?esc(yrOk(_cay))+' · ':'')+esc(trkCount(ca.tracks.length))+'</div>'
           +'<div class="tyb">'+esc(alxType(ca.type))+'</div>'
           +((SCUR&&SCUR.name)?'<div class="who" data-albsing="'+esc(SCUR.name)+'">'+esc(SCUR.name)+' ←</div>':'')
           +'</div></div><div class="albsec"><h2>التراكات</h2>';
@@ -4709,6 +4709,16 @@ document.addEventListener('click',function(e){
 /* RULE (مراجعة): لينك ألبوم مباشر لازم يفتح من songs.json كمان، مش من albums_v10 بس.
    بنجيب فهرس الألبومات (albums_index.json) مرة واحدة عند أول لينك مش موجود في ALBM،
    وبنحدّد المطرب صاحب الألبوم عشان التراكات تترسم. */
+/* RULE (مراجعة): عدد التراكات بكلمة عربية بدل رقم ملزوق — «٤» في الخط ده بيتقري E */
+function trkCount(n){
+  n=+n||0;
+  if(n<=0) return '';
+  if(n===1) return 'أغنية واحدة';
+  if(n===2) return 'أغنيتين';
+  var w=['','','','ثلاث أغاني','أربع أغاني','خمس أغاني','ست أغاني','سبع أغاني','ثماني أغاني','تسع أغاني','عشر أغاني'];
+  if(n>=3&&n<=10) return w[n];
+  return n+' أغنية';
+}
 function czAlbumOpen(ak,tries){
   tries=tries||0;
   var paint=function(ix){ try{ albumOpen(ak,(ix&&ix[1])||'',(ix&&ix[2])||'',false) }catch(e){} };
