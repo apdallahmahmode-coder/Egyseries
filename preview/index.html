@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1455';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1505';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1225,6 +1225,13 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
 .fb img,.anb img,.wpost img{position:relative;z-index:1}
 @keyframes czsh{0%{background-position:120% 0}100%{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){.fb,.anb,.wpost,.albcv2{animation:none}}
+
+/* صف مضغوط لليوم اللي فيه عمل أو اتنين */
+.rdrow{display:flex;gap:12px;flex-wrap:wrap;padding:4px 0 8px}
+.rdc{display:flex;align-items:center;gap:10px;background:#1b2130;border:1px solid #2c3446;border-radius:12px;padding:8px 12px 8px 8px;cursor:pointer;text-decoration:none}
+.rdc img{width:44px;height:62px;object-fit:cover;border-radius:8px;display:block}
+.rdc b{display:block;font:700 13px Alm,sans-serif;color:#fff}
+.rdc i{display:block;font:600 11px Alm,sans-serif;color:var(--mut);font-style:normal;margin-top:3px}
 </style><style>
 .schrail{display:block;padding:0 16px;margin-top:2px}
 .schrail .schch{font:700 11px Alm,sans-serif;color:#e9b54a;margin-top:3px;opacity:.95}
@@ -1310,7 +1317,7 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
     </div>
   </div>
   <div class="rh an3" id="rhLists"><h2>أغاني ترند</h2><span class="allb" id="trnote" style="opacity:.6;font-size:11px"></span></div>
-  <div class="crail" id="crail"></div><div class="rh an3" id="rhrd" style="display:none"><h2>صدر في مثل هذا اليوم</h2><span class="allb" id="rdnote" style="opacity:.6;font-size:11px"></span></div><div class="crail" id="rdrail" style="display:none"></div>
+  <div class="crail" id="crail"></div><div class="rh an3" id="rhrd" style="display:none"><h2>صدر في مثل هذا اليوم</h2><span class="allb" id="rdnote" style="opacity:.6;font-size:11px"></span></div><div id="rdrail" style="display:none"></div>
   <div class="rh an3" id="rhcin"><h2>في السينما دلوقتي</h2><a class="allb" data-go="box" data-bm="now">الكل<svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></a></div>
   <div class="cseg" id="cseg"><button data-cs="now" class="on">في السينما الآن</button><button data-cs="rev">الإيرادات</button></div>
   <div class="czfl" style="margin:2px 0 10px"><span>العرض</span><div class="seg2" id="hview"><button data-v="grid" class="on">شبكة</button><button data-v="row">قائمة</button></div><div class="seg2" id="hsize" style="margin-inline-start:8px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div>
@@ -2013,7 +2020,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b296';
+var BUILD='2026-12-13b297';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2823,16 +2830,31 @@ function pSplitDom(host,sel){ if(!host) return; var c=[].slice.call(host.querySe
   if(!y.length||!n.length) return; y.concat(n).forEach(function(e){ host.appendChild(e) }) }
 function phFall(im){ var p=im&&im.parentNode; if(!p) return; var t=p.getAttribute('data-t')||'', y=p.getAttribute('data-y')||''; p.innerHTML=ph(t,y) }
 /* RULE (مراجعة): الرف ده بيعرض بس الأعمال اللي ليها تاريخ صدور مؤكد (rd) في نفس اليوم والشهر، ولو مفيش ولا عمل النهاردة الرف والهيدر بيتخفوا خالص. */
+/* RULE (مراجعة): الرف بيعرض الأفلام والمسلسلات اللي ليها تاريخ صدور مؤكد (rd) في نفس اليوم والشهر،
+   كل اللي في اليوم مش واحد بس. لو العدد ١-٢ بيتعرضوا كصف مضغوط مش رف فاضي بعرض الصفحة. */
 window.rdPaint=function(){ try{ var host=document.getElementById('rdrail'), hd=document.getElementById('rhrd'), note=document.getElementById('rdnote');
-  if(!host||!hd) return; var list=(window.FD&&FD.film)||[];
+  if(!host||!hd) return;
   var hide=function(){ hd.style.display='none'; host.style.display='none'; host.innerHTML=''; if(note) note.textContent='' };
+  var list=[]; try{ list=((window.FD&&FD.film)||[]).concat((window.FD&&FD.series)||[]) }catch(e){}
   if(!list.length){ hide(); return }
   var d=new Date(), mm=('0'+(d.getMonth()+1)).slice(-2), dd=('0'+d.getDate()).slice(-2), key=mm+'-'+dd;
-  var hit=[]; for(var i=0;i<list.length;i++){ var x=list[i]; if(!x||!x.rd) continue; if(String(x.rd).slice(5)===key) hit.push(x) }
+  var hit=[]; for(var i2=0;i2<list.length;i2++){ var x=list[i2]; if(!x||!x.rd) continue; if(String(x.rd).slice(5)===key) hit.push(x) }
   if(!hit.length){ hide(); return }
-  var h=''; for(var j=0;j<hit.length && j<20;j++){ var y=hit[j]; var img=y.v||y.u||'';
-    h+='<div class="ccard" data-fid="'+esc(y.i)+'"><div class="cb">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" decoding="async">':'')+'</div>'
-      +'<div class="ct">'+esc(y.t)+'</div><div class="cy">'+esc(String(y.y||''))+'</div></div>' }
+  hit.sort(function(a,b){ return String(b.rd).localeCompare(String(a.rd)) });
+  var h='';
+  if(hit.length<=2){
+    h='<div class="rdrow">';
+    for(var a=0;a<hit.length;a++){ var q=hit[a], im=q.v||q.u||'';
+      h+='<a class="rdc" data-fid="'+esc(q.i)+'">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy" decoding="async">':'')
+        +'<span><b>'+esc(q.t)+'</b><i>'+esc(String(q.y||''))+'</i></span></a>' }
+    h+='</div>';
+  } else {
+    h='<div class="crail">';
+    for(var j2=0;j2<hit.length && j2<30;j2++){ var y=hit[j2], img=y.v||y.u||'';
+      h+='<div class="ccard" data-fid="'+esc(y.i)+'"><div class="cb">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" decoding="async">':'')+'</div>'
+        +'<div class="ct">'+esc(y.t)+'</div><div class="cy">'+esc(String(y.y||''))+'</div></div>' }
+    h+='</div>';
+  }
   host.innerHTML=h; if(note) note.textContent=hit.length+' عمل'; hd.style.display=''; host.style.display=''; }catch(e){} };
 var TR=null,TRL=0;
 function clasBuild(){
