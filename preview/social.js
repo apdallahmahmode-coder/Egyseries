@@ -117,13 +117,15 @@ body[data-view="user"] .wrap.home{display:none}
 
 /* RULE (مراجعة): رفوف «حسابي» كانت ملزوقة على يمين الشاشة في عمود ٥٦٠px والفراغ كله شمالها.
    دلوقتي العمود متوسّط، وعلى الشاشات الكبيرة بياخد عرض أوسع. */
-.fvs{margin:20px auto 0;text-align:right;max-width:560px}
-@media(min-width:900px){.fvs{max-width:720px}}
-@media(min-width:1200px){.fvs{max-width:860px}}
+/* RULE (مراجعة): الصف بيتقلّص على عدد البطاقات — كان ٥ أعمدة ثابتة، فرف فيه بطاقة
+   واحدة كان بيسيب ٣ أعمدة فاضية جواه ويبان مكسور. */
+.fvs{margin:20px auto 0;text-align:right;width:fit-content;max-width:100%}
+.fvr{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-start}
+.fvcol{flex:0 0 clamp(58px,calc((100vw - 60px)/5),150px);min-width:0}
 .fvh{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 9px}
 .fvt{font-family:AlmX,serif;font-weight:800;font-size:15px}
 .fvc{font-size:11px;color:var(--mut)}
-.fvr{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+
 .fvs .fsl{position:relative;min-width:0;aspect-ratio:2/3;border-radius:9px;overflow:hidden;background:#232b3b;border:1px solid rgba(58,67,88,.9);cursor:pointer}
 .fvs .fsl.sg{aspect-ratio:1/1;border-radius:50%}
 .fvs .fsl img{width:100%;height:100%;object-fit:cover;display:block}
