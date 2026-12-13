@@ -8,10 +8,15 @@
   function conv(s){
     if(!/[0-9]/.test(s)) return s;
     return s.replace(/[0-9]+(?:[,.][0-9]+)*/g,function(m,off,str){
-      var b=off-1; while(b>=0&&str.charAt(b)===' ') b--;
-      var a=off+m.length; while(a<str.length&&str.charAt(a)===' ') a++;
-      /* digits next to Latin letters stay as they are (Apollo 13, Mission Impossible 2, 007) */
-      if((b>=0&&LAT.test(str.charAt(b)))||(a<str.length&&LAT.test(str.charAt(a)))) return m;
+      /* RULE (مراجعة): أي رقم جوّه عنوان لاتيني يفضل لاتيني — «Nawader, Vol. 1» مش «Vol. ١».
+         بنبص على الكلمة اللي جنبه (مش الحرف بس) عشان «Pt. 2» و«Vol. 1» ميتحوّلوش. */
+      var b=off; while(b>0&&str.charAt(b-1)!==' '&&str.charAt(b-1)!=='\n') b--;
+      var a=off+m.length; while(a<str.length&&str.charAt(a)!==' '&&str.charAt(a)!=='\n') a++;
+      var lw=str.slice(b,off), rw=str.slice(off+m.length,a);
+      if(LAT.test(lw)||LAT.test(rw)) return m;
+      var p1=off-1; while(p1>=0&&str.charAt(p1)===' ') p1--;
+      var p2=off+m.length; while(p2<str.length&&str.charAt(p2)===' ') p2++;
+      if((p1>=0&&LAT.test(str.charAt(p1)))||(p2<str.length&&LAT.test(str.charAt(p2)))) return m;
       /* a bare dotted number like 1.5 or 2.1.3 next to Latin is skipped above; here only plain numbers */
       return m.replace(/,/g,'٬').replace(/\./g,'٫').replace(/[0-9]/g,function(c){ return D.charAt(+c) });
     });
