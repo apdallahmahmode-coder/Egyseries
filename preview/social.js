@@ -378,10 +378,10 @@ async function probePublic() {
   if (S.pub !== null) return S.pub;
   try {
     const { collection, query, limit, getDocs } = await fb();
-    /* RULE (مراجعة): مفيش انتظار مفتوح — ٨ ثواني وبعدها نرجع false، والفشل مش بيتخزّن عشان «جرّب تاني» يعيد المحاولة */
+    /* RULE (مراجعة): مفيش انتظار مفتوح — ٢٠ ثانية سقف أقصى (قراءة Firestore الباردة بتاخد ١٤ ثانية على long polling) وبعدها نرجع false، والفشل مش بيتخزّن عشان «جرّب تاني» يعيد المحاولة */
     await Promise.race([
       getDocs(query(collection(S.db, "reviews"), limit(1))),
-      new Promise((_, rej) => setTimeout(() => rej(new Error("cz-timeout")), 8000))
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cz-timeout")), 20000))
     ]);
     S.pub = true;
   } catch (e) {

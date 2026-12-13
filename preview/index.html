@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1645';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1650';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -2035,7 +2035,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b309';
+var BUILD='2026-12-13b310';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4243,19 +4243,19 @@ function wrate(id){
 async function czRatPaint(id){
   var host=document.getElementById('czRat'); if(!host) return;
   var body=document.getElementById('czRatBody'); if(!body) return;
-  var M=window.czSocial; if(!M){ body.innerHTML='<div class="rvempty">…</div>'; setTimeout(function(){ try{ czRatPaint(id) }catch(e){} }, 900); return }
+  var M=window.czSocial; if(!M){ body.innerHTML='<div class="rvempty">بيتحمّل…</div>'; setTimeout(function(){ try{ czRatPaint(id) }catch(e){} }, 900); return }
   var ok=false; try{ ok=await M.probePublic() }catch(e){ ok=false }
   if(!ok){ body.innerHTML='<div class="rvempty">المراجعات المشتركة لسه متفعّلتش على السيرفر، فمفيش تقييمات تتعرض دلوقتي.</div>'; return }
   var list=[];
   /* RULE (مراجعة): قراءة Firestore ممكن تعلّق — لازم timeout ورسالة واضحة بدل «…» للأبد */
-  var _to=function(pr,ms){ return Promise.race([pr, new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('timeout')) }, ms||8000) })]) };
+  var _to=function(pr,ms){ return Promise.race([pr, new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('timeout')) }, ms||20000) })]) };
   try{
-    var F=await _to(M.fb(),8000);
+    var F=await _to(M.fb(),20000);
     /* a work that absorbed a duplicate id can have reviews filed under the old id:
        read the canonical id and every id that maps to it, and merge by doc id. */
     var qids=[id].concat(waliasOf(id));
     for(var _qi=0;_qi<qids.length;_qi++){
-      var snap=await _to(F.getDocs(F.query(F.collection(M.state.db,'reviews'),F.where('workId','==',qids[_qi]),F.limit(50))),8000);
+      var snap=await _to(F.getDocs(F.query(F.collection(M.state.db,'reviews'),F.where('workId','==',qids[_qi]),F.limit(50))),20000);
       snap.forEach(function(d){ var o=Object.assign({_id:d.id}, d.data()); if(!list.some(function(x){ return x._id===o._id })) list.push(o) });
     }
   }catch(e){ body.innerHTML='<div class="rvempty">مش قادر أوصل للسيرفر دلوقتي — التقييمات هتظهر أول ما الاتصال يرجع. <button class="ib" id="czRvRetry">جرّب تاني</button></div>'; var _rb=document.getElementById('czRvRetry'); if(_rb) _rb.onclick=function(){ try{ czRatPaint(id) }catch(_e){} }; return }
@@ -6221,7 +6221,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-13-2"></script>
+<script type="module" src="social.js?v=2026-12-13-3"></script>
 <script type="module" src="community.js?v=2026-12-11-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{
