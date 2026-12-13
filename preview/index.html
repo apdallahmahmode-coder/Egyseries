@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-0820';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-0825';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1447,6 +1447,10 @@ body[data-view="gsearch"] .wrap.home{display:none}
   .whead h1{font-size:20px;line-height:1.35}
   .wph.wland{margin-top:10px}
 }
+
+/* RULE (مراجعة): عناوين مختلطة عربي/لاتيني كانت بتطلع بترتيب مقلوب («I .Nawader, Vol»).
+   unicode-bidi:plaintext بيخلي كل عنوان ياخد اتجاهه من أول حرف قوي فيه، مش من اتجاه الصفحة. */
+.sr1 .t,.srow2 .t,.gtx b,.gtx i,.sc2 .t,.wcn b,.albhtx .albt,.gsec h2,.grow .gtx b{unicode-bidi:plaintext;text-align:start}
 </style>
 <div class="wrap view singers">
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>موسيقى</h1><div class="meta" id="smeta"></div></div>
@@ -1976,7 +1980,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b262';
+var BUILD='2026-12-13b263';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
