@@ -346,7 +346,7 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .albph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px;text-align:center;background:linear-gradient(158deg,#2b3346 0%,#1a202c 46%,#0f1219 100%)!important;border:1px solid rgba(58,67,88,.9)!important;overflow:hidden}
 .albph .alph-i{width:22px;height:22px;color:#8b93a5;opacity:.7;margin-bottom:3px;flex:none}
 .albph .alph-s{font-size:10px;line-height:1.25;font-weight:700;color:#e6d3a3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.albcv2.albph .alph-i{width:28px;height:28px}
+.albstrip{display:flex;gap:10px;overflow-x:auto}.albmini{width:104px;flex:none;cursor:pointer}.albmini .albcv2{width:104px;height:104px}.albmini .albt2{font-size:10.5px;max-height:2.6em}.albcv2.albph .alph-i{width:28px;height:28px}
 .albcv2.albph .alph-s{font-size:12px}
 .albt2{font:800 11.5px Alm,sans-serif;color:#e9e4d8;margin-top:6px;line-height:1.35;max-height:2.7em;overflow:hidden}
 .albm2{font:400 10px Alm,sans-serif;color:#8f8778;margin-top:3px}
@@ -2037,7 +2037,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b321';
+var BUILD='2026-12-13b322';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3526,7 +3526,25 @@ function albumPaint(){
       h+='<div class="trkrow" data-trk="'+esc((t.artist||a.singer||'')+'|'+tt+'|'+(a.singer||'')+'|'+(t.duration||''))+'"><span class="no">'+esc(String(t.order||(i+1)))+'</span>'
         +'<span class="tt">'+esc(tt)+'<i>'+esc(t.artist||'')+'</i></span><span class="du">'+esc(t.duration||'--:--')+'</span></div>' }
     h+='</div>';
-  } else h+='<div class="wempty">مفيش تراكات مسجّلة للألبوم ده.</div>';
+  } else {
+    /* RULE (مراجعة): الألبوم من غير تراكات مايبقاش صفحة فاضية — رسالة قصيرة + ألبومات تانية لنفس المطرب */
+    h+='<div class="wempty">مفيش تراكات مسجّلة للألبوم ده لحد دلوقتي.</div>';
+    try{
+      var _sn=(a.singer||(SCUR&&SCUR.name)||'');
+      var _more=[];
+      if(window.ALBX&&_sn){ for(var _q=0;_q<ALBX.length&&_more.length<6;_q++){ var _al=ALBX[_q]; if(!_al||!_al.album_id||_al.album_id===id) continue; if(String(_al.artist||'')!==String(_sn)) continue; _more.push(_al) } }
+      if(_more.length){
+        h+='<div class="albsec"><h2>ألبومات تانية لـ'+esc(_sn)+'</h2><div class="albstrip">';
+        for(var _j=0;_j<Math.min(3,_more.length);_j++){ var _m=_more[_j];
+          var _cv=''; try{ _cv=(window.ALBD&&ALBD.cv&&ALBD.cv[_m.album_id])||'' }catch(e){}
+          h+='<div class="albmini" data-albm="'+esc(_m.album_id)+'">'
+            +( _cv?'<div class="albcv2" style="background-image:url('+esc(_cv)+')"></div>'
+                  :'<div class="albcv2 albph"><span class="alph-l">'+esc(String(_m.title||'?').charAt(0))+'</span></div>')
+            +'<div class="albt2">'+esc(_m.title||'')+'</div></div>' }
+        h+='</div></div>';
+      }
+    }catch(e){}
+  }
   host.innerHTML=h;
 }
 /* RULE: a track row carries the artist as the channel spells it (often Latin) while the song
@@ -3684,6 +3702,8 @@ document.addEventListener('pointerup', function(e){
 document.addEventListener('pointercancel', function(){ _stDrag=null });
 document.addEventListener('click',function(e){
   var t=e.target;
+  var am=t.closest&&t.closest('[data-albm]');
+  if(am){ e.preventDefault(); var aid=am.getAttribute('data-albm'); if(aid&&typeof czAlbumOpen==='function'){ try{ czAlbumOpen(aid,0) }catch(_e){} } return }
   var st=t.closest&&t.closest('[data-st]');
   if(st){
     /* قرار عبدالله ٦ ديسمبر: ٥ نجوم × نصين = ١٠ مستويات، ضغطة واحدة تحدد المستوى، والسحب بيفيّر.
