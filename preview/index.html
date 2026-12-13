@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1505';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1530';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1232,6 +1232,14 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
 .rdc img{width:44px;height:62px;object-fit:cover;border-radius:8px;display:block}
 .rdc b{display:block;font:700 13px Alm,sans-serif;color:#fff}
 .rdc i{display:block;font:600 11px Alm,sans-serif;color:var(--mut);font-style:normal;margin-top:3px}
+
+/* كارت الحرف: حرف الاسم في دايرة بلون من هوية التطبيق بدل المربع الأسود الفاضي */
+.ph{background:linear-gradient(160deg,hsl(var(--h,215),44%,32%),hsl(calc(var(--h,215) + 38),48%,17%))!important;border:1px solid rgba(232,182,74,.22)!important}
+.ph .l{color:#f6e8c6!important;font-weight:800!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.wcp{background:linear-gradient(160deg,hsl(var(--h,215),44%,34%),hsl(calc(var(--h,215) + 38),48%,19%))!important;border:1px solid rgba(232,182,74,.22)}
+.wcp i{color:#f6e8c6!important;font-weight:800}
+.fxpic{background:linear-gradient(160deg,hsl(var(--h,215),44%,34%),hsl(calc(var(--h,215) + 38),48%,19%))!important;border:1px solid rgba(232,182,74,.22)}
+.fxpic span{color:#f6e8c6!important;font-weight:800}
 </style><style>
 .schrail{display:block;padding:0 16px;margin-top:2px}
 .schrail .schch{font:700 11px Alm,sans-serif;color:#e9b54a;margin-top:3px;opacity:.95}
@@ -2020,7 +2028,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b297';
+var BUILD='2026-12-13b298';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3046,7 +3054,7 @@ function pic(x,cls,big){
 /* RULE: __PICS[id] قيمة نصية = مسار الصورة (art/xxx.webp)، والقيمة 1 = الطريقة القديمة sg/<id>.webp */
 function spicSrc(id){ var P=window.__PICS||{}; var v=P[id]; return (typeof v==='string'&&v)?v:('sg/'+id+'.webp') }
   if(x.pic) return '<div class="'+cls+'"><img src="'+spicSrc(x.id)+'" alt="" loading="lazy"></div>';
-  return '<div class="'+cls+' ph"><span class="l">'+esc(x.initial)+'</span></div>';
+  var _nm=String(x.name||''), _fs=_nm.length<=8?30:(_nm.length<=16?24:20); return '<div class="'+cls+' ph" style="--h:'+anhue(x.id||_nm)+'"><span class="l" style="font-size:'+_fs+'px">'+esc(x.initial)+'</span></div>';
 }
 var LATIN_INITIALS={'Tul8te':'T','Uzu':'U','Dizzy DROS':'D','Siilawy':'S','Ahmed Figo':'F','Massari':'M','Bosaina':'B','Zeyne':'Z'};
 /* RULE (عبدالله): «ال» بتتشال بس لو الباقي كلمة قائمة بذاتها. الأسماء اللي «ال» جزء من
@@ -4041,7 +4049,7 @@ var WCHEV='<svg class="wcc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 
 function wcastE(cast){
   var parts=String(cast||'').split(/[،,]/),out='';
   for(var i=0;i<parts.length;i++){ var nm=parts[i].trim(); if(!nm) continue;
-    out+='<a class="wcrl" data-wgo-p="'+esc(nm)+'"><span class="wcp" data-pn="'+esc(nm)+'"><i>'+esc(cinit(nm))+'</i></span><span class="wcn"><b>'+esc(nm)+'</b></span>'+WCHEV+'</a>' }
+    out+='<a class="wcrl" data-wgo-p="'+esc(nm)+'"><span class="wcp" data-pn="'+esc(nm)+'" style="--h:'+anhue(nm)+'"><i>'+esc(cinit(nm))+'</i></span><span class="wcn"><b>'+esc(nm)+'</b></span>'+WCHEV+'</a>' }
   return out;
 }
 function wcastF(list){
@@ -5466,7 +5474,7 @@ function anperson(id){
   anshard('p',id,function(p){
     var head='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
     if(!p){ host.innerHTML=head+'<div class="wempty">مش لاقيين الفنان ده.</div>'; return }
-    var h=head+'<div class="aphd"><div class="fxpic">'+(p.ph?'<img src="anime/img/'+esc(id)+'.jpg" alt="" loading="lazy">':'<span>'+esc(String(p.n||'?').slice(0,1))+'</span>')+'</div>'+
+    var h=head+'<div class="aphd"><div class="fxpic">'+(p.ph?'<img src="anime/img/'+esc(id)+'.jpg" alt="" loading="lazy">':'<span style="--h:'+anhue(p.n||id)+'">'+esc(String(p.n||'?').slice(0,1))+'</span>')+'</div>'+
       '<div class="apcol"><div class="apnm" dir="ltr" style="text-align:right">'+esc(p.n||'')+'</div><div class="apcnt">'+((p.fl||[]).length)+' عمل</div></div></div>';
     var fl=p.fl||[],rows='';
     for(var i=0;i<fl.length;i++){
