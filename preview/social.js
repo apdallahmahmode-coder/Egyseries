@@ -1554,7 +1554,9 @@ function czFavShelves() {
     const arr = czFavArr(k).slice(0, FAVMAX), cells = [];
     for (let i = 0; i < arr.length; i++) { const c = favSlot(k, arr[i], false); if (c) cells.push(c); }
     const filled = cells.length;
-    for (let i = filled; i < FAVMAX; i++) cells.push('<div class="fvcol"><div class="fsl em" data-favadd="' + k + '">+</div></div>');
+    /* RULE: الحد الأقصى للمفضلة اتشال، بس خانات الـ«+» مش تتناسب معاه — بتتحسب على عدد المفضلة الفعلي (٥ على الأقل) */
+    const padTo = Math.min(FAVMAX, Math.max(filled, 5));
+    for (let i = filled; i < padTo; i++) cells.push('<div class="fvcol"><div class="fsl em" data-favadd="' + k + '">+</div></div>');
     h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + favLabel(filled) + '</div></div><div class="fvr">' + cells.join("") + '</div></div>';
   });
   h += '<div class="fvn2">دوس + تختار من الكتالوج، و× تشيل. المفضلة بتتحفظ في حسابك.</div></div>';
