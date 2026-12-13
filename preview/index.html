@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1150';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1205';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -24,6 +24,10 @@ window.czLatT=function(t){ var v=String(t||'');
 /* RULE (مراجعة): خريطة الـalbum ids القديمة → الجديدة، ملف صغير بيتحمّل مرة واحدة */
 window.CZALBMAP=null;
 try{ fetch('album_id_map.json?v='+window.CZV).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j) window.CZALBMAP=j }).catch(function(){}) }catch(e){}
+/* RULE (مراجعة): هيرو الرئيسية بيفضل في الـDOM وهو مخفي على الصفحات التانية، فكان بيسيب
+   h1#hkt بعنوان عمل تاني في شجرة الوصول. بنخفيه دلاليًا على غير الرئيسية. */
+window.czHeroA11y=function(v){ try{ var hb=document.querySelector('.tb.an'); if(!hb) return;
+  if(v==='home') hb.removeAttribute('aria-hidden'); else hb.setAttribute('aria-hidden','true'); }catch(e){} };
 window.czBootRoute=function(){ if(window.__czBootDone) return; window.__czBootDone=1;
   var d=false; try{ if(typeof wroute==='function') d=wroute() }catch(e){}
   if(!d){ try{ if(typeof proute==='function') d=proute() }catch(e){} }
@@ -1010,7 +1014,7 @@ body.fx .czfl-gen{display:none}
 /* ---------- فلاتر جديدة: فين تشوفه / أبيض وأسود / التقييم / الترتيب ---------- */
 #fplat,#fbw,#frate,#fsrt{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;padding:2px 0}
 /* RULE (مراجعة): على الموبايل أزرار الترتيب تفضل في سطر واحد بتمرير أفقي، بدل ما «الأعلى تقييمًا» ينزل لوحده */
-@media(max-width:700px){#fsrt{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#fsrt::-webkit-scrollbar{display:none}}
+@media(max-width:700px){#fsrt{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 18px),transparent 100%)}#fsrt::-webkit-scrollbar{display:none}}
 #fplat::-webkit-scrollbar,#fbw::-webkit-scrollbar,#frate::-webkit-scrollbar,#fsrt::-webkit-scrollbar{display:none}
 #fplat button,#fbw button,#frate button,#fsrt button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 11px;font:700 11.5px Alm,sans-serif;cursor:pointer;white-space:nowrap}
 #fplat button.on,#fsrt button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
@@ -2005,7 +2009,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b280';
+var BUILD='2026-12-13b281';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2257,7 +2261,7 @@ function go(v){
   var cur=navState();
   if(v==='singer'){ var sid=(SCUR&&SCUR.id)||''; if(!(cur.v==='singer'&&cur.sid===sid)) pushNav({v:'singer',sid:sid},'#/singer/'+encodeURIComponent(sid)) }
   else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'){ if(cur.v!==v) pushNav({v:v},'#/'+v) }
-  document.body.setAttribute('data-view',v); if(v==='films'){ try{ frestore() }catch(e){} try{ pltload(); }catch(e){}
+  document.body.setAttribute('data-view',v); try{ if(window.czHeroA11y) window.czHeroA11y(v) }catch(e){}; if(v==='films'){ try{ frestore() }catch(e){} try{ pltload(); }catch(e){}
   try{ rtload(function(){ try{ if(document.body.getAttribute('data-view')==='films'){ fapply(); if(window.FX&&FX.open) fxgrid(1) } }catch(e){} }) }catch(e){} try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ trnLoad() }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
 document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('click',function(){
   var t=n.getAttribute('data-tab'); if(t==='search'){ go('gsearch'); setTimeout(function(){var g=document.getElementById('gq'); if(g)g.focus()},60); return } go(t) }) });
@@ -3863,7 +3867,8 @@ function libRender(){
 
   }
   var am=document.getElementById('ameta');
-  if(am) am.textContent=(items.length+songs.length)? (items.length+songs.length).toLocaleString('en-US')+' في مكتبتك' : '';
+  /* RULE (مراجعة): الرقم لازم يساوي مجموع الأقسام الأربعة */
+  if(am){ var _libTot=(cW||0)+(cH||0)+(cR||0)+(cL||0); am.textContent=_libTot? _libTot.toLocaleString('en-US')+' في مكتبتك' : ''; }
   var chip=function(k,cur,txt){ return '<span class="lchip'+(cur===k?' on':'')+'" data-lf="'+k+'">'+txt+'</span>' };
   var h='<div class="libhd"><div class="libt">الأفلام والمسلسلات</div><div class="libc">'+items.length+'</div></div>';
   if(!items.length){
