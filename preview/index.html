@@ -2035,7 +2035,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b318';
+var BUILD='2026-12-13b319';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4334,9 +4334,10 @@ async function czRatPaint(id){
     }
   }catch(e){ body.innerHTML='<div class="rvempty">مش قادر أوصل للسيرفر دلوقتي — التقييمات هتظهر أول ما الاتصال يرجع. <button class="ib" id="czRvRetry">جرّب تاني</button></div>'; var _rb=document.getElementById('czRvRetry'); if(_rb) _rb.onclick=function(){ try{ czRatPaint(id) }catch(_e){} }; return }
   var cur0=document.getElementById('czRat'); if(!cur0||cur0.getAttribute('data-rid')!==id) return;
-  var rated=list.filter(function(r){ return Math.round(+r.s)>0 });
+  /* RULE (قرار ٦ ديسمبر): التقييم بنص نجمة — بنعدّ ٠.٥ كتقييم صحيح ونحسب المتوسط بالنص */
+  var rated=list.filter(function(r){ return (+r.s)>0 });
   var cnt=rated.length, sum=0, dist={1:0,2:0,3:0,4:0,5:0};
-  rated.forEach(function(r){ var v=Math.round(+r.s); if(v<1||v>5) return; sum+=v; dist[v]++ });
+  rated.forEach(function(r){ var v=+r.s; if(!(v>0&&v<=5)) return; sum+=v; dist[Math.ceil(v)]++ });
   var h='';
   if(!cnt){ h+='<div class="rvempty">لسه محدش قيّم — كن أول واحد</div>' }
   else{
@@ -4349,9 +4350,9 @@ async function czRatPaint(id){
   h+='<div class="rvbtns"><button class="rvb1" id="czRvBtn">قيّم العمل</button><button class="rvb2" id="czRvWrite">اكتب مراجعة</button><span class="rvmine" id="czRvMine"></span></div>';
   body.innerHTML=h;
   var mine=null; try{ var U=M.user(); if(U) mine=list.filter(function(r){ return r.uid===U.uid })[0]||null }catch(e){}
-  var cur=mine?Math.round(+mine.s||0):0;
+  var cur=mine?(+mine.s||0):0;
   var pick=document.createElement('div'); pick.id='czRvPick'; pick.className='rvpick'; pick.style.display='none';
-  var ph=''; for(var i=1;i<=5;i++) ph+='<button data-rs="'+i+'" class="'+(i<=cur?'on':'')+'">★</button>';
+  var ph=''; for(var i=1;i<=5;i++) ph+='<button data-rs="'+i+'" class="'+(i<=Math.ceil(cur)?'on':'')+'">★</button>';
   pick.innerHTML=ph; body.appendChild(pick);
   document.getElementById('czRvBtn').onclick=function(){ pick.style.display=(pick.style.display==='none'?'block':'none') };
   /* RULE: المنتقي كمان بنص نجمة — يمين النجمة i = i، شمالها = i−٠.٥، والسحب على الصف بيغيّر */
@@ -4369,7 +4370,7 @@ async function czRatPaint(id){
     pick.addEventListener('pointermove', function(ev){ if(dragging) paint(at(ev.clientX)) });
     pick.addEventListener('pointerup', function(ev){ if(!dragging) return; dragging=false; var v=at(ev.clientX); pick._pd=1; setTimeout(function(){ pick._pd=0 },500); czRatePick(id, v) });
   })();
-  if(cur){ var mm=document.getElementById('czRvMine'); if(mm) mm.innerHTML='★ تقييمك: '+rvNum(cur)+' من ٥' }
+  if(cur){ var mm=document.getElementById('czRvMine'); if(mm) mm.innerHTML='★ تقييمك: '+rvNum(Number(cur).toFixed(1))+' من ٥' }
   document.getElementById('czRvWrite').onclick=function(){ var t=document.getElementById('czRevTxt'); if(t){ try{ t.scrollIntoView({block:'center',behavior:'smooth'}) }catch(e){} try{ t.focus() }catch(e){} } };
   var revs=list.filter(function(r){ return String(r.t||'').trim().length>0 });
   var head=document.getElementById('czRvHead'), cl=document.getElementById('czRvCount'), lh=document.getElementById('czRvList');
