@@ -17,7 +17,10 @@
       var j2=off+m.length; while(j2<str.length&&str.charAt(j2)===' ') j2++;
       var s2=j2; while(j2<str.length&&str.charAt(j2)!==' '&&str.charAt(j2)!=='\n') j2++;
       var rw=str.slice(s2,j2);
-      if(LAT.test(lw)||LAT.test(rw)) return m;
+      /* قرار عبدالله 2026-12-13: السنة (٤ أرقام) بتفضل عربي-هندي دايماً حتى جنب عنوان لاتيني
+         («Al Baraneya ٢٠٢٦»)، واللاتيني بيفضل بس لأرقام زي Vol./Pt./No. */
+      var isYear=/^[0-9]{4}$/.test(m)&&(+m>=1300&&+m<=2100);
+      if(!isYear&&(LAT.test(lw)||LAT.test(rw))) return m;
       /* a bare dotted number like 1.5 or 2.1.3 next to Latin is skipped above; here only plain numbers */
       return m.replace(/,/g,'٬').replace(/\./g,'٫').replace(/[0-9]/g,function(c){ return D.charAt(+c) });
     });
