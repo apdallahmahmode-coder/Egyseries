@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1310';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1325';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -2008,7 +2008,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b286';
+var BUILD='2026-12-13b287';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3424,11 +3424,11 @@ function albumPaint(){
      listing has titles and durations only. So when the catalogue row exists its tracklist wins,
      and every row opens the real song sheet instead of a title-only stub. */
   if(ca&&(ca.tracks||[]).length){
-        var x=SCUR, cv=(a&&a.cover)||(ALBD&&ALBD.cv&&ALBD.cv[ca.id])||'';
+        var _cix=(window.CZALBIDX&&window.CZALBIDX[ALBCUR])||null; var _cay=(_cix&&_cix[3])?_cix[3]:ca.year; var x=SCUR, cv=(a&&a.cover)||(ALBD&&ALBD.cv&&ALBD.cv[ca.id])||'';
         var hh='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>'
           +'<div class="albhd">'+(cv?'<div class="albcv2" style="background-image:url('+esc(cv)+')"></div>':albCard({title:ca.title,singer:(SCUR&&SCUR.name)||'',year:ca.year},'albcv2'))
           +'<div class="albmeta"><div class="nm">'+esc(czLatT(ca.title))+'</div>'
-          +'<div class="sub">'+(yrOk(ca.year)?esc(yrOk(ca.year))+' · ':'')+ca.tracks.length+' أغنية</div>'
+          +'<div class="sub">'+(yrOk(_cay)?esc(yrOk(_cay))+' · ':'')+ca.tracks.length+' أغنية</div>'
           +'<div class="tyb">'+esc(alxType(ca.type))+'</div>'
           +((SCUR&&SCUR.name)?'<div class="who" data-albsing="'+esc(SCUR.name)+'">'+esc(SCUR.name)+' ←</div>':'')
           +'</div></div><div class="albsec"><h2>التراكات</h2>';
