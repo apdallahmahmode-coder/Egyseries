@@ -3411,7 +3411,7 @@ function albumPaint(){
           +'</div></div><div class="albsec"><h2>التراكات</h2>';
         for(var ci=0;ci<ca.tracks.length;ci++){ var tr=ca.tracks[ci], sid=trkSongId(tr), ttl=(tr&&tr[0])||('تراك '+String(ci+1)), dur=(tr&&tr[1])||0;
           hh+='<div class="trkrow"'+(sid?' data-song="'+esc(sid)+'"':' data-trk="'+esc(((SCUR&&SCUR.name)||'')+'|'+ttl+'|'+((SCUR&&SCUR.name)||''))+'"')+'><span class="no">'+esc(String(ci+1))+'</span>'
-            +'<span class="tt">'+esc(ttl)+'<i>'+esc((SCUR&&SCUR.name)||'')+'</i></span><span class="du">'+esc(dur?mmss(dur):'')+'</span></div>' }
+            +'<span class="tt">'+esc(ttl)+'<i>'+esc((SCUR&&SCUR.name)||'')+'</i></span><span class="du">'+esc(dur?mmss(dur):'--:--')+'</span></div>' }
         host.innerHTML=hh+'</div>'; return
   }
   var hd='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>';
@@ -3428,7 +3428,7 @@ function albumPaint(){
     for(var i=0;i<T.length;i++){ var t=T[i];
       var tt=t.title_ar||t.title||'';
       h+='<div class="trkrow" data-trk="'+esc((t.artist||a.singer||'')+'|'+tt+'|'+(a.singer||'')+'|'+(t.duration||''))+'"><span class="no">'+esc(String(t.order||(i+1)))+'</span>'
-        +'<span class="tt">'+esc(tt)+'<i>'+esc(t.artist||'')+'</i></span><span class="du">'+esc(t.duration||'')+'</span></div>' }
+        +'<span class="tt">'+esc(tt)+'<i>'+esc(t.artist||'')+'</i></span><span class="du">'+esc(t.duration||'--:--')+'</span></div>' }
     h+='</div>';
   } else h+='<div class="wempty">مفيش تراكات مسجّلة للألبوم ده.</div>';
   host.innerHTML=h;
