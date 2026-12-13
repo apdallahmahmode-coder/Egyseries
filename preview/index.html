@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-0845';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-0855';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1451,6 +1451,10 @@ body[data-view="gsearch"] .wrap.home{display:none}
 /* RULE (مراجعة): عناوين مختلطة عربي/لاتيني كانت بتطلع بترتيب مقلوب («I .Nawader, Vol»).
    unicode-bidi:plaintext بيخلي كل عنوان ياخد اتجاهه من أول حرف قوي فيه، مش من اتجاه الصفحة. */
 .sr1 .t,.srow2 .t,.gtx b,.gtx i,.sc2 .t,.wcn b,.albhtx .albt,.gsec h2,.grow .gtx b{unicode-bidi:plaintext;text-align:start}
+
+/* RULE (مراجعة): فلتر الباك دروب لازم يشتغل على الموبايل كمان — النسخة اللي كانت جوه
+   @media(min-width:900px) ماكانتش بتطبق تحت ٩٠٠px فالنص المطبوع في البوستر كان بيبان شبح. */
+img.wbg,.wbg img{filter:blur(34px) brightness(.44) saturate(.9);transform:scale(1.2)}
 </style>
 <div class="wrap view singers">
   <div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>موسيقى</h1><div class="meta" id="smeta"></div></div>
@@ -1980,7 +1984,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b266';
+var BUILD='2026-12-13b267';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -6198,7 +6202,12 @@ document.addEventListener('click',function(e){
     }).catch(tick);
     fetch('articles.json').then(function(r){return r.json()}).then(function(j){ G.arts=j||[]; tick() }).catch(tick);
     fetch('lists.json').then(function(r){return r.json()}).then(function(j){ G.lists=j||[]; tick() }).catch(tick);
-    fetch('crew_index.json').then(function(r){return r.json()}).then(function(j){ G.crew=j||[]; if(G.open) run() }).catch(function(){ G.crew=[] });
+    fetch('crew_index.json').then(function(r){return r.json()}).then(function(j){
+      /* RULE (مراجعة): سجل واحد لكل اسم — كان فيه صفّين لنفس المخرج (٧ أعمال / ١ عمل). */
+      var mm={},oo=[]; (j||[]).forEach(function(c){ var k=N(c.n||''); if(!k) return;
+        if(!mm[k]){ mm[k]={n:c.n,i:c.i||c.n,r:c.r||'',w:(c.w||[]).slice()}; oo.push(mm[k]) }
+        else { mm[k].w=mm[k].w.concat(c.w||[]); if(!mm[k].r&&c.r) mm[k].r=c.r } });
+      G.crew=oo; if(G.open) run() }).catch(function(){ G.crew=[] });
   }
   function rw(x){
     var u=x.u||'';
@@ -6217,7 +6226,13 @@ document.addEventListener('click',function(e){
   function rl(x){ return '<div class="grow" data-list="'+E(x.id)+'"><span class="gth">≡</span><span class="gtx"><b>'+E(x.t||'')+'</b><i>'+E((((x.items||[]).length))+' عمل')+'</i></span></div>' }
   function rcast(x){ return '<div class="grow" data-gcast="'+E(x.n)+'"><span class="gth rd">'+(x.n||'?').charAt(0)+'</span><span class="gtx"><b>'+E(x.n)+'</b><i>'+x.c+' عمل</i></span></div>' }
   function rc(x){ return '<div class="grow" data-gcrew="'+E(x.i||x.n)+'"><span class="gth rd">'+(x.n||'?').charAt(0)+'</span><span class="gtx"><b>'+E(x.n)+'</b><i>'+E((x.r?x.r+' · ':'')+(x.w||[]).length+' عمل')+'</i></span></div><div class="gwlist" id="gwl_'+E(x.i||x.n)+'"></div>' }
-  function ral(x){ return '<div class="grow" data-galb="'+E(x.album_id)+'" data-gsinger="'+E(x.singer||'')+'" data-gtitle="'+E(x.title||'')+'"><span class="gth rd">◎</span><span class="gtx"><b>'+E(x.title||'')+'</b><i>'+E(x.singer||'')+' · ألبوم</i></span></div>' }
+  /* RULE (مراجعة): عنوان لاتيني برقم عربي-هندي ملزوق («Vol.١») بيتظبط لـ«Vol. 1» */
+  function czLatT(t){ var v=String(t||'');
+    var ar=(v.match(/[\u0600-\u06FF]/g)||[]).length, la=(v.match(/[A-Za-z]/g)||[]).length;
+    if(la>ar){ v=v.replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660) });
+      v=v.replace(/\b(Vol|No|Pt|Part|Chapter)\.(?=\S)/gi,'$1. ') }
+    return v }
+  function ral(x){ var _t=czLatT(x.title||''); return '<div class="grow" data-galb="'+E(x.album_id)+'" data-gsinger="'+E(x.singer||'')+'" data-gtitle="'+E(_t)+'"><span class="gth rd">◎</span><span class="gtx"><b>'+E(_t)+'</b><i>'+E(x.singer||'')+' · ألبوم</i></span></div>' }
   /* RULE: البحث بالكلمات كلها بأي ترتيب، والترتيب: بداية الاسم، ثم بداية كلمة، ثم أي مكان.
      الفهرس المطبَّع بيتخزن على العنصر نفسه فمش بيتحسب في كل ضغطة زرار. */
   function gmatch(list,txt,prim,q,toks,ck){
@@ -6267,7 +6282,7 @@ document.addEventListener('click',function(e){
         if(T==='all'||T==='crew') R.crew=gmatch(G.crew||[],function(z){return z.n||''},function(z){return z.n||''},q,toks,'crew');
       }
     }
-    var cap=(T==='all')?12:80, total=R.work.length+R.singer.length+R.alb.length+R.song.length+R.art.length+R.list.length+R.crew.length;
+    var cap=(T==='all')?12:80, total=R.work.length+R.singer.length+R.alb.length+R.song.length+R.art.length+R.list.length+R.crew.length+R.cast.length;
     var gm=el('gmeta'); if(gm) gm.textContent=any?(total?total+' نتيجة':''):'';
     if(!any){ host.innerHTML='<div class="gempty">اكتب اسم عمل أو مطرب أو أغنية أو مقال أو قائمة أو مخرج.<br>وبيتحقّق الهمزات و«ي/ى» و«ة/ه» تلقائيًا، وتقدر تحدّد سنة واحدة.</div>'; return }
     if(!total){
@@ -6277,13 +6292,13 @@ document.addEventListener('click',function(e){
     }
     var h='';
     h+=sec('ممثلون',R.cast.slice(0,cap).map(rcast),R.cast.length,(T==='all'&&R.cast.length>cap)?['crew']:null);
+    h+=sec('مخرجون',R.crew.slice(0,cap).map(rc),R.crew.length,(T==='all'&&R.crew.length>cap)?['crew']:null);
     h+=sec('مطربون',R.singer.slice(0,cap).map(rs),R.singer.length,(T==='all'&&R.singer.length>cap)?['singer']:null);
     h+=sec('أعمال',R.work.slice(0,cap).map(rw),R.work.length,(T==='all'&&R.work.length>cap)?['work']:null);
-    h+=sec('ألبومات',R.alb.slice(0,cap).map(ral),R.alb.length,(T==='all'&&R.alb.length>cap)?['alb']:null);
     h+=sec('أغاني',R.song.slice(0,cap).map(rg),R.song.length,(T==='all'&&R.song.length>cap)?['song']:null);
+    h+=sec('ألبومات',R.alb.slice(0,cap).map(ral),R.alb.length,(T==='all'&&R.alb.length>cap)?['alb']:null);
     h+=sec('مقالات',R.art.slice(0,cap).map(ra),R.art.length,(T==='all'&&R.art.length>cap)?['art']:null);
     h+=sec('قوائم',R.list.slice(0,cap).map(rl),R.list.length,(T==='all'&&R.list.length>cap)?['list']:null);
-    h+=sec('مخرجون',R.crew.slice(0,cap).map(rc),R.crew.length,(T==='all'&&R.crew.length>cap)?['crew']:null);
     host.innerHTML=h;
   }
   function setType(t){ G.type=t; var c=el('gchips'); if(c){ var b=c.querySelectorAll('.gc'); for(var i=0;i<b.length;i++) b[i].classList.toggle('on', b[i].getAttribute('data-gt')===t) } run() }
