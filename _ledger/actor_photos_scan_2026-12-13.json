@@ -1,0 +1,1096 @@
+{
+ "generated": "2026-12-13",
+ "about": "Internal log of the 2026-12-13 pass on the 3,824 artists with no photo. Not shown on the site. Records what was checked and what is left.",
+ "catalog": {
+  "artists": 12018,
+  "with_photo": 8194,
+  "missing": 3824
+ },
+ "ledger_currency": "The 3,824 still missing are exactly the union of the 2026-12-12 scan's page_exists_no_photo (3500) + not_verified (277) + not_found (47). No drift.",
+ "sources_checked": {
+  "elcinema_person_pages": "Confirmed again: pages listed as page_exists_no_photo have no portrait (their og:image is the site default or a related-work poster). No new portraits there.",
+  "elcinema_work_pages": "Cast lists carry no portraits; the thumbnails are other works' posters. Dead end.",
+  "wikidata_wikipedia": "8,754 people fetched (Arab countries, actor/director/writer/composer/tv/stage/voice). 100 of them match a missing artist name. Only 15 carry a portrait image; after identity checks (birth year equal, or one of the artist's catalogue works with its year inside the article) 1 passes: سمرمحمد."
+ },
+ "not_verified_recheck": {
+  "count": 277,
+  "found_on_elcinema": 276,
+  "portrait_url_present": 276,
+  "identity_pass_shared_works_ge_2": 276,
+  "note": "The 2026-12-12 bucket was wrong for these: e.g. جمال سلامة 213 shared works, عمار الشريعي 195, محمود طلعت 146. Name + many shared catalogue works is a clear match.",
+  "image_quality_problem": "170 of the 276 og:image files are one identical site default placeholder (md5 ea2e3b6595af7cafff6a362c12afb6bc) - those people still have no portrait. 106 unique real images remain, and at least some are TV screenshots carrying a channel logo (e.g. محمدعوض shows an MBC مصر bug), so they need a logo/quality filter before any of them goes on the site.",
+  "next_step": "Re-check the 276 one at a time against a second signal (elcinema person page portrait block rather than og:image), drop placeholder and logo-bearing frames, then deploy only clean portraits."
+ },
+ "candidates": {
+  "wikidata_verified": [
+   {
+    "key": "سمرمحمد",
+    "how": "work:آخر الملوك (2010)",
+    "img": "https://upload.wikimedia.org/wikipedia/ar/4/49/%D8%B5%D9%88%D8%B1%D8%A9_%D8%B3%D9%85%D8%B1_%D9%85%D8%AD%D9%85%D8%AF.png?utm_source=ar.wikipedia.org&utm_campaign=api&utm_content=original"
+   }
+  ],
+  "elcinema_recheck_106": [
+   {
+    "key": "محمدعوض",
+    "pid": "1098934",
+    "shared": 100,
+    "size": [
+     320,
+     258
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_55be4eedf16c556dca59318edcf36032a6cca0f47d45f0a9b90dedd64132a5f5.jpg"
+   },
+   {
+    "key": "بسامكوسا",
+    "pid": "1004780",
+    "shared": 10,
+    "size": [
+     320,
+     423
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_e73b23fb275d6c060eea8007ae3da32b43f062bb281eb726ee058fc0207abdce.jpg"
+   },
+   {
+    "key": "فاطمهالحوسني",
+    "pid": "1102192",
+    "shared": 19,
+    "size": [
+     320,
+     368
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_de64147f9bcfc4fda1d5a40bc24e9b7c5eb1686f215e40113f7173af04c26f56.jpg"
+   },
+   {
+    "key": "ايهعبدالله",
+    "pid": "2049981",
+    "shared": 6,
+    "size": [
+     320,
+     213
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_8632f3b3623a784a39494a5a9779395e4cce136ae5804e87c9a691b2082be576.jpg"
+   },
+   {
+    "key": "عليعلام",
+    "pid": "2120159",
+    "shared": 18,
+    "size": [
+     320,
+     405
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_d06ee8fe05067d73b0453950e57b20b3e708f090f4ac96110f3482efef15c70b.jpg"
+   },
+   {
+    "key": "شريفمنصور",
+    "pid": "2094730",
+    "shared": 7,
+    "size": [
+     320,
+     240
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_3e162f094f9742de9cbe2c991c7da14dfa5ebb19aaebb5f67e11597b38653d10.jpg"
+   },
+   {
+    "key": "يوسفسلامه",
+    "pid": "1002264",
+    "shared": 3,
+    "size": [
+     320,
+     298
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_a0c0ee6eb5227d1f63247c9eb75da8ce1025b5ea4dcc78d8a21edd4dc9bf7d5f.jpg"
+   },
+   {
+    "key": "ابراهيمرجب",
+    "pid": "1022270",
+    "shared": 39,
+    "size": [
+     320,
+     320
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_54193489a67c07aba444180daf5555f561fa7a599b9b72639860fe9c135028df.jpg"
+   },
+   {
+    "key": "كريمعلي",
+    "pid": "2328325",
+    "shared": 5,
+    "size": [
+     320,
+     359
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_9829849276a3326145883d1741a470a79a452a772b038534b4d09be1a3266a74.jpg"
+   },
+   {
+    "key": "تامركروان",
+    "pid": "1099288",
+    "shared": 122,
+    "size": [
+     320,
+     213
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_4e5393faca7c0f5d8f7fbe1616c93c9c42e276ab43b64c11397a51eaaff1b6ad.jpg"
+   },
+   {
+    "key": "طارقشراره",
+    "pid": "1010178",
+    "shared": 56,
+    "size": [
+     320,
+     424
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_4be72229a6abea91c4ad13aa6ec2b3bf3266a5d86d85fea95d0eb10e0e417d57.jpg"
+   },
+   {
+    "key": "ايمنبهجتقمر",
+    "pid": "1100721",
+    "shared": 113,
+    "size": [
+     320,
+     341
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_ce7f40b214117d28eabe028cbcb3f773ca073f0cf2a4babdc97de9300c805885.jpg"
+   },
+   {
+    "key": "كوثرمصطفي",
+    "pid": "1101884",
+    "shared": 16,
+    "size": [
+     320,
+     347
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_f89ad6ee8931c178f1cd1acd0026aed8d9905bcb0f4b85ec814afbecf91eaaae.jpg"
+   },
+   {
+    "key": "عليسعد",
+    "pid": "1982087",
+    "shared": 8,
+    "size": [
+     320,
+     320
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_0a685bb1bed74ce9bbe1d80e61f67a7d3383ded5872a68301a1fde7ea6cdcf84.jpg"
+   },
+   {
+    "key": "فاروقالشرنوبي",
+    "pid": "1038834",
+    "shared": 34,
+    "size": [
+     320,
+     323
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_3eeb883ec3e074e6030a60c2b5c1258c830a99a68f7d910a1398889d8ef9219a.jpg"
+   },
+   {
+    "key": "عطيهمحمود",
+    "pid": "1112683",
+    "shared": 7,
+    "size": [
+     320,
+     306
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_a42c66e1992e418713c10ec70690a26cc6debef68e0dc9e51c21c934e7cea359.jpg"
+   },
+   {
+    "key": "وحيدحامد",
+    "pid": "1087034",
+    "shared": 66,
+    "size": [
+     320,
+     442
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_52931b884320e0bc3b70cc312a0845c966d2157b43d0fa091d0846a4ed820182.jpg"
+   },
+   {
+    "key": "ياسرعبدالرحمن",
+    "pid": "1088244",
+    "shared": 89,
+    "size": [
+     320,
+     378
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_c2866bef9eb8cd32c4d06d28ce25b3c5ae6ae2e1fca4a4ce0502b3b82f69253f.jpg"
+   },
+   {
+    "key": "جمالسلامه",
+    "pid": "1032818",
+    "shared": 213,
+    "size": [
+     320,
+     569
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_624eacf7bd068a55f30ee6b76a4df81c50704a5f8a89198c5ca943b9a6b20949.jpg"
+   },
+   {
+    "key": "ابراهيمراديو",
+    "pid": "1977970",
+    "shared": 31,
+    "size": [
+     320,
+     275
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_73e00c96921f41ed65582f0fbd5314e96d3e42fc96c2b335c9f3ff534e374f48.jpg"
+   },
+   {
+    "key": "مدحتالعدل",
+    "pid": "1013356",
+    "shared": 50,
+    "size": [
+     320,
+     177
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_df4e551f1c56fde5608b9695f1bb6e1393c8fdc513acbbcc8e99eb13b4903bb2.jpg"
+   },
+   {
+    "key": "مودياﻹمام",
+    "pid": "1038627",
+    "shared": 70,
+    "size": [
+     320,
+     262
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_1a9886bc42498add527b31986344ed655f8b7cdade458734bbb12727693d026c.jpg"
+   },
+   {
+    "key": "عمارالشريعي",
+    "pid": "1033081",
+    "shared": 195,
+    "size": [
+     320,
+     458
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_78fec01d053dc022ba990dfc7539badd3ee5c8c901617d253ece27759906792e.jpg"
+   },
+   {
+    "key": "محمدالشيخ",
+    "pid": "2152608",
+    "shared": 4,
+    "size": [
+     320,
+     213
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_5d73b23512d5d13fb64881a2b05324fc104cd6bd25c79ee3f3677740cd9fdc01.jpg"
+   },
+   {
+    "key": "حسنابوالسعود",
+    "pid": "1012311",
+    "shared": 109,
+    "size": [
+     320,
+     460
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_4beec101350fae03466c26081de63dda4f66f2392e07a8c56635198470fa7c85.jpg"
+   },
+   {
+    "key": "نجيبمحفوظ",
+    "pid": "1045036",
+    "shared": 112,
+    "size": [
+     320,
+     403
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_368ee966f7b44bac1a7f3de44a47b305465dc870a2e7558a7e228efa14b4a7a4.jpg"
+   },
+   {
+    "key": "معاليالحفناوي",
+    "pid": "1092999",
+    "shared": 96,
+    "size": [
+     320,
+     324
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_1ea5d66aa4dd2080a62db6002923c9d97b029dcc186bf69b1225563bc9d77cac.jpg"
+   },
+   {
+    "key": "محمدعليسليمان",
+    "pid": "1008056",
+    "shared": 47,
+    "size": [
+     320,
+     226
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_f78f666a461ab5697d430edd6d7aa1e07137e6d18db9a5f3f4d9dadeb093ef4d.jpg"
+   },
+   {
+    "key": "احسانعبدالقدوس",
+    "pid": "1059208",
+    "shared": 94,
+    "size": [
+     320,
+     353
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_8f9533a77a7196f9a770a6fdebf46d409149ce87f4d63d1638ff75fcaf82d844.jpg"
+   },
+   {
+    "key": "بليغحمدي",
+    "pid": "1065237",
+    "shared": 90,
+    "size": [
+     320,
+     365
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_b0ab4f0025c55fa02e15cd1dd541f2fa036065af086b444831a3eec0ede7d4c5.jpg"
+   },
+   {
+    "key": "احمدصدقي",
+    "pid": "1059439",
+    "shared": 67,
+    "size": [
+     320,
+     427
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_3d4911c493557747be3a896843cfdaa17ea3bcec417d57da625a638df8f95afd.jpg"
+   },
+   {
+    "key": "مصطفيالحلواني",
+    "pid": "1104312",
+    "shared": 57,
+    "size": [
+     320,
+     214
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_a11abf6f5efc0a9b852183209813aa1eb7ea17772fdd94b31a78607a89c67008.jpg"
+   },
+   {
+    "key": "محمدمدحت",
+    "pid": "1979883",
+    "shared": 51,
+    "size": [
+     320,
+     410
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_d18fb82f2ec49280caa9901897db987f84568490dafb4a7ca0fe348d5aa22cb8.jpg"
+   },
+   {
+    "key": "هشامعباس",
+    "pid": "1983551",
+    "shared": 24,
+    "size": [
+     320,
+     407
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_7e2ca1ee682988058b1459f842ffcb0ee738b4883044bf35c495458505a94f63.jpg"
+   },
+   {
+    "key": "عمروسميرعاطف",
+    "pid": "1102225",
+    "shared": 34,
+    "size": [
+     320,
+     320
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_7464d0baad409f0c53bbfc83ded247791fbe8cdd33ad990561a81d9ed9b402b2.jpg"
+   },
+   {
+    "key": "محمداسماعيلامين",
+    "pid": "1982230",
+    "shared": 21,
+    "size": [
+     320,
+     213
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_4921c5c5b2ffce09cfb56685b3a90179efc77df6712455f5899fa1aacc9befab.jpg"
+   },
+   {
+    "key": "ايمنسلامه",
+    "pid": "1101878",
+    "shared": 25,
+    "size": [
+     320,
+     364
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_a64edffb498b0d4aaae38d44ea12103d3914457e099db8e93c2ba62e3ecb88d7.jpg"
+   },
+   {
+    "key": "وليدسعد",
+    "pid": "1983010",
+    "shared": 34,
+    "size": [
+     320,
+     398
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_f94475a663ce0b82b729f3773946249659ef217ddb61491db4d8c2b93169079f.jpg"
+   },
+   {
+    "key": "خالدداغر",
+    "pid": "1992924",
+    "shared": 35,
+    "size": [
+     320,
+     426
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_237bc4cdfe31a223e28ccf923d7ea5b7a021ba272154cc2f37ff58626c30604c.jpg"
+   },
+   {
+    "key": "احمدعبدالشافي",
+    "pid": "1977553",
+    "shared": 19,
+    "size": [
+     320,
+     300
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_7d0c5f901f933c584450ad3177ab3a48e75018b1300997b6f4d3a2f1bc70674b.jpg"
+   },
+   {
+    "key": "بهاءالدينابراهيم",
+    "pid": "1102521",
+    "shared": 30,
+    "size": [
+     320,
+     240
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_685a7a246177d5214a427c8cdb7704497eaf6b29cbf49a4468244d297350ad9c.jpg"
+   },
+   {
+    "key": "عبدالسلامامين",
+    "pid": "1109428",
+    "shared": 48,
+    "size": [
+     320,
+     439
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_1d62a20e499c0a8a019e620905dbe3db65d6b93431cd2d208cbdce74a53f3940.jpg"
+   },
+   {
+    "key": "بخيتبيومي",
+    "pid": "1979037",
+    "shared": 26,
+    "size": [
+     320,
+     180
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_50c960c6df6f9192e92a090acc2b1f56a30d71a05eedc94ca398a1080751c423.jpg"
+   },
+   {
+    "key": "فوادحجاج",
+    "pid": "1111668",
+    "shared": 6,
+    "size": [
+     320,
+     211
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_9b1cf46a0fb30391b37d9edfbdf58c818bbd81d935271a6d1bd82eaebc057965.jpg"
+   },
+   {
+    "key": "ثروتاباظه",
+    "pid": "1072849",
+    "shared": 37,
+    "size": [
+     320,
+     426
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_ca7ef47a08e6835415b9e6048f3691fea3b0bf72af4e4680256714db131e2ca9.jpg"
+   },
+   {
+    "key": "اشرفمحروس",
+    "pid": "1993589",
+    "shared": 18,
+    "size": [
+     320,
+     395
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_ab2a02b6efd6d82120e9efddabca978473483d37edc4b7ea9170f8173fba9d1b.jpg"
+   },
+   {
+    "key": "منيرالوسيمي",
+    "pid": "1098674",
+    "shared": 35,
+    "size": [
+     320,
+     441
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_7f0b57c6f3f84135dc86da489406938471dff334bddfda833f10fa9d8b7c09ff.jpg"
+   },
+   {
+    "key": "صلاحالجهيني",
+    "pid": "2007350",
+    "shared": 14,
+    "size": [
+     320,
+     480
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_4bd345a16388b09eba87f3b1c0c1b6ec5f5111e9d073efbf3e78b571c7d4ffc0.jpg"
+   },
+   {
+    "key": "محمودطلعت",
+    "pid": "1016754",
+    "shared": 146,
+    "size": [
+     320,
+     448
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_88fc78da22c0304b3bffbe3e4aa81f995a796cc47bb0652538ff753824aebf77.jpg"
+   },
+   {
+    "key": "بلالفضل",
+    "pid": "1045300",
+    "shared": 25,
+    "size": [
+     320,
+     320
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_849b5d7302bec42dc3707b5639016543c3265bda684d4c6fe910d48607039444.jpg"
+   },
+   {
+    "key": "باهرالحريري",
+    "pid": "1005545",
+    "shared": 23,
+    "size": [
+     320,
+     371
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_234adf6d63e40621403f61bbd69830b6e0b99af1b55dde5234c9ecd1ce81cb6a.jpg"
+   },
+   {
+    "key": "صلاحفايز",
+    "pid": "1098666",
+    "shared": 15,
+    "size": [
+     320,
+     312
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_84329045c29b42c47335610d4a13cb09b040db43312fab6314d62c7fe41c3994.jpg"
+   },
+   {
+    "key": "عبدالرحيممنصور",
+    "pid": "1105652",
+    "shared": 32,
+    "size": [
+     320,
+     286
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_11cf16ce00f36b510e2ccd88e5efd18c6f89306f09122ce769e63f85a7ab36ed.jpg"
+   },
+   {
+    "key": "عبدالوهابمحمد",
+    "pid": "1086148",
+    "shared": 48,
+    "size": [
+     320,
+     465
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_a3ef9cfab859a104f10c0dab7443820f621199631ebdb4af35f280bddbb8cb67.jpg"
+   },
+   {
+    "key": "سميرالطاير",
+    "pid": "1015559",
+    "shared": 56,
+    "size": [
+     320,
+     462
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_65332de130cb4a9fb50b6d605a5565fc8c3e28fb6ce99cfc007f965d4a1c1c21.jpg"
+   },
+   {
+    "key": "جليلالبنداري",
+    "pid": "1048573",
+    "shared": 56,
+    "size": [
+     320,
+     368
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_4c03cfd12bbb9139a42a5e01964f261a9ba5ef09da0669302d5a6dec84319aa9.jpg"
+   },
+   {
+    "key": "طارقمدكور",
+    "pid": "2088157",
+    "shared": 16,
+    "size": [
+     320,
+     451
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_d81bf39db6b0ae26e8329064bf084dff2237bd8f6496a716368252e63f96b6bf.jpg"
+   },
+   {
+    "key": "وايلحمدي",
+    "pid": "1101253",
+    "shared": 28,
+    "size": [
+     320,
+     480
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_4a15c5086ca0f7941d6d772bce73cabbde9347ebba62d78cfb3abb8b0c4a3109.jpg"
+   },
+   {
+    "key": "احمدعليموسي",
+    "pid": "1996209",
+    "shared": 7,
+    "size": [
+     320,
+     339
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_451a4319d7e87ddd24b64fdf2fd639c6c05ab5662f5d5509bc28180b8aa0b29e.jpg"
+   },
+   {
+    "key": "خالدنبيل",
+    "pid": "1995795",
+    "shared": 22,
+    "size": [
+     320,
+     343
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_8aabfc904b83c61942ddce8f8e0ab3ad60ac154f0bb4e0af2cfc97bf75622b97.jpg"
+   },
+   {
+    "key": "اميرهابوالفتوح",
+    "pid": "1108961",
+    "shared": 16,
+    "size": [
+     320,
+     320
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_602f2434342b2828cfbc84f073bdaf37a040a779dd44bb87023d190bb69b281b.jpg"
+   },
+   {
+    "key": "سميرعبدالعظيم",
+    "pid": "1001026",
+    "shared": 27,
+    "size": [
+     320,
+     245
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_e316ab811150c2d9b8dece1d88b18a36a87b2fc013cd692a1cf4299a46e99d56.jpg"
+   },
+   {
+    "key": "انورعبدالله",
+    "pid": "1069855",
+    "shared": 31,
+    "size": [
+     320,
+     240
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_52b51f5cf5d70de22261311e59a3ee3d0abae236686056980a5d712de466e4fd.jpg"
+   },
+   {
+    "key": "اميرعبدالمجيد",
+    "pid": "1107027",
+    "shared": 19,
+    "size": [
+     320,
+     390
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_a05fd9a819fbef8e01b71b3c948e2274801abdc3dbc10ae675462a670b1e34b5.jpg"
+   },
+   {
+    "key": "احمدرمضان",
+    "pid": "1979897",
+    "shared": 14,
+    "size": [
+     320,
+     568
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_9e99d2e46b9a5abc324d7723447bac338e0912411321e037bb93a882649a35b7.jpg"
+   },
+   {
+    "key": "عبدالعظيمعويضه",
+    "pid": "1054985",
+    "shared": 40,
+    "size": [
+     320,
+     234
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_ad69a5c6e56cf457db48f7d05af7c36c66d70034796aa87cdf3438d674d51464.jpg"
+   },
+   {
+    "key": "عبدالحميدابوزيد",
+    "pid": "1104113",
+    "shared": 20,
+    "size": [
+     320,
+     394
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_9576706aca105e2ac666f368ca290859e0d0944ccdcd4966f75c6bb2b32f0a1a.jpg"
+   },
+   {
+    "key": "حسندنيا",
+    "pid": "2006054",
+    "shared": 22,
+    "size": [
+     320,
+     515
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_8bbfb280969311db3fc7fa48e369d675001a228e3a635db3e0056b0a61b915ae.jpg"
+   },
+   {
+    "key": "ابراهيمالورداني",
+    "pid": "1085695",
+    "shared": 29,
+    "size": [
+     320,
+     353
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_f8e66b677a23703c0eb24cce07aff75e7e2e9398c5db6dabafd0bedc9425ea32.jpg"
+   },
+   {
+    "key": "سيددرويش",
+    "pid": "1981076",
+    "shared": 15,
+    "size": [
+     320,
+     545
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_6865977979307bad3d423e0984e3d70ee5ca60c98a660e4e27b2e2e9f03e4539.jpg"
+   },
+   {
+    "key": "محمدالفولي",
+    "pid": "2140888",
+    "shared": 5,
+    "size": [
+     320,
+     318
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_2d24a89c0a7fe1069d8eabff76e3b551851203cbb05e8efe11d4f03aaea1d71d.jpg"
+   },
+   {
+    "key": "سميرحبيب",
+    "pid": "1978112",
+    "shared": 15,
+    "size": [
+     320,
+     320
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_c5f527817b00e0a08230b6f0b060f4808a45c906d079d4a5ed3981c97a540e3c.jpg"
+   },
+   {
+    "key": "احمدشتا",
+    "pid": "2133989",
+    "shared": 8,
+    "size": [
+     320,
+     440
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_c046a27c2d660b036637691a1002f0292795bf76ca6ac52010eba19e308e4d9c.jpg"
+   },
+   {
+    "key": "علاءالكاشف",
+    "pid": "1086595",
+    "shared": 27,
+    "size": [
+     320,
+     225
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_65ef0b8d7b47437c497e93e75b6516df463a6dddf03e2f720e1ab9424aed64d1.jpg"
+   },
+   {
+    "key": "احمدشفيقكامل",
+    "pid": "1995349",
+    "shared": 11,
+    "size": [
+     320,
+     504
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_8d6262368b429b6778e18a10ccf7c01733dc4660c4d02f3c46c9aed1f55cfb36.jpg"
+   },
+   {
+    "key": "فراجاسماعيل",
+    "pid": "1090155",
+    "shared": 14,
+    "size": [
+     320,
+     435
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_a8cd8ae1ba8272c897577d82af2e21c6d927870c3b6c86f1702a4e60a679c367.jpg"
+   },
+   {
+    "key": "لينينالرملي",
+    "pid": "1025730",
+    "shared": 26,
+    "size": [
+     320,
+     228
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_c9df11c4abfc9769f526cb10f5dbe4b2e20f929635af52f28b91c628ec3d9d21.jpg"
+   },
+   {
+    "key": "اقبالبركه",
+    "pid": "2003925",
+    "shared": 11,
+    "size": [
+     320,
+     320
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_86104f16b65b46004a4b4061981a26d216502c4eb887d746f01782ad00f290a5.jpg"
+   },
+   {
+    "key": "جوزيففوزي",
+    "pid": "2006726",
+    "shared": 24,
+    "size": [
+     320,
+     266
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_1bd267479794c44c2a29090e9ec0b2d4fa9ac1a0b341ecd026b09472e93ebe7d.jpg"
+   },
+   {
+    "key": "سماحالحريري",
+    "pid": "1101694",
+    "shared": 25,
+    "size": [
+     320,
+     375
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_7cb0093e022ca05edd2cb06670c7293d07ab2e107079935e1eba371053f0061b.jpg"
+   },
+   {
+    "key": "عبدالرحمنشوقي",
+    "pid": "1093733",
+    "shared": 15,
+    "size": [
+     320,
+     427
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_07b511c5595192475896f6b01e884f4e0ae8ac8a825bd9c2bac8bf9bfffdd4d1.jpg"
+   },
+   {
+    "key": "نجلاءالحديني",
+    "pid": "1978891",
+    "shared": 15,
+    "size": [
+     320,
+     437
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_13e5b9679210402f8cfb084c880112676116ec4139ae2a94cff76c69c49ade8c.jpg"
+   },
+   {
+    "key": "محمدعدويه",
+    "pid": "1998559",
+    "shared": 16,
+    "size": [
+     320,
+     320
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_9745095f84a0f736dcae3505cbb4eea5312f71f6c6187f91c8ed0853cc55333d.jpg"
+   },
+   {
+    "key": "ماجدعرابي",
+    "pid": "1074091",
+    "shared": 15,
+    "size": [
+     320,
+     288
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_ca3db8f0d64eeeb8766dadf9622c8afaa2cd43c6d023576b8718585639b79b5b.jpg"
+   },
+   {
+    "key": "حسنعطيه",
+    "pid": "1978028",
+    "shared": 14,
+    "size": [
+     320,
+     429
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_4776407cd447cf552f28079738898aab895f65f3cc6d6f4c4e0b1ebdacf568b1.jpg"
+   },
+   {
+    "key": "رووفتوفيق",
+    "pid": "1079707",
+    "shared": 12,
+    "size": [
+     320,
+     367
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_07b0c1aa9dad5ca35b6d075827cdb0dafe7fd1cf60a2d49668e07e22d7cd253b.jpg"
+   },
+   {
+    "key": "حسينمصطفيمحرم",
+    "pid": "1992250",
+    "shared": 14,
+    "size": [
+     320,
+     443
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_61380a5ca8ad20d55df49a670f8ac371b5d51c502603d59e25e63a3a680eb40c.jpg"
+   },
+   {
+    "key": "مصطفيزايد",
+    "pid": "2072179",
+    "shared": 12,
+    "size": [
+     320,
+     374
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_60b12eaefba708bb257112fd0a2b11986e41eda21859986cb0cef6fc8b06794b.jpg"
+   },
+   {
+    "key": "ابراهيمالترزي",
+    "pid": "2055489",
+    "shared": 6,
+    "size": [
+     320,
+     358
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_e63af4ce3d095b52dd1dfd49eef74c572617ea7845eb2f0e5374d33ff7eb6bca.jpg"
+   },
+   {
+    "key": "اسعدعبدالمجيد",
+    "pid": "2160493",
+    "shared": 3,
+    "size": [
+     320,
+     317
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_8290f41ef8d66954b5d404e67c85386d16a18e51756a67b2eb7916f92803819e.jpg"
+   },
+   {
+    "key": "جورجبرناردشو",
+    "pid": "1979454",
+    "shared": 4,
+    "size": [
+     320,
+     320
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_367a01dee57be6429918ac7a34365a7ce108cea0ca73cb8ebdc55c0608570e6c.jpg"
+   },
+   {
+    "key": "منصورالشادي",
+    "pid": "2084264",
+    "shared": 5,
+    "size": [
+     320,
+     294
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_8169c0fd1d2c6b6c5547c487eb50ad85e9327a15fb2a13839664bc6c31cf45a2.jpg"
+   },
+   {
+    "key": "عصمتحمدي",
+    "pid": "1107506",
+    "shared": 11,
+    "size": [
+     320,
+     184
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_a6e6390ef2612a14312beca886f8b85aa6386e32789d9d447392eb57ff29b92c.jpg"
+   },
+   {
+    "key": "شيماءعلي",
+    "pid": "1103092",
+    "shared": 10,
+    "size": [
+     320,
+     322
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_255e25698f72c9f899de5044297baed2283c2b0411a1adc316ff232332a3c95b.jpg"
+   },
+   {
+    "key": "اميرهمحمد",
+    "pid": "1102715",
+    "shared": 11,
+    "size": [
+     320,
+     319
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_cb3fe76adc1e5f248828e0fce2ace897fb33fe65c6844b34ef9a2c3b771e33ec.jpg"
+   },
+   {
+    "key": "سماح",
+    "pid": "1102614",
+    "shared": 4,
+    "size": [
+     320,
+     395
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_2709cc919658b8a8f31de23b38b92809f728a18a2400c28520c81a9e5478bc9d.jpg"
+   },
+   {
+    "key": "ابراهيمعبدالله",
+    "pid": "1102770",
+    "shared": 5,
+    "size": [
+     320,
+     313
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_935f11429a9bf33f12b1a6e4d8572c850095dc9497689de2a8743fcf7a14f486.jpg"
+   },
+   {
+    "key": "جورجاسكندر",
+    "pid": "2125361",
+    "shared": 4,
+    "size": [
+     320,
+     365
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_637ad2ec35bd77ffdbe5aabf0ce9e2c1b5e43b9c914dfe15b6d9e328ea7ac7ce.jpg"
+   },
+   {
+    "key": "سمرمحمد",
+    "pid": "1017135",
+    "shared": 13,
+    "size": [
+     320,
+     214
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_8c9fa81b571367ff991aee12c46aa116b535777e6e08feafc34d2104f0ad0fef.jpg"
+   },
+   {
+    "key": "عليالحسيني",
+    "pid": "1982090",
+    "shared": 7,
+    "size": [
+     320,
+     412
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_2fcbeb43470f62707408a19102ca9536a2e0c28d7895edb30b3f7c655e9d8e98.jpg"
+   },
+   {
+    "key": "عليسلطان",
+    "pid": "1102616",
+    "shared": 6,
+    "size": [
+     320,
+     253
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_63c4220ca35bac73de81c7a952763c0f8206323b20125a2284de5183b8e0d696.jpg"
+   },
+   {
+    "key": "ليليعبدالله",
+    "pid": "1996555",
+    "shared": 6,
+    "size": [
+     320,
+     319
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_bcad10f18d3e362b2f053ef63996dbdffe66a5541ad8ce18bd136e746a10e28f.jpg"
+   },
+   {
+    "key": "محمدعياد",
+    "pid": "2010953",
+    "shared": 3,
+    "size": [
+     320,
+     340
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_04db78e6009f2f1e0d5399453b8e325d75aed07ababea2fbfab0033f6668a571.jpg"
+   },
+   {
+    "key": "مروهكرم",
+    "pid": "2181137",
+    "shared": 5,
+    "size": [
+     320,
+     400
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_d95749473fa67f2500de43b62b3654062568e9799b009707ef846495e3a8aefe.jpg"
+   },
+   {
+    "key": "هالهابراهيم",
+    "pid": "1998327",
+    "shared": 13,
+    "size": [
+     320,
+     362
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_12bdcc78bcc33c04a2e2d815c974f58cd613478e16c0e6e86a71f41b94775494.jpg"
+   },
+   {
+    "key": "ناصرمحمد",
+    "pid": "1102753",
+    "shared": 6,
+    "size": [
+     320,
+     346
+    ],
+    "url": "https://media0110.elcinema.com/uploads/_320x_5509e0b2cb5f7afc065bbbcc515a56b067676abf81bc4ecd92274859d1394071.jpg"
+   }
+  ]
+ },
+ "batch_status": "No photo was published in this pass."
+}
