@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-13-1420';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-13-1425';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1013,7 +1013,9 @@ body.fx .czfl-gen{display:none}
 /* ---------- فلاتر جديدة: فين تشوفه / أبيض وأسود / التقييم / الترتيب ---------- */
 #fplat,#fbw,#frate,#fsrt{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;padding:2px 0}
 /* RULE (مراجعة): على الموبايل أزرار الترتيب تفضل في سطر واحد بتمرير أفقي، بدل ما «الأعلى تقييمًا» ينزل لوحده */
-@media(max-width:700px){#fsrt{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 18px),transparent 100%)}#fsrt::-webkit-scrollbar{display:none}}
+@media(max-width:700px){#fsrt{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 18px),transparent 100%)}
+  #fsrt button{padding:6px 6px;font-size:11px}
+  #fsrt{gap:5px}#fsrt::-webkit-scrollbar{display:none}}
 #fplat::-webkit-scrollbar,#fbw::-webkit-scrollbar,#frate::-webkit-scrollbar,#fsrt::-webkit-scrollbar{display:none}
 #fplat button,#fbw button,#frate button,#fsrt button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 11px;font:700 11.5px Alm,sans-serif;cursor:pointer;white-space:nowrap}
 #fplat button.on,#fsrt button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
@@ -2013,7 +2015,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-13b291';
+var BUILD='2026-12-13b292';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
