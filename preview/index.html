@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-14-1146';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-14-1205';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -1262,6 +1262,10 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
 .schrail .schch{font:700 11px Alm,sans-serif;color:#e9b54a;margin-top:3px;opacity:.95}
 .schrail .nowrow{display:flex;gap:12px;overflow-x:auto;padding:2px 0 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .schrail .nowrow::-webkit-scrollbar{display:none}
+.schrail .tp.past{opacity:.5}
+.schrail .tp.past .tpk{font:700 9px Alm,sans-serif;color:#8b93a7;text-decoration:none;margin-inline-start:3px}
+.schrail .tp.nxt{border-color:rgba(232,182,74,.65);color:#e8b64a}
+.schrail .tp .tpk.nx{font:700 9px Alm,sans-serif;color:#e8b64a;margin-inline-start:3px}
 .schrail .ccard{flex:0 0 128px;scroll-snap-align:start;cursor:pointer}
 .schrail .ccard .cb{width:128px}
 .schrail .ct{font-size:12px;line-height:1.25;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2051,7 +2055,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b358';
+var BUILD='2026-12-14b359';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -7032,16 +7036,28 @@ function schPaint(){
     var rows=SCH.days[ks[i]]||[];
     for(var j=0;j<rows.length;j++){
       var e=rows[j], id=e.work_key; if(!id) continue;
-      if(!map[id]){ map[id]={t:e['title'],ch:e['channel'],po:e['poster'],ts:{}}; order.push(id) }
-      for(var k=0;k<(e.times||[]).length;k++) map[id].ts[e.times[k].start]=1;
+      if(!map[id]){ map[id]={t:e['title'],ch:e['channel'],po:e['poster'],ts:{},nx:''}; order.push(id) }
+      if(e['next']) map[id].nx=e['next'];
+      for(var k=0;k<(e.times||[]).length;k++){
+        var _t=e.times[k];
+        /* RULE (مراجعة): المواعيد اللي عدّت بتفضل معروضة ومعلّمة «فات» بدل ما تختفي،
+           واللي جاي بيتعلّم — البيانات بتيجي من builder المواعيد بحقول past وnext. */
+        if(!(_t.start in map[id].ts)) map[id].ts[_t.start]=!!_t.past;
+      }
     }
   }
   function first(id){ var s=Object.keys(map[id].ts).sort(); return s.length?s[0]:'99:99' }
-  order.sort(function(a,b){ var x=first(a), y=first(b); return x<y?-1:(x>y?1:0) });
+  /* الترتيب بالميعاد الجاي الأول، ولو مفيش جاي نرجع لأول ميعاد */
+  function key(id){ var n=map[id].nx; return n?n:first(id) }
+  order.sort(function(a,b){ var x=key(a), y=key(b); return x<y?-1:(x>y?1:0) });
   var h='<div class="nowrow">';
   for(var n=0;n<order.length;n++){
     var w=map[order[n]], tl=Object.keys(w.ts).sort(), ps='';
-    for(var m=0;m<tl.length;m++) ps+='<span class="tp">'+sch12(tl[m])+'</span>';
+    for(var m=0;m<tl.length;m++){
+      var _p=!!w.ts[tl[m]], _nx=(w.nx&&w.nx===tl[m]);
+      ps+='<span class="tp'+(_p?' past':'')+(_nx?' nxt':'')+'">'+sch12(tl[m])
+        +(_p?'<i class="tpk">فات</i>':(_nx?'<i class="tpk nx">الجاي</i>':''))+'</span>';
+    }
     h+='<div class="ccard" data-sch="'+esc(order[n])+'"><div class="cb">'
       +(w.po?'<img src="'+esc(w.po)+'" alt="" loading="lazy" decoding="async">':'')
       +'</div><div class="ct">'+esc(w.t)+'</div><div class="schch">'+esc(w.ch)+'</div><div class="tps">'+ps+'</div></div>';
