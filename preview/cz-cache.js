@@ -32,19 +32,26 @@ var origFetch=window.fetch?window.fetch.bind(window):null;
 if(!origFetch) return;
 
 /* ---------- IndexedDB ---------- */
-var dbp=null;
+var dbp=null, DBWAIT=2500;
 function db(){
   if(dbp) return dbp;
   dbp=new Promise(function(res,rej){
     if(!window.indexedDB){ rej(0); return }
-    var r=indexedDB.open(DBNAME,DBVER);
+    var r=indexedDB.open(DBNAME,DBVER), done=0;
+    /* RULE (١٥ ديسمبر): فتح IndexedDB ممكن يتعلّق للأبد لو اتصال قديم (تاب تاني أو نسخة
+       سابقة من التطبيق) فاتح النسخة القديمة — الـopen بيستنى onblocked ومبيوصلش لحاجة.
+       قبل كده ده كان بيخلّي **كل** fetch لملف JSON معلّق، فالصفحة تفضل فاضية من غير أي خطأ.
+       دلوقتي: مهلة ٢.٥ ثانية + onblocked = نرجع من غير كاش ونكمّل من الشبكة. */
+    var tm=setTimeout(function(){ if(!done){ done=1; rej('timeout') } },DBWAIT);
+    function fail(v){ if(done) return; done=1; clearTimeout(tm); rej(v) }
     r.onupgradeneeded=function(){
       var d=r.result;
       if(!d.objectStoreNames.contains(BODY)) d.createObjectStore(BODY);
       if(!d.objectStoreNames.contains(INDEX)) d.createObjectStore(INDEX);
     };
-    r.onsuccess=function(){ res(r.result) };
-    r.onerror=function(){ rej(r.error) };
+    r.onsuccess=function(){ if(done){ try{ r.result.close() }catch(e){} return } done=1; clearTimeout(tm); res(r.result) };
+    r.onerror=function(){ fail(r.error) };
+    r.onblocked=function(){ fail('blocked') };
   }).catch(function(){ dbp=null; return null });
   return dbp;
 }
@@ -185,6 +192,13 @@ function refresh(k,href,rec){
 }
 
 /* ---------- الـfetch ---------- */
+function race(p,ms){
+  return new Promise(function(res){
+    var done=0, t=setTimeout(function(){ if(!done){ done=1; res(null) } },ms);
+    p.then(function(v){ if(!done){ done=1; clearTimeout(t); res(v) } },
+           function(){ if(!done){ done=1; clearTimeout(t); res(null) } });
+  });
+}
 window.fetch=function(input,init){
   var url, method='GET';
   try{
@@ -201,7 +215,8 @@ window.fetch=function(input,init){
   /* الملفات اليومية: من الشبكة الأول، والكاش بديل لو النت قطع */
   if(FRESH.test(k)) return netFirst(k,input,init);
 
-  return getBody(k).then(function(rec){
+  /* أي قراءة من الكاش ليها سقف زمني: لو الكاش نفسه اتعلّق، الشبكة هي اللي ترد */
+  return race(getBody(k),2000).then(function(rec){
     if(rec){
       putIdx(k,{s:(rec.b&&rec.b.byteLength)||0,u:Date.now()});
       if(stale(rec)) refresh(k,url,rec);      /* الجديد ينزل في الخلفية */
