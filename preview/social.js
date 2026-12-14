@@ -511,9 +511,11 @@ async function onUser(u) {
     if (map) {
       try { window.czApplyRemote(map); } catch (e) {}
       try { await pushNewer(map); } catch (e) {}
-      /* RULE (مراجعة): زرار «★ قيّم» والعدّادات لازم يعيدوا الرسم بعد ما المكتبة توصل من السيرفر */
+      /* RULE (مراجعة): زرار «★ قيّم» والعدّادات ورف المفضلة لازم يعيدوا الرسم بعد ما
+         المكتبة توصل من السيرفر — الرف كان بيرسم وهو فاضي وبيفضل فاضي والعدّاد بيعدّ. */
       try { if (typeof window.paintAllQA === "function") window.paintAllQA(); } catch (e) {}
       try { if (typeof window.libRender === "function") window.libRender(); } catch (e) {}
+      try { czFavRender(); } catch (e) {}
     }
   }
   renderAcct();

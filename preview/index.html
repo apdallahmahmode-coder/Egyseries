@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-14-0247';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-14-0423';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -179,8 +179,8 @@ body[data-view="home"] .wrap.home{display:block}
 .wrap.home{display:block}
 .archhd{display:flex;align-items:center;gap:10px;padding:8px 2px 14px;min-width:0}
 /* RULE (مراجعة): عدّاد الهيدر (زي «٩٬٠٩٠ عمل») كان بيتقص عند حرف الشاشة — مايتقصّش ولا ينزل سطر */
-.archhd .meta{flex:0 0 auto;white-space:nowrap;overflow:visible;max-width:none}
-.archhd h1{min-width:0}
+.archhd .meta{flex:0 0 auto;white-space:nowrap;overflow:visible;max-width:none;min-width:max-content}
+.archhd h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .backb{width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--tx);cursor:pointer;flex:0 0 34px}
 .backb svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .archhd h1{font-family:AlmX,serif;font-weight:800;font-size:18px;flex:1}
@@ -2049,7 +2049,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b348';
+var BUILD='2026-12-14b349';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -5024,7 +5024,7 @@ function pdraw(key){
   var face=ambMix?('<div class="apfig"><div class="apic ph"><span>'+esc((e.n||'?').charAt(0))+'</span></div></div>'):apic(key,e);
   h+='<div class="aphd">'+face+'<div class="apcol"><div class="apnm">'+esc(e.n)+'</div>'
     +(mt?'<div class="apmeta">'+esc(mt)+'</div>':'')
-    +(amb?'<div class="apdup" title="الاسم متكرر في الكتالوج، وبعض الأعمال على الصفحة قد تكون لفنان آخر">اسم متكرر</div>':'')
+    +(amb?'<div class="apdup" role="button" tabindex="0" title="الاسم متكرر في الكتالوج، وبعض الأعمال على الصفحة قد تكون لفنان آخر" onclick="try{toast(this.getAttribute(\'title\'))}catch(e){}">اسم متكرر ⓘ</div>':'')
     +(ambMix?'<div class="apdupnote">الصورة والنبذة مخفيين: الصفحة فيها أعمال لفنانين مختلفين بنفس الاسم</div>':'')
     +'<div class="apcnt">'+shown+' عمل</div>'
     +'<div class="apmed">'+(cin.length?'سينما '+cin.length:'')+(cin.length&&tv.length?' · ':'')+(tv.length?'تلفزيون '+tv.length:'')+(th.length?' · مسرح '+th.length:'')+'</div>'
@@ -5039,6 +5039,21 @@ function pdraw(key){
   if(th.length) h+='<div class="agrp"><div class="agh"><h2>مسرح</h2><span class="agc">'+th.length+'</span></div>'+arows(th)+'</div>';   cw.sort(function(a,b){ var ay=parseInt(a.y,10)||0, by2=parseInt(b.y,10)||0; return by2-ay || String(a.t).localeCompare(String(b.t),'ar') });   if(cw.length) h+='<div class="agrp"><div class="agh"><h2>خلف الكاميرا</h2><span class="agc">'+cw.length+'</span></div>'+arows(cw)+'</div>';
   host.innerHTML=h;
 }
+/* RULE (مراجعة): رابط الفنان بقى بالـid اللاتيني بدل الاسم العربي المرمّز.
+   الخريطة (artist_ids.json) بتتحمّل مرة واحدة، ولو لسه ماجتش بنكتب الاسم زي الأول. */
+var ARTIDM=null, ARTIDR=null, ARTIDQ=null;
+function artIdLoad(cb){
+  if(ARTIDM){ cb&&cb(); return }
+  if(ARTIDQ){ if(cb) ARTIDQ.push(cb); return }
+  ARTIDQ=cb?[cb]:[];
+  fetch('artist_ids.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
+    .then(function(j){ ARTIDM=j||{}; ARTIDR={}; for(var k in ARTIDM){ if(ARTIDM.hasOwnProperty(k)) ARTIDR[String(ARTIDM[k])]=k } })
+    .catch(function(){ ARTIDM={}; ARTIDR={} })
+    .then(function(){ var q=ARTIDQ||[]; ARTIDQ=null; for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} } });
+}
+function artIdOf(key){ return (ARTIDM&&ARTIDM[key])?String(ARTIDM[key]):'' }
+function artNameOf(id){ return (ARTIDR&&ARTIDR[String(id)])?ARTIDR[String(id)]:'' }
+try{ setTimeout(function(){ artIdLoad() }, 1500) }catch(e){}
 function popen(name,push){
   var key=pnorm(name).replace(/\s+/g,'');
   var v=document.body.getAttribute('data-view');
@@ -5046,7 +5061,7 @@ function popen(name,push){
   var draw=function(){ artxLoad(function(){ pdraw(key); go('person'); window.scrollTo(0,0) }) };
   if(!FD.film||!FD.series){ var n=0, d=function(){ if(++n>=2) draw() }; fload('film',d); fload('series',d); }
   else draw();
-  if(push!==false){ try{ history.pushState({p:key,d:(navState().d||0)+1},'',  '#/a/'+encodeURIComponent(key)) }catch(e){} }
+  if(push!==false){ var _aid=artIdOf(key); try{ history.pushState({p:key,d:(navState().d||0)+1},'',  '#/a/'+encodeURIComponent(_aid||key)) }catch(e){} }
 }
 
 /* singer cross-link: artist keys are compact (no spaces), so compare compacted */
@@ -5124,7 +5139,10 @@ function czAlbumOpen(ak,tries){
 }
 function proute(){ var ma=location.hash.match(/^#\/album\/(.+)$/);
   if(ma){ var ak=decodeURIComponent(ma[1]); /* التحويل بقى جوه czAlbumOpen، وبس لو الـid مش موجود في الداتا */ try{ czAlbumOpen(ak,0) }catch(e){} return true }
-  var m=location.hash.match(/^#\/a\/(.+)$/); if(!m) return false; popen(decodeURIComponent(m[1]),false); return true }
+  var m=location.hash.match(/^#\/a\/(.+)$/); if(!m) return false;
+  var _av=decodeURIComponent(m[1]);
+  if(/^[0-9]+$/.test(_av)){ artIdLoad(function(){ var nm=artNameOf(_av); if(nm) popen(nm,false); else { try{ go('home') }catch(e){} } }); return true }
+  popen(_av,false); return true }
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('[data-wgo-p]'); if(a){ e.preventDefault(); popen(a.getAttribute('data-wgo-p'),true); return }
   var gc=e.target.closest&&e.target.closest('[data-gcast]'); if(gc){ e.preventDefault(); popen(gc.getAttribute('data-gcast'),true); return }
@@ -6598,7 +6616,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-5"></script>
+<script type="module" src="social.js?v=2026-12-14-6"></script>
 <script type="module" src="community.js?v=2026-12-14-2"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{
