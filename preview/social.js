@@ -1857,6 +1857,7 @@ function czFavRender() {
     const drawn = el.querySelectorAll(".fvcol img, .fvcol .np2, .fvcol .fvq").length;
     if (favs.length && !drawn) {
       czFavRender._n = (czFavRender._n || 0) + 1;
+      if (czFavRender._n === 4 && !czFavRender._sd) { czFavRender._sd = 1; try { if (window.sdLoad) sdLoad(function () { czFavRender() }) } catch (e) {} }
       if (czFavRender._n < 10) setTimeout(czFavRender, 1200);
       else if (czFavRender._n === 10) { czFavRender._n = 11; czFavRender(); }
     } else { czFavRender._n = 0 }
@@ -1903,10 +1904,10 @@ function czFavRows(k, query) {
   if (k === "song") {
     const sg = (window.SD && SD.singers) ? SD.singers : [];
     for (let i = 0; i < sg.length; i++) {
-      const s = sg[i] || {}, rows = s.s || [], sn = s.name || s.en || "", snn = favNorm(sn);
+      const s = sg[i] || {}, rows = s.s || [], sn = s.a || s.e || s.name || s.en || "", snn = favNorm(sn);
       for (let j = 0; j < rows.length; j++) {
         const r = rows[j]; if (!r || !r[0]) continue;
-        const t = r[3] || r[1] || "";
+        const t = r[2] || r[1] || "";
         if (q && favNorm(t).indexOf(q) < 0 && favNorm(r[1] || "").indexOf(q) < 0 && snn.indexOf(q) < 0) continue;
         out.push({ id: r[0], t: t, sub: sn });
       }
@@ -2092,8 +2093,10 @@ document.addEventListener("click", function (e) {
     const k = c.getAttribute("data-fvadd"), id = c.getAttribute("data-fvid"), r = toggleFav(k, id);
     if (!r.ok) { toast("ماتحفظش، جرّب تاني"); return; }
     czFavList();
-    try { czFavRender(); } catch (e) {}
     try { if (typeof libRender === "function") libRender(); } catch (e) {}
+    /* RULE (مراجعة): الرف لازم يرسم بعد libRender — قبله كان بيترسم وبعدين libRender
+       بيمسحه ويعيد رسم نسخة قديمة، فالعدّاد بيزيد والرف مايتحركش. */
+    try { czFavRender(); } catch (e) {}
     return;
   }
   if ((c = t.closest("[data-fempty]"))) {
