@@ -145,6 +145,8 @@
     const host = document.getElementById("czNotifBody");
     if (!host) return;
     const en = isEn();
+    const readBtn = document.getElementById("czNotifRead");
+    if (readBtn) readBtn.style.display = (me() && C.items.length) ? "" : "none";
     if (!me()) {
       host.innerHTML = '<div class="ne"><b>' + (en ? "Sign in to see notifications" : "سجّل دخولك تشوف إشعاراتك") + '</b>' + (en ? "Your notifications follow your account." : "إشعاراتك بتوصل مع حسابك.") + '</div>';
       return;

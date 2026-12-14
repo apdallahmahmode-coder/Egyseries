@@ -1778,11 +1778,17 @@ window.czPosterGuard = function () {
     d.appendChild(document.createTextNode(t));
     if (y) { var em = document.createElement('i'); em.textContent = y.slice(0, 26); d.appendChild(em) }
     box.insertBefore(d, box.firstChild);
-    (function (dd, im) {
-      var drop = function () { if (dd && dd.parentNode) dd.parentNode.removeChild(dd) };
+    /* الاسم جوه المربع بديل عن السطر اللي تحته، فبنخفيه لحد ما الصورة توصل */
+    var below = (tn && !box.contains(tn)) ? tn : null;
+    if (below) below.style.visibility = 'hidden';
+    (function (dd, im, bl) {
+      var drop = function () {
+        if (dd && dd.parentNode) dd.parentNode.removeChild(dd);
+        if (bl) bl.style.visibility = '';
+      };
       im.addEventListener('load', drop);
       setTimeout(function () { if (im.complete && im.naturalWidth > 0) drop() }, 1500);
-    })(d, img);
+    })(d, img, below);
   }
 };
 (function () {
