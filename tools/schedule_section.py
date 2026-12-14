@@ -57,8 +57,11 @@ def prev_keys():
 
 
 def catalogue():
+    # RULE (١٥ ديسمبر): برامج الجدول مسلسلات، والاسم الواحد ممكن يبقى فيلم ومسلسل مع بعض
+    # («الرجل الآخر» فيلم ١٩٧٣ ومسلسل ١٩٩٩). فالسيريز بيتقرا الأول عشان المطابقة ماتختارش
+    # الفيلم بالغلط وتاخد بوستره.
     idx = {}
-    for f, key in (('films.json', 'film'), ('series.json', 'series')):
+    for f in ('series.json', 'films.json'):
         try:
             for x in json.load(open(os.path.join(PREV, f), encoding='utf-8')):
                 k = norm(x.get('t'))
@@ -67,6 +70,18 @@ def catalogue():
         except Exception:
             pass
     return idx
+
+
+def catalogue_by_id():
+    d = {}
+    for f in ('series.json', 'films.json'):
+        try:
+            for x in json.load(open(os.path.join(PREV, f), encoding='utf-8')):
+                if x.get('i'):
+                    d[x['i']] = x
+        except Exception:
+            pass
+    return d
 
 
 def rows_for(ch_id):
@@ -94,6 +109,7 @@ def rows_for(ch_id):
 def main():
     dry = '--dry' in sys.argv
     cat = catalogue()
+    BYID = catalogue_by_id()
     PK = prev_keys()
     now = datetime.datetime.now(TZ)
     days = {}
@@ -118,12 +134,14 @@ def main():
             # RULE (١٥ ديسمبر، بطلب عبدالله): القسم بيعرض المسلسلات الستة المحددة بس.
             if norm(r['title']) not in KEEP:
                 continue
-            x = cat.get(norm(r['title']))
+            pk = PK.get(norm(r['title']))
+            # لو عندنا مفتاح العمل من الملف السابق، السجل بتاعه هو الصح — مش سجل تاني
+            # نفس اسمه بس نوعه مختلف (ده اللي كان بيخلّي كارت المسلسل ياخد بوستر الفيلم).
+            x = BYID.get(pk) if pk else None
+            if not x:
+                x = cat.get(norm(r['title']))
             if not x:
                 x = {'i': None, 't': r['title'], 'u': None}
-            pk = PK.get(norm(r['title']))
-            if pk:
-                x = dict(x); x['i'] = pk
             # الوقت زي ما هو مكتوب = نيويورك. بنحوّله للقاهرة بمنطقة زمنية حقيقية.
             start = datetime.datetime(cur.year, cur.month, cur.day, hh, mm, tzinfo=SRC_TZ).astimezone(TZ)
             end = start + datetime.timedelta(minutes=r['dur'] or 30)
