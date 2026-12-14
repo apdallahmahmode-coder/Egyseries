@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-14-1411';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-14-1416';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -2063,7 +2063,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b366';
+var BUILD='2026-12-14b367';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2208,7 +2208,16 @@ function czColdRoute(){
   /* RULE (مراجعة): صفحة الأغنية لازمالها رابط بالـid — #/trk/<id> تفتح كارت الأغنية
      بزراراته (مفضلة/تقييم/تم الاستماع) على كولد لود، مش ترجع للرئيسية. */
   m=h.match(/^#\/trk\/(.+)$/);
-  if(m){ try{ czOpenSongById(decodeURIComponent(m[1])) }catch(e){} return true }
+  if(m){
+    var _tid=decodeURIComponent(m[1]);
+    if(_tid.indexOf('cz_trk_')===0){
+      try{ var _tn=JSON.parse(localStorage.getItem('cz_trknames_v1')||'{}')[ _tid ]||null;
+           if(_tn) trkOpen(_tn.a||'',_tn.t||'','', ''); }catch(e){}
+      return true;
+    }
+    try{ czOpenSongById(_tid) }catch(e){}
+    return true;
+  }
   m=h.match(/^#\/(?:notifications|notif)$/);
   if(m){ try{ if(window.czNotif) window.czNotif.open() }catch(e){} return true }
   /* every view hash that go() writes must render on a cold load: #/singers, #/films, #/account, #/box, #/clas, #/lists, #/art */
@@ -3730,7 +3739,24 @@ function trkOpen(artist,title,singer,dur){
       h+='<div class="relrow" data-relalb="'+esc((r.album||'')+'|'+(artist||''))+'"><span class="rt">'+esc(r.album||'')+'</span><span class="ry">'+esc(yrOk(r.year))+' · '+esc(alxType(r.type))+'</span></div>' }
     h+='</div>';
   } else h+='<div class="wempty">مفيش إصدارات مسجّلة للأغنية دي.</div>';
+  /* RULE (مراجعة): الكارت ده كان من غير أي زرار ومن غير id في الرابط — وهو المسار العادي
+     لأي تراك مش موجود في كتالوجنا. بقى له id ثابت (مشتق من العنوان+المطرب) وزرارات
+     المفضلة والتقييم وتم الاستماع، ونفس الـid بيتحفظ اسمه عشان يفتح على كولد لود. */
+  var sid=czFindSongId(title,artist)||('cz_trk_'+trkSlug((title||'')+'|'+(artist||'')));
+  try{ var _tn=JSON.parse(localStorage.getItem('cz_trknames_v1')||'{}');
+       _tn[sid]={t:title||'',a:artist||''};
+       localStorage.setItem('cz_trknames_v1',JSON.stringify(_tn)) }catch(e){}
+  var rr=rec(sid);
+  h+='<div class="sctl" style="margin-top:14px"><div class="st" data-st="'+esc(sid)+'"><span class="stb">★★★★★</span><span class="stf" style="width:'+((rr.r||0)/5*100)+'%">★★★★★</span></div>'
+    +'<button class="ib hb'+(rr.p?' on':'')+'" data-heard="'+esc(sid)+'">تم الاستماع</button>'
+    +'<button class="ib'+(rr.l?' on':'')+'" data-like="'+esc(sid)+'">♥ المفضلة</button></div>';
   host.innerHTML=h; go('trk');
+  try{ history.replaceState(Object.assign({},history.state||{}),'','#/trk/'+sid) }catch(e){}
+}
+function trkSlug(s){
+  var x=String(s||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40);
+  var h=0; for(var i=0;i<x.length;i++){ h=((h<<5)-h+x.charCodeAt(i))|0 }
+  return (x||'trk')+'_'+(h>>>0).toString(36);
 }
 document.addEventListener('click',function(e){
   var bk=e.target&&e.target.closest?e.target.closest('#albumView [data-back],#trkView [data-back]'):null;
