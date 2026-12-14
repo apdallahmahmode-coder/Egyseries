@@ -104,6 +104,15 @@ def main():
         it["sid"], it["sg"], it["new"] = sid, sg["i"], 0
         added_songs.append((it["t"], it["a"], sid, sg["i"]))
 
+    # RULE (مراجعة): اسم المطرب بيتعرض بالعربي من كتالوجنا (اسم الإصدار الرسمي على آبل مصر لسه لاتيني،
+    # فالعنوان بيفضل زي ما هو من المصدر، لكن المطرب عربي).
+    by_id = {sg["i"]: sg for sg in singers}
+    for it in tr.get("items", []):
+        sg = by_id.get(it.get("sg") or "")
+        if sg and sg.get("a"):
+            it["aa"] = sg["a"]
+            it.setdefault("a0", it.get("a"))
+
     print("songs added: %d | singers added: %d | linked to existing: %d" %
           (len(added_songs), len(added_singers), len(linked)), file=sys.stderr)
     for t, a, sid, sgi in added_songs:
