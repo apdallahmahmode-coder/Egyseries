@@ -6,7 +6,10 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-14-1601';(function(){var f=window.fetch;if(!f)return;
+/* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
+   التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
+var BUILD='2026-12-14b378';
+window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -2073,7 +2076,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b376';
+/* BUILD معرّف فوق في أول بلوك عشان window.CZV ياخد نفس القيمة. */
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2224,11 +2227,8 @@ function czColdRoute(){
       /* RULE (مراجعة): على كولد لود czColdRoute بيشتغل قبل ما البوت يرسّي الواجهة، فالكارت
          كان بيترسم في #trkView والـview بيفضل مخفي (data-view=home) — يعني لينك التراك
          اللي بيتبعت لحد يفتح الرئيسية. بنعيد المحاولة مرة أو مرتين لو الواجهة مافتحتش. */
-      var _goTrk=function(){ try{ var _tn=JSON.parse(localStorage.getItem('cz_trknames_v1')||'{}')[ _tid ]||null;
-           if(_tn) trkOpen(_tn.a||'',_tn.t||'','', ''); }catch(e){} };
-      _goTrk();
-      setTimeout(function(){ if(document.body.getAttribute('data-view')!=='trk') _goTrk() },900);
-      setTimeout(function(){ if(document.body.getAttribute('data-view')!=='trk') _goTrk() },2200);
+      try{ var _tn=JSON.parse(localStorage.getItem('cz_trknames_v1')||'{}')[ _tid ]||null;
+           if(_tn) trkOpen(_tn.a||'',_tn.t||'','', ''); else czErr('coldTrk:noname',_tid); }catch(e){ czErr('coldTrk',e) }
       return true;
     }
     try{ czOpenSongById(_tid) }catch(e){}
@@ -3784,6 +3784,21 @@ function albumPaint(){
 /* RULE: a track row carries the artist as the channel spells it (often Latin) while the song
    index may spell the same singer in Arabic, so the exact key misses. Fall back to the album's
    singer, then to the single song with that title. */
+/* RULE (مراجعة): أي catch صامت في مسار الراوت بيخبّي العيب — بنسجّل في __czErr وبنطبع في الكونسول.
+   وفتح الـview بيستنى لحد ما go تكون موجودة بدل ما يرمي ReferenceError ويتبلع. */
+window.__czErr=window.__czErr||[];
+function czErr(tag,e){ try{ window.__czErr.push({tag:tag,msg:String((e&&(e.message||e))||e).slice(0,200),t:Date.now()}) }catch(_){}
+  try{ console.error('cz:'+tag,e) }catch(_){} }
+function czShowView(v){
+  var n=0;
+  (function run(){
+    try{
+      if(typeof go!=='function'){ czErr('showView:noGo',v) }
+      else{ go(v); if(document.body.getAttribute('data-view')===v) return; czErr('showView:stuck',v) }
+    }catch(e){ czErr('showView:'+v,e) }
+    if(++n<20) setTimeout(run,150);
+  })();
+}
 function trkOpen(artist,title,singer,dur){
   /* RULE (مراجعة): على كولد لود فهرس الألبومات لسه ماجاش، فـ«ظهرت في» كان بيفضل فاضي.
      بنستنى تحميله ونعيد الرسم مرة واحدة. */
@@ -3821,7 +3836,7 @@ function trkOpen(artist,title,singer,dur){
   h+='<div class="sctl" style="margin-top:14px"><div class="st" data-st="'+esc(sid)+'"><span class="stb">★★★★★</span><span class="stf" style="width:'+((rr.r||0)/5*100)+'%">★★★★★</span></div>'
     +'<button class="ib hb'+(rr.p?' on':'')+'" data-heard="'+esc(sid)+'">تم الاستماع</button>'
     +'<button class="ib'+(rr.l?' on':'')+'" data-like="'+esc(sid)+'">♥ المفضلة</button></div>';
-  host.innerHTML=h; go('trk');
+  host.innerHTML=h; czShowView('trk');
   try{ history.replaceState(Object.assign({},history.state||{}),'','#/trk/'+sid) }catch(e){}
 }
 function trkSlug(s){
