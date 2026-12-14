@@ -219,28 +219,64 @@
     bindComposer();
   }
 
+  /* فك حقول Firestore REST (نفس شكل المستند في fsReq) */
+  function decVal(v) {
+    if (!v || typeof v !== "object") return null;
+    if (v.nullValue !== undefined) return null;
+    if (v.integerValue !== undefined) return +v.integerValue;
+    if (v.doubleValue !== undefined) return +v.doubleValue;
+    if (v.booleanValue !== undefined) return !!v.booleanValue;
+    if (v.stringValue !== undefined) return v.stringValue;
+    if (v.timestampValue !== undefined) return Date.parse(v.timestampValue);
+    if (v.arrayValue !== undefined) return (v.arrayValue.values || []).map(decVal);
+    if (v.mapValue !== undefined) { const o = {}; const f = v.mapValue.fields || {}; Object.keys(f).forEach(k => { o[k] = decVal(f[k]) }); return o }
+    return null;
+  }
+  function decDoc(d) {
+    const o = { id: String(d.name || "").split("/").pop() };
+    const f = d.fields || {};
+    Object.keys(f).forEach(k => { o[k] = decVal(f[k]) });
+    return o;
+  }
+
   async function loadFeed(reset) {
     if (C.busy) return;
     C.busy = true;
     /* حالة تحميل واضحة بدل شاشة فاضية */
     try { if (C.host && !C.host.innerHTML.trim()) C.host.innerHTML = '<div class="czempty">بيتحمّل…</div>'; } catch (e) {}
+    let done = false;
+    /* RULE (مراجعة): الفيد على REST الأول — SDK كان بياخد ٢٨ ثانية ويسيب القسم على «بيتحمّل…» */
     try {
-      const { collection, query, orderBy, limit, getDocs, startAfter } = await fbmods();
-      const db = window.czSocial.state.db;
-      let q;
-      if (reset || !C.last) q = query(collection(db, "posts"), orderBy("ts", "desc"), limit(P_LIMIT));
-      else q = query(collection(db, "posts"), orderBy("ts", "desc"), startAfter(C.last), limit(P_LIMIT));
-      const snap = await getDocs(q);
-      const got = [];
-      snap.forEach(d => got.push(Object.assign({ id: d.id }, d.data())));
-      C.list = reset ? got : C.list.concat(got);
-      C.last = snap.docs.length ? snap.docs[snap.docs.length - 1] : C.last;
-      C.more = got.length === P_LIMIT;
-      C.err = false;
-    } catch (e) {
-      if (!C.list.length) C.list = [];
+      const M = soc();
+      if (!M || !M.fsReq) throw new Error("no-rest");
+      C.limit = reset ? P_LIMIT : Math.min(300, (C.limit || P_LIMIT) + P_LIMIT);
+      const j = await M.fsReq("/posts?pageSize=" + C.limit, { auth: false });
+      const got = ((j && j.documents) || []).map(decDoc);
+      got.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      C.list = got;
       C.more = false;
-      C.err = true;
+      C.err = false;
+      done = true;
+    } catch (e) { done = false; }
+    if (!done) {
+      try {
+        const { collection, query, orderBy, limit, getDocs, startAfter } = await fbmods();
+        const db = window.czSocial.state.db;
+        let q;
+        if (reset || !C.last) q = query(collection(db, "posts"), orderBy("ts", "desc"), limit(P_LIMIT));
+        else q = query(collection(db, "posts"), orderBy("ts", "desc"), startAfter(C.last), limit(P_LIMIT));
+        const snap = await getDocs(q);
+        const got = [];
+        snap.forEach(d => got.push(Object.assign({ id: d.id }, d.data())));
+        C.list = reset ? got : C.list.concat(got);
+        C.last = snap.docs.length ? snap.docs[snap.docs.length - 1] : C.last;
+        C.more = got.length === P_LIMIT;
+        C.err = false;
+      } catch (e) {
+        if (!C.list.length) C.list = [];
+        C.more = false;
+        C.err = true;
+      }
     }
     C.busy = false;
     renderFeed();

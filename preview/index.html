@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-14-0215';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-14-0247';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ 
   if(!window.__czRouted && location.hash && location.hash.length>2 && location.hash!=='#/home') window.czBootRoute();
 }catch(e){} }, 500) });</script>
 <script src="cz-cache.js?v=5"></script>
-<script src="i18n.js?v=2026-12-13-1"></script>
+<script src="i18n.js?v=2026-12-14-1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سينمازيكا</title>
 <style>
@@ -177,7 +177,10 @@ body[data-view="lists"] .wrap.home,body[data-view="listone"] .wrap.home{display:
 body[data-view="album"] .wrap.home,body[data-view="trk"] .wrap.home,body[data-view="films"] .wrap.home,body[data-view="singers"] .wrap.home,body[data-view="account"] .wrap.home,body[data-view="singer"] .wrap.home,body[data-view="box"] .wrap.home,body[data-view="art"] .wrap.home,body[data-view="artone"] .wrap.home,body[data-view="clas"] .wrap.home,body[data-view="toons"] .wrap.home,body[data-view="toon"] .wrap.home{display:none}
 body[data-view="home"] .wrap.home{display:block}
 .wrap.home{display:block}
-.archhd{display:flex;align-items:center;gap:10px;padding:8px 0 14px}
+.archhd{display:flex;align-items:center;gap:10px;padding:8px 2px 14px;min-width:0}
+/* RULE (مراجعة): عدّاد الهيدر (زي «٩٬٠٩٠ عمل») كان بيتقص عند حرف الشاشة — مايتقصّش ولا ينزل سطر */
+.archhd .meta{flex:0 0 auto;white-space:nowrap;overflow:visible;max-width:none}
+.archhd h1{min-width:0}
 .backb{width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--tx);cursor:pointer;flex:0 0 34px}
 .backb svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .archhd h1{font-family:AlmX,serif;font-weight:800;font-size:18px;flex:1}
@@ -1017,7 +1020,8 @@ body.fx .czfl-gen{display:none}
 /* ---------- فلاتر جديدة: فين تشوفه / أبيض وأسود / التقييم / الترتيب ---------- */
 #fplat,#fbw,#frate,#fsrt{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;padding:2px 0}
 /* RULE (مراجعة): على الموبايل أزرار الترتيب تفضل في سطر واحد بتمرير أفقي، بدل ما «الأعلى تقييمًا» ينزل لوحده */
-@media(max-width:700px){#fsrt{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}#fsrt::-webkit-scrollbar{display:none}}
+/* RULE (مراجعة): «الأعلى تقييمًا» كان بينزل سطر لوحده — على الموبايل الشريط كله سطر واحد بتمرير أفقي */
+@media(max-width:700px){#fsrt{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}#fsrt::-webkit-scrollbar{display:none}}
 #fplat::-webkit-scrollbar,#fbw::-webkit-scrollbar,#frate::-webkit-scrollbar,#fsrt::-webkit-scrollbar{display:none}
 #fplat button,#fbw button,#frate button,#fsrt button{scroll-snap-align:start;flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 11px;font:700 11.5px Alm,sans-serif;cursor:pointer;white-space:nowrap}
 #fplat button.on,#fsrt button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
@@ -2045,7 +2049,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b347';
+var BUILD='2026-12-14b348';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4559,7 +4563,8 @@ async function czRatPaint(id){
   var pick=document.createElement('div'); pick.id='czRvPick'; pick.className='rvpick'; pick.style.display='none';
   var ph=''; for(var i=1;i<=5;i++) ph+='<button data-rs="'+i+'" class="'+(cur>=i?'on':(cur>=i-0.5?'half':''))+'">★</button>';
   pick.innerHTML=ph; body.appendChild(pick);
-  document.getElementById('czRvBtn').onclick=function(){ pick.style.display=(pick.style.display==='none'?'block':'none') };
+  var _btn=document.getElementById('czRvBtn');
+  if(_btn) _btn.onclick=function(){ pick.style.display=(pick.style.display==='none'?'block':'none') };
   /* RULE: المنتقي كمان بنص نجمة — يمين النجمة i = i، شمالها = i−٠.٥، والسحب على الصف بيغيّر */
   pick.querySelectorAll('[data-rs]').forEach(function(b){ b.onclick=function(ev){
     if(pick._pd) return;
@@ -4613,7 +4618,8 @@ async function czRatPaint(id){
       };
     }
   }
-  document.getElementById('czRvWrite').onclick=function(){ var t=document.getElementById('czRevTxt'); if(t){ try{ t.scrollIntoView({block:'center',behavior:'smooth'}) }catch(e){} try{ t.focus() }catch(e){} } };
+  var _wr=document.getElementById('czRvWrite');
+  if(_wr) _wr.onclick=function(){ var t=document.getElementById('czRevTxt'); if(t){ try{ t.scrollIntoView({block:'center',behavior:'smooth'}) }catch(e){} try{ t.focus() }catch(e){} } };
   var revs=list.filter(function(r){ return String(r.t||'').trim().length>0 });
   var head=document.getElementById('czRvHead'), cl=document.getElementById('czRvCount'), lh=document.getElementById('czRvList');
   if(head){ head.style.display=revs.length?'flex':'none'; cl.textContent=rvNum(revs.length)+' مراجعات' }
@@ -6592,8 +6598,8 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-4"></script>
-<script type="module" src="community.js?v=2026-12-14-1"></script>
+<script type="module" src="social.js?v=2026-12-14-5"></script>
+<script type="module" src="community.js?v=2026-12-14-2"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{
   var want=location.hash||'';
@@ -6615,7 +6621,9 @@ document.addEventListener('click',function(e){
 (function(){
   var K='cz_signin_bar_v1';
   function el(i){return document.getElementById(i)}
-  function signedIn(){ try{ return !!(window.S && window.S.user) }catch(e){ return false } }
+  /* RULE (مراجعة): الحالة كانت بتتقرأ من window.S اللي مش موجود، فالشريط كان بيفضل يظهر
+     حتى بعد الدخول (وبيوعد يبني نفسه كل ٢.٥ ثانية). بنقرأ من czSocial.user. */
+  function signedIn(){ try{ return !!(window.czSocial && window.czSocial.user && window.czSocial.user()) }catch(e){ return false } }
   function hasData(){ try{ var raw=localStorage.getItem('cz_user_v1'); if(!raw) return false; var o=JSON.parse(raw); return !!(o&&Object.keys(o).length) }catch(e){ return false } }
   function build(){
     var d=document.createElement('div'); d.id='czSignBar';

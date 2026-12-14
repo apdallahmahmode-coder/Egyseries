@@ -308,11 +308,17 @@ function saveProfile(extra) {
   const payload = Object.assign(profilePayload(), extra || {});
   saveT = setTimeout(async () => {
     try {
-      const { doc, setDoc } = await fb();
-      await setDoc(doc(S.db, "users", S.user.uid), payload, { merge: true });
+      await fsSave("users/" + encodeURIComponent(S.user.uid), payload);
       unwiped();
     } catch (e) {
-      toast("مقدرناش نحفظ في حسابك، حاول تاني");
+      try {
+        if (!S.db) throw e;
+        const { doc, setDoc } = await fb();
+        await setDoc(doc(S.db, "users", S.user.uid), payload, { merge: true });
+        unwiped();
+      } catch (e2) {
+        toast("مقدرناش نحفظ في حسابك، حاول تاني");
+      }
     }
   }, 700);
 }
@@ -458,9 +464,16 @@ async function onUser(u) {
   try { const _sb = document.getElementById("czSignBar"); if (_sb) _sb.remove(); } catch (e) {}
   S.gone = false; S.delAsk = false;
   try {
-    const { doc, getDoc } = await fb();
-    const snap = await getDoc(doc(S.db, "users", u.uid));
-    const d = snap.exists() ? snap.data() : {};
+    let d = null;
+    try {
+      const j = await fsReq("/users/" + encodeURIComponent(u.uid), { auth: true });
+      d = (j && j.fields) ? fsDecFields(j.fields) : {};
+    } catch (e0) { d = null; }
+    if (!d) {
+      const { doc, getDoc } = await fb();
+      const snap = await getDoc(doc(S.db, "users", u.uid));
+      d = snap.exists() ? snap.data() : {};
+    }
     S.nick = String(d.nick || "").slice(0, 30);
     const rem = d.favs || {};
     let missing = false;
@@ -498,6 +511,9 @@ async function onUser(u) {
     if (map) {
       try { window.czApplyRemote(map); } catch (e) {}
       try { await pushNewer(map); } catch (e) {}
+      /* RULE (مراجعة): زرار «★ قيّم» والعدّادات لازم يعيدوا الرسم بعد ما المكتبة توصل من السيرفر */
+      try { if (typeof window.paintAllQA === "function") window.paintAllQA(); } catch (e) {}
+      try { if (typeof window.libRender === "function") window.libRender(); } catch (e) {}
     }
   }
   renderAcct();
@@ -560,8 +576,8 @@ function syncLabel() {
   if (!S.user) return "مكتبتك على الجهاز بس";
   if (SYNCSTATE === "error") return "تعذّرت المزامنة، محفوظة على الجهاز";
   if (SYNCSTATE === "pending") return "بيزامن…";
-  if (SYNCSTATE === "synced") return "متزامن مع حسابك";
-  return "مكتبتك على الجهاز بس";
+  /* RULE (مراجعة): داخل بحساب؟ مفيش «على الجهاز بس» — ده كان بيظهر جنب «محفوظة في حسابك» */
+  return "متزامن مع حسابك";
 }
 function syncState(s) {
   SYNCSTATE = s;
@@ -614,7 +630,7 @@ async function pushNewer(map) {
   try {
     const U = window.UST || {};
     const ids = Object.keys(U);
-    let n = 0;
+    let n = 0, failed = 0;
     for (const id of ids) {
       const loc = U[id] || {};
       const lts = (typeof loc.ts === "number") ? loc.ts : 0;
@@ -623,9 +639,13 @@ async function pushNewer(map) {
       if (!(lts > ru)) continue;
       if (n >= 200) break;
       n++;
-      try { await window.czCloudPushNow(id); } catch (e) { syncState("error"); return; }
+      /* RULE (مراجعة): فشل عنصر واحد مايوقفش رفع الباقي — قبل كده أول فشل كان بيرجّع
+         من الدالة، فـ٧٢ عنصر من ٨٩ عمروا ما وصلوا للسيرفر. */
+      try { await window.czCloudPushNow(id); }
+      catch (e) { failed++; }
     }
-    if (n) syncState("synced");
+    if (failed) syncState("error");
+    else if (n) syncState("synced");
   } catch (e) {}
 }
 window.czPushNewer = pushNewer;
@@ -792,12 +812,21 @@ function unwiped() {
 
 async function saveProfileNow(extra) {
   profSaveLocal();
-  if (!S.user || !S.db || S.gone) return;
+  if (!S.user || S.gone) return;
+  const payload = Object.assign(profilePayload(), extra || {});
+  /* RULE (مراجعة): الملف الشخصي على REST كمان — الـSDK بياخد ~٢٨ ثانية وبيطبع
+     «Could not reach Cloud Firestore backend» فالحفظ كان بيتأخر أو يضيع. */
   try {
-    const { doc, setDoc } = await fb();
-    await setDoc(doc(S.db, "users", S.user.uid), Object.assign(profilePayload(), extra || {}), { merge: true });
+    await fsSave("users/" + encodeURIComponent(S.user.uid), payload);
     unwiped();
-  } catch (e) { toast("مقدرناش نحفظ في حسابك"); }
+  } catch (e) {
+    try {
+      if (!S.db) throw e;
+      const { doc, setDoc } = await fb();
+      await setDoc(doc(S.db, "users", S.user.uid), payload, { merge: true });
+      unwiped();
+    } catch (e2) { toast("مقدرناش نحفظ في حسابك"); }
+  }
 }
 
 async function authGo(kind) {
@@ -1695,6 +1724,9 @@ function favKindOf(id) {
   try { if (window.wfind) { const f = wfind(id); const w = f && (f.w || f); if (w) return (w.k === "film") ? "film" : "series"; } } catch (e) {}
   if (/^cz_song_/.test(String(id))) return "song";
   try { if (typeof songMeta === "function" && songMeta(id)) return "song"; } catch (e) {}
+  /* RULE (مراجعة): الأعمال الأجنبية (Q-ids) كانت بتتعدّ في عدّاد المفضلة وماتتعرضش على الرف
+     لأن نوعها مش معروف. بنعتبرها «فيلم» عشان الرف والعدّاد يتفقوا. */
+  try { const r = window.libResolve ? window.libResolve(id) : null; if (r) return "film"; } catch (e) {}
   return null;
 }
 function favStoreIds(k) {
