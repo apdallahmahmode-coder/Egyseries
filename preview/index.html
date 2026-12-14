@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b412';
+var BUILD='2026-12-14b413';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4292,7 +4292,7 @@ function czStatsCrew(cb){
   if(CZST.crew){ cb&&cb(); return }
   if(CZST.loading){ setTimeout(function(){ czStatsCrew(cb) },200); return }
   CZST.loading=true;
-  fetch('crew_index.json').then(function(r){ return r.ok?r.json():[] }).then(function(j){
+  fetch('crew_index.json?v='+BUILD).then(function(r){ return r.ok?r.json():[] }).then(function(j){
     var m={};
     (j||[]).forEach(function(e){ if(e.r!=='مخرج'||!e.w||!e.w.length) return; for(var i=0;i<e.w.length;i++){ var id=e.w[i]; (m[id]=m[id]||[]).push(e.n) } });
     CZST.crew=m; CZST.loading=false; cb&&cb();
@@ -6126,7 +6126,7 @@ function cartLoad(cb){
   if(CART){ cb&&cb(); return }
   if(CARTL){ if(cb) setTimeout(function(){ cb() },300); return }
   CARTL=1;
-  fetch('cartoons.json').then(function(r){ if(!r.ok) throw 0; return r.json() })
+  fetch('cartoons.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
     .then(function(j){ CART=(j&&j.works)?j:{works:[]}; CARTL=0; cb&&cb() })
     .catch(function(){ CART={works:[]}; CARTL=0; cb&&cb() });
 }
@@ -6176,20 +6176,20 @@ var ANPER=60,ANRN={a:'أداء صوتي',d:'إخراج',w:'سيناريو',m:'م
 function anload(cb){
   if(AN.idx){ cb&&cb(); return }
   if(AN.load){ AN.load.then(function(){ cb&&cb() }); return }
-  AN.load=fetch('anime/index.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json() })
+  AN.load=fetch('anime/index.json?v='+BUILD,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json() })
     .then(function(j){ if(j&&j.films&&j.films.length){ AN.idx=j } else throw 0 })
     .catch(function(){ AN.idx=null })
     .then(function(){ cb&&cb() });
 }
 function angdLoad(){
   if(AN.gd||AN.gdl) return; AN.gdl=1;
-  fetch('anime/genres.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){
+  fetch('anime/genres.json?v='+BUILD,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){
     if(j&&j.v){ AN.gd=j; angch(); if(AN.open) angrid(1) }
   }).catch(function(){});
 }
 function anpiLoad(){
   if(AN.pi||AN.pil) return; AN.pil=1;
-  fetch('anime/pindex.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ AN.pi=j||null }).catch(function(){});
+  fetch('anime/pindex.json?v='+BUILD,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){ AN.pi=j||null }).catch(function(){});
 }
 function angtext(id){
   if(!AN.gd) return '';
@@ -6461,7 +6461,7 @@ function playLoad(cb){
   if(PLAY){ cb&&cb(); return }
   if(PLAYL){ if(cb) setTimeout(function(){ cb() },300); return }
   PLAYL=1;
-  fetch('plays.json').then(function(r){ if(!r.ok) throw 0; return r.json() })
+  fetch('plays.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
     .then(function(j){ var o=(j&&j.works)?j:{works:[]};
       (o.works||[]).forEach(function(w){ if(w.u) w.u=String(w.u).replace(/^https?:\/\/[^\/]+\/Egyseries\/preview\//,''); });
       PLAY=o; PLAYL=0; cb&&cb() })
@@ -6875,7 +6875,7 @@ function arload(cb){
   if(AR){ cb&&cb(); return }
   if(ARL){ if(cb) ARL.push(cb); return }
   ARL=[cb];
-  fetch('articles.json').then(function(r){ if(!r.ok) throw 0; return r.json() })
+  fetch('articles.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
     .then(function(j){ AR=(j||[]).slice(); var q=ARL; ARL=null; (q||[]).forEach(function(f){ f&&f() }) })
     .catch(function(){ AR=[]; var q=ARL; ARL=null; (q||[]).forEach(function(f){ f&&f() }) });
 }
@@ -7234,13 +7234,13 @@ document.addEventListener('click',function(e){
     G.loading=1; var left=4;
     function tick(){ if(--left>0) return; build(); G.ready=1; G.loading=0; var q=G.wait; G.wait=[]; for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} } }
     try{ fload('all',tick) }catch(e){ tick() }
-    fetch('songs.json').then(function(r){return r.json()}).then(function(j){
+    fetch('songs.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){
       var sg=(j&&j.singers)||[]; G.singers=sg; var ss=[];
       for(var i=0;i<sg.length;i++){ var sp=sg[i], arr=sp.s||[]; for(var k=0;k<arr.length;k++){ ss.push({id:arr[k][0],en:arr[k][1]||'',ar:arr[k][2]||'',si:sp.i,sn:sp.a||sp.e||''}) } }
       G.songs=ss; tick();
       /* RULE: فهرس البحث لازم يشمل أغاني v10 كمان. songs.json بيفضل موجود كـfallback،
          وأي أغنية في v10 مش موجودة فيه بتتضاف للفهرس. */
-      fetch('albums_v10.json').then(function(r){return r.json()}).then(function(j){
+      fetch('albums_v10.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){
         try{ var A=(j&&j.albums)||[], seen={}, extra=[];
           for(var i2=0;i2<G.songs.length;i2++){ seen[N(G.songs[i2].en)+'|'+N(G.songs[i2].sn)]=1 }
           for(var a=0;a<A.length;a++){ var al=A[a], tr=al.tracks||[];
@@ -7254,9 +7254,9 @@ document.addEventListener('click',function(e){
         }catch(e){}
       }).catch(function(){});
     }).catch(tick);
-    fetch('articles.json').then(function(r){return r.json()}).then(function(j){ G.arts=j||[]; tick() }).catch(tick);
-    fetch('lists.json').then(function(r){return r.json()}).then(function(j){ G.lists=j||[]; tick() }).catch(tick);
-    fetch('crew_index.json').then(function(r){return r.json()}).then(function(j){
+    fetch('articles.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){ G.arts=j||[]; tick() }).catch(tick);
+    fetch('lists.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){ G.lists=j||[]; tick() }).catch(tick);
+    fetch('crew_index.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){
       /* RULE (مراجعة): سجل واحد لكل اسم — كان فيه صفّين لنفس المخرج (٧ أعمال / ١ عمل). */
       var mm={},oo=[]; (j||[]).forEach(function(c){ var k=N(c.n||''); if(!k) return;
         if(!mm[k]){ mm[k]={n:c.n,i:c.i||c.n,r:c.r||'',w:(c.w||[]).slice()}; oo.push(mm[k]) }
@@ -7474,7 +7474,7 @@ var SCH=null,SCHL=0;
 function schBuild(){
   var host=document.getElementById('schrail'); if(!host) return;
   if(SCHL) return; SCHL=1;
-  fetch('schedule_section.json').then(function(r){ if(!r.ok) throw 0; return r.json() })
+  fetch('schedule_section.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
     .then(function(j){ SCH=(j&&j.days)?j:null; schPaint() })
     .catch(function(){ SCH=null; schPaint() });
 }
