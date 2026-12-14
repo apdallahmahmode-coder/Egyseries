@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b392';
+var BUILD='2026-12-14b393';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2878,6 +2878,13 @@ function fapply(){
  try{ fsrtStart() }catch(e){} }
 function frender(){
   var g=document.getElementById('fgrid'), end=Math.min(fshown+FCH,flist.length), f=document.createDocumentFragment();
+  /* RULE (مراجعة): البحث الفاضي لازم يقول للمستخدم ليه مفيش نتايج — وإلا بيفتكر العمل مش موجود.
+     الحالة دي بتظهر لما البحث على الكتالوج المصري بس، فبنوجّهه لشيب «أجنبي». */
+  if(!flist.length){
+    g.innerHTML='<div class="fempty" style="grid-column:1/-1;padding:22px 10px;text-align:center;color:#a49c90;font:600 13px Alm,sans-serif;line-height:1.9">'
+      +(fq?'مفيش نتائج في الأعمال المصرية — جرّب شيب «أجنبي»':'مفيش أعمال مطابقة للفلاتر دي')+'</div>';
+    fmUpdate(); return;
+  }
   for(var i=fshown;i<end;i++){
     var x=flist[i], c=document.createElement('div'); c.className='fc'+(x.ty==='sahra'?' land':''); c.setAttribute('data-k',i);
     var isC=(x.ty!=='sahra')&&isContainP(x.i); /* بوستر بعيد عن ٢:٣: الصورة كاملة على خلفية مبلّطة منها */
