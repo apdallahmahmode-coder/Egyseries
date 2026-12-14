@@ -71,6 +71,13 @@ def load_catalogue():
     return eg, fx
 
 
+CPOST = {}
+try:
+    CPOST = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools', 'cinema_posters.json'), encoding='utf-8'))
+except Exception:
+    CPOST = {}
+
+
 def poster_eg(x):
     p = x.get('u') or x.get('v') or ''
     if p.startswith('http'):
@@ -105,7 +112,10 @@ def main():
                           'src': s, 'q': x[0]})
             report.append(('FX', t, x[0]))
         else:
-            items.append({'t': t, 'k': 'film', 'pl': 'السينما', 'd': None, 'dl': 'يعرض الآن', 'u': None, 'src': s})
+            # بوستر حقيقي متولّد مسبقًا في cz-assets/cinema/ (من صور elcinema/felcinema)
+            _m = CPOST.get(t)
+            _u = ('https://apdallahmahmode-coder.github.io/cz-assets/cinema/' + _m) if _m else None
+            items.append({'t': t, 'k': 'film', 'pl': 'السينما', 'd': None, 'dl': 'يعرض الآن', 'u': _u, 'src': s})
             report.append(('—', t, None))
     # بنحافظ على بنود المنصات (شاهد/نتفليكس/WATCH IT/يانجو) اللي مش سينما — مصدرها ملف تاني
     try:
@@ -114,6 +124,12 @@ def main():
     except Exception:
         keep = []
     items = items + keep
+    # أي فيلم لسه من غير بوستر (مطابقة كتالوج قديمة/بلا علامة) بياخد البوستر الجاهز لو موجود
+    for _it in items:
+        if not _it.get('u'):
+            _m = CPOST.get(_it.get('t'))
+            if _m:
+                _it['u'] = 'https://apdallahmahmode-coder.github.io/cz-assets/cinema/' + _m
     out = {'dv': datetime.date.today().isoformat(), 'items': items}
     print('sources: felcinema=%d elcinema=%d → merged=%d' % (len(felcinema_cairo()), len(elcinema_now()), len(items)))
     for r in report:
