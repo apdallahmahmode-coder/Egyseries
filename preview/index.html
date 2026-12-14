@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-14-1517';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-14-1518';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -321,7 +321,7 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .lgc .fb{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:#232b3b;border:1px solid rgba(58,67,88,.9)}
 .lgc .fb img{width:100%;height:100%;object-fit:cover;display:block}
 .lgc .t{font-size:11.5px;font-weight:700;line-height:1.3;margin-top:7px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.lgc .y{font-size:10px;color:var(--mut);margin-top:2px}
+.lgc .y{font-size:10px;color:var(--mut);margin-top:2px;line-height:1.5;padding-bottom:2px;overflow:visible}
 .lmarks{display:flex;gap:6px;align-items:center;margin-top:5px;color:var(--ac);font-size:10px;height:13px}
 .lmarks svg{width:12px;height:12px;fill:currentColor;stroke:none;display:block}
 .lmarks .lrate{font-weight:700;letter-spacing:.3px}
@@ -1114,7 +1114,9 @@ body.fx #fsrtw{display:none}
 .songsheet .scr .row span{color:#8f9bb0;flex:none}
 .songsheet .scr .row b{color:#e8edf5;font-weight:700;text-align:left}
 .songsheet .sempty{margin-top:12px;border-top:1px solid rgba(58,67,88,.7);padding-top:11px;font:600 12px Alm,sans-serif;color:#7d8899;line-height:1.8}
-.songsheet .sctl{display:flex;align-items:center;gap:10px;margin-top:14px}
+.songsheet .sctl{display:flex;align-items:center;flex-wrap:wrap;gap:10px;row-gap:8px;margin-top:14px;min-height:48px}
+.songsheet .sctl .st{flex:0 0 auto;min-height:32px;display:flex;align-items:center}
+.songsheet .sctl .ib{flex:0 0 auto;min-height:32px;line-height:1.2}
 .songsheet .rv{width:100%;margin-top:12px;background:#1b2230;border:1px solid var(--bd);border-radius:10px;color:#e8edf5;font:600 12px Alm,sans-serif;padding:9px 11px};min-height:38px;resize:vertical;line-height:1.5;font-family:inherit}.rvsend{margin-top:8px;display:inline-block;padding:8px 18px;border-radius:9px;border:1px solid rgba(232,182,74,.55);background:rgba(232,182,74,.14);color:#f0d59a;font:800 12.5px Alm,sans-serif;cursor:pointer}.rvsend:disabled{opacity:.6}
 /* ---------- قوائم وترشيحات ---------- */
 /* بلاطة القسم في «من الأرشيف»: بعرض العمودين وبغلاف القسم الرأسي */
@@ -2063,7 +2065,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b371';
+var BUILD='2026-12-14b372';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -3731,6 +3733,15 @@ function albumPaint(){
    index may spell the same singer in Arabic, so the exact key misses. Fall back to the album's
    singer, then to the single song with that title. */
 function trkOpen(artist,title,singer,dur){
+  /* RULE (مراجعة): على كولد لود فهرس الألبومات لسه ماجاش، فـ«ظهرت في» كان بيفضل فاضي.
+     بنستنى تحميله ونعيد الرسم مرة واحدة. */
+  try{
+    if(!window.ALBSONG && !trkOpen._w && typeof alxLoad==='function'){
+      trkOpen._w=1;
+      alxLoad(function(){ trkOpen._w=0; try{ trkOpen(artist,title,singer,dur) }catch(e){} });
+      return;
+    }
+  }catch(e){}
   var nt=alxNorm(title||''), ns=alxNorm(artist||''), sg=alxNorm(singer||'');
   var s=ALBSONG[nt+'|'+ns]||(sg?ALBSONG[nt+'|'+sg]:null);
   if(!s){ var g=(ALBSONGT&&ALBSONGT[nt])||[];
@@ -4299,8 +4310,12 @@ function libRender(){
       h+='<div class="libgrid">';
       fs.forEach(function(e){
         var x=e.res.x, mk=marksHTML(e.r);
+        /* RULE (مراجعة): الشبكة كانت بتعرض أيقونة شريط فيلم لأن libResolve بيرجّع img=null
+           للأفلام والمسلسلات، بينما البوستر موجود في wfind — نفس اللي رف المفضلة بيعمله. */
+        var _wf=window.wfind?window.wfind(e.res.id||''):null;
+        var _u=(_wf&&_wf.w&&(_wf.w.u||_wf.w.v))||e.res.img||'';
         h+='<div class="lgc" data-lid="'+esc(e.res.id||'')+'" data-lk="'+e.res.k+'"><div class="fb">'
-          +(e.res.img?'<img loading="lazy" decoding="async" src="'+e.res.img+'" alt="" data-t="'+esc(x.t)+'">':ph(x.t))
+          +(_u?'<img loading="lazy" decoding="async" src="'+_u+'" alt="" data-t="'+esc(x.t)+'" onerror="this.remove()">':ph(x.t))
           +'</div><div class="t">'+esc(x.t)+'</div><div class="y">'+(x.y||'')+'</div>'
           +(mk?'<div class="lmarks">'+mk+'</div>':'')+'</div>';
       });
