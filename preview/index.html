@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b421';
+var BUILD='2026-12-14b422';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5905,7 +5905,10 @@ function fxwork(id,keep){
     if(fpu) h+='<div class="whero"><div class="wbg"><img src="'+esc(fpu)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img src="'+esc(fpu)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
     /* الاسم العربي لو موجود (f.ta) هو العنوان، والاسم الأصلي بيتكتب تحته */
     var fti=f.ta?esc(f.ta):esc(f.t), fori=f.ta?'<div class="wen" dir="ltr" style="unicode-bidi:isolate">'+esc(f.t)+'</div>':'';
-    h+='<div class="wph">'+(fpu?'<div class="wpcol"><div class="wpost'+((isS&&fpu)?' pseal':'')+'"><img src="'+esc(fpu)+'" alt=""></div></div>':'')+'<div class="whead"><h1 data-nt="1"'+(f.ta?' style="text-align:right"':' dir="ltr" style="text-align:right"')+'>'+fti+'</h1>'+fori+
+    /* RULE (١٥ ديسمبر): صفحة العمل الأجنبي من غير بوستر مالهاش بانر (whero)، وقاعدة
+       .wph اللي بتسحب الكتلة لفوق ٨٤px كانت بتخلي العنوان يغطّي شريط «تفاصيل العمل»
+       وزرار الرجوع. بنستخدم نفس كلاس صفحة الأنمي اللي بيشيل السحب ده. */
+    h+='<div class="wph'+(fpu?'':' anwph')+'">'+(fpu?'<div class="wpcol"><div class="wpost'+((isS&&fpu)?' pseal':'')+'"><img src="'+esc(fpu)+'" alt=""></div></div>':'')+'<div class="whead"><h1 data-nt="1"'+(f.ta?' style="text-align:right"':' dir="ltr" style="text-align:right"')+'>'+fti+'</h1>'+fori+
        '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div>'
        /* RULE (١٥ ديسمبر): صفحة العمل الأجنبي كانت من غير أي أزرار إجراء (تقييم، مفضلة،
           قائمتي، شاهدته، مراجعة، قائمة) — كانت نسخة مصغّرة من صفحة العمل المصري.
