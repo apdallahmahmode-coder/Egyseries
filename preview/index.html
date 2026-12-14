@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b420';
+var BUILD='2026-12-14b421';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4299,6 +4299,14 @@ function libResolve(id){
   if(o) return {k:'old',id:id,x:{i:'f',t:o[0],y:o[1]},img:o[2]};
   var si=sidx()[id];
   if(si) return {k:'song',sg:si.sg,t:si.t,d:si.d};
+  /* RULE (١٥ ديسمبر): الأعمال الأجنبية (Q-ids) كانت مش بتتحل في المكتبة، فالمفضلة و«مكتبتي»
+     كانت بتعرضها من غير عنوان أو ماتحسبهاش خالص. بنقراها من فهرس الأجنبي. */
+  if(/^Q\d+$/.test(String(id))){
+    var fr=null;
+    try{ if(window.FX&&FX.idx){ var farr=FX.idx.films||[]; for(var z=0;z<farr.length;z++){ if(farr[z][0]===id){ fr=farr[z]; break } } } }catch(e){}
+    if(fr) return {k:'foreign',wk:(fr[4]==='series'?'series':'film'),id:id,x:{i:id,t:fr[1],y:fr[2]}};
+    if(!window.__fxl){ window.__fxl=1; try{ fxload(function(){ try{ libRender() }catch(e){} }) }catch(e){} }
+  }
   return null;
 }
 var LIBF='all', LIBS='all';
@@ -5898,7 +5906,12 @@ function fxwork(id,keep){
     /* الاسم العربي لو موجود (f.ta) هو العنوان، والاسم الأصلي بيتكتب تحته */
     var fti=f.ta?esc(f.ta):esc(f.t), fori=f.ta?'<div class="wen" dir="ltr" style="unicode-bidi:isolate">'+esc(f.t)+'</div>':'';
     h+='<div class="wph">'+(fpu?'<div class="wpcol"><div class="wpost'+((isS&&fpu)?' pseal':'')+'"><img src="'+esc(fpu)+'" alt=""></div></div>':'')+'<div class="whead"><h1 data-nt="1"'+(f.ta?' style="text-align:right"':' dir="ltr" style="text-align:right"')+'>'+fti+'</h1>'+fori+
-       '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div></div></div>';
+       '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div>'
+       /* RULE (١٥ ديسمبر): صفحة العمل الأجنبي كانت من غير أي أزرار إجراء (تقييم، مفضلة،
+          قائمتي، شاهدته، مراجعة، قائمة) — كانت نسخة مصغّرة من صفحة العمل المصري.
+          دلوقتي نفس صف الإجراءات بالظبط، وبيرسم بنفس paintAllQA. */
+       +'<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(id)+'">＋ قائمتي</button><button class="b3" data-qact="love" data-id="'+esc(id)+'" aria-label="المفضلة">♡ المفضلة</button><button class="b3" data-qact="watched" data-id="'+esc(id)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(id)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-qact="review" data-id="'+esc(id)+'" aria-label="مراجعة">✎ مراجعة</button><button class="b3" data-myl="'+esc(id)+'" aria-label="ضيف لقائمة">＋ قائمة</button></div>'
+       +'</div></div>';
     h+='<div class="wgrid"><div class="wcol1">';
     h+=wtabbar();
     h+=wpanel('cast', (f.cast&&f.cast.length)? wcastF(f.cast) : wnote('مفيش بيانات بطولة مسجّلة للعمل ده.'));
@@ -5922,7 +5935,11 @@ function fxwork(id,keep){
     if(facts) h+='<div class="wsec"><h2>بيانات</h2>'+facts+'</div>';
     if(f.ds) h+='<div class="wsec"><h2>نبذة</h2><div class="wdesc">'+esc(f.ds)+'</div></div>';
     h+='</div></div>';
+    h+=wrate(id);
     host.innerHTML=h; try{ ctypaint(); apaint(); fpaint() }catch(e){}
+    /* تقييمات ومراجعات العمل الأجنبي — نفس بلوك صفحة العمل المصري */
+    try{ paintAllQA() }catch(e){}
+    try{ czRatLazy(id) }catch(e){}
   });
 }
 
