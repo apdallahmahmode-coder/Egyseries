@@ -1994,6 +1994,12 @@ function favKindOf(id) {
       return "film";
     }
   } catch (e) {}
+  /* RULE (١٥ ديسمبر): عمل أجنبي قبل ما فهرس الأجنبي يوصل: بنعرضه على الرف كفيلم مؤقتًا
+     (بدل ما يختفي خالص من الرفوف) وبنجيب الفهرس ونعيد الرسم، فيروح لمسلسلاتي لو مسلسل. */
+  if (/^Q\d+$/.test(String(id))) {
+    try { if (!window.__fxShelf) { window.__fxShelf = 1; if (window.fxload) window.fxload(function () { try { czFavMount() } catch (e) {} }) } } catch (e) {}
+    return "film";
+  }
   return null;
 }
 function favStoreIds(k) {
