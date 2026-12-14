@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b415';
+var BUILD='2026-12-14b416';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7104,7 +7104,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-26"></script>
+<script type="module" src="social.js?v=2026-12-14-27"></script>
 <script type="module" src="community.js?v=2026-12-14-4"></script>
 <script type="module" src="notifications.js?v=2026-12-14-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
@@ -7250,7 +7250,7 @@ document.addEventListener('click',function(e){
               if(seen[kk]) continue; seen[kk]=1;
               extra.push({id:'v10:'+al.album_id,en:t,ar:'',si:'',sn:al.singer||'',album:al.album_id}) } }
           G.songs=G.songs.concat(extra); G.v10=extra.length;
-          try{ G.albs=[]; for(var ai=0;ai<A.length;ai++){ var aa=A[ai]; if(!aa||!aa.title||!aa.album_id) continue; G.albs.push({album_id:aa.album_id,title:aa.title,singer:aa.singer||''}) } }
+          try{ G.albs=[]; for(var ai=0;ai<A.length;ai++){ var aa=A[ai]; if(!aa||!aa.title||!aa.album_id) continue; G.albs.push({album_id:aa.album_id,title:aa.title,singer:aa.singer||''}) } }catch(e){}
         }catch(e){}
       })
     }).catch(function(){}).then(function(){ if(G.open){ try{ run() }catch(e){} } flush() });

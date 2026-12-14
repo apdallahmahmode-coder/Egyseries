@@ -288,6 +288,7 @@ function profLoadLocal() {
     if (!j || typeof j !== "object") return;
     if (typeof j.photo === "string" && j.photo.indexOf("data:image/") === 0) PROF.photo = j.photo;
     if (typeof j.av === "number" && j.av >= 0 && j.av < AVN) PROF.av = j.av | 0;
+    if (typeof j.nick === "string" && j.nick) { PROF.nick = j.nick; if (!S.nick) S.nick = j.nick; }
     FAVKINDS.forEach(k => {
       const a = j.favs && j.favs[k], seen = {}, o = [];
       if (Array.isArray(a)) a.forEach(x => { if (typeof x === "string" && !seen[x] && o.length < FAVMAX) { seen[x] = 1; o.push(x); } });
@@ -300,6 +301,7 @@ function profSaveLocal() {
 }
 function profilePayload() {
   const out = { av: PROF.av, favs: {}, u: Date.now() };
+  if (PROF.nick) out.nick = PROF.nick;
   FAVKINDS.forEach(k => { out.favs[k] = PROF.favs[k].slice(0, FAVMAX); });
   if (PROF.photo) out.photo = PROF.photo;
   return out;
@@ -790,12 +792,16 @@ function renderAcct() {
     const v = ($("#czNick").value || "").trim().slice(0, 30);
     /* RULE (مراجعة): مفيش رفض صامت ولا إجباري — الاسم اختياري، ومسحه بيتحفظ فعلاً
        (والمراجعات بتتنشر باسم «مستخدم» لحد ما يكتب اسم). */
-    S.nick = v;
+    S.nick = v; PROF.nick = v;
+    /* الاسم بيتحفظ على الجهاز الأول (profSaveLocal جوه saveProfileNow) فالريفريش مايضيّعوش
+       حتى لو كتابة السحابة فشلت. */
+    try { profSaveLocal() } catch (e) {}
     try { await saveProfileNow({ nick: v }); }
-    catch (e) { S.err = "مقدرناش نحفظ الاسم، جرّب تاني."; S.msg = ""; renderAcct(); return; }
+    catch (e) { S.err = "الاسم اتحفظ على جهازك، بس مقدرناش نزامنه مع حسابك دلوقتي."; S.msg = ""; renderAcct(); return; }
     S.msg = v ? "تم حفظ الاسم." : "اتمسح الاسم — هتظهر باسم «مستخدم» لحد ما تكتب واحد.";
     S.err = "";
     renderAcct();
+    try { if (typeof window.czNickChanged === 'function') window.czNickChanged(v) } catch (e) {}
   };
   $("#czOut").onclick = async () => {
     S.signingOut = true;
@@ -1511,14 +1517,23 @@ window.czAskTerms = function (cb) {
   ov.querySelector("#czTermsNo").onclick = function () { ov.remove(); };
 };
 
-async function publishReview(host, workId, kind) {
+async function publishReview(host, workId, kind, pend) {
   if (!S.user) { toast("سجّل دخولك الأول"); return; }
-  if (!window.czTermsOk()) { window.czAskTerms(function () { try { publishReview(host, workId, kind) } catch (e) {} }); return; }
-  const txt = ($("#czRevTxt", host) || {}).value || "";
-  const stEl = $(".czst", host);
-  const stars = stEl ? (+stEl.getAttribute("data-stars") || 0) : 0;
-  const t = txt.trim().slice(0, 600);
-  if (!t && !stars) { toast("اكتب مراجعة أو حط نجوم"); return; }
+  let t, stars;
+  if (pend) { t = pend.t; stars = pend.stars; }
+  else {
+    const txt = ($("#czRevTxt", host) || {}).value || "";
+    const stEl = $(".czst", host);
+    stars = stEl ? (+stEl.getAttribute("data-stars") || 0) : 0;
+    t = txt.trim().slice(0, 600);
+    if (!t && !stars) { toast("اكتب مراجعة أو حط نجوم"); return; }
+    /* RULE (١٥ ديسمبر): نص المراجعة والنجوم بيتقروا **قبل** ديالوج قواعد المجتمع — الديالوج
+       كان بيقفل الشيت فالنص يضيع والمراجعة ماتتنشرش من غير أي رسالة. */
+    if (!window.czTermsOk()) {
+      window.czAskTerms(function () { try { publishReview(host, workId, kind, { t: t, stars: stars }) } catch (e) {} });
+      return;
+    }
+  }
   const btn = $("#czRevPub", host);
   if (btn) btn.disabled = true;
   try {
@@ -1526,6 +1541,7 @@ async function publishReview(host, workId, kind) {
     /* RULE: الكتابة بـREST (PATCH) — الـSDK مش مستخدم في المسار المشترك */
     const nm = S.nick || "مستخدم";
     await saveReview(rid, { uid: S.user.uid, workId: workId, kind: kind, name: nm, s: stars, t: t, ts: Date.now() });
+
     /* RULE (مراجعة): مصدر واحد للتقييم — النجمة اللي بتتنشر بتتكتب في المكتبة المحلية كمان */
     mirrorRating(workId, stars);
     toast(S.nick ? "نشرت مراجعتك" : "نشرت مراجعتك باسم «مستخدم» — تحب تحط اسمك من حسابي؟");
@@ -1923,7 +1939,10 @@ function mirrorRating(id, stars) {
   try {
     const st = favStoreGet();
     const r = st[id] || {};
-    r.r = +stars || 0;
+    /* RULE (١٥ ديسمبر): ماينفعش نكتب صفر فوق تقييم موجود — ده اللي كان بيخلّي ★٥ يبقى ٠ بعد
+       أي مسار بيمر من هنا من غير نجوم. */
+    if (!(+stars > 0)) return;
+    r.r = +stars;
     r.ts = Date.now();
     st[id] = r;
     favStoreSet(st);
