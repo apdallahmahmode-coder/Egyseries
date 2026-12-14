@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b398';
+var BUILD='2026-12-14b399';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1452,9 +1452,9 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
   <div class="ctrls">
     <div class="czfl"><span>العرض</span><div class="seg2" id="fview"><button data-v="grid" class="on">شبكة</button><button data-v="row">صف</button></div><div class="seg2" id="fsize" style="margin-inline-start:8px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div>
     <div class="czfl" id="fsrtw"><span>الترتيب</span><div id="fsrt"><button data-sort="new" class="on">الأحدث</button><button data-sort="old">الأقدم</button><button data-sort="short">الأقصر</button><button data-sort="long">الأطول</button><button disabled data-sort="rate" title="بعد إطلاق التطبيق">الأعلى تقييمًا</button></div></div>
-    <div id="fmore" class="fmore" hidden>
-  <div class="czfl"><span>النوع</span><div class="fline"><div class="seg2" id="fseg"><button data-m="all" class="on">الكل</button><button data-m="film">أفلام</button><button data-m="series">مسلسلات</button><button data-m="tv">سهرات وأفلام تلفزيونية</button><button data-m="toon">كرتون</button><button data-m="plays">مسرحيات</button></div>
+  <div class="czfl" id="ftypew"><span>النوع</span><div class="fline"><div class="seg2" id="fseg"><button data-m="all" class="on">الكل</button><button data-m="film">أفلام</button><button data-m="series">مسلسلات</button><button data-m="tv">سهرات وأفلام تلفزيونية</button><button data-m="toon">كرتون</button><button data-m="plays">مسرحيات</button></div>
   <div class="chip2" id="fxchip">أجنبي</div></div></div>
+    <div id="fmore" class="fmore" hidden>
   <div class="chip2" id="fctychip" style="display:none"></div>
   <div class="czfl" id="fdchw"><span>العقد</span><div class="dch" id="fdch"><button data-d="0" class="on">كل السنوات</button><button data-d="1940">الأربعينات</button><button data-d="1950">الخمسينات</button><button data-d="1960">الستينات</button><button data-d="1970">السبعينات</button><button data-d="1980">الثمانينات</button><button data-d="1990">التسعينات</button><button data-d="2000">2000</button><button data-d="2010">2010</button></div></div>
   <div class="czfl" id="fdurw"><span>المدة</span><div id="fdur"><button data-du="" class="on">كل المدد</button><button data-du="lt60">أقل من ٦٠</button><button data-du="60-90">من ٦٠ لـ٩٠</button><button data-du="90-120">من ٩٠ لـ١٢٠</button><button data-du="120-150">من ١٢٠ لـ١٥٠</button><button data-du="gt150">أكتر من ١٥٠</button></div></div>
@@ -7744,8 +7744,11 @@ document.addEventListener('click',function(e){
   var KEY='cz_fmore_open';
   var more=document.getElementById('fmore'), btn=document.getElementById('ffiltbtn');
   if(!more||!btn) return;
+  var typew=document.getElementById('ftypew');
   var open=false;
-  try{ open=localStorage.getItem(KEY)==='1' }catch(e){}
+  /* RULE (مراجعة): على الموبايل اللوحة بتتقفل دايمًا في البداية — الصفوف المطوية كانت
+     بتاكل ٤٣٠px من ٨٤٤ قبل أول بوستر. صف «النوع» (اللي فيه «أجنبي») بره اللوحة وبيبان دايمًا. */
+  try{ open=localStorage.getItem(KEY)==='1' && window.innerWidth>=900 }catch(e){}
   function count(){
     var c=0;
     try{
@@ -7772,7 +7775,7 @@ document.addEventListener('click',function(e){
     paint();
   });
   document.addEventListener('click',function(e){
-    if(!more.contains(e.target)&&e.target!==btn) return;
+    if(!more.contains(e.target)&&e.target!==btn&&!(typew&&typew.contains(e.target))) return;
     setTimeout(paint,30);
   },true);
   if(document.readyState!=='loading') paint(); else document.addEventListener('DOMContentLoaded',paint);
