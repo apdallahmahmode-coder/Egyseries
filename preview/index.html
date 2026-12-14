@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b423';
+var BUILD='2026-12-14b424';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -900,6 +900,7 @@ body.fx #fgch{display:none!important}
 .mylbtns button{flex:1;border-radius:10px;padding:9px;font:800 12.5px Alm,serif;cursor:pointer}
 .mylbtns button#mylGo{background:#e8b64a;color:#1b1f2a;border:0}
 .mylbtns button#mylNo{background:none;border:1px solid #3a4358;color:#c9cfdb}
+.qshold{font:600 11.5px Alm,serif;color:#c9cfdb;background:rgba(232,182,74,.08);border:1px solid rgba(232,182,74,.25);border-radius:10px;padding:8px 10px;margin-bottom:8px;line-height:1.7}
 .mylrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 4px;border-bottom:1px solid #232b3a;font:600 13.5px Alm,serif;cursor:pointer}
 .mylrow b{color:#e8b64a;font:800 15px Alm,serif}
 .ibmyl{font:700 12px Alm,serif;padding:0 12px;min-width:auto}
@@ -4304,7 +4305,9 @@ function libResolve(id){
   if(/^Q\d+$/.test(String(id))){
     var fr=null;
     try{ if(window.FX&&FX.idx){ var farr=FX.idx.films||[]; for(var z=0;z<farr.length;z++){ if(farr[z][0]===id){ fr=farr[z]; break } } } }catch(e){}
-    if(fr) return {k:'foreign',wk:(fr[4]==='series'?'series':'film'),id:id,x:{i:id,t:fr[1],y:fr[2]}};
+    /* RULE (١٥ ديسمبر): نوع العمل في صف الفهرس على الموضع ٣ [id, title, year, kind] — كنت
+       بقراه من ٤ فالكل كان بيتحسب «فيلم» والمسلسل الأجنبي كان بيظهر في «أفلامي المفضلة». */
+    if(fr) return {k:'foreign',wk:(fr[3]==='series'?'series':'film'),id:id,x:{i:id,t:fr[1],y:fr[2]}};
     if(!window.__fxl){ window.__fxl=1; try{ fxload(function(){ try{ libRender() }catch(e){} }) }catch(e){} }
   }
   return null;
@@ -4439,8 +4442,10 @@ function libRender(){
     var cR=0,cL=0,cH=0,cW=0,rSum=0;
     /* _pool لسه مستخدم تحت في حساب «N في مكتبتك» — كان اتشال بالغلط مع تعديل الأرقام */
     var _pool=items.concat(songs);
-    for(var _uk in UST){ if(!UST.hasOwnProperty(_uk)) continue;
-      var rr=UST[_uk]||{};
+    /* RULE (١٥ ديسمبر): الأرقام بتتحسب من نفس المصدر اللي الكروت بترسم منه (_pool = السجلات
+       اللي ليها صفحة/اسم)، مش من cz_user_v1 كله — كان فيه سجلات لمعرّفات مش في الكتالوج
+       فالأرقام تطلع أكبر من عدد الكروت اللي المستخدم شايفها. */
+    for(var _pi=0;_pi<_pool.length;_pi++){ var rr=_pool[_pi].r||{};
       if(rr.r){cR++; rSum+=rr.r}
       if(rr.l)cL++;
       if(rr.h)cH++;
@@ -5006,6 +5011,7 @@ function czQSheet(id,mode){
     +(U?'':'<div class="qshn">محتاج تسجّل دخولك الأول عشان يتحفظ اللي هتكتبه.</div>')
     +'<div class="qsts" id="czQStars" data-v="'+cur+'">'+stars+'</div>'
     +'<div class="qshv" id="czQVal"></div>'
+    +((mode==='rv'&&rv)?'<div class="qshold" id="czQOld">مراجعتك الحالية: '+esc(rv.slice(0,160))+(rv.length>160?'…':'')+'<br><b>هتتبدل باللي هتكتبه دلوقتي.</b></div>':'')
     +(mode==='rv'?'<textarea id="czQText" maxlength="600" placeholder="رأيك في العمل..."></textarea>':'') 
     +'<div class="qshb"><button type="button" class="qshgo" id="czQGo">'+(mode==='rv'?'انشر المراجعة':'احفظ تقييمي')+'</button>'
     +(cur?'<button type="button" class="qshclr" id="czQClear">امسح تقييمي</button>':'')
@@ -5013,7 +5019,10 @@ function czQSheet(id,mode){
   document.body.appendChild(ov);
   var box=document.getElementById('czQStars'), bs=[].slice.call(box.querySelectorAll('[data-qs]'));
   var valEl=document.getElementById('czQVal'), msg=document.getElementById('czQMsg');
-  var ta=document.getElementById('czQText'); if(ta) ta.value=rv;
+  /* RULE (١٥ ديسمبر): الخانة كانت بتتعبّى بالمراجعة القديمة، فأي كتابة جديدة كانت بتتلزق
+     * بعد القديم («من السحابةمراجعة على b423: …»). الخانة بقت فاضية، والقديمة بتتعرض فوقها
+     * كملاحظة، والنشر بيستبدل. */
+  var ta=document.getElementById('czQText'); if(ta) ta.value='';
   function paint(v){ box.setAttribute('data-v',String(v)); bs.forEach(function(b){ var i=+b.getAttribute('data-qs'); b.classList.toggle('on', v>=i); b.classList.toggle('half', v>=i-0.5 && v<i) });
     valEl.textContent = v? ('اخترت '+rvNum(Number(v).toFixed(1))+' من ٥') : 'لسه مختارتش نجوم' }
   function valAt(x){ var L=1e9,R=-1e9; bs.forEach(function(b){ var r=b.getBoundingClientRect(); if(r.left<L)L=r.left; if(r.right>R)R=r.right });
@@ -5235,6 +5244,9 @@ function paintBtn(b){
     if(!b.querySelector('svg')) b.innerHTML=r.l?'♥ مفضّل':'♡ المفضلة';
     b.title=r.l?'مفضّل عندك — دوس تاني عشان تشيله':'المفضلة: ضيفه لمفضّلاتك' }
   else if(k==='list'){ b.classList.toggle('on',!!r.w);
+    /* RULE (١٥ ديسمبر): الزرار كان بيغيّر كلاس .on بس، والنص بيفضل «＋ قائمتي» — فالمستخدم
+       بيضغط ومفيش أي تغيير ظاهر فيفتكر إن الزرار مش شغال. دلوقتي النص بيتغيّر كمان. */
+    if(/قائمتي/.test(b.textContent||'')) b.textContent=r.w?'✓ في قائمتي':'＋ قائمتي';
     b.title=r.w?'في قائمتي — دوس تاني عشان تشيله':'أضف إلى قائمتي: بيتحفظ في قائمتك للمشاهدة بعدين' }
 }
 function paintAllQA(){ document.querySelectorAll('[data-qact]').forEach(paintBtn) }
@@ -7078,9 +7090,10 @@ var MYLK='cz_mylists_v1', MYL=[];
 try{ MYL=JSON.parse(localStorage.getItem(MYLK)||'[]')||[] }catch(e){ MYL=[] }
 function mylSave(){ try{ localStorage.setItem(MYLK,JSON.stringify(MYL)) }catch(e){} }
 function mylGet(id){ for(var i=0;i<MYL.length;i++){ if(MYL[i].id===id) return MYL[i] } return null }
-function mylCreate(name){
+function mylCreate(name,desc){
   var n=String(name||'').trim().slice(0,60); if(!n) return null;
-  var L={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:n,items:[],ts:Date.now()};
+  var dsc=String(desc||'').trim().slice(0,200);
+  var L={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:n,d:dsc,items:[],ts:Date.now()};
   MYL.unshift(L); mylSave(); mylPush(L); return L;
 }
 function mylToggle(id,workId){
@@ -7098,9 +7111,13 @@ function mylPush(L){
   }catch(e){}
 }
 function mylAsList(L){
-  return {id:L.id, t:L.t, d:'قائمتي', mine:1, items:(L.items||[]).map(function(id){
-    var t=id, y='';
-    try{ var f=window.wfind?wfind(id):null, w=f&&(f.w||f); if(w){ t=w.t||t; y=w.y||'' } }catch(e){}
+  return {id:L.id, t:L.t, d:L.d||'قائمتي', mine:1, items:(L.items||[]).map(function(id){
+    /* RULE (١٥ ديسمبر): الأعمال الأجنبية (Q-ids) والأغاني كانت بتظهر في القايمة بالمعرّف
+       وبحرف «Q» و«مش في المكتبة». بنحلّها بنفس محلّل المكتبة. */
+    var t='', y='';
+    try{ var f=window.wfind?wfind(id):null, w=f&&(f.w||f); if(w){ t=w.t||''; y=w.y||'' } }catch(e){}
+    if(!t){ try{ var r=window.libResolve?libResolve(id):null; if(r&&r.x){ t=r.x.t||''; y=r.x.y||'' } else if(r&&r.t){ t=r.t } }catch(e){} }
+    if(!t) t=String(id);
     return {i:id,t:t,y:y};
   })};
 }
@@ -7127,6 +7144,7 @@ function listsIndex(){
       h+='<div class="lc2 mylcard" data-list="'+esc(ML.id)+'">'+
          '<div class="lcv"><div class="lcol c'+mpv.length+'">'+mpv.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">'}).join('')+'</div><span class="lcnt">'+mn+' عمل</span></div>'+
          '<div class="lt2" dir="auto">'+esc(ML.t)+'</div><div class="lc3">قائمتي · '+mn+' عمل</div>'+
+         (ML.d?'<div class="ld2">'+esc(ML.d)+'</div>':'')+
          '<button class="myldel" data-myldel="'+esc(ML.id)+'" aria-label="امسح القائمة" title="امسح القائمة">×</button></div>';
     }
     var ed=(ELISTS||[]);
@@ -7147,11 +7165,14 @@ function listsIndex(){
 /* اسم القائمة الجديدة — فورم جوه الخانة نفسها، مش prompt() */
 function mylNewForm(){
   var el=document.getElementById('mylNew'); if(!el) return;
-  el.innerHTML='<div class="mylform"><input id="mylName" type="text" maxlength="60" placeholder="اسم القائمة" autocomplete="off" enterkeyhint="done"><div class="mylbtns"><button id="mylGo" type="button">أنشئ</button><button id="mylNo" type="button">إلغاء</button></div></div>';
+  el.innerHTML='<div class="mylform"><input id="mylName" type="text" maxlength="60" placeholder="اسم القائمة" autocomplete="off" enterkeyhint="done">'
+    +'<input id="mylDesc" type="text" maxlength="200" placeholder="وصف (اختياري) — يعني إيه القايمة دي" autocomplete="off">'
+    +'<div class="mylbtns"><button id="mylGo" type="button">أنشئ</button><button id="mylNo" type="button">إلغاء</button></div></div>';
   var inp=document.getElementById('mylName'); if(inp){ try{ inp.focus() }catch(e){} }
   var go=document.getElementById('mylGo'), no=document.getElementById('mylNo');
   function create(){
-    var L=mylCreate(inp?inp.value:''); if(!L){ if(inp) inp.focus(); return }
+    var dEl=document.getElementById('mylDesc');
+    var L=mylCreate(inp?inp.value:'', dEl?dEl.value:''); if(!L){ if(inp) inp.focus(); return }
     listsIndex(); try{ window.czSocial&&window.czSocial.toast('اتعملت القائمة «'+L.t+'»') }catch(e){}
   }
   if(go) go.onclick=create;
