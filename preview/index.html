@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b384';
+var BUILD='2026-12-14b385';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4821,24 +4821,54 @@ async function czRevDelete(id){
   try{ czRatBump(id, 0) }catch(e){}
   setTimeout(function(){ try{ czRatPaint(id) }catch(e){} }, 1200);
 }
+/* RULE (١٤ ديسمبر): صفحة العمل مش بتقرا المراجعات من السيرفر غير لما القسم يبان في الشاشة
+   أو يكون على الجهاز نسخة حديثة — القراءة مع كل فتحة كانت هي سبب نفاد الحصة. */
+function czRatLazy(id){
+  var host=document.getElementById('czRat'); if(!host) return;
+  var C=window.czRvCache;
+  if(C&&C.get(id)){ try{ czRatPaint(id) }catch(e){} return }
+  var body=document.getElementById('czRatBody');
+  if(body) body.innerHTML='<div class="rvempty">المراجعات بتظهر لما توصل للقسم ده.</div>';
+  if(!('IntersectionObserver' in window)){ try{ czRatPaint(id) }catch(e){} return }
+  try{
+    var io=new IntersectionObserver(function(es){
+      for(var i=0;i<es.length;i++){ if(es[i].isIntersecting){ try{ io.disconnect() }catch(e){}; try{ czRatPaint(id) }catch(e){}; return } }
+    },{rootMargin:'150px'});
+    io.observe(host);
+  }catch(e){ try{ czRatPaint(id) }catch(_e){} }
+}
+window.czRatLazy=czRatLazy;
 async function czRatPaint(id){
   var host=document.getElementById('czRat'); if(!host) return;
   var body=document.getElementById('czRatBody'); if(!body) return;
   var M=window.czSocial; if(!M){ body.innerHTML='<div class="rvempty">بيتحمّل…</div>'; setTimeout(function(){ try{ czRatPaint(id) }catch(e){} }, 900); return }
-  var ok=false; try{ ok=await M.probePublic() }catch(e){ ok=false }
-  if(!ok){ body.innerHTML='<div class="rvempty">المراجعات المشتركة لسه متفعّلتش على السيرفر، فمفيش تقييمات تتعرض دلوقتي.</div>'; return }
-  var list=[];
-  /* RULE (مراجعة): قراءة Firestore ممكن تعلّق — لازم timeout ورسالة واضحة بدل «…» للأبد */
-  var _to=function(pr,ms){ return Promise.race([pr, new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('timeout')) }, ms||20000) })]) };
-  try{
-    /* RULE: قراءة المراجعات بـREST من social.js — مفيش SDK على مسار مشترك */
-    var qids=[id].concat(waliasOf(id));
-    for(var _qi=0;_qi<qids.length;_qi++){
-      var _rows=await _to(M.listReviews(qids[_qi]),20000);
-      if(_rows===null) throw new Error('rest');
-      _rows.forEach(function(o){ if(!list.some(function(x){ return x._id===o._id })) list.push(o) });
+  /* RULE (١٤ ديسمبر): مفيش قراءة من السيرفر لو على الجهاز نسخة عمرها أقل من ٦ ساعات.
+     ده اللي بيوقف نزيف حصة Firestore (كانت كل فتحة صفحة بتقرا كل المراجعات). */
+  var C=window.czRvCache;
+  var cached=C?C.get(id):null;
+  var list=[], fresh=!!cached;
+  if(cached){ list=cached.slice() }
+  else{
+    var ok=false; try{ ok=await M.probePublic() }catch(e){ ok=false }
+    if(!ok){
+      /* ممنوع كلام مضلّل: لو الرد 429 يبقى الخدمة مشغولة مش «لسه متفعّلتش» */
+      body.innerHTML='<div class="rvempty">المراجعات مش متاحة دلوقتي، جرّب تاني بعدين. <button class="ib" id="czRvRetry">جرّب تاني</button></div>';
+      var _rb0=document.getElementById('czRvRetry'); if(_rb0) _rb0.onclick=function(){ try{ czRatPaint(id) }catch(_e){} };
+      return;
     }
-  }catch(e){ body.innerHTML='<div class="rvempty">مش قادر أوصل للسيرفر دلوقتي — التقييمات هتظهر أول ما الاتصال يرجع. <button class="ib" id="czRvRetry">جرّب تاني</button></div>'; var _rb=document.getElementById('czRvRetry'); if(_rb) _rb.onclick=function(){ try{ czRatPaint(id) }catch(_e){} }; return }
+    /* RULE (مراجعة): قراءة Firestore ممكن تعلّق — لازم timeout ورسالة واضحة بدل «…» للأبد */
+    var _to=function(pr,ms){ return Promise.race([pr, new Promise(function(_,rej){ setTimeout(function(){ rej(new Error('timeout')) }, ms||20000) })]) };
+    try{
+      /* RULE: قراءة المراجعات بـREST من social.js — مفيش SDK على مسار مشترك */
+      var qids=[id].concat(waliasOf(id));
+      for(var _qi=0;_qi<qids.length;_qi++){
+        var _rows=await _to(M.listReviews(qids[_qi]),20000);
+        if(_rows===null) throw new Error('rest');
+        _rows.forEach(function(o){ if(!list.some(function(x){ return x._id===o._id })) list.push(o) });
+      }
+      if(C) C.set(id,list.slice());
+    }catch(e){ body.innerHTML='<div class="rvempty">المراجعات مش متاحة دلوقتي، جرّب تاني بعدين. <button class="ib" id="czRvRetry">جرّب تاني</button></div>'; var _rb=document.getElementById('czRvRetry'); if(_rb) _rb.onclick=function(){ try{ czRatPaint(id) }catch(_e){} }; return }
+  }
   var cur0=document.getElementById('czRat'); if(!cur0||cur0.getAttribute('data-rid')!==id) return;
   try{ window._czRatCache=window._czRatCache||{}; window._czRatCache[id]=list.slice() }catch(e){}
   var h=czRatNums(list);
@@ -4911,7 +4941,8 @@ async function czRatPaint(id){
   var revs=list.filter(function(r){ return String(r.t||'').trim().length>0 });
   var head=document.getElementById('czRvHead'), cl=document.getElementById('czRvCount'), lh=document.getElementById('czRvList');
   if(head){ head.style.display=revs.length?'flex':'none'; cl.textContent=rvNum(revs.length)+' مراجعات' }
-  var lks={}; try{ lks=await M.likeState(revs.slice(0,8).map(function(r){ return r._id })) }catch(e){ lks={} }
+  /* الإعجابات قراءة إضافية لكل مراجعة — بتتخطى لما بنرسم من الكاش */
+  var lks={}; if(!fresh){ try{ lks=await M.likeState(revs.slice(0,8).map(function(r){ return r._id })) }catch(e){ lks={} } }
   var out=''; revs.forEach(function(r,i){ var c=rvCard(r,lks[r._id]); if(i>=3) c=c.replace('class="rvc ','class="rvc hid '); out+=c });
   /* مفيش رسالة تانية: البانل فوقه بيقول «لسه محدش قيّم» والهيدر بيختفي لو مفيش مراجعات */
   lh.innerHTML=out;
@@ -4980,6 +5011,7 @@ function czQSheet(id,mode){
       try{ if(typeof libRender==='function') libRender() }catch(e){}
       try{ window._czMine=window._czMine||{}; window._czMine[id]=stars }catch(e){}
       try{ czRatBump(id,stars) }catch(e){}
+      try{ if(window.czRvCache) window.czRvCache.clear(id) }catch(e){}
       msg.textContent = text? 'اتنشرت مراجعتك' : (stars>0? 'اتسجّل تقييمك '+rvNum(Number(stars).toFixed(1))+' من ٥' : 'اتمسح تقييمك');
       try{ M.toast(text?'نشرت مراجعتك':(stars>0?'اتسجّل تقييمك':'اتمسح تقييمك')) }catch(e){}
       var host=document.getElementById('czRevWork');
@@ -5069,7 +5101,7 @@ function wdraw(hit){
   h+='<div class="wsec"><h2>المفضلة</h2><div style="display:flex;gap:8px"><button class="ib'+(wfav.l?' on':'')+'" data-like="'+esc(w.i)+'" aria-label="ضيف للمفضلة">'+HEART+'</button>'
     +'<button class="ib'+(wfav.w?' on':'')+'" data-later="'+esc(w.i)+'" aria-label="قائمتي">'+BOOK+'</button></div></div>';
   host.innerHTML=h; try{ paintAllQA() }catch(e){} try{ ctypaint(); apaint(); fpaint() }catch(e){}
-  try{ czRatPaint(w.i) }catch(e){}
+  try{ czRatLazy(w.i) }catch(e){}
   try{ crewPaint(w.i) }catch(e){}
   try{ czRepBind(w.i, t, String(y||'')) }catch(e){}
 }
@@ -7056,7 +7088,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-21"></script>
+<script type="module" src="social.js?v=2026-12-14-22"></script>
 <script type="module" src="community.js?v=2026-12-14-4"></script>
 <script type="module" src="notifications.js?v=2026-12-14-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */

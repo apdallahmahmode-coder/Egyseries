@@ -433,23 +433,53 @@ async function fsSave(path, obj) {
 async function fsDel(path) { return fsReq("/" + path, { method: "DELETE", auth: true }) }
 
 async function listReviews(workId) {
-  try { return await fsRunQuery("reviews", "workId", workId, 50) } catch (e) { return null }
+  /* ١٢ مراجعة كفاية للعرض الأول — ٥٠ كانت بتتحسب ٥٠ قراءة على كل فتحة صفحة */
+  try { return await fsRunQuery("reviews", "workId", workId, 12) } catch (e) { if (e) S.lastErr = e.status || e.message; return null }
 }
 async function saveReview(rid, payload) {
   await fsSave("reviews/" + encodeURIComponent(rid), payload);
   return rid;
 }
+/* RULE (١٤ ديسمبر): حصة قراءات Firestore خلصت (429) لأن كل فتحة صفحة عمل كانت بتقرا
+   المراجعات. بقى فيه كاش على الجهاز: نتيجة الفحص ٦ ساعات، وقايمة المراجعات لكل عمل ٦ ساعات. */
+const CZ_PUB_TTL = 6 * 3600 * 1000, CZ_PUB_FALSE_TTL = 30 * 60 * 1000;
+function pubCacheGet() {
+  try {
+    const o = JSON.parse(localStorage.getItem("cz_pub_v1") || "null");
+    if (!o || !o.at) return null;
+    const ttl = o.v ? CZ_PUB_TTL : CZ_PUB_FALSE_TTL;
+    if (Date.now() - o.at > ttl) return null;
+    return !!o.v;
+  } catch (e) { return null }
+}
+function pubCacheSet(v) { try { localStorage.setItem("cz_pub_v1", JSON.stringify({ v: !!v, at: Date.now() })) } catch (e) {} }
 async function probePublicREST() {
+  const c = pubCacheGet();
+  if (c !== null) { S.pub = c; return c }
   if (S.pub !== null) return S.pub;
   try {
     await fsReq("/reviews?pageSize=1&mask.fieldPaths=workId", { timeout: FS_T });
-    S.pub = true;
+    S.pub = true; pubCacheSet(true);
   } catch (e) {
-    if (e && (e.status === 403 || e.status === 401)) S.pub = false;
-    else return false; /* timeout/شبكة: مش بنخزّن، عشان «جرّب تاني» يعيد المحاولة */
+    if (e && (e.status === 403 || e.status === 401)) { S.pub = false; pubCacheSet(false) }
+    else { S.lastErr = e && (e.status || e.message); return false } /* timeout/429: مش بنخزّن */
   }
   return S.pub;
 }
+/* كاش مراجعات كل عمل — ٦ ساعات، وبيمنع قراءة جديدة مع كل فتحة صفحة */
+const CZ_RV_TTL = 6 * 3600 * 1000;
+window.czRvCache = {
+  get: function (id) {
+    try {
+      const o = JSON.parse(localStorage.getItem("cz_rvc_" + id) || "null");
+      if (!o || !o.at || !Array.isArray(o.rows)) return null;
+      if (Date.now() - o.at > CZ_RV_TTL) return null;
+      return o.rows;
+    } catch (e) { return null }
+  },
+  set: function (id, rows) { try { localStorage.setItem("cz_rvc_" + id, JSON.stringify({ at: Date.now(), rows: rows || [] })) } catch (e) {} },
+  clear: function (id) { try { localStorage.removeItem("cz_rvc_" + id) } catch (e) {} }
+};
 
 async function onUser(u) {
   S.user = u || null;
