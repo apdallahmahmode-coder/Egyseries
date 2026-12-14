@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b396';
+var BUILD='2026-12-14b397';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5891,7 +5891,12 @@ function fxwork(id,keep){
     h+=wpanel('gen', wnote('مفيش تصنيفات مسجّلة للعمل ده.'));
     h+='</div><div class="wcol2">';
     var facts='';
-    if(f.d) facts+='<div class="wrow"><span>'+(isS?'تاريخ العرض':'تاريخ الصدور')+'</span><b dir="ltr">'+esc(f.d)+'</b></div>';
+    /* RULE (مراجعة): التاريخ الناقص مايتعرضش كـ«00-00» ولا «01-01» — لو الشهر/اليوم مش معروفين
+       بنعرض السنة لوحدها، ولو التاريخ فاضي والسنة موجودة بنعرض السنة. */
+    var _fd=String(f.d||'').trim();
+    if(/-00-/.test(_fd)||/-01-01$/.test(_fd)) _fd=_fd.slice(0,4);
+    if(!_fd&&f.y) _fd=String(f.y);
+    if(_fd) facts+='<div class="wrow"><span>'+(isS?'تاريخ العرض':'تاريخ الصدور')+'</span><b dir="ltr">'+esc(_fd)+'</b></div>';
     if(!isS&&f.g) facts+='<div class="wrow"><span>الإيرادات</span><b dir="ltr">'+fxmoney(f.g)+'</b></div>';
     if(!isS&&f.b) facts+='<div class="wrow"><span>الميزانية</span><b dir="ltr">'+fxmoney(f.b)+'</b></div>';
     if(facts) h+='<div class="wsec"><h2>بيانات</h2>'+facts+'</div>';
