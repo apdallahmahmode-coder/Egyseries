@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b379';
+var BUILD='2026-12-14b380';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -79,6 +79,13 @@ h1{font-family:AlmX,serif;font-weight:800;font-size:var(--h1,34px);line-height:1
 .rh h2{font-family:AlmX,serif;font-size:16.5px;font-weight:800}
 .rh a{font-size:11px;color:var(--mut);text-decoration:none}
 .rail{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+/* RULE (بطلب عبدالله): «كلاسيكيات لا تفوتك» صف أفقي بكروت صغيرة زي كروت الشبكة،
+   مش كروت كبيرة، ومش بتتأثر بمبدّل صف/شبكة في الرئيسية. */
+#clsrail{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 2px 6px}
+#clsrail .pc{flex:0 0 104px;width:104px;scroll-snap-align:start}
+#clsrail .pc .t{font-size:10.5px;line-height:1.35}
+#clsrail .pc .y{font-size:9.5px}
+#clsrail::-webkit-scrollbar{height:0}
 .rail .pc:nth-child(n+6){display:none}
 .pc{position:relative;animation:rise .4s both}
 .pc img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;background:#222839}
@@ -1369,7 +1376,7 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
     </div>
   </div>
   <div class="rh an3" id="rhLists"><h2>أغاني ترند</h2><span class="allb" id="trnote" style="opacity:.6;font-size:11px"></span></div>
-  <div class="crail" id="crail"></div><div class="rh an3" id="rhrd" style="display:none"><h2>صدر في مثل هذا اليوم</h2><span class="allb" id="rdnote" style="opacity:.6;font-size:11px"></span></div><div id="rdrail" style="display:none"></div>
+  <div class="crail" id="crail"></div><!-- قسم «صدر في مثل هذا اليوم» اتشال بطلب عبدالله (b380) — مش بيرجع بأي شكل -->
   <div class="rh an3" id="rhcin"><h2>في السينما دلوقتي</h2><a class="allb" data-go="box" data-bm="now">الكل<svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></a></div>
   <div class="cseg" id="cseg"><button data-cs="now" class="on">في السينما الآن</button><button data-cs="rev">الإيرادات</button></div>
   <div class="czfl" style="margin:2px 0 10px"><span>العرض</span><div class="seg2" id="hview"><button data-v="grid" class="on">شبكة</button><button data-v="row">قائمة</button></div><div class="seg2" id="hsize" style="margin-inline-start:8px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div>
@@ -2446,8 +2453,25 @@ function go(v){
   if(v==='toons'){ try{ go('films'); setTimeout(function(){ var b=document.querySelector('#fseg button[data-m="toon"]'); if(b) b.click() },140) }catch(e){} return }
   var cur=navState();
   if(v==='singer'){ var sid=(SCUR&&SCUR.id)||''; if(!(cur.v==='singer'&&cur.sid===sid)) pushNav({v:'singer',sid:sid},'#/singer/'+encodeURIComponent(sid)) }
-  else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'){ if(cur.v!==v) pushNav({v:v},'#/'+v) }
+  /* RULE (مراجعة): 'trk' زي work/person/user — الكارت بيكتب هاشه الكامل بنفسه (#/trk/<id>).
+   لما go('trk') كانت بتعمل pushNav('#/trk') كان بيتعمل سطر تاريخ بهاش عريض، والراوتر
+   بيعامل الهاش العريض ده كـ«مفيش سياق» ويرجّع الرئيسية — فالكارت كان يفتح ويتقفل.
+   على الموبايل كان بيحصل على طول، وعلى الديسكتوب حسب التوقيت. */
+else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'&&v!=='trk'){ if(cur.v!==v) pushNav({v:v},'#/'+v) }
   document.body.setAttribute('data-view',v); try{ if(window.czHeroA11y) window.czHeroA11y(v) }catch(e){}; if(v==='films'){ try{ frestore() }catch(e){} try{ pltload(); }catch(e){}
+  /* RULE (مراجعة): تاب «أعمال» كان بيبان بعنوان وفراغ كبير لو البيانات لسه بتحمّل أو فشلت.
+     بنكتب حالة واضحة بدل الفراغ: بيتحمّل… وبعدها رسالة فشل لو لسه فاضي. */
+  if(v==='films'){ setTimeout(function(){ try{
+      var g=document.getElementById('fgrid');
+      if(document.body.getAttribute('data-view')!=='films') return;
+      if(!g||g.children.length) return;
+      g.innerHTML='<div class="lempty"><b>بيتحمّل…</b></div>';
+      setTimeout(function(){ try{
+        var g2=document.getElementById('fgrid');
+        if(document.body.getAttribute('data-view')==='films' && g2 && g2.children.length===1 && g2.firstChild.className==='lempty')
+          g2.innerHTML='<div class="lempty"><b>مش قادر يحمّل الأعمال دلوقتي</b>جرّب تحديث الصفحة.</div>';
+      }catch(e){} },7000);
+    }catch(e){} },700) }
   try{ rtload(function(){ try{ if(document.body.getAttribute('data-view')==='films'){ fapply(); if(window.FX&&FX.open) fxgrid(1) } }catch(e){} }) }catch(e){} try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ trnLoad() }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
 document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('click',function(){
   var t=n.getAttribute('data-tab'); if(t==='search'){ go('gsearch'); setTimeout(function(){var g=document.getElementById('gq'); if(g)g.focus()},60); return } go(t) }) });
@@ -3027,7 +3051,8 @@ window.rdPaint=function(){ try{ var host=document.getElementById('rdrail'), hd=d
   if(!list.length){ hide(); return }
   var d=new Date(), mm=('0'+(d.getMonth()+1)).slice(-2), dd=('0'+d.getDate()).slice(-2), key=mm+'-'+dd;
   var hit=[]; for(var i2=0;i2<list.length;i2++){ var x=list[i2]; if(!x||!x.rd) continue; if(String(x.rd).slice(5)===key) hit.push(x) }
-  if(!hit.length){ hide(); return }
+  /* RULE (مراجعة): القسم بكارت واحد بيسيب فراغ كبير في الرئيسية — مايتعرضش خالص. */
+  if(hit.length<2){ hide(); return }
   hit.sort(function(a,b){ return String(b.rd).localeCompare(String(a.rd)) });
   var h='';
   if(hit.length<=2){
@@ -3347,13 +3372,23 @@ function sChips(){
   return out.map(function(q){ return '<button data-sf="'+q[0]+'"'+(SFILT===q[0]?' class="on"':'')+'>'+q[1]+'</button>' }).join('');
 }
 var SQIDX={};
+/* RULE (مراجعة): صفوف الأغاني في الكتالوج شكلين مختلفين:
+   [id, لاتيني, عربي, مدة] و [id, لاتيني, مدة, عربي]. أي كود بياخد r[2] على إنه العربي
+   بيطلع رقم المدة، وأي كود بياخد r[3] على إنه العربي بيفشل مع الشكل التاني. الدالة دي
+   بتطلّع الاسمين صح مهما كان الشكل. */
+function songNames(r){
+  var latin=(typeof r[1]==='string')?r[1]:'';
+  var ar='';
+  for(var i=2;i<r.length && i<6;i++){ var v=r[i]; if(typeof v==='string' && v && !/^\d+$/.test(v) && v!==latin){ ar=v; break } }
+  return {t:latin, ar:ar};
+}
 function sQIndex(x){
   SQIDX={};
   if(!x||!x.s) return;
   for(var i=0;i<x.s.length;i++){
     var r=x.s[i]||[];
     if(!r[0]) continue;
-    SQIDX[r[0]]=norm(String(r[1]||'')+' '+String(r[3]||''));
+    var _nm=songNames(r); SQIDX[r[0]]=norm(_nm.t+' '+_nm.ar);
   }
 }
 function sQuery(entries){
@@ -3414,7 +3449,7 @@ function czFindSongId(title, artist){
       var sg=list[i], rows=sg.s||[];
       for(var j=0;j<rows.length;j++){
         var r=rows[j]; if(!r||!r[0]) continue;
-        var t1=norm(r[1]||''), t2=norm(r[2]||'');
+        var _nm2=songNames(r), t1=norm(_nm2.t||''), t2=norm(_nm2.ar||'');
         if(nt!==t1&&nt!==t2) continue;
         if(!na) { if(!loose) loose=r[0]; continue }
         var sn=norm(sg.a||sg.e||'');
@@ -4200,7 +4235,7 @@ function sidx(){
   if(!have) return SIDX||{};
   SIDX={};
   SD.singers.forEach(function(sg){
-    (sg.s||[]).forEach(function(r){ if(r&&r[0]) SIDX[r[0]]={t:(typeof r[2]==='string'&&r[2])?r[2]:r[1],d:r[1],sg:sg} });
+    (sg.s||[]).forEach(function(r){ if(r&&r[0]){ var _n=songNames(r); SIDX[r[0]]={t:(_n.ar||_n.t),d:_n.t,sg:sg} } });
   });
   return SIDX;
 }
@@ -6329,12 +6364,9 @@ function boDaily(){
   (p.rows||[]).forEach(function(r){ if(r.rev!=null) m[r.f]=r.rev });
   return m;
 }
-function boFresh(){
-  var ds=boDays(); if(!ds.length) return false;
-  var last=String(ds[ds.length-1].d||''); var y=new Date(); y.setDate(y.getDate()-1);
-  var p=function(n){ return (n<10?'0':'')+n };
-  var ys=y.getFullYear()+'-'+p(y.getMonth()+1)+'-'+p(y.getDate());
-  return last>=ys }
+/* RULE (14 Dec): الأرقام تفضل ظاهرة على آخر يوم متاح، ومكتوب تاريخ اليوم اللي بتخصه.
+   اليوم اللي المصدر ما نزّلش فيه أرقام مابيتحولش لصفر ومابيتخطاش: بنفضل على آخر يوم منشور. */
+function boFresh(){ return boDays().length>0 }
 function boTotLine(t){
   if(!t||t.v==null) return '';
   if(!boFresh()) return '';
@@ -6380,7 +6412,7 @@ function paintNowTotals(){
   if(tot===0||hit===0){ _again() } else { paintNowTotals._t=0 }
   return window.__nowTot;
 }
-function boUpd(){ var u=document.getElementById('csupd'); if(!u||!BO||!BO.updated_at) return; var d=new Date(BO.updated_at); if(isNaN(d)) return; var mo=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']; u.textContent='آخر تحديث '+d.getDate()+' '+mo[d.getMonth()] }
+function boUpd(){ var u=document.getElementById('csupd'); if(!u) return; var ds=boDays(); if(!ds.length){ u.textContent=''; return } u.textContent='أرقام يوم '+boDate(ds[ds.length-1].d) }
 function crevBuild(){
   var host=document.getElementById('crev'); if(!host) return;
   if(!BO){ host.innerHTML='<div class="wempty">بيتحمّل…</div>'; return }
@@ -6429,7 +6461,7 @@ function boRevHtml(){
   if(!ds.length) return '<div class="wempty">مفيش أرقام منشورة لسه. هننشر أول ما تتأكد أرقام اليوم.</div>';
   var day=ds[ds.length-1], F=(BO.films||{});
   var rows=(BO.rows||[]).filter(function(r){ return r.d===day.d }).sort(function(a,b){ return (b.rev||0)-(a.rev||0) });
-  var h='<div class="bosec"><div class="boday"><b>إجمالي '+boDate(day.d)+': '+boNum(day.total)+' ج.م</b><div>'+boNum(day.tickets)+' تذكرة · '+rows.length+' أفلام · سينمات مصر · آخر تحديث '+boDate(String(BO.updated_at||'').slice(0,10))+'</div></div>';
+  var h='<div class="bosec"><div class="boday"><b>إجمالي '+boDate(day.d)+': '+boNum(day.total)+' ج.م</b><div>'+boNum(day.tickets)+' تذكرة · '+rows.length+' أفلام · سينمات مصر</div></div>';
   rows.forEach(function(r,i){
     var f=F[r.f]||{}, nm=f.ar||f.en||r.f;
     var vs=(r.vs==null)?'<span>—</span>':(r.vs<0?('<span class="bobad">▼ '+Math.abs(r.vs).toFixed(1)+'%</span>'):('<span class="bogood">▲ '+r.vs.toFixed(1)+'%</span>'));
@@ -6467,7 +6499,7 @@ function boNowHtml(){
        (boTotals()[x.k]?('<div class="bonn" style="margin-top:4px"><b dir="ltr">'+boNum(boTotals()[x.k].v)+'</b> ج.م إجمالي لحد '+boDate(boTotals()[x.k].d)+'</div>'):'')+
        '</div></div>';
   });
-  h+='<div class="bofoot">آخر قراءة '+boDate(String(BO.updated_at||'').slice(0,10))+'</div></div>';
+  h+='<div class="bofoot">أرقام يوم '+boDate(pub.d||'')+'</div></div>';
   return h;
 }
 (function(){
@@ -6835,7 +6867,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-13"></script>
+<script type="module" src="social.js?v=2026-12-14-19"></script>
 <script type="module" src="community.js?v=2026-12-14-2"></script>
 <script type="module" src="notifications.js?v=2026-12-14-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */

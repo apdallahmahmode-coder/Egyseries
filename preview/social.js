@@ -905,14 +905,18 @@ window.__czAVFB = window.__czAVFB || "data:image/svg+xml;utf8," + encodeURICompo
 /* song titles: Arabic first, Latin only when there is no Arabic title */
 let ARM = null;
 function songMeta(id) {
-  if (!ARM) {
+  /* RULE (مراجعة): الفهرس ده كان بيتعمل كاش وهو فاضي لو الكتالوج لسه ماجاش، فيفضل فاضي
+     للأبد والاسم يقع على الـid الخام. بنبنيه بس لما الكتالوج موجود. */
+  if (!ARM && window.SD && SD.singers && SD.singers.length) {
     ARM = {};
     try {
       (window.SD && SD.singers ? SD.singers : []).forEach(sg => {
         /* RULE (مراجعة): r[3] هو مدة الأغنية بالميلي ثانية مش عنوانها العربي —
            كان الكارت بيطلع رقم زي «٤٢٠٠٠٠» بدل اسم الأغنية. العربي هو r[2] ولما يبقى null
            بنرجع للاتيني r[1]. */
-        (sg.s || []).forEach(r => { if (r && r[0]) ARM[r[0]] = { t: r[1] || "", ar: (typeof r[2] === "string" ? r[2] : ""), sg: sg }; });
+        (sg.s || []).forEach(r => { if (!r || !r[0]) return;
+          const nm = (typeof window.songNames === "function") ? window.songNames(r) : { t: r[1] || "", ar: "" };
+          ARM[r[0]] = { t: nm.t || "", ar: nm.ar || "", sg: sg }; });
       });
     } catch (e) {}
   }
@@ -920,8 +924,10 @@ function songMeta(id) {
 }
 function songTitle(id, fallback) {
   const m = songMeta(id);
-  if (m) return m.ar || m.t || fallback || "";
-  return fallback || "";
+  let t = (m && (m.ar || m.t)) || fallback || "";
+  /* RULE (مراجعة): الاسم مايقعش على الـid الخام — لو مش لاقيينه نسيب الفراغ بدل cz_song_… */
+  if (!t || String(t) === String(id) || /^cz_song_/.test(String(t))) t = "";
+  return t;
 }
 function singerPic(id) {
   const m = songMeta(id);
@@ -944,7 +950,7 @@ function favSlot(k, id, ro) {
   if (k === "song") {
     if (res.k !== "song") return null;
     cls += " sg";
-    nm = songTitle(id, res.t);
+    nm = songTitle(id, res.t) || "بدون عنوان";
     const pic = singerPic(id);
     im = pic ? '<img src="' + ea(pic) + '" alt="" onerror="this.remove()">'
       : '<div class="np2"><b>' + ea(res.sg ? res.sg.name : "") + "</b></div>";
@@ -1916,8 +1922,9 @@ function czFavRows(k, query) {
       const s = sg[i] || {}, rows = s.s || [], sn = s.a || s.e || s.name || s.en || "", snn = favNorm(sn);
       for (let j = 0; j < rows.length; j++) {
         const r = rows[j]; if (!r || !r[0]) continue;
-        const t = r[2] || r[1] || "";
-        if (q && favNorm(t).indexOf(q) < 0 && favNorm(r[1] || "").indexOf(q) < 0 && snn.indexOf(q) < 0) continue;
+        const nm = (typeof window.songNames === "function") ? window.songNames(r) : { t: r[1] || "", ar: "" };
+        const t = nm.ar || nm.t || "";
+        if (q && favNorm(t).indexOf(q) < 0 && favNorm(nm.t).indexOf(q) < 0 && snn.indexOf(q) < 0) continue;
         out.push({ id: r[0], t: t, sub: sn });
       }
     }
