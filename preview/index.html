@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b413';
+var BUILD='2026-12-14b414';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2504,7 +2504,7 @@ else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'&&v!=='trk'){ if(cur.v!=
     }catch(e){} },700) }
   try{ rtload(function(){ try{ if(document.body.getAttribute('data-view')==='films'){ fapply(); if(window.FX&&FX.open) fxgrid(1) } }catch(e){} }) }catch(e){} try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ trnLoad() }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
 document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('click',function(){
-  var t=n.getAttribute('data-tab'); if(t==='search'){ go('gsearch'); setTimeout(function(){var g=document.getElementById('gq'); if(g)g.focus()},60); return } go(t) }) });
+  var t=n.getAttribute('data-tab'); if(t==='search'){ go('gsearch'); try{ if(window.czLoadMusic) czLoadMusic() }catch(e){} setTimeout(function(){var g=document.getElementById('gq'); if(g)g.focus()},60); return } if(t==='singers'){ try{ if(window.czLoadMusic) czLoadMusic() }catch(e){} } go(t) }) });
 document.querySelectorAll('[data-go]').forEach(function(e){ e.addEventListener('click',function(){ go(e.getAttribute('data-go')) }) });
 document.querySelectorAll('[data-back]').forEach(function(e){ e.addEventListener('click',function(){ back() }) });
 document.getElementById('goArch').addEventListener('click',function(){ go('films') });
@@ -7227,20 +7227,19 @@ document.addEventListener('click',function(e){
        عشان البحث بالاسم يرجع شخص قبل ما يرجع ٢٤٨ عمل. */
     G.cast=(function(){ var m={},out=[]; for(var i=0;i<a.length;i++){ var cs=String(a[i].c||'').split(/[،,]/);
       for(var k=0;k<cs.length;k++){ var nm=cs[k].trim(); if(nm.length<3) continue; if(!m[nm]){ m[nm]={n:nm,c:0}; out.push(m[nm]) } m[nm].c++ } } return out })() }
-  function load(cb){
-    if(G.ready){ if(cb)cb(); return }
-    if(cb) G.wait.push(cb);
-    if(G.loading) return;
-    G.loading=1; var left=4;
-    function tick(){ if(--left>0) return; build(); G.ready=1; G.loading=0; var q=G.wait; G.wait=[]; for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} } }
-    try{ fload('all',tick) }catch(e){ tick() }
+  var ML={busy:0,done:0,wait:[],timer:0};
+  function musicLater(){ if(ML.done||ML.busy||ML.timer) return; ML.timer=setTimeout(function(){ ML.timer=0; loadMusic() }, 3500) }
+  function loadMusic(cb){
+    if(ML.done){ if(cb){ try{ cb() }catch(e){} } return }
+    if(cb) ML.wait.push(cb);
+    if(ML.busy) return;
+    ML.busy=1;
+    function flush(){ ML.done=1; ML.busy=0; var q=ML.wait; ML.wait=[]; for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} } }
     fetch('songs.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){
       var sg=(j&&j.singers)||[]; G.singers=sg; var ss=[];
       for(var i=0;i<sg.length;i++){ var sp=sg[i], arr=sp.s||[]; for(var k=0;k<arr.length;k++){ ss.push({id:arr[k][0],en:arr[k][1]||'',ar:arr[k][2]||'',si:sp.i,sn:sp.a||sp.e||''}) } }
-      G.songs=ss; tick();
-      /* RULE: فهرس البحث لازم يشمل أغاني v10 كمان. songs.json بيفضل موجود كـfallback،
-         وأي أغنية في v10 مش موجودة فيه بتتضاف للفهرس. */
-      fetch('albums_v10.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){
+      G.songs=ss;
+      return fetch('albums_v10.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){
         try{ var A=(j&&j.albums)||[], seen={}, extra=[];
           for(var i2=0;i2<G.songs.length;i2++){ seen[N(G.songs[i2].en)+'|'+N(G.songs[i2].sn)]=1 }
           for(var a=0;a<A.length;a++){ var al=A[a], tr=al.tracks||[];
@@ -7248,12 +7247,24 @@ document.addEventListener('click',function(e){
               if(seen[kk]) continue; seen[kk]=1;
               extra.push({id:'v10:'+al.album_id,en:t,ar:'',si:'',sn:al.singer||'',album:al.album_id}) } }
           G.songs=G.songs.concat(extra); G.v10=extra.length;
-          /* RULE: عناوين الألبومات جزء من فهرس البحث، مش الأغاني بس */
-          try{ G.albs=[]; for(var ai=0;ai<A.length;ai++){ var aa=A[ai]; if(!aa||!aa.title||!aa.album_id) continue; G.albs.push({album_id:aa.album_id,title:aa.title,singer:aa.singer||''}) } }catch(eA){ G.albs=[] }
-          if(G.open){ try{ run() }catch(e){} }
+          try{ G.albs=[]; for(var ai=0;ai<A.length;ai++){ var aa=A[ai]; if(!aa||!aa.title||!aa.album_id) continue; G.albs.push({album_id:aa.album_id,title:aa.title,singer:aa.singer||''}) } }
         }catch(e){}
-      }).catch(function(){});
-    }).catch(tick);
+      })
+    }).catch(function(){}).then(function(){ if(G.open){ try{ run() }catch(e){} } flush() });
+  }
+  window.czLoadMusic=loadMusic;
+
+  function load(cb){
+    if(G.ready){ if(cb)cb(); return }
+    if(cb) G.wait.push(cb);
+    if(G.loading) return;
+    G.loading=1; var left=3;
+    function tick(){ if(--left>0) return; build(); G.ready=1; G.loading=0; var q=G.wait; G.wait=[]; for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} } }
+    try{ fload('all',tick) }catch(e){ tick() }
+    /* RULE (١٥ ديسمبر، بطلب عبدالله): songs.json (٨.٨ ميجا) وalbums_v10.json (٢٧ ميجا)
+       مايتحمّلوش في المسار الحرج. كانوا بيتنزّلوا مع أول فتح وبيزاحموا films.json/series.json،
+       فتاب «أعمال» كان يقعد فاضي دقيقة. بقوا في loadMusic() بعد أول رسم أو عند فتح البحث/المزيكا. */
+    musicLater();
     fetch('articles.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){ G.arts=j||[]; tick() }).catch(tick);
     fetch('lists.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){ G.lists=j||[]; tick() }).catch(tick);
     fetch('crew_index.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){
