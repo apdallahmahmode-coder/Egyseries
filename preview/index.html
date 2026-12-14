@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b383';
+var BUILD='2026-12-14b384';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -891,7 +891,9 @@ body.fx #fgch{display:none!important}
 .wqa{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
 .wqa .b2,.wqa .b3{padding:10px 14px;font-size:12.5px}
 .wqa .on{background:rgba(232,182,74,.18);border-color:rgba(232,182,74,.6);color:#f6e3b4}
-/* RULE (مراجعة): ورقة التقييم/المراجعة — كحلي وذهبي زي هوية التطبيق، وبتفتح من فوق الأزرار */
+/* RULE (مراجعة): ورقة التقييم/المراجعة — كحلي وذهبي زي هوية التطبيق، وبتفتح من فوق الأزرار.
+   الغلاف لازم position:fixed وإلا الورقة بتروح آخر الصفحة ومش بتظهر خالص. */
+#czQSheet{position:fixed;inset:0;z-index:420;background:rgba(8,10,16,.72);display:flex;align-items:flex-end;justify-content:center;padding:0}
 #czQSheet .qsh{width:100%;max-width:430px;background:#141a26;border:1px solid #2b3346;border-top-left-radius:18px;border-top-right-radius:18px;padding:14px 14px 18px;direction:rtl;text-align:right;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
 #czQSheet .qshh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 #czQSheet .qshh b{font:800 15px AlmX,serif;color:#f2f5fa}
@@ -4923,8 +4925,10 @@ async function czRatPaint(id){
    الورقة دي بتفتح على طول، وبتحفظ بنفس مسار saveReview. */
 function czSheetClose(){ try{ var o=document.getElementById('czQSheet'); if(o) o.remove() }catch(e){} }
 function czQSheet(id,mode){
-  var M=window.czSocial; if(!M||!id) return;
-  var U=null; try{ U=M.user() }catch(e){}
+  var M=window.czSocial; if(!id) return;
+  /* RULE: social.js بيتحمّل كـmodule وبيتأخر على الشبكات البطيئة. ممنوع الضغطة تضيع في صمت:
+     الورقة بتفتح على طول، ولو الخدمة لسه بتفتح بنقولها للمستخدم عند الحفظ. */
+  var U=null; try{ U=M&&M.user&&M.user() }catch(e){}
   czSheetClose();
   var cur=0, rv='';
   try{ cur=+(window._czMine||{})[id]||+rec(id).r||0 }catch(e){ cur=0 }
@@ -4957,7 +4961,11 @@ function czQSheet(id,mode){
   document.getElementById('czQClose').onclick=czSheetClose;
   ov.addEventListener('click',function(e){ if(e.target===ov) czSheetClose() });
   async function save(stars,text){
-    if(!U){ try{ M.toast('سجّل دخولك الأول عشان يتحفظ اللي هتكتبه'); M.goAccount() }catch(e){} return }
+    var M2=window.czSocial;
+    if(!M2){ msg.textContent='الخدمة لسه بتفتح على جهازك، جرّب تاني بعد لحظة'; return }
+    var U2=null; try{ U2=M2.user() }catch(e){}
+    if(!U2){ try{ M2.toast('سجّل دخولك الأول عشان يتحفظ اللي هتكتبه'); M2.goAccount() }catch(e){} msg.textContent='محتاج تسجّل دخولك الأول'; return }
+    M=M2; U=U2;
     var kind='film'; try{ var h0=document.getElementById('czRevWork'); if(h0&&h0.getAttribute('data-kind')) kind=h0.getAttribute('data-kind') }catch(e){}
     var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
     msg.textContent='بيتحفظ…';
@@ -4989,7 +4997,9 @@ function czQSheet(id,mode){
     var txt=ta? String(ta.value||'').trim().slice(0,600) : '';
     if(mode==='rv'){
       if(!v && !txt){ msg.textContent='اكتب مراجعة أو حدد نجوم الأول'; return }
-      if(!U){ try{ M.toast('سجّل دخولك الأول'); M.goAccount() }catch(e){} return }
+      if(!window.czSocial){ msg.textContent='الخدمة لسه بتفتح على جهازك، جرّب تاني بعد لحظة'; return }
+      var _u=null; try{ _u=window.czSocial.user() }catch(e){}
+      if(!_u){ try{ window.czSocial.toast('سجّل دخولك الأول'); window.czSocial.goAccount() }catch(e){} msg.textContent='محتاج تسجّل دخولك الأول'; return }
       /* RULE: موافقة قواعد المجتمع لازم تتاخد وتتسجل قبل أول محتوى — نفس مسار social.js */
       if(window.czAskTerms){ window.czAskTerms(function(){ save(v,txt) }); return }
       save(v,txt); return;
