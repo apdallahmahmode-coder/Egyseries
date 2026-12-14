@@ -38,6 +38,10 @@ def norm(s):
     return s
 
 
+# المسلسلات اللي عبدالله حدّدها للقسم (بس). أي برنامج تاني في الجدول بيتشال.
+KEEP = {norm(t) for t in ('وجه القمر', 'الحفار', 'الرجل الآخر', 'أولاد آدم', 'خيال الظل', 'علي الزيبق')}
+
+
 def prev_keys():
     m = {}
     try:
@@ -111,9 +115,10 @@ def main():
             if prev_min is not None and tmin < prev_min:
                 cur = cur + datetime.timedelta(days=1)
             prev_min = tmin
+            # RULE (١٥ ديسمبر، بطلب عبدالله): القسم بيعرض المسلسلات الستة المحددة بس.
+            if norm(r['title']) not in KEEP:
+                continue
             x = cat.get(norm(r['title']))
-            # RULE (١٥ ديسمبر): القسم بيعرض كل اللي المصدر بيعرضه — البرنامج اللي مش في الكتالوج
-            # بيتعرض بعنوانه ومطرب... لا: بعنوانه بس ومن غير بوستر ولا رابط عمل، بدل ما يتشال.
             if not x:
                 x = {'i': None, 't': r['title'], 'u': None}
             pk = PK.get(norm(r['title']))
