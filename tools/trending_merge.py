@@ -106,9 +106,19 @@ def main():
 
     # RULE (مراجعة): اسم المطرب بيتعرض بالعربي من كتالوجنا (اسم الإصدار الرسمي على آبل مصر لسه لاتيني،
     # فالعنوان بيفضل زي ما هو من المصدر، لكن المطرب عربي).
+    # طبقة العنوان العربي: ملف منفصل، ومش بنلمس العنوان الأصلي في songs.json
+    arp = os.path.join("preview", "trending_titles_ar.json")
+    artitles = {}
+    try:
+        artitles = (json.load(open(arp, encoding="utf-8")) or {}).get("titles", {}) or {}
+    except Exception:
+        artitles = {}
     by_id = {sg["i"]: sg for sg in singers}
     for it in tr.get("items", []):
         sg = by_id.get(it.get("sg") or "")
+        if it.get("sid") in artitles and artitles[it["sid"]].get("t"):
+            it["ta"] = artitles[it["sid"]]["t"]
+            it["tas"] = artitles[it["sid"]].get("src", "")
         if sg and sg.get("a"):
             it["aa"] = sg["a"]
             it.setdefault("a0", it.get("a"))
