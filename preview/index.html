@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b414';
+var BUILD='2026-12-14b415';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2853,8 +2853,11 @@ function frender(){
   /* RULE (مراجعة): البحث الفاضي لازم يقول للمستخدم ليه مفيش نتايج — وإلا بيفتكر العمل مش موجود.
      الحالة دي بتظهر لما البحث على الكتالوج المصري بس، فبنوجّهه لشيب «أجنبي». */
   if(!flist.length){
+    /* RULE (١٥ ديسمبر): «مفيش نتائج» مش زي «بيتحمّل» — الكتالوج لو لسه ماجاش بنقول بيتحمّل،
+       وإلا المستخدم بيفتكر الأعمال مش موجودة وهو مستني ٥٠ ثانية. */
+    var _stillLoading=!(window.FD&&FD.film&&FD.film.length);
     g.innerHTML='<div class="fempty" style="grid-column:1/-1;padding:22px 10px;text-align:center;color:#a49c90;font:600 13px Alm,sans-serif;line-height:1.9">'
-      +(fq?'مفيش نتائج في الأعمال المصرية — جرّب شيب «أجنبي»':'مفيش أعمال مطابقة للفلاتر دي')+'</div>';
+      +(_stillLoading?'بيتحمّل الأعمال…':(fq?'مفيش نتائج في الأعمال المصرية — جرّب شيب «أجنبي»':'مفيش أعمال مطابقة للفلاتر دي'))+'</div>';
     fmUpdate(); return;
   }
   for(var i=fshown;i<end;i++){
@@ -6040,7 +6043,7 @@ function fxhits(){
   for(var i=0;i<a.length;i++) h+='<div class="nwc" data-fx="'+esc(a[i][0])+'"><div class="nwf">'+(fxpost(a[i])||fxcover(a[i])||ph(a[i][1],a[i][2]))+'</div><div class="nwt" dir="ltr" style="unicode-bidi:isolate">'+esc(a[i][1])+'</div></div>';
   h+='</div>';
   host.innerHTML=h; host.style.display='block';
-  try{ if(!flist.length){ var fm=document.getElementById('fmeta'); if(fm) fm.textContent='مفيش نتائج في الأعمال المصرية' } }catch(e){}
+  try{ if(!flist.length){ var fm=document.getElementById('fmeta'); if(fm) fm.textContent=(window.FD&&FD.film&&FD.film.length)?'مفيش نتائج في الأعمال المصرية':'بيتحمّل…' } }catch(e){}
 }
 
 (function(){
