@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-14-0423';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-14-0524';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -2049,7 +2049,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b349';
+var BUILD='2026-12-14b350';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2191,6 +2191,8 @@ function czColdRoute(){
   /* RULE (مراجعة): تاب «مجتمع» كان مالوش راوت خالص — أي رابط ليه كان بيرجع للرئيسية */
   m=h.match(/^#\/(?:community|cmty|social)$/);
   if(m){ try{ if(window.czComm) window.czComm.open() }catch(e){} return true }
+  m=h.match(/^#\/(?:notifications|notif)$/);
+  if(m){ try{ if(window.czNotif) window.czNotif.open() }catch(e){} return true }
   /* every view hash that go() writes must render on a cold load: #/singers, #/films, #/account, #/box, #/clas, #/lists, #/art */
   m=h.match(/^#\/([a-z]+)\/?$/);
   if(m){
@@ -6616,8 +6618,9 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-6"></script>
+<script type="module" src="social.js?v=2026-12-14-8"></script>
 <script type="module" src="community.js?v=2026-12-14-2"></script>
+<script type="module" src="notifications.js?v=2026-12-14-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{
   var want=location.hash||'';

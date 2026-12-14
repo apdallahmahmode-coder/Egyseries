@@ -1768,9 +1768,18 @@ function czFavShelves() {
     /* RULE (مراجعة): الرف الفاضي مايتعرضش كشبكة خانات — سطر واحد قصير وزرار واحد.
        شبكة الـ«+» كانت بتتقري كأن فيها محتوى ناقص، والرفوف الفاضية كانت بتاخد نص الشاشة. */
     if (!filled) {
+      /* RULE (مراجعة): «فاضي» مش زي «بيتحمّل». لو فيه مفضلات في المكتبة بس الكتالوج
+         لسه ماجاش، بنقول بيتحمّل مش «لسه مفيش أعمال» — وبعد ١٢ ثانية بنقول إننا مش قادرين. */
+      const pending = arr.length > 0;
+      const stuck = pending && czFavRender._n >= 10;
       h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc"></div></div>'
-         + '<div class="fvn0"><span>لسه مفيش ' + (k === "song" ? "أغاني" : "أعمال") + ' هنا.</span>'
-         + '<button type="button" class="fvnb" data-favadd="' + k + '">اختار من الكتالوج</button></div></div>';
+         + (pending
+            ? '<div class="fvn0"><span>' + (stuck ? 'مش قادرين نحمّل الرف دلوقتي.' : 'بيتحمّل…') + '</span>'
+              + (stuck ? '<button type="button" class="fvnb" data-favreload="1">جرّب تاني</button>' : '')
+              + '</div>'
+            : '<div class="fvn0"><span>لسه مفيش ' + (k === "song" ? "أغاني" : "أعمال") + ' هنا.</span>'
+              + '<button type="button" class="fvnb" data-favadd="' + k + '">اختار من الكتالوج</button></div>')
+         + '</div>';
       return;
     }
     const padTo = Math.min(FAVMAX, filled + 1);
@@ -1800,6 +1809,18 @@ function czFavRender() {
   if (!el) return;
   el.innerHTML = czFavShelves();
   try { czFavAlign() } catch (e) {}
+  /* RULE (مراجعة): الرف بيرسم قبل ما كتالوج الأعمال يخلص تحميل، فمابيلاقيش العمل
+     ويفضل فاضي والعدّاد بيعدّه. بنعيد المحاولة لحد ما الكتالوج يوصل. */
+  try {
+    const st = favStoreGet();
+    const favs = Object.keys(st).filter(id => st[id] && st[id].l);
+    const drawn = el.querySelectorAll(".fvcol img, .fvcol .np2, .fvcol .fvq").length;
+    if (favs.length && !drawn) {
+      czFavRender._n = (czFavRender._n || 0) + 1;
+      if (czFavRender._n < 10) setTimeout(czFavRender, 1200);
+      else if (czFavRender._n === 10) { czFavRender._n = 11; czFavRender(); }
+    } else { czFavRender._n = 0 }
+  } catch (e) {}
 }
 let FVPK = null;
 function czFavClose() { const o = $("#czFvp"); if (o) o.remove(); FVPK = null; }
@@ -2024,6 +2045,7 @@ document.addEventListener("click", function (e) {
     try { if (typeof window.paintAllQA === "function") window.paintAllQA(); } catch (e) {}
     return;
   }
+  if ((c = t.closest("[data-favreload]"))) { czFavRender._n = 0; czFavRender(); return; }
   if ((c = t.closest("[data-favadd]"))) { czFavPicker(c.getAttribute("data-favadd")); return; }
   if ((c = t.closest("[data-fvpx]"))) { czFavClose(); return; }
   if ((c = t.closest("[data-fvadd]"))) {
