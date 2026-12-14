@@ -492,7 +492,10 @@ async function onUser(u) {
     if (acctFlag() && !S.signingOut && !(S.authTries > 0)) {
       S.auth = "error"; renderAcct(); profRender(); return;
     }
-    if (acctFlag() && !S.signingOut && S.authTries > 0) { try { localStorage.removeItem(LSK_ON) } catch (e) {} }
+    /* RULE (١٥ ديسمبر): العلامة ما تتشالش هنا. قبل كده، بعد محاولة إعادة واحدة، أي رد فاضي
+       من فايربيز كان بيمسح العلامة فصفحة «حسابي» ترجع تقول «سجّل دخولك» لمستخدم **داخل
+       بالفعل** — وده بالظبط الشكوى. العلامة بتتشال بس لما المستخدم يدوس خروج بنفسه. */
+    if (acctFlag() && !S.signingOut) { S.auth = "error"; renderAcct(); profRender(); return }
     S.auth = "out";
     S.nick = "";
     try { localStorage.removeItem(LSK_ON); } catch (e) {}
@@ -732,6 +735,16 @@ window.czSyncState = syncState;
    (زي 429 من فايرستور) كان بينزل على شكل «مش مسجل دخول» والمستخدم يفتكر إن مكتبته ضاعت.
    الحالة بقت صريحة: pending (بيتحمّل) / in / out / error، والعلامة cz_acct_on هي اللي بتحكم. */
 function acctFlag() { try { return localStorage.getItem(LSK_ON) === "1" } catch (e) { return false } }
+/* خروج صريح من حالة الخطأ: بيمسح العلامة وبيرجّع فورم الدخول — الطريق الوحيد المسموح
+   إنه يشيل العلامة من غير ما المستخدم يدوس «تسجيل الخروج» في الحالة العادية. */
+function acctSignOut() {
+  S.signingOut = true;
+  try { localStorage.removeItem(LSK_ON); } catch (e) {}
+  S.user = null; S.nick = ""; S.auth = "out"; S.authTries = 0;
+  try { if (S.au) fb().then(function (au) { return au.signOut(S.au) }).catch(function () {}) } catch (e) {}
+  setTimeout(function () { S.signingOut = false }, 1200);
+  renderAcct(); profRender();
+}
 function acctRetry() {
   S.auth = "pending"; S.authTries = (S.authTries || 0) + 1; renderAcct();
   try { fb().catch(function () { S.auth = "error"; renderAcct() }) } catch (e) { S.auth = "error"; renderAcct() }
@@ -752,12 +765,15 @@ function renderAcct() {
       h += '<div class="syn">جاري تحميل حسابك…</div>';
     } else {
       h += '<div class="syn">تعذر تحميل حسابك.</div>'
-         + '<div class="row"><button class="btn2" id="czAcctRetry">إعادة المحاولة</button></div>';
+         + '<div class="row"><button class="btn2" id="czAcctRetry">إعادة المحاولة</button>'
+         + '<button class="btn2" id="czAcctOut">تسجيل الخروج</button></div>';
     }
     h += '</div>';
     host.innerHTML = h;
     const rb = $("#czAcctRetry");
     if (rb) rb.onclick = function () { acctRetry() };
+    const ob = $("#czAcctOut");
+    if (ob) ob.onclick = function () { acctSignOut() };
     return;
   }
   if (!u) {
