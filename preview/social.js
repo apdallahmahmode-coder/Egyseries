@@ -1549,7 +1549,8 @@ async function publishReview(host, workId, kind, pend) {
     refreshReviews();
     try { if (typeof window.czRatPaint === "function") window.czRatPaint(workId); } catch (e) {}
   } catch (e) {
-    toast("مقدرناش ننشر المراجعة، جرّب تاني");
+    const _em = String((e && (e.message || e.status)) || "");
+    toast(/RESOURCE_EXHAUSTED|429/i.test(_em) ? "الخدمة مشغولة دلوقتي (حد الطلبات) — جرّب بعد شوية" : "مقدرناش ننشر المراجعة، جرّب تاني");
     if (btn) btn.disabled = false;
   }
 }

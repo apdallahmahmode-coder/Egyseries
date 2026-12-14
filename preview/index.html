@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b416';
+var BUILD='2026-12-14b417';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5025,7 +5025,12 @@ function czQSheet(id,mode){
       setTimeout(czSheetClose,1200);
     }catch(e){
       if(go) go.disabled=false;
-      msg.textContent='مقدرناش نحفظ، جرّب تاني';
+      /* RULE (١٥ ديسمبر): فشل الحفظ لازم يبان — كان بيتبلّع في شيت اتقفل فالمستخدم يفتكر
+         إنه نشر. ولو السبب حد الطلبات (RESOURCE_EXHAUSTED) بنقولها بصراحة. */
+      var _em=String((e&&(e.message||e.status))||'');
+      var _msg=/RESOURCE_EXHAUSTED|429/i.test(_em)?'الخدمة مشغولة دلوقتي (حد الطلبات) — جرّب بعد شوية':'مقدرناش نحفظ، جرّب تاني';
+      msg.textContent=_msg;
+      try{ if(M2&&M2.toast) M2.toast(_msg) }catch(x){}
     }
   }
   document.getElementById('czQGo').onclick=function(){
@@ -7104,7 +7109,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-27"></script>
+<script type="module" src="social.js?v=2026-12-14-28"></script>
 <script type="module" src="community.js?v=2026-12-14-4"></script>
 <script type="module" src="notifications.js?v=2026-12-14-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
