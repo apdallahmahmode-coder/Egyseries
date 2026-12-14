@@ -116,7 +116,7 @@ def main():
             days.setdefault(d, {})
             key = (x.get('i'), ch_name)
             days[d].setdefault(key, {'work_key': x.get('i'), 'title': x.get('t'), 'channel': ch_name,
-                                     'poster': ('https://apdallahmahmode-coder.github.io/cz-assets/' + (x.get('u') or '').lstrip('/')) if x.get('u') else None,
+                                     'poster': (x.get('u') if str(x.get('u') or '').startswith('http') else ('https://apdallahmahmode-coder.github.io/cz-assets/' + str(x.get('u')).lstrip('/'))) if x.get('u') else None,
                                      'times': []})
             days[d][key]['times'].append({'start': start.strftime('%H:%M'), 'end': end.strftime('%H:%M'),
                                           'past': start < now, '_s': start.isoformat()})
