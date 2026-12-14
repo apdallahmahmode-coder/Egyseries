@@ -2,20 +2,27 @@
 """يبني preview/schedule_section.json لشريط «على القنوات» من جدول elcinema الحيّ.
 
 المصدر: https://elcinema.com/tvguide/<channel_id>/ — صفحة القناة بترجّع دورة ٢٤ ساعة،
-والوقت مكتوب «HH:MM صباحًا/مساءً» بالتوقيت المحلي (القاهرة). مفيش أي تحويل توقيت هنا:
-الوقت بيتقرا زي ما هو مكتوب. التحويل الوحيد هو ص/م → ٢٤ ساعة.
+والوقت مكتوب «HH:MM صباحًا/مساءً» لكن **بتوقيت نيويورك** مش القاهرة. الإثبات (١٥ ديسمبر ٢٠٢٦،
+٤ برامج على القناة الأولى، فرق +٧ ثابت): صباح الخير يا مصر ١٢:٠٠ ص ← ٠٧:٠٠ ص · نشرة الثالثة
+٠٨:٠٠ ص ← ٠٣:٠٠ م · نشرة السادسة ١١:٠٠ ص ← ٠٦:٠٠ م · نشرة التاسعة ٠٢:٠٠ م ← ٠٩:٠٠ م،
+ومصدرين مستقلين (open-epg وجدول ماسبيرو الرسمي) متفقين على نفس الفرق.
+
+فبنقرا الوقت كـAmerica/New_York ونحوّله لـAfrica/Cairo بمنطقة زمنية حقيقية (zoneinfo) —
+مش +٧ ثابت، عشان لو التوقيت الصيفي اختلف بين البلدين في يوم مايبقاش فيه غلط ساعة.
 
 الاستخدام:
   python3 tools/schedule_section.py            # يكتب preview/schedule_section.json
   python3 tools/schedule_section.py --dry      # يطبع من غير كتابة
 """
 import json, re, sys, html, urllib.request, datetime, os
+from zoneinfo import ZoneInfo
 
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREV = os.path.join(ROOT, 'preview')
 CHANNELS = [(1156, 'نايل دراما'), (1336, 'ماسبيرو زمان')]
-TZ = datetime.timezone(datetime.timedelta(hours=2))  # القاهرة (UTC+2، مفيش DST في مصر دلوقتي)
+SRC_TZ = ZoneInfo('America/New_York')   # التوقيت اللي elcinema بتنشر بيه
+TZ = ZoneInfo('Africa/Cairo')            # التوقيت اللي بنعرض بيه
 
 
 def get(url):
@@ -96,7 +103,7 @@ def main():
             print('!! %s: صفر صفوف' % ch_name)
             continue
         # أول صف: أقرب وقت مش بعد دلوقتي بكتر من ٢٤ ساعة — بنبدأ من تاريخ النهاردة ونقدّم لما الساعة ترجع لورا
-        cur = now.date()
+        cur = datetime.datetime.now(SRC_TZ).date()   # يوم الجدول بتوقيت المصدر
         prev_min = None
         for r in rows:
             hh, mm = r['t']
@@ -105,16 +112,20 @@ def main():
                 cur = cur + datetime.timedelta(days=1)
             prev_min = tmin
             x = cat.get(norm(r['title']))
+            # RULE (١٥ ديسمبر): القسم بيعرض كل اللي المصدر بيعرضه — البرنامج اللي مش في الكتالوج
+            # بيتعرض بعنوانه ومطرب... لا: بعنوانه بس ومن غير بوستر ولا رابط عمل، بدل ما يتشال.
             if not x:
-                continue
+                x = {'i': None, 't': r['title'], 'u': None}
             pk = PK.get(norm(r['title']))
             if pk:
                 x = dict(x); x['i'] = pk
-            start = datetime.datetime(cur.year, cur.month, cur.day, hh, mm, tzinfo=TZ)
+            # الوقت زي ما هو مكتوب = نيويورك. بنحوّله للقاهرة بمنطقة زمنية حقيقية.
+            start = datetime.datetime(cur.year, cur.month, cur.day, hh, mm, tzinfo=SRC_TZ).astimezone(TZ)
             end = start + datetime.timedelta(minutes=r['dur'] or 30)
-            d = cur.isoformat()
+            # مفتاح اليوم = يوم العرض بتوقيت القاهرة (ميعاد نيويورك ٢٣:٠٠ يبقى ٠٦:٠٠ تاني يوم)
+            d = start.date().isoformat()
             days.setdefault(d, {})
-            key = (x.get('i'), ch_name)
+            key = (x.get('i') or ('sch:' + norm(r['title'])), ch_name)
             days[d].setdefault(key, {'work_key': x.get('i'), 'title': x.get('t'), 'channel': ch_name,
                                      'poster': (x.get('u') if str(x.get('u') or '').startswith('http') else ('https://apdallahmahmode-coder.github.io/cz-assets/' + str(x.get('u')).lstrip('/'))) if x.get('u') else None,
                                      'times': []})

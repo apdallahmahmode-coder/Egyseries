@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b399';
+var BUILD='2026-12-14b400';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7481,7 +7481,10 @@ function schPaint(){
   for(var i=0;i<ks.length;i++){
     var rows=SCH.days[ks[i]]||[];
     for(var j=0;j<rows.length;j++){
-      var e=rows[j], id=e.work_key; if(!id) continue;
+      /* RULE (١٥ ديسمبر، بطلب عبدالله): القسم بيعرض كل برامج القناة اللي المصدر بيوريها.
+         البرنامج اللي مش في الكتالوج بياخد مفتاح صناعي sch:<العنوان> — بيتعرض بعنوانه
+         وميعاده من غير بوستر ولا رابط عمل، بدل ما يتشال من الشريط. */
+      var e=rows[j], id=e.work_key||('sch:'+e['title']); if(!id) continue;
       if(!map[id]){ map[id]={t:e['title'],ch:e['channel'],po:e['poster'],ts:{},nx:''}; order.push(id) }
       if(e['next']) map[id].nx=e['next'];
       var _day=ks[i];
@@ -7519,7 +7522,7 @@ function schPaint(){
         +(_p?'<i class="tpk">فات</i>':(_nx?'<i class="tpk nx">الجاي</i>':''))+'</span>';
     }
     h+='<div class="ccard" data-sch="'+esc(order[n])+'"><div class="cb">'
-      +(w.po?'<img src="'+esc(w.po)+'" alt="" loading="lazy" decoding="async">':'')
+      +(w.po?'<img src="'+esc(w.po)+'" alt="" loading="lazy" decoding="async">':(window.ph?ph(w.t):''))
       +'</div><div class="ct">'+esc(w.t)+'</div><div class="schch">'+esc(w.ch)+'</div><div class="tps">'+ps+'</div></div>';
   }
   h+='</div>';
@@ -7531,7 +7534,7 @@ document.addEventListener('click',function(ev){
   var pc=ev.target.closest&&ev.target.closest('.czc');
   if(pc&&pc.getAttribute('data-pn')&&window.popen){ popen(pc.getAttribute('data-pn')); return }
   var c=ev.target.closest&&ev.target.closest('[data-sch]');
-  if(c){ var id=c.getAttribute('data-sch'); if(window.wopen) wopen(id,1); }
+  if(c){ var id=c.getAttribute('data-sch'); if(id&&id.indexOf('sch:')===0) return; if(window.wopen) wopen(id,1); }
 });
 schBuild();
 </script>
