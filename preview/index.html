@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b387';
+var BUILD='2026-12-14b388';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7498,6 +7498,13 @@ function schPaint(){
       }
     }
   }
+  /* RULE (١٤ ديسمبر، بطلب عبدالله): الكارت اللي كل مواعيده عدّت مايتعرضش في «على القنوات»؛
+     ولو مفيش ولا كارت عنده موعد جاي، القسم كله يختفي (بيحصل تحت خلاص). */
+  order=order.filter(function(id){
+    var ts=map[id].ts, k;
+    for(k in ts){ if(ts.hasOwnProperty(k) && !ts[k].p) return true }
+    return false;
+  });
   function first(id){ var s=Object.keys(map[id].ts).sort(); return s.length?s[0]:'99:99' }
   /* الترتيب بالميعاد الجاي الأول، ولو مفيش جاي نرجع لأول ميعاد */
   function key(id){ var n=map[id].nx; return n?n:first(id) }
