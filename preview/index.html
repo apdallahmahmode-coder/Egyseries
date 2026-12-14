@@ -377,6 +377,9 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .albmeta{min-width:0;flex:1}
 .albmeta .nm{font:800 18px Alm,sans-serif;color:#f4efe4;line-height:1.35}
 .albmeta .sub{font:400 12px Alm,sans-serif;color:#a49c90;margin-top:6px;line-height:1.6}
+/* RULE (مراجعة): المدة كانت ١٢px رمادية جنب نص، فالصفر العربي كان بيتقري كنقطة و«٧:٠٠» تبان «٧:..».
+   بقت شيب واضح بلون وليبل «المدة» قبل الرقم. */
+.durc{display:inline-block;font:700 13px Alm,sans-serif;color:#e8c274;background:rgba(232,194,116,.12);border:1px solid rgba(232,194,116,.4);border-radius:999px;padding:2px 10px;line-height:1.6;letter-spacing:.4px;white-space:nowrap}
 .albmeta .who{font:700 12.5px Alm,sans-serif;color:#e8c274;margin-top:8px;cursor:pointer}
 .tyb{display:inline-block;font:700 11px Alm,sans-serif;color:#0f131c;background:#e8c274;border-radius:999px;padding:2px 10px;margin-top:8px}
 .trkrow{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:#141926;border:1px solid rgba(255,255,255,.06);margin-bottom:8px;cursor:pointer}
@@ -3509,7 +3512,7 @@ function songSheet(id,sgArg){
     +(sub?'<div class="sline" dir="ltr" style="text-align:right;unicode-bidi:isolate">'+esc(sub)+'</div>':'')
     +'<div class="sline">'+esc(x.name||'')+'</div>'
     +'<div class="srel">'+esc(meta)+'</div>'
-    +(e.d?'<div class="sline">'+mmss(e.d)+'</div>':'')
+    +(e.d?'<div class="sline"><span class="durc">المدة '+mmss(e.d)+'</span></div>':'')
     +credits
     +'<div class="sctl">'+st+heard+like+later+'</div>'
     +'<input class="rv" type="text" data-rv="'+id+'" value="'+ea(r.rv||r.t||'')+'" placeholder="اكتب مراجعتك عن الأغنية" maxlength="400" autocomplete="off">'
@@ -3840,7 +3843,10 @@ function trkOpen(artist,title,singer,dur){
   /* RULE (مراجعة): على كولد لود فهرس الألبومات لسه ماجاش، فـ«ظهرت في» كان بيفضل فاضي.
      بنستنى تحميله ونعيد الرسم مرة واحدة. */
   try{
-    if(!window.ALBSONG && !trkOpen._w && typeof alxLoad==='function'){
+    /* RULE (مراجعة): ALBSONG معرّف كـ{} من الأول، فشرط «لو مش موجود» عمره ما كان بيصدق
+       وفهرس الألبومات (١٤ ميجا) كان لسه بيتحمّل — فالكارت كان بيكتب «مفيش إصدارات مسجّلة»
+       على كولد لود. الشرط الصح هو ALBX (علم التحميل)، مش وجود الكائن. */
+    if(!window.ALBX && !trkOpen._w && typeof alxLoad==='function'){
       trkOpen._w=1;
       alxLoad(function(){ trkOpen._w=0; try{ trkOpen(artist,title,singer,dur) }catch(e){} });
       return;
@@ -3854,7 +3860,7 @@ function trkOpen(artist,title,singer,dur){
       if(!s) s=g[0] } }
   var host=document.getElementById('trkView'); if(!host) return;
   var h='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الأغنية</h1></div>'
-    +'<div class="albmeta" style="margin:6px 0 14px"><div class="nm">'+esc(title)+'</div><div class="sub">'+esc(artist||'')+(dur?' · '+esc(dur):'')+'</div></div>';
+    +'<div class="albmeta" style="margin:6px 0 14px"><div class="nm">'+esc(title)+'</div><div class="sub">'+esc(artist||'')+(dur?' <span class="durc">المدة '+esc(dur)+'</span>':'')+'</div></div>';
   var rels=(s&&s.releases)||[];
   if(rels.length){
     h+='<div class="albsec"><h2>ظهرت في</h2>';
@@ -6500,8 +6506,11 @@ function boRevHtml(){
        '<div class="bortot">الإجمالي المعلن <span dir="ltr">'+boNum(r.total)+' ج.م</span></div></div>'+
        '<div class="bornum">'+boNum(r.rev)+' ج.م</div></div>';
   });
-  var held=((BO.days||[]).filter(function(d){ return !d.published }));
-  if(held.length) h+='<div class="bonote">أيام لسه مش منشورة:<br>'+held.map(function(d){ return boDate(d.d) }).join('<br>')+'<br>هننشرها أول ما تتأكد أرقامها.</div>';
+  /* RULE (بطلب عبدالله): سطر «أيام لسه مش منشورة… هننشرها أول ما تتأكد أرقامها» كان بيتعرض
+     للمستخدم وده كلام داخلي بيخلي التطبيق يبان ناقص. اتشال من العرض نهائيًا.
+     المعلومة نفسها موجودة في BO.days (كل يوم ليه published) لو احتجناها في لوج أو مراجعة داخلية:
+     held = (BO.days||[]).filter(function(d){ return !d.published }) */
+  var held=[];
   h+='</div>';
   return h;
 }
