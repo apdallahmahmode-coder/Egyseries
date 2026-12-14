@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b381';
+var BUILD='2026-12-14b382';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6418,6 +6418,10 @@ function paintNowTotals(){
     var old=c.querySelector('.nctot'); if(old&&old.parentNode) old.parentNode.removeChild(old);
     var nm=c.querySelector('.nct');
     var k=nm?norm(nm.textContent):'';
+    /* RULE: الكارت يفضل ظاهر بس لو الفيلم ليه صف في آخر يوم منشور — نفس مصدر «في دور العرض».
+       فيلم خلص عرضه أو مابقاش بيبيع مابيتعرضش في القايمة. */
+    if(!k||dayByName[k]==null){ c.style.display='none'; return }
+    c.style.display='';
     var nd=c.querySelector('.ncd');
     if(nd){
       var dv=(fresh&&k)?dayByName[k]:null;
