@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b394';
+var BUILD='2026-12-14b395';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6108,7 +6108,12 @@ function nowPaint(){
   var host=document.getElementById('newrail'), rh=document.getElementById('rhnew'); if(!host) return;
   var a=NOW||[], cine=[], plat=[];
   for(var i=0;i<a.length;i++){ ((a[i].pl||'')==='السينما'?cine:plat).push(a[i]) }
-  var fromBO=nowCineBO(); if(fromBO) cine=fromBO;
+  /* RULE (مراجعة): قسم «في دور العرض» كان بيتبني من شباك التذاكر بس (٥ أفلام)، فبقية الأفلام
+     اللي بتعرض فعلًا ماكانتش بتظهر. بقى الأساس قايمة المصادر الحيّة في now.json،
+     وشباك التذاكر بيضيف أي فيلم عنده إيراد ومش موجود في القايمة (مش بيحلّ محلها). */
+  var fromBO=nowCineBO();
+  if(fromBO){ var _seen={}; for(var _i=0;_i<cine.length;_i++) _seen[nowKey(cine[_i].t)]=1;
+    for(var _j=0;_j<fromBO.length;_j++){ if(!_seen[nowKey(fromBO[_j].t)]) cine.push(fromBO[_j]) } }
   function grp(title,n,list){
     if(!list.length) return '';
     var h='<div class="nowgrp"><div class="nowh">'+esc(title)+'</div><div class="nowrow">';
