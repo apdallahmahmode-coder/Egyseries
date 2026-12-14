@@ -1806,7 +1806,13 @@ function czFavShelves() {
   let h = '<div class="czfavs" id="czFavs">';
   FAVKINDS.forEach(k => {
     const arr = czFavArr(k).slice(0, FAVMAX), cells = [];
-    for (let i = 0; i < arr.length; i++) { const c = favSlot(k, arr[i], false); if (c) cells.push(c); }
+    for (let i = 0; i < arr.length; i++) {
+      const c = favSlot(k, arr[i], false);
+      /* RULE (مراجعة): لو السجل مش موجود في الكتالوج، الرف مابيعلقش — بيعرض كارت نص
+         بالاسم اللي عندنا وزر الحذف، بدل «بيتحمّل…» للأبد. */
+      cells.push(c || ('<div class="fvcol"><div class="fsl np2" data-favrm="' + k + '" data-favid="' + ea(arr[i]) + '"><b>' +
+        ea((favStoreGet()[arr[i]] || {}).nm || arr[i]) + '</b></div><div class="fvn">' + ea((favStoreGet()[arr[i]] || {}).nm || '') + '</div></div>'));
+    }
     const filled = cells.length;
     /* RULE (مراجعة): الرف الفاضي مايتعرضش كشبكة خانات — سطر واحد قصير وزرار واحد.
        شبكة الـ«+» كانت بتتقري كأن فيها محتوى ناقص، والرفوف الفاضية كانت بتاخد نص الشاشة. */
@@ -1855,10 +1861,10 @@ function czFavRender() {
   /* RULE (مراجعة): الرف بيرسم قبل ما كتالوج الأعمال يخلص تحميل، فمابيلاقيش العمل
      ويفضل فاضي والعدّاد بيعدّه. بنعيد المحاولة لحد ما الكتالوج يوصل. */
   try {
-    const st = favStoreGet();
-    const favs = Object.keys(st).filter(id => st[id] && st[id].l);
-    const drawn = el.querySelectorAll(".fvcol img, .fvcol .np2, .fvcol .fvq").length;
-    if (favs.length && !drawn) {
+    /* RULE (مراجعة): العدّ كان على الرف كله — فبمجرد ما رف الأفلام يرسم، رف الأغاني
+       اللي لسه «بيتحمّل…» مايتعادش رسمه أبدًا. بقى العدّ لكل قسم لوحده. */
+    const pendingSecs = [].filter.call(el.querySelectorAll(".fvs"), s => /بيتحمّل…/.test(s.textContent)).length;
+    if (pendingSecs > 0) {
       czFavRender._n = (czFavRender._n || 0) + 1;
       if (czFavRender._n === 4 && !czFavRender._sd) { czFavRender._sd = 1; try { if (window.sdLoad) sdLoad(function () { czFavRender() }) } catch (e) {} }
       if (czFavRender._n < 10) setTimeout(czFavRender, 1200);
