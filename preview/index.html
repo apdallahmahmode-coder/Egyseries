@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b390';
+var BUILD='2026-12-14b391';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7268,7 +7268,7 @@ document.addEventListener('click',function(e){
   }
   function rg(x){
     if(x.album) return '<div class="grow" data-galbum="'+E(x.album)+'" data-gsinger="'+E(x.sn)+'"><span class="gth rd">♪</span><span class="gtx"><b>'+E(x.en||'')+'</b><i>'+E(x.sn)+'</i></span></div>';
-    return '<div class="grow" data-gsong="'+E(x.si)+'"><span class="gth rd">♪</span><span class="gtx"><b>'+E(x.ar||x.en||'')+'</b><i>'+E(x.sn)+(x.en&&x.ar?' · '+E(x.en):'')+'</i></span></div>';
+    return '<div class="grow" data-gtrk="'+E(x.id)+'" data-gsinger="'+E(x.si)+'"><span class="gth rd">♪</span><span class="gtx"><b>'+E(x.ar||x.en||'')+'</b><i>'+E(x.sn)+(x.en&&x.ar?' · '+E(x.en):'')+'</i></span></div>';
   }
   function ra(x){ return '<div class="grow" data-art="'+E(x.i)+'"><span class="gth">📄</span><span class="gtx"><b>'+E(x.t||'')+'</b><i>'+E(x.d||'')+'</i></span></div>' }
   function rl(x){ return '<div class="grow" data-list="'+E(x.id)+'"><span class="gth">≡</span><span class="gtx"><b>'+E(x.t||'')+'</b><i>'+E((((x.items||[]).length))+' عمل')+'</i></span></div>' }
@@ -7351,10 +7351,21 @@ document.addEventListener('click',function(e){
   }
   function setType(t){ G.type=t; var c=el('gchips'); if(c){ var b=c.querySelectorAll('.gc'); for(var i=0;i<b.length;i++) b[i].classList.toggle('on', b[i].getAttribute('data-gt')===t) } run() }
   function openSinger(id){
-    var sg=null; for(var i=0;i<G.singers.length;i++){ if(G.singers[i].i===id){ sg=G.singers[i]; break } }
-    if(!sg) return;
-    try{ if(window.singerPage){ singerPage(sg); return } }catch(e){}
-    try{ window.SCUR=sg; go('singer') }catch(e){}
+    /* RULE (مراجعة): صفحة المطرب كانت بتفتح فاضية لأنها كانت بتاخد سجل البحث (فيه a/e/sn) مش سجل الكتالوج (فيه name/s/albums)،
+       والهاش كان بيفضل ثابت فالتنقّل لمطرب تاني ماكانش بيعيد الرسم. بقى يحلّ سجل الكتالوج بالـid ويكتب الهاش. */
+    if(!id) return;
+    if(!(window.SD&&SD.singers&&SD.singers.length)){
+      if(window.sdLoad && !openSinger._r){ openSinger._r=1; window.sdLoad(function(){ openSinger._r=0; openSinger(id) }) }
+      return;
+    }
+    var rec=null;
+    try{ for(var i=0;i<SD.singers.length;i++){ if(SD.singers[i].id===id){ rec=SD.singers[i]; break } } }catch(e){}
+    if(!rec){ var sg=null; for(var j=0;j<G.singers.length;j++){ if(G.singers[j].i===id){ sg=G.singers[j]; break } }
+      if(sg) rec={id:id,name:(sg.a||sg.e||''),en:sg.e||''}; }
+    if(!rec) return;
+    window.SCUR=rec;
+    try{ if(window.singerPage) singerPage(rec) }catch(e){}
+    try{ var h='#/singer/'+encodeURIComponent(rec.id); if(location.hash!==h) history.replaceState(Object.assign({},history.state||{},{v:'singer',sid:rec.id}),'',h) }catch(e){}
   }
   function toggleCrew(name){
     var c=null; for(var i=0;i<(G.crew||[]).length;i++){ if(G.crew[i].i===name){ c=G.crew[i]; break } }
@@ -7373,10 +7384,9 @@ document.addEventListener('click',function(e){
     if(t.hasAttribute('data-galb')){ var gAid=t.getAttribute('data-galb')||'', gSg=t.getAttribute('data-gsinger')||'', gTi=t.getAttribute('data-gtitle')||'';
       try{ if(typeof alxLoad==='function'){ alxLoad(function(){ try{ albumOpen(gAid,gSg,gTi) }catch(e3){} }) } else albumOpen(gAid,gSg,gTi) }catch(errA){} return }
     if(t.hasAttribute('data-galbum')){ var anm=t.getAttribute('data-gsinger')||'', aid=t.getAttribute('data-galbum')||'';
-      var pick=null; if(G&&G.singers){ for(var z=0;z<G.singers.length;z++){ if(N(G.singers[z].a)===N(anm)){ pick=G.singers[z]; break } } }
-      if(pick){ openSinger(pick.i); return }
-      try{ albumOpen(aid,anm,'') }catch(e2){} return }
-    if(t.hasAttribute('data-gsing')||t.hasAttribute('data-gsong')){ openSinger(t.getAttribute('data-gsing')||t.getAttribute('data-gsong')); return }
+      try{ if(typeof alxLoad==='function'){ alxLoad(function(){ try{ albumOpen(aid,anm,'') }catch(e4){} }) } else albumOpen(aid,anm,'') }catch(e2){} return }
+    if(t.hasAttribute('data-gtrk')){ try{ songSheet(t.getAttribute('data-gtrk'), t.getAttribute('data-gsinger')||'') }catch(errT){} return }
+    if(t.hasAttribute('data-gsing')){ openSinger(t.getAttribute('data-gsing')); return }
     if(t.hasAttribute('data-gcrew')){ toggleCrew(t.getAttribute('data-gcrew')); return }
     if(t.hasAttribute('data-gmore')){ setType(t.getAttribute('data-gmore')); return }
   });
