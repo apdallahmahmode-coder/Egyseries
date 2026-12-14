@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-14-1319';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-14-1320';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -2055,7 +2055,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b363';
+var BUILD='2026-12-14b364';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -4210,7 +4210,17 @@ function libRender(){
   if(st){
     /* RULE (مراجعة): أرقام حسابي إحصائية شخصية مش نتائج فلتر — بتتحسب على كل المكتبة
        (items+songs) مش على القايمة المفلترة، عشان تفضل ثابتة مهما اختار المستخدم. */
-    var cR=0,cL=0,cH=0,cW=0,rSum=0; var _pool=items.concat(songs);     for(i=0;i<_pool.length;i++){ var rr=_pool[i].r||{}; if(rr.r){cR++; rSum+=rr.r} if(rr.l)cL++; if(rr.h)cH++; if(rr.w)cW++ }
+    /* RULE (مراجعة): الأربعة أرقام بتتحسب من cz_user_v1 مباشرة، مش من المكتبة المفلترة.
+       قبل كده «شاهدته» كان بيقرأ items بعد الفلتر فيطلع ٠ بينما التفرعات (اللي بتقرأ
+       cz_user_v1) بتطلع ٣+١ — رقمين لنفس الحاجة على نفس الشاشة. */
+    var cR=0,cL=0,cH=0,cW=0,rSum=0;
+    for(var _uk in UST){ if(!UST.hasOwnProperty(_uk)) continue;
+      var rr=UST[_uk]||{};
+      if(rr.r){cR++; rSum+=rr.r}
+      if(rr.l)cL++;
+      if(rr.h)cH++;
+      if(rr.w)cW++;
+    }
     var tile=function(n,lab){ return '<div style="flex:1 1 0;min-width:0;background:#283042;border:1px solid #3a4358;border-radius:14px;padding:12px 6px;text-align:center">'
       +'<div style="font-size:20px;font-weight:800;color:#e8b64a;line-height:1.15">'+n+'</div>'
       +'<div style="font-size:11px;color:#b3b9c6;margin-top:5px;white-space:nowrap">'+lab+'</div></div>' };
