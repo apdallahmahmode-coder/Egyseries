@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1219"><meta charset="utf-8">
 <script>/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
-window.CZV='2026-12-14-0524';(function(){var f=window.fetch;if(!f)return;
+window.CZV='2026-12-14-0630';(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
@@ -557,6 +557,8 @@ body[data-view="person"] .wrap.home{display:none}
 .nc img.pst{width:100%;height:100%;object-fit:cover;display:block}
 .nc .cvt{display:flex;align-items:center;justify-content:center;height:100%;font:600 11px Alm,sans-serif;color:#9a938a;text-align:center;padding:8px;line-height:1.5}
 .nc .band,.nc .ft{display:none}
+.pf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px;text-align:center;font:800 12.5px AlmX,serif;color:#efe3c6;line-height:1.35;overflow:hidden;background:linear-gradient(165deg,#232b3d,#161b27)}
+.pf i{font:600 10px Alm,sans-serif;color:#b9a97f;font-style:normal}
 .nct{margin-top:7px;font:700 12.5px Alm,sans-serif;color:#f1ece2;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ncd{font:400 11px Alm,sans-serif;color:#a49c90;margin-top:3px} #cnow .ncd{display:none}
 .qa{display:flex;gap:5px;margin-top:6px}
@@ -2049,7 +2051,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b350';
+var BUILD='2026-12-14b351';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -6618,9 +6620,9 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-8"></script>
+<script type="module" src="social.js?v=2026-12-14-9"></script>
 <script type="module" src="community.js?v=2026-12-14-2"></script>
-<script type="module" src="notifications.js?v=2026-12-14-1"></script>
+<script type="module" src="notifications.js?v=2026-12-14-2"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{
   var want=location.hash||'';

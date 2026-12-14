@@ -1759,6 +1759,40 @@ function favsMirrorFromStore() {
   try { if (typeof saveProfile === "function") saveProfile(); } catch (e) {}
 }
 window.czFavMirror = favsMirrorFromStore;
+/* RULE (مراجعة): أي كارت بوستره مش موجود أو لسه بيتحمّل بيعرض اسم العمل والسنة جوه المربع
+   بدل مربع فاضي. الصورة لما توصل بتغطي النص لأنها فوقه، فمفيش ازدواج ولا وميض. */
+window.czPosterGuard = function () {
+  var hosts = document.querySelectorAll('#cnow .ncw,#clsrail .pc,#schrail .ccard,#rdrail .ccard');
+  for (var i = 0; i < hosts.length; i++) {
+    var h = hosts[i];
+    var box = h.querySelector('.nc') || h.querySelector('.cb') || h;
+    if (!box || box.querySelector('.pf')) continue;
+    var img = box.querySelector('img');
+    if (!img) continue;
+    var tn = h.querySelector('.nct,.ct,.t'), yn = h.querySelector('.cy,.y');
+    var t = tn ? tn.textContent.trim() : '';
+    if (!t) continue;
+    var y = yn ? yn.textContent.trim() : '';
+    if (img.complete && img.naturalWidth > 0) continue;
+    var d = document.createElement('span'); d.className = 'pf';
+    d.appendChild(document.createTextNode(t));
+    if (y) { var em = document.createElement('i'); em.textContent = y.slice(0, 26); d.appendChild(em) }
+    box.insertBefore(d, box.firstChild);
+    (function (dd, im) {
+      var drop = function () { if (dd && dd.parentNode) dd.parentNode.removeChild(dd) };
+      im.addEventListener('load', drop);
+      setTimeout(function () { if (im.complete && im.naturalWidth > 0) drop() }, 1500);
+    })(d, img);
+  }
+};
+(function () {
+  var run = function () { try { window.czPosterGuard() } catch (e) {} };
+  [600, 1500, 3000, 5000, 8000, 12000].forEach(function (ms) { setTimeout(run, ms) });
+  document.addEventListener('error', function (ev) {
+    var t = ev && ev.target;
+    if (t && t.tagName === 'IMG') setTimeout(run, 60);
+  }, true);
+})();
 function czFavShelves() {
   let h = '<div class="czfavs" id="czFavs">';
   FAVKINDS.forEach(k => {

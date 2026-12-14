@@ -5,7 +5,7 @@
    لما تصريح النظام يتفعّل، نفس القايمة تتستخدم للإشعارات بره التطبيق.
    ========================================================================== */
 (function () {
-  const SEEN = "cz_notif_seen_v1";
+  const SEEN = "cz_notif_seen_v2";
   const C = { on: false, items: [], busy: false, ready: false };
 
   function soc() { return window.czSocial || null; }
@@ -65,9 +65,11 @@
       items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
       C.items = items;
       C.ready = true;
-      /* أول تشغيل: بنثبت الأساس من غير ما نطلع إشعارات قديمة */
-      const any = Object.keys(seen).length;
-      if (!any) { markAllRead(posts); C.items = []; }
+      /* RULE (مراجعة): الرقم على الجرس = عدد الإشعارات غير المقروءة فعلاً.
+         مفيش snapshot سابق أو الأساس أقدم من ٧ أيام = نبدأ من صفر بدل ما نخترع إشعارات قديمة. */
+      const keys = Object.keys(seen);
+      const stale = keys.length ? keys.some(k => (Date.now() - (+seen[k].ts || 0)) > 7 * 864e5) : true;
+      if (!keys.length || stale) { markAllRead(posts); C.items = []; }
     } catch (e) {
       C.items = [];
     }
