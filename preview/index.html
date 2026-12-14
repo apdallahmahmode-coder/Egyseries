@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b417';
+var BUILD='2026-12-14b418';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2087,7 +2087,14 @@ window.czApplyRemote=function(map){
       var c=UST[id]||{}, cts=(typeof c.ts==='number')?c.ts:0;
       if(cts>u) continue;
       var rr=it.r||null, ww=it.w||null;
-      var nx={ r:(rr&&typeof rr.s==='number')?rr.s:(c.r||0), l:!!((typeof it.l==='boolean'&&it.l)||c.l), w:!!(ww||c.w), ts:Math.max(cts,u) };
+      /* RULE (١٥ ديسمبر): التقييم بيتقارن بختمه هو (rr.d) مع ختم التقييم المحلي (c.rts)
+         مش بختم المكتبة العام. قبل كده أي مراجعة من غير نجوم (s=0) كانت بتمسح ★٥ محفوظ. */
+      var rd=(rr&&typeof rr.d==='number')?rr.d:u;
+      var cr=(typeof c.r==='number')?c.r:0, crts=(typeof c.rts==='number')?c.rts:0;
+      var nr=cr, nrts=crts;
+      if(rr&&typeof rr.s==='number'&&rd>crts){ nr=rr.s; nrts=rd }
+      var nx={ r:nr, l:!!((typeof it.l==='boolean'&&it.l)||c.l), w:!!(ww||c.w), ts:Math.max(cts,u) };
+      if(nrts) nx.rts=nrts;
       if(rr&&rr.t){ nx.rv=rr.t; nx.t=rr.t }
       if(typeof it.h==='boolean') nx.h=it.h; else if(c.h) nx.h=c.h;
       if(typeof it.p==='number'&&it.p) nx.p=it.p;
@@ -2105,7 +2112,7 @@ czOldMerge();
    وتاكل رسايل الفشل قبل ما تظهر. الغلاف ده بيوصلها لتنبيهات social.js. */
 function toast(m){ try{ if(window.czSocial&&window.czSocial.toast) window.czSocial.toast(m) }catch(e){} }
 function rec(id){ id=wlid(id); return UST[id]||(UST[id]={}) }
-function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} /* RULE (مراجعة): أي تغيير في ♥ بيعيد بناء مرآة favs في مستند المستخدم — مصدر واحد + مزامنة */ if(k==='l'){ try{ if(window.czFavMirror) window.czFavMirror() }catch(_e){} } }
+function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); /* RULE (١٥ ديسمبر): للتقييم ختم خاص بيه — الدمج مع السيرفر بيقارن بيه هو */ if(k==='r') r.rts=r.ts; try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} /* RULE (مراجعة): أي تغيير في ♥ بيعيد بناء مرآة favs في مستند المستخدم — مصدر واحد + مزامنة */ if(k==='l'){ try{ if(window.czFavMirror) window.czFavMirror() }catch(_e){} } }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<div class="np2"><div class="npi2"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div><b'+(lat?' dir="ltr" style="unicode-bidi:isolate"':'')+'>'+esc(s)+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+(k?'<em class="npk">'+esc(String(k))+'</em>':'')+'</div>' }
 /* سنة صالحة للعرض: الفاضي و0 و«0000»/«0001» مش سنة، فالسطر بيختفي بدل ما يتحوّل لتاريخ غلط */
@@ -4881,7 +4888,10 @@ async function czRatPaint(id){
   var mine=null; try{ var U=M.user(); if(U) mine=list.filter(function(r){ return r.uid===U.uid })[0]||null }catch(e){}
   var cur=mine?(+mine.s||0):0;
   /* RULE (مراجعة): التقييم بيتحفظ في المكتبة المحلية كمان، فلو السيرفر لسه مارجّعش التقييم بنقرأ المحلي */
-  var curL=+rec(id).r||0; if(!cur&&curL>0) cur=curL;
+  /* RULE (١٥ ديسمبر): الأحدث يكسب — تقييمك المحلي مكتوب بختمه (rts)، وتقييم السيرفر بختمه (ts).
+     قبل كده المحلي كان بيكسب بس لو السيرفر رجّع صفر، فقيمة قديمة من السيرفر كانت تقلب ★٥ لـ٠٫٥ */
+  var _rl=rec(id), curL=+_rl.r||0, _lts=+_rl.rts||0, _sts=+((mine&&mine.ts)||0);
+  if(curL>0 && (!cur || _lts>_sts)) cur=curL;
   var pick=document.createElement('div'); pick.id='czRvPick'; pick.className='rvpick'; pick.style.display='none';
   var ph=''; for(var i=1;i<=5;i++) ph+='<button data-rs="'+i+'" class="'+(cur>=i?'on':(cur>=i-0.5?'half':''))+'">★</button>';
   pick.innerHTML=ph; body.appendChild(pick);
@@ -7109,7 +7119,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-28"></script>
+<script type="module" src="social.js?v=2026-12-14-29"></script>
 <script type="module" src="community.js?v=2026-12-14-4"></script>
 <script type="module" src="notifications.js?v=2026-12-14-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */

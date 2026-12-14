@@ -642,7 +642,10 @@ function itemPayload(id) {
   const s = (typeof r.r === "number" && r.r > 0) ? r.r : 0;
   const t = (typeof r.rv === "string" && r.rv) ? r.rv : ((typeof r.t === "string") ? r.t : "");
   const stamp = (typeof r.ts === "number") ? r.ts : Date.now();
-  const rr = (s || t) ? { s: s, t: t, d: stamp } : null;
+  /* RULE (١٥ ديسمبر): التقييم ليه ختمه هو (rts) — الدمج مع السيرفر بيقارن بيه، عشان قيمة قديمة
+     من السيرفر ماتقلبش ★٥ لـ٠ على الجهاز. */
+  const rts = (typeof r.rts === "number") ? r.rts : 0;
+  const rr = (s || t || rts) ? { s: s, t: t, d: (rts || stamp) } : null;
   const w = r.w ? stamp : null;
   /* كل مفاتيح سجل العمل بتتزامن: التقييم، شاهدته، القوائم، المخفي، موضع التشغيل، عدد السماع */
   return {
@@ -1945,6 +1948,7 @@ function mirrorRating(id, stars) {
     if (!(+stars > 0)) return;
     r.r = +stars;
     r.ts = Date.now();
+    r.rts = r.ts;   /* ختم التقييم — بيحكم الدمج مع السيرفر */
     st[id] = r;
     favStoreSet(st);
   } catch (e) {}
