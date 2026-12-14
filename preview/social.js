@@ -909,7 +909,10 @@ function songMeta(id) {
     ARM = {};
     try {
       (window.SD && SD.singers ? SD.singers : []).forEach(sg => {
-        (sg.s || []).forEach(r => { if (r && r[0]) ARM[r[0]] = { t: r[1] || "", ar: r[3] || "", sg: sg }; });
+        /* RULE (مراجعة): r[3] هو مدة الأغنية بالميلي ثانية مش عنوانها العربي —
+           كان الكارت بيطلع رقم زي «٤٢٠٠٠٠» بدل اسم الأغنية. العربي هو r[2] ولما يبقى null
+           بنرجع للاتيني r[1]. */
+        (sg.s || []).forEach(r => { if (r && r[0]) ARM[r[0]] = { t: r[1] || "", ar: (typeof r[2] === "string" ? r[2] : ""), sg: sg }; });
       });
     } catch (e) {}
   }
