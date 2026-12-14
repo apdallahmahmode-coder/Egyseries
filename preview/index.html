@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b389';
+var BUILD='2026-12-14b390';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7667,18 +7667,32 @@ function czCardDraw(id, cb){
   try{ if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(go).catch(go) } else go() }catch(e){ go() }
 }
 function czShare(id){
+  var link=location.origin+location.pathname+'#/w/'+id;
+  var copyLink=function(){
+    var ok=function(){ toast('اتنسخ اللينك') };
+    var legacy=function(){
+      try{ var t=document.createElement('textarea'); t.value=link; t.style.position='fixed'; t.style.top='-1000px';
+        document.body.appendChild(t); t.focus(); t.select();
+        var r=document.execCommand('copy'); t.remove();
+        if(r) ok(); else toast('اللينك: '+link);
+      }catch(e){ toast('اللينك: '+link) }
+    };
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(ok).catch(legacy); return }
+    }catch(e){}
+    legacy();
+  };
   czCardDraw(id,function(cv){
-    if(!cv) return;
+    if(!cv){ copyLink(); return }
     cv.toBlob(function(b){
-      if(!b) return;
+      if(!b){ copyLink(); return }
       var name='cinemazika-'+id+'.png';
       try{ var f=new File([b],name,{type:'image/png'});
         if(navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){
-          navigator.share({files:[f]}).catch(function(){}); return }
+          navigator.share({files:[f]}).catch(function(){ copyLink() }); return }
       }catch(e){}
-      var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name;
-      document.body.appendChild(a); a.click();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove() },2000);
+      copyLink();
     },'image/png');
   });
 }
