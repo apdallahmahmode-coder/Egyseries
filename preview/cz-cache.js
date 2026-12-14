@@ -87,7 +87,13 @@ function trim(){
 
 /* ---------- مساعدة ---------- */
 function keyOf(u){
-  try{ var a=new URL(u,location.href); if(a.origin!==location.origin) return null; return a.pathname }catch(e){ return null }
+  try{ var a=new URL(u,location.href); if(a.origin!==location.origin) return null;
+    /* RULE (١٥ ديسمبر): المفتاح كان بيرمي الـquery، فـ`albums_v10.json?v=BUILD` بيتخزن تحت
+       نفس مفتاح النسخة القديمة — وأي تحديث لملف بيانات كبير مايبانش للمستخدم غير في زيارة
+       تانية (لما التحديث الخلفي يخلص). المفتاح بقى بياخد v= معاه. */
+    var v=a.searchParams.get('v');
+    return v ? (a.pathname+'?v='+v) : a.pathname
+  }catch(e){ return null }
 }
 function withVer(u){
   var v=window.CZV||'';
