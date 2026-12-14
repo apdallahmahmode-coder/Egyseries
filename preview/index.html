@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b391';
+var BUILD='2026-12-14b392';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7378,7 +7378,7 @@ document.addEventListener('click',function(e){
     box.innerHTML=h||'<div class="gempty">مفيش أعمال مربوطة بالمخرج ده في الكتالوج.</div>';
   }
   document.addEventListener('click',function(e){
-    var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gsing],[data-gsong],[data-galbum],[data-galb],[data-gcrew],[data-gmore]'):null;
+    var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gsing],[data-gsong],[data-gtrk],[data-galbum],[data-galb],[data-gcrew],[data-gmore]'):null;
     if(!t) return;
     if(t.hasAttribute('data-gwork')){ try{ wopen(t.getAttribute('data-gwork')) }catch(err){} return }
     if(t.hasAttribute('data-galb')){ var gAid=t.getAttribute('data-galb')||'', gSg=t.getAttribute('data-gsinger')||'', gTi=t.getAttribute('data-gtitle')||'';
