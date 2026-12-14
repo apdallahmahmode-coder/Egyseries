@@ -1942,8 +1942,18 @@ function favKindOf(id) {
   if (/^cz_song_/.test(String(id))) return "song";
   try { if (typeof songMeta === "function" && songMeta(id)) return "song"; } catch (e) {}
   /* RULE (مراجعة): الأعمال الأجنبية (Q-ids) كانت بتتعدّ في عدّاد المفضلة وماتتعرضش على الرف
-     لأن نوعها مش معروف. بنعتبرها «فيلم» عشان الرف والعدّاد يتفقوا. */
-  try { const r = window.libResolve ? window.libResolve(id) : null; if (r) return "film"; } catch (e) {}
+     لأن نوعها مش معروف. بنعتبرها «فيلم» عشان الرف والعدّاد يتفقوا.
+     RULE (١٥ ديسمبر): بقت تاخد نوعها الحقيقي (wk) من فهرس الأجنبي — مسلسل أجنبي مكانه
+     «مسلسلاتي» مش «أفلامي». */
+  try {
+    const r = window.libResolve ? window.libResolve(id) : null;
+    if (r) {
+      if (r.k === "song") return "song";
+      if (r.wk === "series" || r.k === "series") return "series";
+      if (r.k === "foreign") return "film";
+      return "film";
+    }
+  } catch (e) {}
   return null;
 }
 function favStoreIds(k) {

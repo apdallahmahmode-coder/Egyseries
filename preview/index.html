@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b403';
+var BUILD='2026-12-14b404';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6418,7 +6418,9 @@ function anperson(id){
     if(!window.FX||!FX.idx) return null;
     var a=FX.idx.films;
     for(var i=0;i<a.length;i++) if(a[i][0]===id){ var x=a[i];
-      return {k:'foreign',id:id,x:{t:x[1],y:x[2],i:'f'},img:(x[6]===1?(window.AZ?AZ('foreign/posters/'+id+'.webp'):('foreign/posters/'+id+'.webp')):null)} }
+      /* RULE (١٥ ديسمبر): لازم نعرف نوع العمل الأجنبي (فيلم/مسلسل) — من غيره أي Q-id
+         كان بيتصنّف «فيلم» في المفضلة، فمسلسل زي Band of Brothers يظهر تحت «أفلامي». */
+      return {k:'foreign',id:id,wk:(x[3]==='series'?'series':'film'),x:{t:x[1],y:x[2],i:(x[3]==='series'?'s':'f')},img:(x[6]===1?(window.AZ?AZ('foreign/posters/'+id+'.webp'):('foreign/posters/'+id+'.webp')):null)} }
     return null;
   }
   try{
@@ -7093,7 +7095,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-24"></script>
+<script type="module" src="social.js?v=2026-12-14-25"></script>
 <script type="module" src="community.js?v=2026-12-14-4"></script>
 <script type="module" src="notifications.js?v=2026-12-14-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
