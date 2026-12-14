@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b386';
+var BUILD='2026-12-14b387';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1328,7 +1328,9 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
 .schrail .ct{font-size:12px;line-height:1.25;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .schrail .tps{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .schrail .tp{font:700 10.5px Alm,sans-serif;color:#f6e3b4;background:rgba(232,182,74,.12);border:1px solid rgba(232,182,74,.35);border-radius:6px;padding:1px 5px;direction:ltr}
-.schrail .tp .tpd{font:700 9px Alm,sans-serif;color:#e8b64a;opacity:.95;margin-inline-end:3px;letter-spacing:.3px}
+.schrail .tp .tpd{font:700 9px Alm,sans-serif;color:#e8b64a;opacity:.95;margin-inline-end:4px;letter-spacing:.3px}
+/* فاصل بين اليوم والساعة عشان «١٦/١٢٠٣:٠٠» مايتقريش رقم واحد */
+.schrail .tp .tpd:after{content:'·';margin-inline-start:3px;opacity:.75;font-weight:700}
 .schrail .tp.day{border-color:rgba(232,182,74,.6)}
 @media(min-width:900px){
 .schrail .nowrow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px;overflow:visible;padding:2px 0 6px}
