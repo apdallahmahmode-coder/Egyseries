@@ -2073,7 +2073,7 @@ function yl(y){ var s0=(y==null)?'':String(y).trim(); if(!s0||s0==='0'||s0.toLow
    توحيد الألف والهمزات والتاء المربوطة والياء والواو، والحروف الفارسية (ی ک)، وضم المسافات */
 function norm(s){return (s==null?'':String(s)).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)}).replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/\s+/g,' ').toLowerCase().trim()}
 function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2) }
-var BUILD='2026-12-14b375';
+var BUILD='2026-12-14b376';
 /* خريطة id الأغنية القديم → الجديد. الأغاني المكررة اللي اتشالت من الفهرس ليها id مابقاش موجود،
    والمكتبة والتقييمات و«تم الاستماع» عند المستخدمين لسه شايلة الـid القديم، فالخريطة بترجّعه
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
@@ -2295,13 +2295,15 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
         el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));z-index:59;font:600 9.5px Alm,sans-serif;color:#5d6577;background:rgba(15,18,25,.72);border:1px solid rgba(58,67,88,.7);border-radius:999px;padding:2px 8px;pointer-events:none;letter-spacing:.3px;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
         document.body.appendChild(el); return el;
       }
+      /* RULE (مراجعة): الشيب مايظهرش غير لما فيه نسخة أحدث منشورة — رقم build ثابت في وش
+         التطبيق بيبان زي حاجة ناقصة. الحالة الوحيدة اللي يظهر فيها: «نسخة جديدة». */
       function start(){
-        var el=chipEl(); el.textContent='build '+b;
         setTimeout(function(){
           try{
             fetch('./index.html?czv='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text() }).then(function(t){
               var m=t.match(/var BUILD='([^']+)'/); if(!m||!b||m[1]===b) return;
-              el.textContent='نسخة جديدة ('+m[1]+') — دوس للتحديث';
+              var el=chipEl();
+              el.textContent='نسخة جديدة — دوس للتحديث';
               el.style.pointerEvents='auto'; el.style.cursor='pointer'; el.style.color='#e8c274'; el.style.borderColor='rgba(232,194,116,.6)';
               el.onclick=function(){
                 el.textContent='بيحدّث…';
