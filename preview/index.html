@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b385';
+var BUILD='2026-12-14b386';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4840,6 +4840,11 @@ function czRatLazy(id){
 window.czRatLazy=czRatLazy;
 async function czRatPaint(id){
   var host=document.getElementById('czRat'); if(!host) return;
+  /* RULE: الرسم ممكن يتنادى أكتر من مرة (سكرول + تحديث) — بيمنع طلبات مكررة على نفس العمل */
+  window._czRatT=window._czRatT||{};
+  var _now=Date.now();
+  if(window._czRatT[id] && _now-window._czRatT[id]<4000) return;
+  window._czRatT[id]=_now;
   var body=document.getElementById('czRatBody'); if(!body) return;
   var M=window.czSocial; if(!M){ body.innerHTML='<div class="rvempty">بيتحمّل…</div>'; setTimeout(function(){ try{ czRatPaint(id) }catch(e){} }, 900); return }
   /* RULE (١٤ ديسمبر): مفيش قراءة من السيرفر لو على الجهاز نسخة عمرها أقل من ٦ ساعات.
