@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b424';
+var BUILD='2026-12-14b425';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7244,7 +7244,7 @@ function listOpen(id){
       h+='<div class="lrow" data-lrow="'+j+'">'+
          '<div class="lrk" dir="ltr">'+(it.r||(j+1))+'</div>'+
          '<div class="lrp">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">':'<div class="np3">'+esc(String(it.t||'?').charAt(0))+'</div>')+'</div>'+
-         '<div class="lrt"><b dir="auto">'+esc(it.t||'')+'</b><span>'+esc([it.y||'',(function(){ try{ var w=it.i?wfind(it.i):null; if(!w) return ''; var ww=w.w||w; var ep=(ww.ty||ww.k==='series')?(parseInt(ww.e,10)||epl(ww.d)||0):0; return ep?ep+' حلقة':'' }catch(e){ return '' } })(),it.dir||''].filter(Boolean).join(' · '))+'</span>'+((inlib||has)?'':'<i>مش في المكتبة</i>')+'</div>'+
+         '<div class="lrt"><b dir="auto">'+esc(it.t||'')+'</b><span>'+esc([it.y||'',(function(){ try{ var w=it.i?wfind(it.i):null; if(!w) return ''; var ww=w.w||w; var ep=(ww.ty||ww.k==='series')?(parseInt(ww.e,10)||epl(ww.d)||0):0; return ep?ep+' حلقة':'' }catch(e){ return '' } })(),it.dir||''].filter(Boolean).join(' · '))+'</span>'+((inlib||has||(function(){ try{ var rr=window.libResolve?libResolve(it.i):null; return !!(rr&&(rr.k==='foreign'||rr.k==='song'||rr.k==='old')) }catch(e){ return false } })())?'':'<i>مش في المكتبة</i>')+'</div>'+
          '<div class="lrc">‹</div></div>';
     }
     h+='</div>';
@@ -7281,7 +7281,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-30"></script>
+<script type="module" src="social.js?v=2026-12-14-31"></script>
 <script type="module" src="community.js?v=2026-12-14-4"></script>
 <script type="module" src="notifications.js?v=2026-12-14-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
