@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b407';
+var BUILD='2026-12-14b408';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -3746,9 +3746,15 @@ function albumPaint(){
           +'<div class="tyb">'+esc(alxType(ca.type))+'</div>'
           +((SCUR&&SCUR.name)?'<div class="who" data-albsing="'+esc(SCUR.name)+'">'+esc(SCUR.name)+' ←</div>':'')
           +'</div></div><div class="albsec"><h2>التراكات</h2>';
-        for(var ci=0;ci<ca.tracks.length;ci++){ var tr=ca.tracks[ci], sid=trkSongId(tr), ttl=(tr&&tr[0])||('تراك '+String(ci+1)), dur=(tr&&tr[1])||0;
+        for(var ci=0;ci<ca.tracks.length;ci++){ var tr=ca.tracks[ci], sid=trkSongId(tr);
+          /* RULE (١٥ ديسمبر): التراكات بقت شكلين — مصفوفة [اسم,مدة,…,songId] من songs.json،
+             أو كائن {order,title,duration} من albums_v10. كان الكود بيقرا شكل المصفوفة بس،
+             فتراكات albums_v10 كانت بتطلع صفوف فاضية. */
+          var _obj=(tr&&typeof tr==='object'&&!Array.isArray(tr));
+          var ttl=_obj?((tr.title_ar||tr.title||'')):((tr&&tr[0])||('تراك '+String(ci+1)));
+          var dur=_obj?(tr.duration||0):((tr&&tr[1])||0);
           hh+='<div class="trkrow"'+(sid?' data-song="'+esc(sid)+'"':' data-trk="'+esc(((SCUR&&SCUR.name)||'')+'|'+ttl+'|'+((SCUR&&SCUR.name)||''))+'"')+'><span class="no">'+esc(String(ci+1))+'</span>'
-            +'<span class="tt">'+esc(ttl)+'<i>'+esc((SCUR&&SCUR.name)||'')+'</i></span><span class="du">'+esc(dur?mmss(dur):'--:--')+'</span></div>' }
+            +'<span class="tt">'+esc(ttl)+'<i>'+esc((SCUR&&SCUR.name)||'')+'</i></span><span class="du">'+esc(dur?(typeof dur==='string'?dur:mmss(dur)):'--:--')+'</span></div>' }
         host.innerHTML=hh+'</div>'; return
   }
   var hd='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الألبوم</h1></div>';
