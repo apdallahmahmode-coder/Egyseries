@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b402';
+var BUILD='2026-12-14b403';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4352,9 +4352,19 @@ function libRender(){
   if(!(window.FD&&FD.film&&FD.series&&window.SD&&SD.singers)){ if(!libRender._q){ libRender._q=1; setTimeout(function(){ libRender._q=0; try{ libRender() }catch(e){} },400) } return }
   /* RULE (مراجعة): العدّاد والرف من نفس القايمة — أي id مش موجود في الكتالوج (زي Q-id قديم)
      بيتشال من المكتبة ومن مرآة favs، عشان مايبقاش فيه عدّاد بيعدّ حاجة الرف مش قادر يرسمها. */
-  try{
+  /* RULE (١٥ ديسمبر): التنضيف بيمسح من مكتبة المستخدم أي id مش محلول. ولما فهرس الأجنبي
+     (FX.idx) مايكونش لسه اتحمّل، مفضلة أجنبية بتتمسح فعليًا من cz_user_v1. فمفيش تنضيف
+     غير لما كل الفهارس تبقى جاهزة — والرسم بيكمّل عادي في كل الأحوال. */
+  if(!(window.FX&&FX.idx)){ try{ if(window.fxload) fxload(function(){ try{ libRender() }catch(e){} }) }catch(e){} }
+  else try{
     var _ids=Object.keys(UST||{}), _gone=[], _gi;
-    for(_gi=0;_gi<_ids.length;_gi++){ if(!libResolve(_ids[_gi])) _gone.push(_ids[_gi]) }
+    for(_gi=0;_gi<_ids.length;_gi++){
+      var _id=_ids[_gi];
+      /* RULE: الـQ-id (أجنبي) والـcz_song_ (أغنية) مايتمسحوش أبدًا من التنضيف — الأجنبي
+         بيتقرا من شارد f/ والأغاني من songs.json، وأي فشل تحميل مش معناه إن العمل مش موجود. */
+      if(/^Q\d+$/.test(_id)||/^cz_song_/.test(_id)) continue;
+      if(!libResolve(_id)) _gone.push(_id)
+    }
     if(_gone.length){
       for(_gi=0;_gi<_gone.length;_gi++){ try{ delete UST[_gone[_gi]] }catch(_e){} }
       try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(_e){}
@@ -7083,7 +7093,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-23"></script>
+<script type="module" src="social.js?v=2026-12-14-24"></script>
 <script type="module" src="community.js?v=2026-12-14-4"></script>
 <script type="module" src="notifications.js?v=2026-12-14-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */

@@ -24,6 +24,7 @@ const FAVKINDS = ["film", "series", "song"];
 const FAVTITLE = { film: "أفلامي المفضلة", series: "مسلسلاتي المفضلة", song: "أغانيّ المفضلة" };
 const LSK = "cz_profile_v1";
 const LSK_ON = "cz_acct_on";
+/* حالة قراءة الحساب: pending / in / out / error (شوف acctFlag فوق) */
 const PHOTO_MAX = 40000;
 
 const PROF = { photo: null, av: 0, favs: { film: [], series: [], song: [] } };
@@ -484,6 +485,13 @@ window.czRvCache = {
 async function onUser(u) {
   S.user = u || null;
   if (!u) {
+    /* فشل استرجاع الجلسة مش زي تسجيل خروج: لو العلامة موجودة والمستخدم ماطلبش خروج،
+       بنقول «تعذر تحميل حسابك» مع إعادة محاولة — عمرها ما تقول «سجّل دخولك». */
+    if (acctFlag() && !S.signingOut && !(S.authTries > 0)) {
+      S.auth = "error"; renderAcct(); profRender(); return;
+    }
+    if (acctFlag() && !S.signingOut && S.authTries > 0) { try { localStorage.removeItem(LSK_ON) } catch (e) {} }
+    S.auth = "out";
     S.nick = "";
     try { localStorage.removeItem(LSK_ON); } catch (e) {}
     profLoadLocal();
@@ -492,6 +500,7 @@ async function onUser(u) {
     refreshReviews();
     return;
   }
+  S.auth = "in"; S.authTries = 0;
   try { localStorage.setItem(LSK_ON, "1"); } catch (e) {}
   /* RULE (مراجعة): شريط «مكتبتك على الجهاز بس» كان بيفضل ظاهر بعد تسجيل الدخول — بيتشال هنا */
   try { const _sb = document.getElementById("czSignBar"); if (_sb) _sb.remove(); } catch (e) {}
@@ -714,6 +723,16 @@ window.czReport = async function (p) {
 window.czSignedIn = function () { return !!(S.user && S.user.uid); };
 window.czSyncState = syncState;
 
+/* RULE (١٥ ديسمبر): الصفحة مالهاش حالة تحميل ولا حالة خطأ — أي فشل في قراءة الحساب
+   (زي 429 من فايرستور) كان بينزل على شكل «مش مسجل دخول» والمستخدم يفتكر إن مكتبته ضاعت.
+   الحالة بقت صريحة: pending (بيتحمّل) / in / out / error، والعلامة cz_acct_on هي اللي بتحكم. */
+function acctFlag() { try { return localStorage.getItem(LSK_ON) === "1" } catch (e) { return false } }
+function acctRetry() {
+  S.auth = "pending"; S.authTries = (S.authTries || 0) + 1; renderAcct();
+  try { fb().catch(function () { S.auth = "error"; renderAcct() }) } catch (e) { S.auth = "error"; renderAcct() }
+  setTimeout(function () { if (S.auth === "pending") { S.auth = "error"; renderAcct() } }, 8000);
+}
+
 function renderAcct() {
   try { renderDel(); } catch (e) {}
   try { czFavMount(); } catch (e) {}
@@ -721,6 +740,21 @@ function renderAcct() {
   if (!host) return;
   const u = S.user;
   let h = '<div class="acct">';
+  /* العلامة موجودة والقراءة لسه ماخلصتش أو فشلت → مفيش فورم تسجيل دخول */
+  if (!u && acctFlag() && S.auth !== "out") {
+    h += '<div class="ah">حسابك</div>';
+    if (S.auth === "pending") {
+      h += '<div class="syn">جاري تحميل حسابك…</div>';
+    } else {
+      h += '<div class="syn">تعذر تحميل حسابك.</div>'
+         + '<div class="row"><button class="btn2" id="czAcctRetry">إعادة المحاولة</button></div>';
+    }
+    h += '</div>';
+    host.innerHTML = h;
+    const rb = $("#czAcctRetry");
+    if (rb) rb.onclick = function () { acctRetry() };
+    return;
+  }
   if (!u) {
     h += '<div class="ah">الحساب</div>';
     h += '<p class="ln">الحساب اختياري. من غير حساب كل حاجة بتفضل على جهازك. بحساب، المفضلة وصورة البروفايل بيفضلوا معاك على أي جهاز، ومراجعاتك تظهر للناس باسمك.</p>';
@@ -764,7 +798,9 @@ function renderAcct() {
     renderAcct();
   };
   $("#czOut").onclick = async () => {
+    S.signingOut = true;
     try { const au = await fb(); await au.signOut(S.au); } catch (e) {}
+    S.signingOut = false;
   };
   const del = $("#czDel");
   if (del) del.onclick = () => { S.delAsk = true; S.err = ""; S.msg = ""; renderAcct(); };
@@ -1001,6 +1037,7 @@ function singerPic(id) {
    والـbucket = int(hex-suffix, 16) % 64 — نفس حساب tools/song_names.py. */
 window.__SN = window.__SN || {};
 const SNB = {}, SNDONE = {};
+let SNFALL = 0;
 function snBucket(id) {
   const s = String(id || "").split("_").pop();
   const n = parseInt(s, 16);
@@ -1039,7 +1076,9 @@ function favSlot(k, id, ro) {
   const LR = window.libResolve;
   const res = LR ? LR(id) : null;
   /* أغنية قبل ما الكتالوج يتحمّل: بنحلّها من فهرس الأسماء المخفّف بدل ما الكارت يقع على الكود */
-  const sn = (!res && k === "song") ? (window.__SN[id] || null) : null;
+  /* فهرس الأسماء المخفّف بيتشاور عليه دايمًا للأغاني — مش بس لما الكتالوج يغيب،
+     لأن الكتالوج بيرجّع سجل أغنية عنوانه فاضي في بعض الحالات. */
+  const sn = (k === "song") ? (window.__SN[id] || null) : null;
   if (!res && !sn) return null;
   let im = "", nm = "", cls = "fsl", open = "";
   if (k === "song") {
@@ -1912,12 +1951,35 @@ function favStoreIds(k) {
   for (const id in o) { const r = o[id] || {}; if (r.l && favKindOf(id) === k) out.push(id); }
   return out;
 }
+/* هوية العمل نفسه: عنوان + سنة. بتستخدم عشان نفس العمل مايظهرش مرتين (بمعرّفين مختلفين)
+   ولا يتحسب مرتين في العدّاد. */
+function favIdent(id) {
+  try {
+    const w = window.wfind ? window.wfind(id) : null;
+    const x = w && (w.w || w);
+    if (x && x.t) return String(x.t).trim() + "|" + String(x.y || "");
+    const r = window.libResolve ? window.libResolve(id) : null;
+    if (r && r.x && r.x.t) return String(r.x.t).trim() + "|" + String(r.x.y || "");
+    if (r && r.t) return String(r.t).trim() + "|" + String((r.x && r.x.y) || "");
+    const m = songMeta(id);
+    if (m) return "song|" + String(m.ar || m.t || "").trim();
+  } catch (e) {}
+  return "";
+}
 function czFavArr(k) {
   /* RULE (مراجعة): مصدر واحد للمفضلة — cz_user_v1. قايمة favs في المستند بقت مرآة بتتحدّث
      عند كل تغيير (favsMirrorFromStore) مش مخزن مستقل بيتقرأ منه الرف. */
   const st = favStoreGet(), a = favStoreIds(k);
   a.sort((x, y) => ((st[y] || {}).ts || 0) - ((st[x] || {}).ts || 0));
-  return a;
+  /* نفس العمل بمعرّفين (n…/s…/f…) كان بيظهر في رفّين وبيتعدّ مرتين — بنشيل التكرار */
+  const seen = {};
+  return a.filter(id => {
+    const key = favIdent(id);
+    if (!key) return true;
+    if (seen[key]) return false;
+    seen[key] = 1;
+    return true;
+  });
 }
 /* المرآة: بتتبني من المكتبة المحلية بالكامل وبتتحفظ في مستند المستخدم، فالمزامنة بين
    الأجهزة تفضل شغالة والقوايم ماتتقادمش (كانت بتفضل فيها مفضلات قديمة اتشالت). */
@@ -1978,8 +2040,19 @@ window.czPosterGuard = function () {
 function czFavShelves() {
   /* قبل الرسم: أي أغنية مفضلة لسه مش محلولة نجيب اسمها من الفهرس المخفّف ونعيد الرسم مرة */
   try {
-    const need = czFavArr("song").filter(id => !(window.libResolve && window.libResolve(id)));
-    if (need.length) snNeed(need, function () { try { czFavMount() } catch (e) {} });
+    const need = czFavArr("song").filter(id => {
+      if (window.__SN && window.__SN[id]) return false;
+      const r = window.libResolve ? window.libResolve(id) : null;
+      if (!r) return true;
+      const t = String((r && r.t) || "");
+      return !t || /^cz_/.test(t);
+    });
+    if (need.length) {
+      const started = snNeed(need, function () { try { czFavMount() } catch (e) {} });
+      /* لو الفهرس المخفّف خلص ومازال فيه أسماء ناقصة (فشل شبكة مثلًا)، الكتالوج الكامل
+         هو الملاذ الأخير — نفس المصدر اللي صفحة الأغنية بتقرا منه. */
+      if (!started && !SNFALL && window.sdLoad) { SNFALL = 1; try { sdLoad(function () { try { czFavMount() } catch (e) {} }) } catch (e) {} }
+    }
   } catch (e) {}
   let h = '<div class="czfavs" id="czFavs">';
   FAVKINDS.forEach(k => {
@@ -1990,7 +2063,7 @@ function czFavShelves() {
          بالاسم اللي عندنا وزر الحذف، بدل «بيتحمّل…» للأبد. */
       const fb = favFallbackName(arr[i]);
       cells.push(c || ('<div class="fvcol"><div class="fsl np2" data-favrm="' + k + '" data-favid="' + ea(arr[i]) + '"><b>' +
-        ea(fb) + '</b></div><div class="fvn">' + ea(fb) + '</div></div>'));
+        ea(fb) + '</b></div><div class="fvn">' + (fb === "بدون عنوان" ? "" : ea(fb)) + '</div></div>'));
     }
     const filled = cells.length;
     /* RULE (مراجعة): الرف الفاضي مايتعرضش كشبكة خانات — سطر واحد قصير وزرار واحد.
@@ -2381,7 +2454,13 @@ function boot() {
   }, true);
   let on = false;
   try { on = localStorage.getItem(LSK_ON) === "1"; } catch (e) {}
-  if (on) fb().catch(() => {});
+  /* لو العلامة موجودة، الصفحة بتبدأ «بيتحمّل» بدل «مش مسجل» لحد ما فايربيز يرد */
+  S.auth = on ? "pending" : "out";
+  renderAcct();
+  if (on) {
+    fb().catch(() => { S.auth = "error"; renderAcct() });
+    setTimeout(() => { if (S.auth === "pending") { S.auth = "error"; renderAcct() } }, 10000);
+  }
   /* RULE: نسخّن SDK فايربيز بعد ما الصفحة تهدى، عشان أول رفع صورة ما يستناش
      تحميل الموديولات ويضرب في المؤقت. الفشل هنا مش مؤثر: fb() هيتنادى تاني عند الحاجة. */
   setTimeout(() => { try { fb().catch(() => {}); } catch (e) {} }, 1800);
