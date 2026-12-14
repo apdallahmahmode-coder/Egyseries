@@ -928,7 +928,19 @@ function toggleFav(k, id) {
   const on = !favHas(k, id);
   const st = favStoreGet();
   const r0 = st[id] || {};
-  if (on) r0.l = true; else delete r0.l;
+  if (on) {
+    r0.l = true;
+    /* الاسم بيتخزّن مع المفضلة عشان الرف يرسمه من غير ما يحتاج الكتالوج */
+    try {
+      if (!r0.nm) {
+        const r = window.libResolve ? window.libResolve(id) : null;
+        const v = (k === "song")
+          ? (songTitle(id, r && r.t) || (window.__SN[id] ? window.__SN[id][0] : "") || "")
+          : ((r && ((r.x && r.x.t) || r.t)) || "");
+        if (v && !/^cz_/.test(String(v))) r0.nm = v;
+      }
+    } catch (e) {}
+  } else delete r0.l;
   r0.ts = Date.now();
   st[id] = r0;
   favStoreSet(st);
@@ -984,19 +996,62 @@ function singerPic(id) {
   return (typeof v === "string" && v) ? v : "sg/" + sid + ".webp";
 }
 
+/* RULE (مراجعة): رف «أغانيّ المفضلة» لازم يحلّ id الأغنية لاسمها ومطربها من غير ما يحمّل
+   songs.json كامل (٧٤ ألف أغنية / ٨.٨ ميجا). فهرس مخفّف في preview/sn/<bucket>.json،
+   والـbucket = int(hex-suffix, 16) % 64 — نفس حساب tools/song_names.py. */
+window.__SN = window.__SN || {};
+const SNB = {}, SNDONE = {};
+function snBucket(id) {
+  const s = String(id || "").split("_").pop();
+  const n = parseInt(s, 16);
+  return isNaN(n) ? -1 : n % 64;
+}
+function snNeed(ids, cb) {
+  const want = {};
+  (ids || []).forEach(id => {
+    if (window.__SN[id]) return;
+    const b = snBucket(id);
+    if (b >= 0 && !SNDONE[b] && !SNB[b]) want[b] = 1;
+  });
+  const bs = Object.keys(want);
+  if (!bs.length) return false;
+  bs.forEach(b => {
+    SNB[b] = [cb];
+    fetch("sn/" + b + ".json?v=" + (window.BUILD || "")).then(r => r.ok ? r.json() : {}).then(j => {
+      if (j && typeof j === "object") Object.keys(j).forEach(k => { window.__SN[k] = j[k] });
+    }).catch(() => {}).then(() => {
+      SNDONE[b] = 1; const q = SNB[b] || []; delete SNB[b];
+      q.forEach(f => { try { f && f() } catch (e) {} });
+    });
+  });
+  return true;
+}
+/* اسم بديل للكارت اللي الكتالوج مايعرفوش: الاسم المخزّن، وإلا اسم الفهرس المخفّف،
+   وإلا «بدون عنوان» — الكود الخام cz_… مايتعرضش للمستخدم أبدًا. */
+function favFallbackName(id) {
+  const rec = favStoreGet()[id] || {};
+  let v = rec.nm || "";
+  if (!v && window.__SN && window.__SN[id]) v = window.__SN[id][0] || "";
+  if (!v && !/^cz_/.test(String(id)) && !/^Q\d+$/.test(String(id))) v = String(id);
+  return v || "بدون عنوان";
+}
 function favSlot(k, id, ro) {
   const LR = window.libResolve;
   const res = LR ? LR(id) : null;
-  if (!res) return null;
+  /* أغنية قبل ما الكتالوج يتحمّل: بنحلّها من فهرس الأسماء المخفّف بدل ما الكارت يقع على الكود */
+  const sn = (!res && k === "song") ? (window.__SN[id] || null) : null;
+  if (!res && !sn) return null;
   let im = "", nm = "", cls = "fsl", open = "";
   if (k === "song") {
-    if (res.k !== "song") return null;
+    if (res && res.k !== "song") return null;
     cls += " sg";
-    nm = songTitle(id, res.t) || "بدون عنوان";
+    const sgnm = (res && res.sg && res.sg.name) || (sn ? sn[1] : "") || "";
+    const sgid = (res && res.sg && (res.sg.id || res.sg.i)) || (sn ? sn[2] : "") || "";
+    nm = songTitle(id, (res && res.t) || (sn ? sn[0] : "")) || (sn ? sn[0] : "") || sgnm || "بدون عنوان";
     const pic = singerPic(id);
     im = pic ? '<img src="' + ea(pic) + '" alt="" onerror="this.remove()">'
-      : '<div class="np2"><b>' + ea(res.sg ? res.sg.name : "") + "</b></div>";
-    open = ro ? "" : 'data-fopen="song" data-fsg="' + ea(res.sg ? res.sg.id : "") + '" data-fsid="' + ea(id) + '"';
+      : '<div class="np2"><b>' + ea(sgnm) + "</b></div>";
+    open = ro ? "" : 'data-fopen="song" data-fsg="' + ea(sgid) + '" data-fsid="' + ea(id) + '"';
   } else {
     const wf = window.wfind ? window.wfind(id) : null;
     const w = wf && wf.w, x = res.x || {};
@@ -1921,6 +1976,11 @@ window.czPosterGuard = function () {
   }, true);
 })();
 function czFavShelves() {
+  /* قبل الرسم: أي أغنية مفضلة لسه مش محلولة نجيب اسمها من الفهرس المخفّف ونعيد الرسم مرة */
+  try {
+    const need = czFavArr("song").filter(id => !(window.libResolve && window.libResolve(id)));
+    if (need.length) snNeed(need, function () { try { czFavMount() } catch (e) {} });
+  } catch (e) {}
   let h = '<div class="czfavs" id="czFavs">';
   FAVKINDS.forEach(k => {
     const arr = czFavArr(k).slice(0, FAVMAX), cells = [];
@@ -1928,8 +1988,9 @@ function czFavShelves() {
       const c = favSlot(k, arr[i], false);
       /* RULE (مراجعة): لو السجل مش موجود في الكتالوج، الرف مابيعلقش — بيعرض كارت نص
          بالاسم اللي عندنا وزر الحذف، بدل «بيتحمّل…» للأبد. */
+      const fb = favFallbackName(arr[i]);
       cells.push(c || ('<div class="fvcol"><div class="fsl np2" data-favrm="' + k + '" data-favid="' + ea(arr[i]) + '"><b>' +
-        ea((favStoreGet()[arr[i]] || {}).nm || arr[i]) + '</b></div><div class="fvn">' + ea((favStoreGet()[arr[i]] || {}).nm || '') + '</div></div>'));
+        ea(fb) + '</b></div><div class="fvn">' + ea(fb) + '</div></div>'));
     }
     const filled = cells.length;
     /* RULE (مراجعة): الرف الفاضي مايتعرضش كشبكة خانات — سطر واحد قصير وزرار واحد.
