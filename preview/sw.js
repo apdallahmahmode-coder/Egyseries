@@ -12,7 +12,7 @@
    ٤) الصور اللي بتفشل أوفلاين بترجع فشل عادي، والتطبيق بيرسم كارت العنوان
       المصمم بدالها (أحسن من صورة مكسورة).
    ------------------------------------------------------------------ */
-var VER='cz2-116';
+var VER='cz2-117';
 var SHELL='cz2-shell-'+VER, ASSET='cz2-asset-'+VER;
 var SHELL_FILES=['./','./index.html','./offline.html','./manifest.json',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',
@@ -73,6 +73,11 @@ self.addEventListener('fetch',function(e){
 
   /* ---- فتح التطبيق: الكاش الأول ---- */
   if(req.mode==='navigate'){
+    /* RULE (١٥ ديسمبر): الصفحات الثابتة (privacy.html / community-rules.html / delete-account.html)
+       كانت بتتخطف بالشل، فالعنوان يبقى privacy.html#/home والمحتوى الرئيسية — ولينك «حذف الحساب»
+       مطلوب في المتجر. أي تنقّل مش على شل التطبيق نفسه بيتفتح من الشبكة زي ما هو. */
+    var _last = url.pathname.split('/').pop();
+    if(_last && !/^index\.html?$/i.test(_last)) return;
     e.respondWith((async function(){
       var c=await caches.open(SHELL);
       var m=await c.match('./index.html')||await c.match('./');

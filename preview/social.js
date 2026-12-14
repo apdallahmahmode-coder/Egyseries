@@ -2478,6 +2478,16 @@ function boot() {
   if (m) paintUser(decodeURIComponent(m[1]));
 }
 
+/* RULE (١٥ ديسمبر): بانل الإشعارات وبانل المجتمع (وموافقة القواعد) كانوا بيفضلوا مفتوحين فوق
+   الصفحة الجديدة لما الـhash يتغيّر — القسم الجديد بيرندر تحتهم والبوتوم-ناف مغطّى.
+   أي تنقّل بيقفلهم. */
+window.addEventListener('hashchange', function () {
+  try { const n = document.getElementById('czNotif'); if (n) n.classList.remove('on') } catch (e) {}
+  try { const t = document.getElementById('czTerms'); if (t) t.remove() } catch (e) {}
+  try { const f = document.getElementById('czFvp'); if (f) f.remove() } catch (e) {}
+  try { document.dispatchEvent(new CustomEvent('czNav')) } catch (e) {}
+});
+
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
 
