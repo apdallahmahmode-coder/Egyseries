@@ -185,6 +185,9 @@ body[data-view="user"] .wrap.home{display:none}
 .czrlk{display:inline-flex;align-items:center;gap:6px;font-family:Alm,serif;font-size:12px;font-weight:700;color:var(--mut);background:none;border:1px solid rgba(58,67,88,.85);border-radius:999px;padding:6px 12px;cursor:pointer;line-height:1}
 .czrlk.on{color:var(--ac);border-color:rgba(232,182,74,.55)}
 .czrlk b{font-weight:800;font-size:12px}
+/* زرار البلاغ والحظر: صغير وهادي جنب زرار الإعجاب، ومش بيلفت النظر عن المراجعة */
+.czrrep{font-family:Alm,serif;font-size:11px;font-weight:700;color:#8d97a8;background:none;border:1px solid rgba(58,67,88,.7);border-radius:999px;padding:5px 10px;cursor:pointer;line-height:1;margin-inline-start:6px}
+.czrrep:active{color:var(--ac);border-color:rgba(232,182,74,.55)}
 
 .uhd{display:flex;align-items:center;gap:13px;margin:12px 0 6px}
 .uhd .uav{width:76px;height:76px;flex:0 0 76px;border-radius:50%;overflow:hidden;background:#232b3b;border:2px solid var(--ac)}
@@ -484,6 +487,13 @@ async function onUser(u) {
     });
     if (d.photo) PROF.photo = d.photo;
     if (typeof d.av === "number" && d.av >= 0 && d.av < AVN) PROF.av = d.av;
+    /* الحجب والموافقة على القواعد من الحساب — بيكتبوا محلي بدون ما يبعتوا للسيرفر تاني */
+    try {
+      const bl = Array.isArray(d.blocked) ? d.blocked.filter(x => typeof x === "string") : [];
+      if (bl.length) { const cur = blkGet(); bl.forEach(u2 => { if (!cur[u2]) cur[u2] = { n: "", t: Date.now() }; }); try { localStorage.setItem(BLKKEY, JSON.stringify(cur)); } catch (e) {} }
+      if (d.termsAt) S.termsAt = +d.termsAt || 0;
+      if (d.termsVer) S.termsVer = String(d.termsVer);
+    } catch (e) {}
     profSaveLocal();
     if (missing && !wasWiped(u.uid)) saveProfile({});
   } catch (e) {}
@@ -662,6 +672,8 @@ window.czReport = async function (p) {
     title: String(p.title || ""),
     year: String(p.year || ""),
     text: String(p.text || "").slice(0, 600),
+    targetUid: String(p.targetUid || ""),
+    reviewId: String(p.reviewId || ""),
     uid: (S.user && S.user.uid) || null,
     timestamp: serverTimestamp(),
     status: "new"
@@ -1222,6 +1234,38 @@ async function likeToggle(btn) {
   } catch (e) { /* quiet: the local state above is what the user sees */ }
 }
 
+/* ---------- حجب المستخدمين + بلاغ عن المراجعات (متطلب جوجل بلاي للـUGC) ----------
+   الحجب بيتخزن على الجهاز فورًا (بيشتغل من غير نت ومن غير تسجيل دخول)، وبيتزامن مع
+   مستند المستخدم لو كان مسجّل. أي محتوى لصاحب uid محجوب بيتشال من العرض. */
+const BLKKEY = "cz_block_v1";
+function blkGet() { try { return JSON.parse(localStorage.getItem(BLKKEY) || "{}") || {}; } catch (e) { return {}; } }
+function blkSave(o) {
+  try { localStorage.setItem(BLKKEY, JSON.stringify(o)); } catch (e) {}
+  /* الحجب بيتخزن في مستند الحساب كمان عشان يمشي مع المستخدم على أي جهاز */
+  try { if (S.user) saveProfile({ blocked: Object.keys(o).slice(0, 500) }); } catch (e) {}
+  try { if (window.czComm && window.czComm.refresh) window.czComm.refresh(); } catch (e) {}
+}
+function blkHas(uid) { return !!(uid && blkGet()[uid]); }
+window.czBlocked = blkHas;
+window.czBlockList = blkGet;
+window.czBlock = function (uid, nm) {
+  if (!uid) return false;
+  if (S.user && uid === S.user.uid) { toast("مش ممكن تحجب نفسك"); return false }
+  const o = blkGet(); o[uid] = { n: String(nm || ""), t: Date.now() }; blkSave(o);
+  toast("اتحجب — مش هتشوف محتواه تاني");
+  return true;
+};
+window.czUnblock = function (uid) { const o = blkGet(); delete o[uid]; blkSave(o); toast("اتفكّ الحجب") };
+
+async function reportReview(rid, targetUid) {
+  if (!S.user) { toast("سجّل دخولك الأول"); return }
+  if (!rid) { toast("مش قادر أبعت دلوقتي، جرّب تاني بعد شوية."); return }
+  try {
+    await window.czReport({ type: "مراجعة", reviewId: rid, targetUid: targetUid || "", title: "بلاغ عن مراجعة", text: "بلاغ عن مراجعة " + rid });
+    toast("تم الإرسال، شكرًا. البلاغ بيتراجع.");
+  } catch (e) { toast("مش قادر يبعت دلوقتي، جرّب تاني بعد شوية."); }
+}
+
 function reviewCard(r, lk) {
   const nm = r.name || "مستخدم";
   let h = '<div class="czr"><div class="rvtp"><div class="czra">' + ea(initials(nm)) + "</div><div>";
@@ -1234,7 +1278,9 @@ function reviewCard(r, lk) {
   const cnt = '<b class="lkn">' + n + "</b>";
   h += '<div class="czrft">' + (mine
     ? '<span class="czrlk" style="cursor:default">♥ ' + cnt + "</span>"
-    : '<button class="czrlk' + (on ? " on" : "") + '" data-rid="' + ea(r._id || "") + '" data-on="' + (on ? 1 : 0) + '">♥ ' + cnt + "</button>") + "</div>";
+    : '<button class="czrlk' + (on ? " on" : "") + '" data-rid="' + ea(r._id || "") + '" data-on="' + (on ? 1 : 0) + '">♥ ' + cnt + "</button>"
+      + '<button class="czrrep" data-rrep="' + ea(r._id || "") + '" data-ruid="' + ea(r.uid || "") + '">بلاغ</button>'
+      + '<button class="czrrep" data-rblk="' + ea(r.uid || "") + '" data-rnm="' + ea(nm) + '">حظر</button>') + "</div>";
   h += "</div>";
   return h;
 }
@@ -1267,11 +1313,15 @@ async function paintReviews(host, workId, kind) {
   if (!ok) { host.innerHTML = ""; return; }
   try {
     /* RULE: قراءة المراجعات بـREST مباشرة — مفيش SDK على مسار مشترك */
-    const list = (await listReviews(workId)) || [];
+    const list = ((await listReviews(workId)) || []).filter(r => !blkHas(r.uid));
     list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
     const lk = await likeState(list.slice(0, 8).map(r => r._id));
     host.innerHTML = revBlock(workId, kind, list, lk);
     host.querySelectorAll(".czrlk[data-rid]").forEach(b => { b.onclick = () => likeToggle(b); });
+    host.querySelectorAll("[data-rrep]").forEach(b => { b.onclick = () => reportReview(b.getAttribute("data-rrep"), b.getAttribute("data-ruid")); });
+    host.querySelectorAll("[data-rblk]").forEach(b => { b.onclick = () => {
+      if (window.czBlock(b.getAttribute("data-rblk"), b.getAttribute("data-rnm"))) { try { paintReviews(host, workId, kind) } catch (e) {} }
+    } });
     const pub = $("#czRevPub", host);
     if (pub) pub.onclick = () => publishReview(host, workId, kind);
     /* RULE (مراجعة): نفس قاعدة النجوم في كل التطبيق — نص نجمة، RTL: النص اليمين = N−٠.٥
@@ -1306,8 +1356,40 @@ async function paintReviews(host, workId, kind) {
   }
 }
 
+/* ---------- موافقة مسجّلة على قواعد المجتمع قبل أول محتوى (متطلب جوجل بلاي) ----------
+   جوجل بتطلب موافقة تتاخد وتتسجل قبل ما المستخدم ينشر UGC، مش لينك في الفوتر.
+   بنسجّلها محليًا وفي مستند الحساب (termsAt + termsVer) عشان متتطلبش تاني على أي جهاز. */
+const RULESVER = "2026-12-14";
+function termsLocal() { try { const o = JSON.parse(localStorage.getItem("cz_terms_v1") || "{}"); return !!(o && o.ver === RULESVER && o.at); } catch (e) { return false; } }
+function termsSave() {
+  const at = Date.now();
+  try { localStorage.setItem("cz_terms_v1", JSON.stringify({ ver: RULESVER, at: at })); } catch (e) {}
+  S.termsAt = at; S.termsVer = RULESVER;
+  try { saveProfile({ termsAt: at, termsVer: RULESVER }); } catch (e) {}
+}
+window.czTermsOk = function () { return termsLocal() || (S.termsVer === RULESVER && !!S.termsAt); };
+window.czAskTerms = function (cb) {
+  if (window.czTermsOk()) { cb && cb(); return; }
+  try { const old = document.getElementById("czTerms"); if (old) old.remove(); } catch (e) {}
+  const ov = document.createElement("div");
+  ov.id = "czTerms";
+  ov.style.cssText = "position:fixed;inset:0;z-index:400;background:rgba(8,10,16,.86);display:flex;align-items:center;justify-content:center;padding:18px";
+  ov.innerHTML = '<div style="background:#161b26;border:1px solid #2b3346;border-radius:16px;max-width:420px;width:100%;padding:18px 16px;color:#e9eef7;font-family:Alm,serif;line-height:1.85">'
+    + '<div style="font:800 16px AlmX,serif;margin-bottom:8px">قبل ما تنشر — قواعد المجتمع</div>'
+    + '<div style="font-size:13px;color:#c9cfdb">ممنوع: الإساءة أو التنمّر أو التحريض، المحتوى الجنسي، انتحال الشخصية، نشر بيانات حد من غير إذنه، والسبام. المحتوى المخالف بيتشال، والحساب اللي بيكرر ممكن يتوقف.</div>'
+    + '<div style="font-size:13px;color:#c9cfdb;margin-top:8px">فيه زرار «بلاغ» على كل مراجعة وبوست، وتقدر تحجب أي مستخدم فمش هتشوف محتواه.</div>'
+    + '<a href="community-rules.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:12.5px;color:#e8b64a">اقرا القواعد كاملة ‹</a>'
+    + '<div style="display:flex;gap:8px;margin-top:14px"><button id="czTermsOk" style="flex:1;background:#e8b64a;color:#1b1f2a;border:0;border-radius:10px;padding:11px;font:800 13px Alm,serif;cursor:pointer">موافق، كمّل</button>'
+    + '<button id="czTermsNo" style="background:none;border:1px solid #3a4358;color:#c9cfdb;border-radius:10px;padding:11px 14px;font:700 13px Alm,serif;cursor:pointer">إلغاء</button></div>'
+    + '</div>';
+  document.body.appendChild(ov);
+  ov.querySelector("#czTermsOk").onclick = function () { termsSave(); ov.remove(); cb && cb(); };
+  ov.querySelector("#czTermsNo").onclick = function () { ov.remove(); };
+};
+
 async function publishReview(host, workId, kind) {
   if (!S.user) { toast("سجّل دخولك الأول"); return; }
+  if (!window.czTermsOk()) { window.czAskTerms(function () { try { publishReview(host, workId, kind) } catch (e) {} }); return; }
   const txt = ($("#czRevTxt", host) || {}).value || "";
   const stEl = $(".czst", host);
   const stars = stEl ? (+stEl.getAttribute("data-stars") || 0) : 0;

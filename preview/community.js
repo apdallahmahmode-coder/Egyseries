@@ -48,6 +48,7 @@
 #czComm .cmh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(58,67,88,.7);flex:0 0 auto}
 #czComm .cmh{padding-inline-start:56px}
 #czComm .cmh h1{font-family:AlmX,serif;font-size:16px;margin:0;flex:1}
+#czComm .cmrules{font-family:Alm,serif;font-size:11px;font-weight:700;color:#8d97a8;text-decoration:none;border:1px solid rgba(58,67,88,.7);border-radius:999px;padding:6px 10px;white-space:nowrap}
 #czComm .cmb{position:absolute;top:11px;left:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:#1b2230;color:var(--tx);font-size:17px;line-height:30px;text-align:center;cursor:pointer}
 #czComm .cmbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 90px}
 .czcmp{border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:12px}
@@ -102,7 +103,7 @@
     document.head.appendChild(st);
     const h = document.createElement("div");
     h.id = "czComm";
-    h.innerHTML = '<div class="cmh"><button class="cmb" data-cmclose="1">×</button><h1>مجتمع</h1></div><div class="cmbody" id="czCommBody"></div>';
+    h.innerHTML = '<div class="cmh"><button class="cmb" data-cmclose="1">×</button><h1>مجتمع</h1><a class="cmrules" href="rules.html" target="_blank" rel="noopener">قواعد المجتمع</a></div><div class="cmbody" id="czCommBody"></div>';
     document.body.appendChild(h);
     const cs = document.createElement("div");
     cs.id = "czCmts";
@@ -210,7 +211,8 @@
     let h = "";
     try { h = composer(); } catch (e) { h = '<div class="czempty">الصفحة لسه بتحمّل… جرّب تقفل وتفتح تاب «مجتمع» تاني.</div>'; }
     try {
-      if (C.list.length) h += C.list.map(postCard).join("");
+      const vis = C.list.filter(p => !(window.czBlocked && window.czBlocked(p.uid)));
+      if (vis.length) h += vis.map(postCard).join("");
       else h += '<div class="czempty">لسه مفيش بوستات — كن أول واحد ينشر.</div>';
     } catch (e) {}
     if (!C.list.length && C.err) h += '<div class="czempty" style="padding-top:0">مش قادرين نجيب البوستات دلوقتي، جرّب تاني بعد شوية.</div>';
@@ -316,6 +318,8 @@
   }
 
   async function publish() {
+    /* موافقة مسجّلة على القواعد قبل أول بوست (متطلب جوجل بلاي للـUGC) */
+    if (window.czAskTerms && !window.czTermsOk()) { window.czAskTerms(function () { try { publish() } catch (e) {} }); return; }
     const ta = document.getElementById("czCmpTx"), err = document.getElementById("czCmpErr"), pub = document.getElementById("czCmpPub");
     if (!ta || !me()) return;
     const text = String(ta.value || "").trim();

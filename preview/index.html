@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b382';
+var BUILD='2026-12-14b383';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -891,6 +891,23 @@ body.fx #fgch{display:none!important}
 .wqa{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
 .wqa .b2,.wqa .b3{padding:10px 14px;font-size:12.5px}
 .wqa .on{background:rgba(232,182,74,.18);border-color:rgba(232,182,74,.6);color:#f6e3b4}
+/* RULE (مراجعة): ورقة التقييم/المراجعة — كحلي وذهبي زي هوية التطبيق، وبتفتح من فوق الأزرار */
+#czQSheet .qsh{width:100%;max-width:430px;background:#141a26;border:1px solid #2b3346;border-top-left-radius:18px;border-top-right-radius:18px;padding:14px 14px 18px;direction:rtl;text-align:right;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+#czQSheet .qshh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#czQSheet .qshh b{font:800 15px AlmX,serif;color:#f2f5fa}
+#czQSheet .qshx{background:none;border:1px solid #3a4358;color:#c9cfdb;border-radius:10px;width:30px;height:30px;font:700 13px Alm,serif;cursor:pointer}
+#czQSheet .qshn{font:600 11.5px Alm,serif;color:#e8b64a;line-height:1.7;margin-bottom:6px}
+#czQSheet .qsts{display:flex;gap:6px;justify-content:flex-end;margin:6px 0 2px}
+#czQSheet .qst{background:none;border:0;font-size:31px;line-height:1;color:#4a5468;cursor:pointer;padding:0 1px}
+#czQSheet .qst.on{color:#e8b64a}
+#czQSheet .qst.half{background:linear-gradient(90deg,#4a5468 50%,#e8b64a 50%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#czQSheet .qshv{font:700 11.5px Alm,serif;color:#b3b9c6;margin:2px 0 8px}
+#czQSheet textarea{width:100%;min-height:76px;background:#0f1219;color:#e9eef7;border:1px solid #2b3346;border-radius:12px;padding:9px;font:13px/1.7 Alm,serif;direction:rtl;text-align:right;resize:vertical;margin-bottom:8px}
+#czQSheet .qshb{display:flex;gap:8px;align-items:center}
+#czQSheet .qshgo{flex:1;background:#e8b64a;color:#151a24;border:0;border-radius:12px;padding:11px;font:800 13.5px Alm,serif;cursor:pointer}
+#czQSheet .qshgo:disabled{opacity:.6}
+#czQSheet .qshclr{background:none;border:1px solid #3a4358;color:#c9cfdb;border-radius:12px;padding:11px 12px;font:700 12px Alm,serif;cursor:pointer}
+#czQSheet .qshm{font:700 12px Alm,serif;color:#8ee2a8;margin-top:8px;min-height:16px}
 .wpost.plw{aspect-ratio:4/3!important}
 .wpost.plw img{object-fit:cover!important;background:#0f1219}
 .wph.wland{flex-direction:column;align-items:stretch;gap:12px}.wph.wland .wpcol{flex:0 0 auto;width:100%}.wph.wland .wpcol .wpost{width:100%;aspect-ratio:16/9;flex:0 0 auto}.wph.wland .wpost img{object-fit:contain;background:#0f1219}.wph.wland .wyt{align-self:flex-start}
@@ -1077,6 +1094,11 @@ body.fx #fsrtw{display:none}
 .fc .revas{font:600 9.5px Alm,sans-serif;color:#7f8798;margin-top:1px}
 .nwc .rev{font:700 10px Alm,sans-serif;color:var(--ac);margin-top:2px}
 .nctot{font:700 11px Alm,sans-serif;color:var(--ac);margin-top:3px;line-height:1.35}
+/* RULE (بطلب عبدالله): أرقام الإيراد على كارت الرئيسية كانت بتتكسر في نص الرقم («دي/سمبر»، «٣٬٢٧٧٬٤٤/٩»).
+   بقت صفّين مضغوطين: ليبل + رقم مختصر، والاتنين nowrap. الرقم الكامل بالفصال فضل على صفحة الفيلم. */
+.bocc{display:flex;align-items:baseline;justify-content:space-between;gap:5px;white-space:nowrap;font:400 10.5px Alm,sans-serif;color:#a49c90;margin-top:3px;line-height:1.55}
+.bocc b{font:800 10.5px Alm,sans-serif;color:#e8b64a;white-space:nowrap}
+.bocc .bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .nctot i{display:block;font:600 11px Alm,sans-serif;color:#7f8798;font-style:normal;margin-top:1px}
 .tpart{display:flex;gap:10px;align-items:baseline;justify-content:space-between;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.06);color:#e9edf6;text-decoration:none}
 .tpart:last-child{border-bottom:0}
@@ -1304,6 +1326,8 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
 .schrail .ct{font-size:12px;line-height:1.25;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .schrail .tps{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .schrail .tp{font:700 10.5px Alm,sans-serif;color:#f6e3b4;background:rgba(232,182,74,.12);border:1px solid rgba(232,182,74,.35);border-radius:6px;padding:1px 5px;direction:ltr}
+.schrail .tp .tpd{font:700 9px Alm,sans-serif;color:#e8b64a;opacity:.95;margin-inline-end:3px;letter-spacing:.3px}
+.schrail .tp.day{border-color:rgba(232,182,74,.6)}
 @media(min-width:900px){
 .schrail .nowrow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px;overflow:visible;padding:2px 0 6px}
 .schrail .ccard{flex:none;width:auto;min-width:0}
@@ -1745,7 +1769,7 @@ window.tzInit=tzInit;
 <div class="wrap view user" id="userView"></div>
 
 <footer class="czft" id="czFoot">
-  <a href="privacy.html">الخصوصية والحقوق</a><span class="czdot">·</span><a href="delete-account.html">حذف الحساب والبيانات</a>
+  <a href="privacy.html">الخصوصية والحقوق</a><span class="czdot">·</span><a href="rules.html">قواعد المجتمع</a><span class="czdot">·</span><a href="delete-account.html">حذف الحساب والبيانات</a>
   <div class="czcp">Cinemazika · دليل تراث الدراما والأغاني المصرية</div>
 </footer>
 
@@ -4603,6 +4627,8 @@ function czRvSend(btn){
       /* RULE (مراجعة): مفيش رفض صامت — لو مفيش اسم بننشر باسم «مستخدم» ونقول للمستخدم يظبطه من حسابي */
       var U=M.user(), r=rec(id)||{}, stars=Math.round(+r.r||0);
       var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
+      /* RULE: موافقة قواعد المجتمع قبل أي كتابة محتوى — نفس مسار social.js */
+      if(window.czAskTerms && window.czTermsOk && !window.czTermsOk()){ window.czAskTerms(function(){ czRvSend(btn) }); return }
       btn.disabled=true;
       M.saveReview(rid,{uid:U.uid,workId:id,kind:'film',name:(M.nick&&M.nick())||'مستخدم',s:stars,t:v,ts:Date.now()})
         .then(function(){ M.toast('نشرت مراجعتك'); btn.disabled=false })
@@ -4891,6 +4917,90 @@ async function czRatPaint(id){
   var all=document.getElementById('czRvAll');
   if(all){ all.style.display=(revs.length>3?'inline':'none'); all.onclick=function(){ lh.querySelectorAll('.rvc.hid').forEach(function(n){ n.classList.remove('hid') }); all.style.display='none' } }
 }
+/* ---------- ورقة التقييم والمراجعة (مستقلة عن بانل المراجعات) ----------
+   RULE (مراجعة): زر «قيّم» كان بيدوس على زر جوّه بانل المراجعات، ولو البانل ماقدرش
+   يقرأ المراجعات (أو لسه بيحمّل) الزر مكنش موجود — فالضغطة كانت بتضيع في صمت.
+   الورقة دي بتفتح على طول، وبتحفظ بنفس مسار saveReview. */
+function czSheetClose(){ try{ var o=document.getElementById('czQSheet'); if(o) o.remove() }catch(e){} }
+function czQSheet(id,mode){
+  var M=window.czSocial; if(!M||!id) return;
+  var U=null; try{ U=M.user() }catch(e){}
+  czSheetClose();
+  var cur=0, rv='';
+  try{ cur=+(window._czMine||{})[id]||+rec(id).r||0 }catch(e){ cur=0 }
+  try{ rv=String(rec(id).rv||rec(id).t||'') }catch(e){}
+  var ov=document.createElement('div'); ov.id='czQSheet';
+  var stars=''; for(var i=1;i<=5;i++) stars+='<button type="button" class="qst" data-qs="'+i+'" aria-label="'+i+' نجمة">★</button>';
+  ov.innerHTML='<div class="qsh"><div class="qshh"><b>'+(mode==='rv'?'اكتب مراجعتك':'قيّم العمل')+'</b><button type="button" class="qshx" id="czQClose" aria-label="إغلاق">✕</button></div>'
+    +(U?'':'<div class="qshn">محتاج تسجّل دخولك الأول عشان يتحفظ اللي هتكتبه.</div>')
+    +'<div class="qsts" id="czQStars" data-v="'+cur+'">'+stars+'</div>'
+    +'<div class="qshv" id="czQVal"></div>'
+    +(mode==='rv'?'<textarea id="czQText" maxlength="600" placeholder="رأيك في العمل..."></textarea>':'') 
+    +'<div class="qshb"><button type="button" class="qshgo" id="czQGo">'+(mode==='rv'?'انشر المراجعة':'احفظ تقييمي')+'</button>'
+    +(cur?'<button type="button" class="qshclr" id="czQClear">امسح تقييمي</button>':'')
+    +'</div><div class="qshm" id="czQMsg"></div></div>';
+  document.body.appendChild(ov);
+  var box=document.getElementById('czQStars'), bs=[].slice.call(box.querySelectorAll('[data-qs]'));
+  var valEl=document.getElementById('czQVal'), msg=document.getElementById('czQMsg');
+  var ta=document.getElementById('czQText'); if(ta) ta.value=rv;
+  function paint(v){ box.setAttribute('data-v',String(v)); bs.forEach(function(b){ var i=+b.getAttribute('data-qs'); b.classList.toggle('on', v>=i); b.classList.toggle('half', v>=i-0.5 && v<i) });
+    valEl.textContent = v? ('اخترت '+rvNum(Number(v).toFixed(1))+' من ٥') : 'لسه مختارتش نجوم' }
+  function valAt(x){ var L=1e9,R=-1e9; bs.forEach(function(b){ var r=b.getBoundingClientRect(); if(r.left<L)L=r.left; if(r.right>R)R=r.right });
+    if(!(R>L)){ var r0=box.getBoundingClientRect(); L=r0.left; R=r0.right }
+    var k=Math.ceil((R-x)/Math.max(1,(R-L))*10); if(k<1)k=1; if(k>10)k=10; return k/2 }
+  var down=false;
+  box.addEventListener('pointerdown',function(e){ down=true; try{ box.setPointerCapture(e.pointerId) }catch(_e){}; paint(valAt(e.clientX)) });
+  box.addEventListener('pointermove',function(e){ if(down) paint(valAt(e.clientX)) });
+  box.addEventListener('pointerup',function(e){ if(!down) return; down=false; paint(valAt(e.clientX)) });
+  bs.forEach(function(b){ b.onclick=function(e){ paint(valAt(e.clientX)) } });
+  paint(cur);
+  document.getElementById('czQClose').onclick=czSheetClose;
+  ov.addEventListener('click',function(e){ if(e.target===ov) czSheetClose() });
+  async function save(stars,text){
+    if(!U){ try{ M.toast('سجّل دخولك الأول عشان يتحفظ اللي هتكتبه'); M.goAccount() }catch(e){} return }
+    var kind='film'; try{ var h0=document.getElementById('czRevWork'); if(h0&&h0.getAttribute('data-kind')) kind=h0.getAttribute('data-kind') }catch(e){}
+    var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
+    msg.textContent='بيتحفظ…';
+    var go=document.getElementById('czQGo'); if(go) go.disabled=true;
+    try{
+      var nm=(M.nick&&M.nick())||'مستخدم';
+      var payload={uid:U.uid,workId:id,kind:kind,name:nm,s:stars,ts:Date.now()};
+      if(text) payload.t=text;
+      await M.saveReview(rid,payload);
+      try{ setRec(id,'r',stars||0); if(text) { setRec(id,'rv',text); setRec(id,'t',text) } }catch(e){}
+      try{ paintAllQA() }catch(e){}
+      try{ if(typeof libRender==='function') libRender() }catch(e){}
+      try{ window._czMine=window._czMine||{}; window._czMine[id]=stars }catch(e){}
+      try{ czRatBump(id,stars) }catch(e){}
+      msg.textContent = text? 'اتنشرت مراجعتك' : (stars>0? 'اتسجّل تقييمك '+rvNum(Number(stars).toFixed(1))+' من ٥' : 'اتمسح تقييمك');
+      try{ M.toast(text?'نشرت مراجعتك':(stars>0?'اتسجّل تقييمك':'اتمسح تقييمك')) }catch(e){}
+      var host=document.getElementById('czRevWork');
+      try{ if(host) M.paintReviews(host,id,kind) }catch(e){}
+      try{ czRatPaint(id) }catch(e){}
+      if(go){ go.disabled=false; go.textContent='تم' }
+      setTimeout(czSheetClose,1200);
+    }catch(e){
+      if(go) go.disabled=false;
+      msg.textContent='مقدرناش نحفظ، جرّب تاني';
+    }
+  }
+  document.getElementById('czQGo').onclick=function(){
+    var v=+(box.getAttribute('data-v')||0);
+    var txt=ta? String(ta.value||'').trim().slice(0,600) : '';
+    if(mode==='rv'){
+      if(!v && !txt){ msg.textContent='اكتب مراجعة أو حدد نجوم الأول'; return }
+      if(!U){ try{ M.toast('سجّل دخولك الأول'); M.goAccount() }catch(e){} return }
+      /* RULE: موافقة قواعد المجتمع لازم تتاخد وتتسجل قبل أول محتوى — نفس مسار social.js */
+      if(window.czAskTerms){ window.czAskTerms(function(){ save(v,txt) }); return }
+      save(v,txt); return;
+    }
+    if(!v){ msg.textContent='اختار عدد النجوم الأول'; return }
+    save(v,'');
+  };
+  var clr=document.getElementById('czQClear');
+  if(clr) clr.onclick=function(){ save(0,'') };
+}
+window.czQSheet=czQSheet;
 async function czRatePick(id,stars,force){
   try{
     var M=window.czSocial; if(!M){ return }
@@ -4925,7 +5035,7 @@ function wdraw(hit){
   var gg=((window.GD||{})[w.i]||[]);
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
   if(p) h+='<div class="wparent" data-wgo="'+esc(w.i)+'">← '+esc(w.t)+'</div>';
-  var QAR='<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(w.i)+'">＋ قائمتي</button><button class="b3" data-qact="love" data-id="'+esc(w.i)+'" aria-label="المفضلة">♡ المفضلة</button><button class="b3" data-qact="watched" data-id="'+esc(w.i)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(w.i)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-share="'+esc(w.i)+'" aria-label="شارك">⤴ شارك</button></div>';
+  var QAR='<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(w.i)+'">＋ قائمتي</button><button class="b3" data-qact="love" data-id="'+esc(w.i)+'" aria-label="المفضلة">♡ المفضلة</button><button class="b3" data-qact="watched" data-id="'+esc(w.i)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(w.i)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-qact="review" data-id="'+esc(w.i)+'" aria-label="مراجعة">✎ مراجعة</button><button class="b3" data-share="'+esc(w.i)+'" aria-label="شارك">⤴ شارك</button></div>';
   if(src) h+='<div class="whero"><div class="wbg"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
   var _ctp=!!(src&&w.ty!=='sahra'&&isContainP(w.i));
   h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost'+(_ctp?' ctp':'')+((w.k==='series'&&isRealP(w.i))?' pseal':'')+'">'+(src?(_ctp?'<img class="wbg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"><img class="wimg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="">':'<img loading="lazy" decoding="async" src="'+esc(src)+'" alt="">'):ph(t,y,kind))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1 data-nt="1">'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+wrtspan(w,node)+'</div>'+QAR+'</div></div>';
@@ -5052,7 +5162,11 @@ document.addEventListener('click',function(e){
   if(k==='rate'){
     /* RULE (مراجعة): التقييم من مكان واحد — الزرار بيفتح منتقي نص النجمة،
        ومش بيعمل زيادة محلية تانية كانت بتخلي الهيدر والمنتقي يختلفوا. */
-    try{ var _b=document.getElementById('czRvBtn'); if(_b){ _b.click() } var _pk=document.getElementById('czRvPick'); if(_pk){ _pk.scrollIntoView({block:'center'}) } }catch(_e){}
+    try{ czQSheet(id,'rate') }catch(_e){}
+    return;
+  }
+  else if(k==='review'){
+    try{ czQSheet(id,'rv') }catch(_e){}
     return;
   }
   else if(k==='watched') setRec(id,'h',!r.h);
@@ -6349,9 +6463,18 @@ function boLoad(force){
   if(BO&&!force&&BOAT) return Promise.resolve(BO);
   if(!BO){ try{ var c=JSON.parse(localStorage.getItem('egy_bo')||'null'); if(c&&c.rows) BO=c }catch(e){} }
   var q='?t='+Date.now(), o={cache:'no-store'};
-  BOP=fetch('../boxoffice.json'+q,o)
+  /* RULE (مراجعة): طلب بيتعلّق كان بيسيب BOP معلّق، فكل boLoad بعده بيرجّع نفس الـpromise
+     الميّت من غير ما يعمل request جديد — والصفحة تفضل «بيتحمّل…» للأبد. مهلة ٨ ثواني وخلاص. */
+  var boFetch=function(u){
+    return new Promise(function(res,rej){
+      var done=false;
+      var tm=setTimeout(function(){ if(!done){ done=true; rej(new Error('timeout')) } },8000);
+      fetch(u,o).then(function(r){ if(!done){ done=true; clearTimeout(tm); res(r) } },function(e){ if(!done){ done=true; clearTimeout(tm); rej(e) } });
+    });
+  };
+  BOP=boFetch('../boxoffice.json'+q)
     .then(function(r){ if(!r.ok) throw 0; return r.json() })
-    .catch(function(){ return fetch('https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/boxoffice.json'+q,o).then(function(r){ if(!r.ok) throw 0; return r.json() }) })
+    .catch(function(){ return boFetch('https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/boxoffice.json'+q).then(function(r){ if(!r.ok) throw 0; return r.json() }) })
     .then(function(j){ if(!j||!j.rows) throw 0; BO=j; BOFAIL=false; BOAT=Date.now(); try{ localStorage.setItem('egy_bo',JSON.stringify(j)) }catch(e){} return j })
     .catch(function(){ BOFAIL=true; return BO })
     .then(function(r){ BOP=null; return r });
@@ -6398,12 +6521,18 @@ function boDaily(){
 /* RULE (14 Dec): الأرقام تفضل ظاهرة على آخر يوم متاح، ومكتوب تاريخ اليوم اللي بتخصه.
    اليوم اللي المصدر ما نزّلش فيه أرقام مابيتحولش لصفر ومابيتخطاش: بنفضل على آخر يوم منشور. */
 function boFresh(){ return boDays().length>0 }
+/* رقم مختصر للكارت: 3.28 مليون / 205.66 مليون — الأرقام اللاتينية وnumerals.js بيحوّلها لعربية */
+function boShort(v){
+  var n=Math.abs(+v||0), sg=(+v||0)<0?'-':'';
+  if(n>=1e9) return sg+(n/1e9).toFixed(2)+' مليار ج.م';
+  if(n>=1e6) return sg+(n/1e6).toFixed(2)+' مليون ج.م';
+  if(n>=1e3) return sg+Math.round(n/1e3)+' ألف ج.م';
+  return sg+Math.round(n)+' ج.م';
+}
 function boTotLine(t){
   if(!t||t.v==null) return '';
   if(!boFresh()) return '';
-  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(t.d||''));
-  var lab=m?('إجمالي الإيرادات لحد '+(+m[3])+' '+(BOARM[+m[2]-1]||'')):'إجمالي الإيرادات';
-  return '<div class="nctot">'+esc(Number(t.v).toLocaleString('en-US')+' ج.م')+'<i>'+esc(lab)+'</i></div>';
+  return '<div class="bocc"><span class="bl">الإجمالي</span><b>'+esc(boShort(t.v))+'</b></div>';
 }
 function paintNowTotals(){
   /* RULE: الأرقام تظهر من أول تحميل — لو الكروت لسه ما اتبنتش أو الداتا لسه ما وصلتش، نعيد المحاولة
@@ -6435,8 +6564,9 @@ function paintNowTotals(){
       else {
         /* RULE: الرقم اليومي لازم يبقى معاه اسم اليوم اللي بيخصه، مقروء من آخر يوم منشور في boxoffice.json */
         var _pd=boPub().d||'', _pm=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(_pd));
-        var _lab=_pm?('إيراد يوم '+(+_pm[3])+' '+(BOARM[+_pm[2]-1]||'')):'إيراد آخر يوم منشور';
-        nd.textContent=_lab+' · '+Number(dv).toLocaleString('en-US')+' جنيه'; nd.style.display='block'
+        var _lab=_pm?('إيراد '+(+_pm[3])+' '+(BOARM[+_pm[2]-1]||'')):'إيراد آخر يوم';
+        nd.innerHTML='<div class="bocc"><span class="bl">'+esc(_lab)+'</span><b>'+esc(boShort(dv))+'</b></div>';
+        nd.style.display='block'
       }
     }
     var e=k?byName[k]:null;
@@ -6486,7 +6616,16 @@ function homeTidy(){
 }
 function boRender(){ boUpd(); try{ paintNowTotals() }catch(e){}
   var host=document.getElementById('bobody'); if(!host) return;
-  if(!BO){ host.innerHTML='<div class="wempty">بيتحمّل…</div>'; return }
+  if(!BO){
+    host.innerHTML='<div class="wempty">بيتحمّل…</div>';
+    /* RULE (مراجعة): الصفحة كانت بتفضل فاضية للأبد لو أول تحميل ماوصلش. بنعيد المحاولة
+       (٦ مرات، ٧٠٠ms بينهم) وبعدها بنقول للمستخدم بصراحة إننا مش قادرين. */
+    var _t=(boRender._t=(boRender._t||0)+1);
+    if(_t<=6){ setTimeout(function(){ try{ boLoad(true).then(function(j){ if(document.getElementById('bobody')) boRender() }) }catch(e){ try{ boRender() }catch(_){} } },700); }
+    else { host.innerHTML='<div class="wempty">مش قادر يحمّل أرقام الشباك دلوقتي</div><div class="bonote">جرّب تحديث الصفحة.</div>' }
+    return
+  }
+  boRender._t=0;
   host.innerHTML=((BOMODE==='now')?boNowHtml():boRevHtml())+boStaleNote();
   var m=document.getElementById('bmeta');
   if(m){ var ds=boDays(); m.textContent=ds.length?(ds.length+' يوم منشور · آخر يوم '+boDate(ds[ds.length-1].d)):'مفيش أرقام منشورة' }
@@ -6674,7 +6813,9 @@ function boNowHtml(){
 /* ---------- مقالات: data is local (articles.json + art/*.webp) ---------- */
 var AR=null, ARL=null;
 var ARM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-function ardate(s){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||'')); return m?((+m[3])+' '+ARM[+m[2]-1]+' '+m[1]):'' }
+/* RULE (بطلب عبدالله): تواريخ نشر المقالات اتشالت من العرض — مقال عن ألبوم قديم كان بيبان
+   كأنه خبر قديم. حقل d فضل في articles.json زي ما هو، بس مفيش مكان بيعرضه للمستخدم. */
+function ardate(){ return '' }
 function arload(cb){
   if(AR){ cb&&cb(); return }
   if(ARL){ if(cb) ARL.push(cb); return }
@@ -6700,7 +6841,7 @@ function arCover(a){
 }
 function arCard(a,wide){
   return '<div class="acard" data-art="'+a.i+'">'+arCover(a)+
-         '<div class="at2">'+esc(a.t)+'</div><div class="ad">'+ardate(a.d)+'</div></div>';
+         '<div class="at2">'+esc(a.t)+'</div></div>';
 }
 /* RULE: the home rail mixes topics. Pick round-robin by the topic image (im): one article
    from each different topic before returning to a topic, so two cards with the same im can
@@ -6755,7 +6896,7 @@ function arOpen(id){
   var a=null; (AR||[]).forEach(function(x){ if(String(x.i)===String(id)) a=x });
   if(!a){ arload(function(){ arOpen(id) }); return }
   ARPREV=document.body.getAttribute('data-view')||'home';
-  var h='<div class="archhd"><div class="backb" data-arback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>مقالات</h1></div><div class="ahd"><h1 data-nt="1">'+esc(a.t)+'</h1><div class="adate">'+ardate(a.d)+'</div></div>';
+  var h='<div class="archhd"><div class="backb" data-arback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>مقالات</h1></div><div class="ahd"><h1 data-nt="1">'+esc(a.t)+'</h1></div>';
   if(a.im) h+='<div class="lead'+(a.imf==='c'?' leadc':'')+'"><img loading="lazy" decoding="async" src="art/'+esc(a.im)+'" alt="" onerror="this.parentNode.remove()"></div>';
   else { var ah=arHue(a), ach=String(a.t||'?').replace(/[\s\u200f\u200e«»"\u201c\u201d]/g,'').charAt(0)||'?'; h+='<div class="leadcv" style="background:linear-gradient(150deg,hsl('+ah+',33%,27%),hsl('+((ah+42)%360)+',30%,15%))"><span>'+esc(ach)+'</span></div>'; }
   for(var i=0;i<(a.ps||[]).length;i++) h+='<p>'+esc(a.ps[i])+'</p>';
@@ -6905,8 +7046,8 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-19"></script>
-<script type="module" src="community.js?v=2026-12-14-2"></script>
+<script type="module" src="social.js?v=2026-12-14-21"></script>
+<script type="module" src="community.js?v=2026-12-14-4"></script>
 <script type="module" src="notifications.js?v=2026-12-14-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{
@@ -7274,12 +7415,15 @@ function schBuild(){
 }
 function schAr(x){ return String(x).padStart(2,'0').replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}) }
 function sch12(t){ var p=t.split(':'), H=+p[0], ap=(H<12?'ص':'م'), hh=H%12; if(hh===0) hh=12; return schAr(hh)+':'+schAr(p[1])+' '+ap }
+/* RULE (مراجعة): ميعاد بعد نص الليل مش «النهاردة» — لو الميعاد على يوم جاي بنكتب يومه جنبه (١٦/١٢)،
+   و«فات» بتتحسب على أقرب يوم لسه مجاش، مش على أول يوم في الملف. */
+function schDay(k){ var p=String(k||'').split('-'); if(p.length<3) return ''; return schAr(p[2])+'/'+schAr(p[1]) }
 function schPaint(){
   var host=document.getElementById('schrail'), rh=document.getElementById('rhsch'); if(!host) return;
   var ks=[];
+  var t0=new Date(), y0=t0.getFullYear(), m0=t0.getMonth()+1, d0=t0.getDate();
+  var today=y0+'-'+(m0<10?'0':'')+m0+'-'+(d0<10?'0':'')+d0;
   if(SCH&&SCH.days){
-    var t0=new Date(), y0=t0.getFullYear(), m0=t0.getMonth()+1, d0=t0.getDate();
-    var today=y0+'-'+(m0<10?'0':'')+m0+'-'+(d0<10?'0':'')+d0;
     var up=Date.parse(SCH.updated||'')||0;
     var all=Object.keys(SCH.days).sort();
     for(var q=0;q<all.length;q++){ if(all[q]>=today) ks.push(all[q]) }
@@ -7293,11 +7437,15 @@ function schPaint(){
       var e=rows[j], id=e.work_key; if(!id) continue;
       if(!map[id]){ map[id]={t:e['title'],ch:e['channel'],po:e['poster'],ts:{},nx:''}; order.push(id) }
       if(e['next']) map[id].nx=e['next'];
+      var _day=ks[i];
       for(var k=0;k<(e.times||[]).length;k++){
-        var _t=e.times[k];
+        var _t=e.times[k]; if(!_t||!_t.start) continue;
         /* RULE (مراجعة): المواعيد اللي عدّت بتفضل معروضة ومعلّمة «فات» بدل ما تختفي،
-           واللي جاي بيتعلّم — البيانات بتيجي من builder المواعيد بحقول past وnext. */
-        if(!(_t.start in map[id].ts)) map[id].ts[_t.start]=!!_t.past;
+           واللي جاي بيتعلّم — البيانات بتيجي من builder المواعيد بحقول past وnext.
+           ونفس الميعاد بيتكرر في أكتر من يوم، فبناخد أقرب يوم لسه مجاش هو اللي يمثّل الشيب. */
+        var _np=!_t.past, _o2=map[id].ts[_t.start];
+        if(!_o2){ map[id].ts[_t.start]={p:!_np,d:_day} }
+        else if(_o2.p&&_np){ _o2.p=false; _o2.d=_day }
       }
     }
   }
@@ -7307,10 +7455,13 @@ function schPaint(){
   order.sort(function(a,b){ var x=key(a), y=key(b); return x<y?-1:(x>y?1:0) });
   var h='<div class="nowrow">';
   for(var n=0;n<order.length;n++){
-    var w=map[order[n]], tl=Object.keys(w.ts).sort(), ps='';
+    var w=map[order[n]];
+    var tl=Object.keys(w.ts).sort(function(a,b){ var A=w.ts[a]||{},B=w.ts[b]||{}; if((A.d||'')!==(B.d||'')) return (A.d||'')<(B.d||'')?-1:1; return a<b?-1:(a>b?1:0) });
+    var ps='';
     for(var m=0;m<tl.length;m++){
-      var _p=!!w.ts[tl[m]], _nx=(w.nx&&w.nx===tl[m]);
-      ps+='<span class="tp'+(_p?' past':'')+(_nx?' nxt':'')+'">'+sch12(tl[m])
+      var _o=w.ts[tl[m]]||{}, _p=!!_o.p, _nx=(w.nx&&w.nx===tl[m]);
+      var _dl=(!_p&&_o.d&&_o.d!==today)?schDay(_o.d):'';
+      ps+='<span class="tp'+(_p?' past':'')+(_nx?' nxt':'')+(_dl?' day':'')+'">'+( _dl?'<b class="tpd">'+_dl+'</b>':'')+sch12(tl[m])
         +(_p?'<i class="tpk">فات</i>':(_nx?'<i class="tpk nx">الجاي</i>':''))+'</span>';
     }
     h+='<div class="ccard" data-sch="'+esc(order[n])+'"><div class="cb">'
