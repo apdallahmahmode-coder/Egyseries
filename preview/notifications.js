@@ -38,12 +38,24 @@
   }
 
   /* ---------- البيانات ---------- */
+  /* RULE (١٥ ديسمبر b478، من مراجعة عبدالله: «خفّف القراءات»): الإشعارات كانت بتنزّل **١٠٠ بوست**
+     وتفلترهم على الجهاز عشان تلاقي بوستات المستخدم نفسه — يعني ~١٠٠ قراءة في كل فتحة تطبيق
+     قبل ما المستخدم يعمل أي حاجة. بقت استعلام واحد مفلتر على uid بتاعه وبالحقول اللي بتستخدم بس. */
   async function myPosts() {
     const s = soc();
     if (!s || !s.fsReq) return [];
-    const j = (window.czPosts ? await window.czPosts(100, { auth: false }) : await s.fsReq("/posts?pageSize=100", { auth: false }));
     const u = me();
-    return ((j && j.documents) || []).map(decDoc).filter(p => p && p.uid === u.uid);
+    if (!u || !u.uid) return [];
+    const sq = { structuredQuery: {
+      from: [{ collectionId: "posts" }],
+      where: { fieldFilter: { field: { fieldPath: "uid" }, op: "EQUAL", value: { stringValue: u.uid } } },
+      select: { fields: ["uid", "lk", "cm", "ts", "text"].map(f => ({ fieldPath: f })) },
+      limit: 50
+    } };
+    const res = await s.fsReq(":runQuery", { method: "POST", body: sq, auth: false });
+    const out = [];
+    (res || []).forEach(row => { if (row && row.document) out.push(decDoc(row.document)) });
+    return out.filter(p => p && p.uid === u.uid);
   }
 
   async function refresh() {

@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b477';
+var BUILD='2026-12-15b478';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2068,6 +2068,13 @@ else {
 <script>
 var UST={};
 try{ UST=JSON.parse(localStorage.getItem('cz_user_v1')||'{}') }catch(e){ UST={} }
+/* RULE (١٥ ديسمبر b478): الرسم بيعمل سجل فاضي {} لكل معرّف بيلمسه، فالمخزن كان بيوصل ١٤٦ مفتاح
+   منهم ١٢٦ فاضي. بنشيل الفاضي عند التحميل — أي سجل فيه علامة أو ختم وقت بيفضل زي ما هو. */
+try{ var _pr=0;
+  for(var _pk in UST){ if(!UST.hasOwnProperty(_pk)) continue; var _pv=UST[_pk]||{};
+    if(!_pv.r && !_pv.l && !_pv.w && !_pv.h && !_pv.ls && !_pv.c && !_pv.ts){ delete UST[_pk]; _pr++ } }
+  if(_pr) localStorage.setItem('cz_user_v1', JSON.stringify(UST));
+}catch(e){}
 /* Carry of the old app library (egy_my: {r:{id:{s,t,d}}, w:{id:ts}}) into cz_user_v1.
    Rules, because this used to be a one-shot and lost everything that came later:
    - it runs on every open, so a rating added in the old build after the first visit still
@@ -7580,9 +7587,9 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-50"></script>
+<script type="module" src="social.js?v=2026-12-15-51"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
-<script type="module" src="notifications.js?v=2026-12-14-4"></script>
+<script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
 (function(){try{
   var want=location.hash||'';
