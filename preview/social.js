@@ -49,7 +49,20 @@ function libWipeLocal() {
   try { if (typeof window.libRender === "function") window.libRender() } catch (e) {}
   try { if (typeof czFavRender === "function") czFavRender() } catch (e) {}
 }
-function libMayPush() { return !!(S.user && libOwner() === S.user.uid) }
+function libMayPush() { return !!(S.user && !S.libIncomplete && libOwner() === S.user.uid) }
+/* RULE (b477): البروفايل (الاسم/الصورة/المفضلة) كان ليه نفس عيب المكتبة — مفيش مالك، فمفضلة
+   حساب تترفع على الحساب اللي بعده. بقى ليه مالك زي المكتبة، وبنفس المنع. */
+const PROWN = "cz_prof_owner";
+function profOwner() { try { return localStorage.getItem(PROWN) || "" } catch (e) { return "" } }
+function profSetOwner(v) { try { if (v) localStorage.setItem(PROWN, String(v)); else localStorage.removeItem(PROWN) } catch (e) {} }
+function profReset() {
+  PROF.photo = null; PROF.av = 0; PROF.favs = { film: [], series: [], song: [] };
+  try { localStorage.removeItem(LSK) } catch (e) {}
+  profSetOwner("");
+  try { profRender() } catch (e) {}
+  try { czFavRender() } catch (e) {}
+}
+function profMayPush() { return !!(S.user && !S.libIncomplete && (profOwner() === "" || profOwner() === "local" || profOwner() === S.user.uid)) }
 /* حالة قراءة الحساب: pending / in / out / error (شوف acctFlag فوق) */
 const PHOTO_MAX = 40000;
 
@@ -334,6 +347,9 @@ function profilePayload() {
 }
 /* account write: debounced, merge so nothing else in the document is lost */
 function saveProfile(extra) {
+  if (S.libIncomplete) return;
+  if (!profMayPush()) return;
+  if (!profOwner() || profOwner() === "local") profSetOwner(S.user ? S.user.uid : "");
   profSaveLocal();
   if (!S.user || !S.db || S.gone) return;
   clearTimeout(saveT);
@@ -572,17 +588,34 @@ async function onUser(u) {
      بعد الـtry (applyLibMap و czApplyRemote) بتقراه — فكان بيرمي ReferenceError: d is not defined
      والـcatch بيلقطه، يعني مكتبة الحساب عمرها ما كانت بتتطبّق على الجهاز، وكل اللي بعد السطر ده
      في onUser (libLoaded + إعادة رسم «حسابي») كان بيتخطّى. التعريف بقى قبل الـtry. */
-  let d = null;
+  let d = null, dOK = false;
   try {
     try {
       const j = await fsReq("/users/" + encodeURIComponent(u.uid), { auth: true });
-      d = (j && j.fields) ? fsDecFields(j.fields) : {};
+      if (j && (j.fields || j.name)) { d = j.fields ? fsDecFields(j.fields) : {}; dOK = true }
     } catch (e0) { d = null; }
-    if (!d) {
-      const { doc, getDoc } = await fb();
-      const snap = await getDoc(doc(S.db, "users", u.uid));
-      d = snap.exists() ? snap.data() : {};
+    if (!dOK) {
+      try {
+        const { doc, getDoc } = await fb();
+        const snap = await getDoc(doc(S.db, "users", u.uid));
+        d = snap.exists() ? snap.data() : {}; dOK = true;
+      } catch (e1) { dOK = false }
     }
+    /* RULE (١٥ ديسمبر b477، من مراجعة عبدالله): قراءة فاشلة (429/شبكة) **مش** معناها إن
+       الحساب فاضي. قبل كده كان التطبيق يكمل ببيانات فاضية فيمسح المحلي ويرسم صفر ويكتب
+       فوق السيرفر — يعني المستخدم يفقد مكتبته من مجرد فتح التطبيق والكوتة مشدودة.
+       دلوقتي: مفيش أي كتابة ولا مسح، والحالة بتتعلّم libIncomplete والشاشة تقول
+       «مقدرناش نحمّل مكتبتك». */
+    if (!dOK) {
+      S.libIncomplete = true; S.libLoaded = false;
+      renderAcct(); profRender();
+      return;
+    }
+    S.libIncomplete = false;
+  try { profReset() } catch (e) {}
+    /* بروفايل جهاز من حساب تاني مش بيتخلط ومش بيترفع */
+    if (profOwner() && profOwner() !== u.uid && profOwner() !== "local") profReset();
+    profSetOwner(u.uid);
     S.nick = String(d.nick || "").slice(0, 30);
     const rem = d.favs || {};
     let missing = false;
@@ -638,6 +671,16 @@ async function onUser(u) {
         map = {};
         its.forEach(x => { map[x.id] = x.data() || {}; });
       } catch (e) { map = null; }
+    }
+    /* b477: سحب الـitems محدود بـ٣٠٠ — لو رجع بالحد بالظبط يبقى ممكن يكون مقطوع،
+       فممنوع نكتبه على السيرفر أو نعتبره المكتبة الكاملة. */
+    if (map && Object.keys(map).length >= 300) {
+      S.libIncomplete = true;
+      try { window.czApplyRemote(map) } catch (e) {}
+      S.libLoaded = true;
+      try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {}
+      renderAcct(); profRender();
+      return;
     }
     if (map) {
       try { window.czApplyRemote(map); } catch (e) {}
@@ -887,6 +930,7 @@ function acctSignOut() {
      فاللي يدخل بعد كده مايشوفهاش. */
   try { libWipeLocal(); libSetOwner(""); S.libOther = false } catch (e) {}
   try { if (window.czListsReset) window.czListsReset() } catch (e) {}
+  S.libIncomplete = false;
   S.user = null; S.nick = ""; S.auth = "out"; S.authTries = 0;
   try { if (S.au) fb().then(function (au) { return au.signOut(S.au) }).catch(function () {}) } catch (e) {}
   setTimeout(function () { S.signingOut = false }, 1200);
@@ -908,6 +952,7 @@ function renderAcct() {
   /* العلامة موجودة والقراءة لسه ماخلصتش أو فشلت → مفيش فورم تسجيل دخول */
   if (!u && acctFlag() && S.auth !== "out") {
     h += '<div class="ah">حسابك</div>';
+  if (S.libIncomplete) h += '<div class="err" id="czErr" role="alert">مقدرناش نحمّل مكتبتك من حسابك — مفيش أي حاجة اتكتبت على حسابك ولا اتمسحت من جهازك. جرّب تاني.</div>';
     if (S.auth === "pending") {
       h += '<div class="syn">جاري تحميل حسابك…</div>';
     } else {
@@ -951,12 +996,16 @@ function renderAcct() {
   h += '<div class="syn" id="czSync">' + syncLabel() + '</div>';
   h += '<label>الاسم اللي هيظهر مع مراجعاتك</label>';
   h += '<input id="czNick" maxlength="30" value="' + ea(S.nick) + '" placeholder="اسم مستعار، ما تكتبش اسمك الحقيقي">';
-  h += '<div class="row"><button class="btn2 on" id="czNickSave">حفظ الاسم</button><button class="btn2" id="czOut">تسجيل الخروج</button></div>';
+  h += '<div class="row">'
+    + (S.libIncomplete ? '<button class="btn2" id="czLibRetry">إعادة المحاولة</button>' : '')
+    + '<button class="btn2 on" id="czNickSave">حفظ الاسم</button><button class="btn2" id="czOut">تسجيل الخروج</button></div>';
   h += '</div>';
   if (S.err) h += '<div class="err">' + ea(S.err) + '</div>';
   if (S.msg) h += '<div class="ok">' + ea(S.msg) + '</div>';
   h += '</div>';
   host.innerHTML = h;
+  const _lrb = $("#czLibRetry");
+  if (_lrb) _lrb.onclick = function () { try { location.reload() } catch (e) {} };
   $("#czNickSave").onclick = async () => {
     const v = ($("#czNick").value || "").trim().slice(0, 30);
     /* RULE (مراجعة): مفيش رفض صامت ولا إجباري — الاسم اختياري، ومسحه بيتحفظ فعلاً
@@ -1066,6 +1115,9 @@ function unwiped() {
 }
 
 async function saveProfileNow(extra) {
+  if (S.libIncomplete) return;
+  if (!profMayPush()) return;
+  if (!profOwner() || profOwner() === "local") profSetOwner(S.user ? S.user.uid : "");
   profSaveLocal();
   if (!S.user || S.gone) return;
   const payload = Object.assign(profilePayload(), extra || {});
@@ -2797,6 +2849,7 @@ window.czSocial = {
   rvCacheDrop: rvCacheDrop,
   fsDecFields: fsDecFields, fsReq: fsReq,
   libOwner: libOwner, libSetOwner: libSetOwner, libHasData: libHasData, libWipeLocal: libWipeLocal,
+  profOwner: profOwner, profSetOwner: profSetOwner, profMayPush: profMayPush,
   libReady: () => !!S.libLoaded,
   authState: () => S.auth
 };
