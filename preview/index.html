@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b517';
+var BUILD='2026-12-15b518';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4064,7 +4064,9 @@ function singerWorks(x){
   var ix=null; try{ ix=key?(aidx()[key]||null):null }catch(e){}
   if(!ix||!ix.w||!ix.w.length){ host.style.display='none'; return }
   host.innerHTML='<div class="agh"><h2>أعمال</h2><span class="agc">'+ix.w.length+'</span></div>'
-    +arows(ix.w.slice(0,30))
+    /* RULE (١٥ ديسمبر): قسم «أعمال» في صفحة المطرب كان بيرسم اللي ببوستر واللي من غيره
+       بترتيب الكتالوج. نفس قسمة باقي القوايم: اللي ببوستر الأول، والاتنين بنفس ترتيبهم. */
+    +arows(pfirst(ix.w.slice(0,30),function(r){ return !!(r&&r.u&&!isBlankP(r.u)) }))
     +'<div class="pgoto" data-wgo-p="'+esc(ix.n)+'">صفحة الفنان ←</div>';
   host.style.display='';
 }
