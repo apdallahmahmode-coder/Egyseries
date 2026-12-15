@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b466';
+var BUILD='2026-12-15b467';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -435,7 +435,7 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .ctl{display:flex;align-items:center;gap:8px;margin-top:10px}
 .st{position:relative;display:inline-block;direction:ltr;font-size:15px;line-height:1;letter-spacing:1.5px;cursor:pointer;-webkit-user-select:none;user-select:none}
 .st .stb{color:#4a5468}
-.st .stf{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--ac)}#czUpd{position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;align-items:center;justify-content:center;gap:10px;background:#e8b64a;color:#10141d;font:800 12.5px Alm,sans-serif;padding:9px 12px;box-shadow:0 2px 10px rgba(0,0,0,.4)}#czUpd button{background:#10141d;color:#f6e3b4;border:0;border-radius:8px;padding:6px 14px;font:800 12px Alm,sans-serif;cursor:pointer}.stclr{display:block;margin-top:4px;background:none;border:0;padding:0;font:600 10.5px Alm,sans-serif;color:#8b93a7;text-decoration:underline;cursor:pointer}
+.st .stf{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--ac)}#czUpd{position:static;left:0;right:0;z-index:99999;display:flex;align-items:center;justify-content:center;gap:10px;background:#e8b64a;color:#10141d;font:800 12.5px Alm,sans-serif;padding:9px 12px;box-shadow:0 2px 10px rgba(0,0,0,.4)}#czUpd button{background:#10141d;color:#f6e3b4;border:0;border-radius:8px;padding:6px 14px;font:800 12px Alm,sans-serif;cursor:pointer}.stclr{display:block;margin-top:4px;background:none;border:0;padding:0;font:600 10.5px Alm,sans-serif;color:#8b93a7;text-decoration:underline;cursor:pointer}
 .spacer2{flex:1}
 .ib{background:none;border:0;padding:3px 4px;cursor:pointer;color:#6b7590;display:flex;align-items:center;line-height:0}
 .ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round}
@@ -2411,7 +2411,9 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
       if(document.getElementById('czUpd')) return;
       var d=document.createElement('div'); d.id='czUpd';
       d.innerHTML='<span>فيه نسخة جديدة من التطبيق</span><button type="button" id="czUpdBtn">حدّث</button>';
-      document.body.appendChild(d);
+      /* RULE (١٥ ديسمبر، من مراجعة b465): البانر كان fixed فوق الهيدر فكان بيغطي عنوان الصفحة
+         وزرار الرجوع («البحث» مدفون تحته). بقى أول عنصر في الصفحة، بيدفع المحتوى لتحت. */
+      try{ document.body.insertBefore(d, document.body.firstChild) }catch(e){ document.body.appendChild(d) }
       document.getElementById('czUpdBtn').onclick=function(){
         var b=document.getElementById('czUpdBtn'); if(b){ b.disabled=true; b.textContent='بيحدّث…' }
         (async function(){
@@ -6251,16 +6253,21 @@ function nwOpen(id,title){
     var tick=function(){
       tries++;
       var host=document.getElementById('gres');
-      if(host && !host.querySelector('.grow') && !document.getElementById('nwMiss')) nwNoHit(title);
+      if(host && !nwHasWork(host) && !document.getElementById('nwMiss')) nwNoHit(title);
       if(tries<14 && !document.getElementById('nwMiss')) setTimeout(tick,600);
     };
     setTimeout(tick,700);
   },250);
 }
+/* RULE (١٥ ديسمبر، من مراجعة b465): الزرار كان بيختفي لو البحث رجّع أي نتيجة — حتى لو النتايج
+   أغاني بس والعمل نفسه مش في الكتالوج. الشرط بقى: مفيش **عمل** مطابق. */
+function nwHasWork(host){
+  return !!(host&&host.querySelector('.grow[data-gwork],.grow[data-gfx],.grow[data-anf]'));
+}
 function nwNoHit(title){
   var host=document.getElementById('gres'); if(!host) return;
   var old=document.getElementById('nwMiss'); if(old) old.parentNode.removeChild(old);
-  if(host.querySelector('.grow')) return;
+  if(nwHasWork(host)) return;
   var box=document.createElement('div');
   box.className='gempty'; box.id='nwMiss';
   box.innerHTML='<b>«'+esc(title)+'» لسه مش في الكتالوج</b><br>مفيش عمل بالاسم ده عندنا دلوقتي — قولنا نضيفه وهنشوفه.<br>'
@@ -6271,11 +6278,16 @@ function nwNoHit(title){
     var msg=document.getElementById('nwReqMsg');
     if(!window.czReport){ if(msg) msg.textContent='مش قادر يبعت دلوقتي — جرّب تاني بعد شوية.'; return }
     b.disabled=true; if(msg) msg.textContent='بيبعت…';
+    /* RULE (١٥ ديسمبر): على 429 الطلب كان يفضل «بيبعت…» والزرار مقفول للأبد. بقى فيه مهلة ٩ ثواني
+       وبعدها رسالة فشل والزرار يرجع شغال. */
+    var settled=false;
+    var fail=function(){ if(settled) return; settled=true; if(msg) msg.textContent='مقدرناش نبعت دلوقتي — جرّب تاني.'; b.disabled=false };
+    var to=setTimeout(fail,9000);
     try{
       window.czReport({type:'طلب إضافة',workId:'',title:title,year:'',text:'طلب إضافة عمل من «يعرض الآن»: '+title})
-        .then(function(){ if(msg) msg.textContent='تم، وصلنا طلبك.' })
-        .catch(function(){ if(msg) msg.textContent='مش قادر يبعت دلوقتي — جرّب تاني بعد شوية.'; b.disabled=false });
-    }catch(e){ if(msg) msg.textContent='مش قادر يبعت دلوقتي.'; b.disabled=false }
+        .then(function(){ if(settled) return; settled=true; clearTimeout(to); if(msg) msg.textContent='تم، وصلنا طلبك.' })
+        .catch(function(){ clearTimeout(to); fail() });
+    }catch(e){ clearTimeout(to); fail() }
   };
 }
 document.addEventListener('click',function(e){
