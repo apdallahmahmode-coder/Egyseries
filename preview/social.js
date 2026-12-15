@@ -615,7 +615,7 @@ async function onUser(u) {
       renderAcct(); profRender();
       return;
     }
-    S.libIncomplete = false;
+    S.libIncomplete = false; S.libTooBig = false;
   try { profReset() } catch (e) {}
     /* بروفايل جهاز من حساب تاني مش بيتخلط ومش بيترفع */
     if (profOwner() && profOwner() !== u.uid && profOwner() !== "local") profReset();
@@ -682,6 +682,7 @@ async function onUser(u) {
       } while (token && pages < 20);
       complete = !token;
       S.libPullComplete = complete;
+      S.libTooBig = (pages >= 20 && !!token);
     } catch (e) { map = null; }
     if (!map) {
       try {
@@ -1018,7 +1019,11 @@ function renderAcct() {
   }
   h += '<div class="ah">حسابك</div>';
   /* b479: الرسالة كانت متحطة بالغلط في فرع الخطأ مش هنا، فماكانتش تظهر للمستخدم الداخل */
-  if (S.libIncomplete) h += '<div class="err" id="czErr" role="alert">مقدرناش نحمّل مكتبتك من حسابك — مفيش أي حاجة اتكتبت على حسابك ولا اتمسحت من جهازك. جرّب تاني.</div>';
+  if (S.libIncomplete) h += '<div class="err" id="czErr" role="alert">'
+    + (S.libTooBig
+        ? 'مكتبتك كبيرة جدًا، ومقدرناش نحمّلها كاملة — مفيش حاجة اتكتبت ولا اتمسحت. جرّب تفتح من جهاز تاني.'
+        : 'مقدرناش نحمّل مكتبتك من حسابك — مفيش أي حاجة اتكتبت على حسابك ولا اتمسحت من جهازك. جرّب تاني.')
+    + '</div>';
   /* b487: رسائل الخطأ/النجاح في كارت الحساب وهي داخل — مكانتش بتتعرض خالص */
   if (S.err) h += '<div class="err" id="czErr" role="alert">' + ea(S.err) + '</div>';
   if (S.msg) h += '<div class="ok" id="czOk" role="status">' + ea(S.msg) + '</div>';
