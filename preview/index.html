@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b536';
+var BUILD='2026-12-15b537';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7892,7 +7892,13 @@ document.addEventListener('click',function(e){
             var cur=null; try{ cur=localStorage.getItem(k) }catch(e){}
             try{ localStorage.setItem(k, mergeVal(cur,d[k])); n++ }catch(e){}
           }
-          msg.textContent='اترجّعت '+n+' مجموعة. الصفحة هتتحدّث دلوقتي…';
+          /* RULE (b537): الاستعادة كانت بتكتب cz_user_v1 بس ومبتختمش صاحب المكتبة. أول دخول بعدها
+             كان بيلاقي المكتبة مش بتاعة الحساب (أو السيرفر عنده مكتبة) فيمسح المحلي كله ويرجّع
+             اللي على السيرفر — وده اللي ضيّع ٣٣٨ عمل مستعاد. دلوقتي بنختم المكتبة بصاحبها:
+             الحساب الداخل لو موجود، وغير كده «local» عشان حساب تاني مايورثهاش. */
+          var _uid=''; try{ _uid=(window.czSocial&&window.czSocial.user&&window.czSocial.user())?(window.czSocial.user().uid||''):'' }catch(e){}
+          try{ if(window.czSocial&&window.czSocial.libSetOwner) window.czSocial.libSetOwner(_uid||'local'); else localStorage.setItem('cz_lib_owner', _uid||'local') }catch(e){}
+          msg.textContent='اترجّعت '+n+' مجموعة'+(window.czSocial&&window.czSocial.user&&window.czSocial.user()?' على حسابك':' على الجهاز')+'. الصفحة هتتحدّث دلوقتي…';
           setTimeout(function(){ location.reload() },900);
         }catch(e){ msg.textContent='الملف مش مقروء أو مش نسخة من التطبيق.' }
       };
