@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b587';
+var BUILD='2026-12-15b588';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6570,6 +6570,19 @@ function nowCineBO(){
     return out.length?out:null;
   }catch(e){ return null }
 }
+try{ document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest&&e.target.closest('#newrail [data-nmore]'); if(!b) return;
+  var key=b.getAttribute('data-nmore'); var host=document.getElementById('newrail'); if(!host) return;
+  var grpEl=b.closest('.nowgrp'); if(!grpEl) return;
+  var row=grpEl.querySelector('.nowrow'); if(!row) return;
+  var all=(key==='cine')?(window.__nowCine||[]):(window.__nowPlat||[]);
+  var have=row.querySelectorAll('.ncd, .nowc, .ccard').length;
+  var next=Math.min(have+8, all.length), buf='';
+  for(var j=have;j<next;j++) buf+=nowCard(all[j]);
+  row.insertAdjacentHTML('beforeend',buf);
+  var left=all.length-next;
+  if(left>0) b.textContent='المزيد ('+left+')'; else b.parentNode.removeChild(b);
+},true) }catch(e){}
 function nowPaint(){
   var host=document.getElementById('newrail'), rh=document.getElementById('rhnew'); if(!host) return;
   var a=NOW||[], cine=[], plat=[];
@@ -6580,13 +6593,20 @@ function nowPaint(){
   var fromBO=nowCineBO();
   if(fromBO){ var _seen={}; for(var _i=0;_i<cine.length;_i++) _seen[nowKey(cine[_i].t)]=1;
     for(var _j=0;_j<fromBO.length;_j++){ if(!_seen[nowKey(fromBO[_j].t)]) cine.push(fromBO[_j]) } }
-  function grp(title,n,list){
-    if(!list.length) return '';
-    var h='<div class="nowgrp"><div class="nowh">'+esc(title)+'</div><div class="nowrow">';
-    for(var j=0;j<list.length;j++) h+=nowCard(list[j]);
-    return h+'</div></div>';
+  /* RULE (15 ديسمبر، بطلب عبدالله: الشاشة تحت ثانيتين): الرف كان بيرسم ٤١ كارت مرة واحدة،
+     يعني ٤١ صورة بتتحمّل قبل ما الصفحة تخلص تحميل وبتزاحم السكربتات. بقى ٨ كروت + «المزيد».
+     اللي مش معروض مش مختفي: زرار المزيد بيضيف الباقي، والعدد مكتوب عليه. */
+  var NOWSTEP=8, nowAll={cine:cine, plat:plat};
+  try{ window.__nowCine=cine; window.__nowPlat=plat }catch(e){}
+  function grp(title,key){
+    var list=nowAll[key]; if(!list.length) return '';
+    var shown=Math.min(NOWSTEP,list.length), h='<div class="nowgrp" data-ngrp="'+key+'"><div class="nowh">'+esc(title)+'</div><div class="nowrow">';
+    for(var j=0;j<shown;j++) h+=nowCard(list[j]);
+    h+='</div>';
+    if(list.length>shown) h+='<div style="text-align:center;margin:10px 0"><button class="b3" type="button" data-nmore="'+key+'">المزيد ('+(list.length-shown)+')</button></div>';
+    return h+'</div>';
   }
-  var h=grp('في دور العرض',cine.length,cine)+grp('على المنصات',plat.length,plat);
+  var h=grp('في دور العرض','cine')+grp('على المنصات','plat');
   host.className='';
   host.innerHTML=h;
   if(rh) rh.style.display=h?'':'none';
