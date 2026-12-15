@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b470';
+var BUILD='2026-12-15b471';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4555,18 +4555,14 @@ function libRender(){
     /* RULE (١٥ ديسمبر): الأرقام بتتحسب من نفس المصدر اللي الكروت بترسم منه (_pool = السجلات
        اللي ليها صفحة/اسم)، مش من cz_user_v1 كله — كان فيه سجلات لمعرّفات مش في الكتالوج
        فالأرقام تطلع أكبر من عدد الكروت اللي المستخدم شايفها. */
-    for(var _pi=0;_pi<_pool.length;_pi++){ var rr=_pool[_pi].r||{};
-      if(rr.r){cR++; rSum+=rr.r}
-      /* «شاهدته» و«قائمتي» بيتحسبوا من UST تحت — مش من هنا، عشان مايتحسبوش مرتين */
-    }
-    /* «المفضلة» لازم يساوي عدد الكروت في التابات التلاتة (أفلام + مسلسلات + أغاني)،
-       والكروت بتشمل أي سجل ليه نوع معروف حتى لو مش في الكتالوج — بنعدّ بنفس القاعدة. */
+    /* RULE (١٥ ديسمبر b471، من مراجعة عبدالله: «مصدر واحد للعدّ، وأي عنصر بيتحسب مرة واحدة»):
+       الأربعة أرقام كلهم من cz_user_v1 وبس — مفتاح واحد = عمل واحد = عدّة واحدة.
+       قبل كده «شاهدته» و«قائمتي» و«المفضلة» كانوا بيستثنوا أي سجل معرّفه مش محلول في الكتالوج
+       (شرط _known) فالمستخدم اللي معلّم ٩ أعمال كان يشوف ٦، والتقييمات كانت بتتعدّ من _pool
+       (مصدر تاني) بدل نفس المخزن. */
     for(var _lk in UST){ if(!UST.hasOwnProperty(_lk)) continue;
       var _lr=UST[_lk]||{};
-      var _known=false;
-      try{ _known = !!(window.libResolve&&libResolve(_lk)) }catch(e){}
-      if(!_known && /^(Q\d+|cz_song_)/.test(String(_lk))) _known=true;
-      if(!_known) continue;
+      if(_lr.r){ cR++; rSum+=_lr.r }
       if(_lr.l) cL++;
       if(_lr.h) cH++;
       if(_lr.w) cW++;
@@ -7503,7 +7499,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-43"></script>
+<script type="module" src="social.js?v=2026-12-15-44"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-14-4"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */

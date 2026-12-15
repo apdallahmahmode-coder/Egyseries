@@ -849,6 +849,11 @@ function renderAcct() {
   }
   if (!u) {
     h += '<div class="ah">الحساب</div>';
+    /* RULE (١٥ ديسمبر b471، من مراجعة عبدالله): رسالة الخطأ كانت بتترسم آخر الكارت — قياس
+       حقيقي: top=1433 والشاشة 720، يعني تحت الشاشة بـ٧١٣px، والمستخدم يقول «مفيش أي رسالة».
+       بقت أول حاجة تحت العنوان، ومعاها id عشان تتسحب لوسط الشاشة. */
+    if (S.err) h += '<div class="err" id="czErr" role="alert">' + ea(S.err) + '</div>';
+    if (S.msg) h += '<div class="ok" id="czOk" role="status">' + ea(S.msg) + '</div>';
     h += '<p class="ln">الحساب اختياري. من غير حساب كل حاجة بتفضل على جهازك. بحساب، المفضلة وصورة البروفايل بيفضلوا معاك على أي جهاز، ومراجعاتك تظهر للناس باسمك.</p>';
     h += '<div class="syn" id="czSync">مكتبتك على الجهاز بس</div>';
     h += '<label for="czEmail">البريد الإلكتروني</label><input id="czEmail" type="email" dir="ltr" autocomplete="email">';
@@ -856,8 +861,6 @@ function renderAcct() {
     h += '<p class="czpp">بإنشاء حساب أنت موافق على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>. وتقدر تمسح حسابك وكل بياناتك في أي وقت من <a href="delete-account.html" target="_blank" rel="noopener">هنا</a>.</p>';
     h += '<div class="row"><button class="btn2" id="czIn">تسجيل الدخول</button><button class="btn2" id="czUp">إنشاء حساب</button><button class="btn2" id="czRp">نسيت كلمة السر</button></div>';
     h += '<button class="g" id="czGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.3 0 20 0 24s.9 7.7 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.9l-7.6-5.9c-2.1 1.4-4.8 2.4-8.2 2.4-6.4 0-11.7-3.7-13.6-8.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>الدخول بحساب جوجل</button>';
-    if (S.err) h += '<div class="err">' + ea(S.err) + '</div>';
-    if (S.msg) h += '<div class="ok">' + ea(S.msg) + '</div>';
     if (S.pub === false) h += '<div class="err">المراجعات المشتركة لسه متفعّلتش على السيرفر، فمش هتظهر لحد تاني دلوقتي.</div>';
     h += '</div>';
     host.innerHTML = h;
@@ -1011,13 +1014,31 @@ async function authGo(kind) {
   S.err = ""; S.msg = "";
   if (!e.trim() || !p) { S.err = "اكتب البريد وكلمة السر."; renderAcct(); return; }
   S.busy = true;
+  /* RULE (١٥ ديسمبر b471، من مراجعة عبدالله): «مفيش أي رسالة خطأ ظاهرة» — السبب كان إن
+     الرسالة بتترسم آخر الكارت تحت الشاشة، والفورم بيتفضّى فالمستخدم يشوف «مفيش حاجة حصلت».
+     دلوقتي: الزرار بيقول إن الطلب شغال، وبعد الفشل البريد والباسورد بيفضلوا، والخطأ بيتسحب
+     لوسط الشاشة. */
+  const btns = ["#czIn", "#czUp", "#czRp", "#czGoogle"].map(s => $(s)).filter(Boolean);
+  const hit = $(kind === "up" ? "#czUp" : "#czIn");
+  const oldLbl = hit ? hit.textContent : "";
+  if (hit) hit.textContent = kind === "up" ? "بنعمل الحساب…" : "بندخل…";
+  btns.forEach(b => { b.disabled = true; b.setAttribute("aria-disabled", "true"); });
   try {
     const au = await fb();
     if (kind === "up") await au.createUserWithEmailAndPassword(S.au, e.trim(), p);
     else await au.signInWithEmailAndPassword(S.au, e.trim(), p);
   } catch (x) { S.err = acctErrText(x); }
   S.busy = false;
+  btns.forEach(b => { b.disabled = false; b.removeAttribute("aria-disabled"); });
+  if (hit) hit.textContent = oldLbl;
   renderAcct();
+  if (S.err) {
+    const e2 = $("#czEmail"), p2 = $("#czPass");
+    if (e2) e2.value = e;
+    if (p2) p2.value = p;
+    const er = $("#czErr");
+    if (er) { try { er.scrollIntoView({ block: "center" }) } catch (x) {} }
+  }
 }
 
 async function authReset() {
