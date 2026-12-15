@@ -20,13 +20,23 @@ def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=45).read().decode('utf-8', 'ignore')
 
 
+ELC_PAGES = ['https://elcinema.com/now/',
+             'https://elcinema.com/now/?page=2',
+             'https://elcinema.com/now/?page=3']
+
+
 def elcinema_now():
-    h = get('https://elcinema.com/now/')
+    """«يعرض حاليًا» عند elcinema على ٣ صفحات — الصفحة الأولى لوحدها ناقصة ١٠ أعمال."""
     out = []
-    for x in re.findall(r'<h3[^>]*>(.*?)</h3>', h, re.S):
-        t = html.unescape(re.sub('<[^>]+>', '', x)).strip()
-        if t and 1 < len(t) < 80 and t not in out:
-            out.append(t)
+    for u in ELC_PAGES:
+        try:
+            h = get(u)
+        except Exception:
+            continue
+        for x in re.findall(r'<h3[^>]*>(.*?)</h3>', h, re.S):
+            t = html.unescape(re.sub('<[^>]+>', '', x)).strip()
+            if t and 1 < len(t) < 80 and t not in out:
+                out.append(t)
     return out
 
 
@@ -138,7 +148,65 @@ def main():
             _w = eg.get(norm(_it.get('t') or ''))
             if _w:
                 _it['id'] = _w.get('i')
-    out = {'dv': datetime.date.today().isoformat(), 'items': items}
+    # ---- قاعدة اليومين: العمل مايتشالش أول يوم يغيب فيه من المصادر ----
+    today = datetime.date.today().isoformat()
+    st_path = os.path.join(ROOT, 'tools', 'cinema_now_state.json')
+    try:
+        st = json.load(open(st_path, encoding='utf-8'))
+    except Exception:
+        st = {}
+    try:
+        prev = json.load(open(os.path.join(PREV, 'now.json'), encoding='utf-8')).get('items', [])
+    except Exception:
+        prev = []
+    present = {norm(i.get('t')): i for i in items if str(i.get('pl')) == 'السينما'}
+    carried, dropped = [], []
+    for i in prev:
+        if str(i.get('pl')) != 'السينما':
+            continue
+        k = norm(i.get('t'))
+        if k in present:
+            continue
+        rec = st.get(k) or {'miss': 0}
+        rec['miss'] = int(rec.get('miss') or 0) + 1
+        rec['item'] = i
+        st[k] = rec
+        if rec['miss'] < 2:
+            carried.append(i)          # غاب يوم واحد: بيفضل معروض
+        else:
+            dropped.append(i.get('t'))
+    for k in list(st.keys()):
+        if k in present:
+            st[k]['miss'] = 0
+            st[k]['last_seen'] = today
+    for k, i in present.items():
+        st.setdefault(k, {})['last_seen'] = today
+        st[k]['miss'] = 0
+    items = items + carried
+    # ---- وقائع المصادر: مين قال إن العمل بيعرض + إمتى (إثبات مش للعرض في الشاشة) ----
+    prov_path = os.path.join(ROOT, 'tools', 'cinema_now_sources.json')
+    prov = {'checked_at': datetime.datetime.now().isoformat(timespec='seconds'),
+            'sources': ['https://felcinema.com/area/cairo'] + ELC_PAGES, 'works': {}}
+    for i in items:
+        if str(i.get('pl')) != 'السينما':
+            continue
+        prov['works'][i.get('t')] = {'id': i.get('id'), 'q': i.get('q'), 'source': i.get('src'),
+                                     'seen': today, 'carried': i in carried}
+    # ---- اللي في المصادر ومش في الكتالوج: ملف لوحده كل يوم ----
+    un_path = os.path.join(ROOT, 'tools', 'cinema_now_unmatched.json')
+    try:
+        un = json.load(open(un_path, encoding='utf-8'))
+    except Exception:
+        un = {}
+    un[today] = [i.get('t') for i in items if str(i.get('pl')) == 'السينما' and not i.get('id')]
+    for _k in sorted(un.keys())[:-30]:
+        un.pop(_k, None)
+    if not dry:
+        json.dump(st, open(st_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        json.dump(prov, open(prov_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        json.dump(un, open(un_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('carried (غاب يوم واحد): %d | dropped (غاب يومين): %s' % (len(carried), dropped))
+    out = {'dv': today, 'items': items}
     print('sources: felcinema=%d elcinema=%d → merged=%d' % (len(felcinema_cairo()), len(elcinema_now()), len(items)))
     for r in report:
         print('  %-3s %-45s %s' % r)
