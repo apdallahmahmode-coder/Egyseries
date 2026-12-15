@@ -29,6 +29,12 @@ service cloud.firestore {
       match /items/{itemId} {
         allow read, write: if signedIn() && uid() == userId;
       }
+      match /lists/{listId} {
+        allow read, write: if signedIn() && uid() == userId;
+      }
+      match /library/{docId} {
+        allow read, write: if signedIn() && uid() == userId;
+      }
     }
     match /reviews/{rid} {
       allow read: if true;
