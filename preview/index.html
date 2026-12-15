@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b565';
+var BUILD='2026-12-15b566';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7485,6 +7485,11 @@ function mylIdentity(owner){
 }
 function mylCanEdit(){
   if(MYSTORE.owner())return true;
+  /* RULE (١٥ ديسمبر، بند ٣): زرار «＋ قائمة» كان بيقول للزائر «استنى لما الحساب يجهز» —
+     رسالة مالهاش معنى لحساب عمره ما هيتجهز، والزرار كان بيبان كأنه ميّت. بقى يقول يسجّل دخول
+     ويفتح صفحة الحساب، زي زرار المفضلة. */
+  var _U=null; try{ _U=(window.czSocial&&window.czSocial.user)?window.czSocial.user():null }catch(e){}
+  if(!_U){ try{ window.czSocial.toast('سجّل دخول عشان تضيف لقايمة'); window.czSocial.goAccount() }catch(e){ toast('سجّل دخول عشان تضيف لقايمة') } return false }
   toast('استنى لما الحساب يجهز.');return false;
 }
 function mylGet(id){ for(var i=0;i<MYL.length;i++){ if(MYL[i].id===id) return MYL[i] } return null }
