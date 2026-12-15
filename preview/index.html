@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b448';
+var BUILD='2026-12-15b449';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -70,6 +70,12 @@ h1{font-family:AlmX,serif;font-weight:800;font-size:var(--h1,34px);line-height:1
 .btns{display:flex;gap:9px;margin-top:15px}
 .b1{background:var(--ac);color:#171b26;border:0;border-radius:11px;padding:11px 20px;font-family:AlmX,serif;font-weight:800;font-size:13.5px}
 .b2{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:11px 16px;font-family:Alm;font-size:13px}
+/* RULE (١٥ ديسمبر، من جولة عبدالله): .btn2 كان معرّف جوّا لوحة الحساب بس (.acct .btn2)، فأي زرار
+   برّاها (نموذج البلاغ في صفحة العمل، و«اطلب إضافة العمل» في البحث) كان بيطلع بستايل المتصفح
+   الافتراضي — مستطيل فاتح وسط واجهة كحلية. بقى كلاس عام بنفس شكل أزرار التطبيق. */
+.btn2{font-family:Alm,serif;font-size:12.5px;color:#e9eef7;background:#1b2230;border:1px solid rgba(255,255,255,.16);padding:9px 14px;border-radius:11px;cursor:pointer;line-height:1.6}
+.btn2.on,.btn2:hover{color:#e8b64a;border-color:rgba(232,182,74,.6)}
+.btn2:disabled{opacity:.55;cursor:default}
 .stat{margin-top:14px;background:rgba(40,48,66,.78);border:1px solid rgba(58,67,88,.9);border-radius:14px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .stat .n{font-family:AlmX,serif;font-weight:800;font-size:24px;letter-spacing:-.6px;white-space:nowrap}
 .stat .n span{font-size:12.5px;color:var(--mut);font-weight:400;margin-right:5px}
@@ -6245,7 +6251,7 @@ function nwNoHit(title){
   var box=document.createElement('div');
   box.className='gempty'; box.id='nwMiss';
   box.innerHTML='<b>«'+esc(title)+'» لسه مش في الكتالوج</b><br>مفيش عمل بالاسم ده عندنا دلوقتي — قولنا نضيفه وهنشوفه.<br>'
-    +'<button class="btn2" id="nwReq" style="margin-top:10px">اطلب إضافة العمل</button><div id="nwReqMsg" style="margin-top:8px;font-size:12px;color:#8fc7a0"></div>';
+    +'<button class="btn2 on" id="nwReq" style="margin-top:10px">اطلب إضافة العمل</button><div id="nwReqMsg" style="margin-top:8px;font-size:12px;color:#8fc7a0"></div>';
   host.appendChild(box);
   var b=document.getElementById('nwReq');
   if(b) b.onclick=function(){
