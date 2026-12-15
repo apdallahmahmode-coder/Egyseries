@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b567';
+var BUILD='2026-12-15b568';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6606,11 +6606,23 @@ function anload(cb){
     .catch(function(){ AN.idx=null })
     .then(function(){ cb&&cb() });
 }
-function angdLoad(){
-  if(AN.gd||AN.gdl) return; AN.gdl=1;
+function angdLoad(cb){
+  if(AN.gd){ cb&&cb(); return }
+  if(AN.gdl){ if(cb){ (AN.gdcl=AN.gdcl||[]).push(cb) } return }
+  AN.gdl=1; AN.gdcl=cb?[cb]:[];
   fetch('anime/genres.json?v='+BUILD,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(j){
     if(j&&j.v){ AN.gd=j; angch(); if(AN.open) angrid(1) }
-  }).catch(function(){});
+  }).catch(function(){}).then(function(){ var q=AN.gdcl||[]; AN.gdcl=null; for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} } });
+}
+/* RULE (١٥ ديسمبر، بند ٤ على الأنمي): نفس عيب تاب التصنيف الأجنبي — تاب «التصنيف» كان
+   بيقول «مفيش تصنيفات مسجّلة» لأي عمل أنمي بيتفتح من بره قسم الأنمي (البحث مثلًا)،
+   لأن ملف التصنيفات ماكانش بيتحمّل غير لما القسم يفتح. */
+function angenHTML(id){
+  var g=(AN.gd&&AN.gd.w&&AN.gd.w[id])||'';
+  var keys=String(g).split(',').filter(function(x){ return !!x });
+  if(!keys.length) return '<div class="wnote">مفيش تصنيفات مسجّلة للعمل ده.</div>';
+  var ar=(AN.gd.ar)||{};
+  return '<div class="wgch">'+keys.map(function(k){ return '<a class="chip2" data-ang="'+esc(k)+'">'+esc(ar[k]||k)+'</a>' }).join('')+'</div>';
 }
 function anpiLoad(){
   if(AN.pi||AN.pil) return; AN.pil=1;
@@ -6777,13 +6789,14 @@ function anwork(id,keep){
     if(f.cd&&f.cd.length) crew+='<div class="wrow"><span>تصميم الشخصيات</span><b>'+anpeople(f.cd)+'</b></div>';
     if(f.oc&&f.oc.length) crew+='<div class="wrow"><span>القصة الأصلية</span><b>'+anpeople(f.oc)+'</b></div>';
     h+=wpanel('crew',crew);
-    var gs=(AN.gd&&AN.gd.w&&AN.gd.w[f.id])?AN.gd.w[f.id].split(','):[];
-    h+=wpanel('gen',gs.length?('<div class="wgch">'+gs.map(function(k){return '<a class="chip2" data-ang="'+esc(k)+'">'+esc((AN.gd.ar&&AN.gd.ar[k])||k)+'</a>'}).join('')+'</div>'):'<div class="wnote">مفيش تصنيفات مسجّلة للعمل ده.</div>');     if(f.s) h+='<div class="wsec"><h2>القصة</h2><div class="wdesc">'+esc(f.s)+'</div></div>';
+    h+=wpanel('gen',angenHTML(f.id));     if(f.s) h+='<div class="wsec"><h2>القصة</h2><div class="wdesc">'+esc(f.s)+'</div></div>';
     var facts='';
     if(f.y) facts+='<div class="wrow"><span>سنة العرض</span><b dir="ltr">'+esc(String(f.y))+'</b></div>';
     if(isS&&f.eps) facts+='<div class="wrow"><span>عدد الحلقات</span><b dir="ltr">'+esc(String(f.eps))+'</b></div>';
     if(facts) h+='<div class="wsec"><h2>بيانات</h2>'+facts+'</div>';
     host.innerHTML=h; try{ paintAllQA() }catch(e){}
+    /* صفحة أنمي مفتوحة من البحث: التصنيفات لسه ماجتش، فبنرسم تاني بعد تحميلها */
+    if(!AN.gd){ try{ angdLoad(function(){ if(AN.cur===id && document.body.getAttribute('data-view')==='work') anwork(id,true) }) }catch(e){} }
   });
 }
 function anperson(id){
