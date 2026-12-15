@@ -146,6 +146,36 @@ def carry_forward(out):
     return out
 
 
+def drop_unconfirmed(out, today, nowhm):
+    """بس المواعيد اللي في مصادر النهاردة تتحسب «قادمة». أي ميعاد جاي من ملف سابق
+    (carry_forward) ومش موجود في المصادر الحالية بيتشال؛ اللي عدّى بيفضل معلّم «فات»."""
+    src = set()
+    for path, only_elc in (('/tmp/schedule_xmltv_only.json', False), ('/tmp/schedule.json', True)):
+        try:
+            d = json.load(open(path))
+        except Exception:
+            continue
+        for day, rows in d.get('days', {}).items():
+            for r in rows:
+                if r.get('work_key') in KEEP and (not only_elc or r.get('src') == 'elcinema'):
+                    src.add((day, r['work_key'], r.get('channel'), r.get('time')))
+    dropped = []
+    for day, rows in out['days'].items():
+        for e in rows:
+            keep = []
+            for t in e['times']:
+                passed = day < today or (day == today and t['start'] <= nowhm)
+                if passed or (day, e['work_key'], e['channel'], t['start']) in src:
+                    keep.append(t)
+                else:
+                    dropped.append((day, e['title'], t['start']))
+            e['times'] = keep
+        rows[:] = [e for e in rows if e['times']]
+    if dropped:
+        print('  dropped unconfirmed:', dropped)
+    return out
+
+
 def add_manual(out):
     for d in out['days']:
         have = {e['work_key'] for e in out['days'][d]}
@@ -215,6 +245,7 @@ if __name__ == '__main__':
     build()
     out = section(today, nowhm)
     out = carry_forward(out)
+    out = drop_unconfirmed(out, today, nowhm)
     out = add_manual(out)
     out = annotate(out, today, nowhm)
     for d, v in out['days'].items():

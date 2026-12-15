@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T03:04:12+02:00",
+ "updated": "2026-12-15T10:59:17+02:00",
  "days": {
   "2026-12-15": [
    {
@@ -16,7 +16,7 @@
      {
       "start": "07:00",
       "end": "08:00",
-      "past": false
+      "past": true
      },
      {
       "start": "15:00",
@@ -24,7 +24,7 @@
       "past": false
      }
     ],
-    "next": "07:00"
+    "next": "15:00"
    },
    {
     "work_key": "s1654800",
@@ -40,12 +40,12 @@
      {
       "start": "04:00",
       "end": "05:00",
-      "past": false
+      "past": true
      },
      {
       "start": "10:00",
       "end": "11:00",
-      "past": false
+      "past": true
      },
      {
       "start": "11:00",
@@ -63,7 +63,7 @@
       "past": false
      }
     ],
-    "next": "04:00"
+    "next": "11:00"
    },
    {
     "work_key": "s1235226",
@@ -74,10 +74,10 @@
      {
       "start": "09:00",
       "end": "10:00",
-      "past": false
+      "past": true
      }
     ],
-    "next": "09:00"
+    "next": null
    },
    {
     "work_key": "n16",
@@ -88,7 +88,7 @@
      {
       "start": "10:30",
       "end": "11:00",
-      "past": false
+      "past": true
      },
      {
       "start": "18:30",
@@ -96,7 +96,7 @@
       "past": false
      }
     ],
-    "next": "10:30"
+    "next": "18:30"
    },
    {
     "work_key": "n163",
@@ -141,7 +141,7 @@
       "past": false
      }
     ],
-    "next": "07:00"
+    "next": "15:00"
    },
    {
     "work_key": "s1654800",
@@ -176,30 +176,11 @@
      },
      {
       "start": "20:00",
-      "end": "21:00",
+      "end": "20:30",
       "past": false
      }
     ],
-    "next": "04:00"
-   },
-   {
-    "work_key": "n16",
-    "title": "خيال الظل",
-    "channel": "ماسبيرو زمان",
-    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n16.webp",
-    "times": [
-     {
-      "start": "10:30",
-      "end": "11:30",
-      "past": false
-     },
-     {
-      "start": "18:30",
-      "end": "19:30",
-      "past": false
-     }
-    ],
-    "next": "10:30"
+    "next": "11:00"
    },
    {
     "work_key": "n163",
@@ -244,7 +225,7 @@
       "past": false
      }
     ],
-    "next": "07:00"
+    "next": "15:00"
    },
    {
     "work_key": "s1654800",
@@ -283,7 +264,7 @@
       "past": false
      }
     ],
-    "next": "04:00"
+    "next": "11:00"
    },
    {
     "work_key": "n163",
