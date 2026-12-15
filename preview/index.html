@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b521';
+var BUILD='2026-12-15b522';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1298,6 +1298,10 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
  .hero h1{font-size:25px;line-height:1.18}
  .hero .desc{display:none!important}
 }
+.lrow .lrx{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:1px solid #3a4358;background:#141a24;color:#c9cfdb;font:700 15px/1 Alm,serif;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.lrow .lrx:active{background:#2a1f22;color:#f2b8b8}
+.czundo{position:fixed;inset-inline:12px;bottom:72px;z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1b2130;border:1px solid #3a4358;border-radius:12px;padding:10px 12px;color:#e6e9ef;font:600 13px Alm,serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.czundo button{background:none;border:1px solid #c8a45e;color:#e8c274;border-radius:8px;padding:6px 12px;font:700 12.5px Alm,serif;cursor:pointer}
 .pvh{padding:4px 2px 40px}
 .pvh h2{font-family:AlmX,serif;font-weight:800;font-size:16px;color:#f6e3b4;margin:22px 0 8px}
 .pvh p{font-size:13.5px;line-height:1.95;color:#c9cfdb;margin:0 0 10px;max-width:60ch}
@@ -7650,10 +7654,13 @@ function listOpen(id){
     h+='<div class="lrows">';
     for(var j=0;j<items.length;j++){ var it=items[j], u=lpic(it), inlib=!!(it.i&&u!==undefined&&window.wfind&&wfind(it.i)), has=!!((it.cs&&it.cs.length)||(it.mu&&it.mu.length)||(it.cc&&it.cc.length));
       h+='<div class="lrow" data-lrow="'+j+'">'+
+
          '<div class="lrk" dir="ltr">'+(it.r||(j+1))+'</div>'+
          '<div class="lrp">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">':(it.sk?'<div class="np3 skl2"></div>':'<div class="np3">'+esc(String(it.t||'?').charAt(0))+'</div>'))+'</div>'+
          '<div class="lrt">'+(it.sk?'<b class="skl" aria-label="بيتحمّل"></b>':'<b dir="auto">'+esc(it.t||'')+'</b>')+'<span>'+esc([it.y||'',(function(){ try{ var w=it.i?wfind(it.i):null; if(!w) return ''; var ww=w.w||w; var ep=(ww.ty||ww.k==='series')?(parseInt(ww.e,10)||epl(ww.d)||0):0; return ep?ep+' حلقة':'' }catch(e){ return '' } })(),it.dir||''].filter(Boolean).join(' · '))+'</span>'+((inlib||has||it.sk||(function(){ try{ var rr=window.libResolve?libResolve(it.i):null; return !!(rr&&(rr.k==='foreign'||rr.k==='song'||rr.k==='old')) }catch(e){ return false } })())?'':'<i>مش في المكتبة</i>')+'</div>'+
-         '<div class="lrc">‹</div></div>';
+         '<div class="lrc">‹</div>'+
+         (L.mine?'<button class="lrx" type="button" data-lrowdel="'+j+'" aria-label="امسح من القائمة" title="امسح من القائمة">×</button>':'')+
+         '</div>';
     }
     h+='</div>';
     host.innerHTML=h;
@@ -7664,9 +7671,44 @@ function listOpen(id){
         listSheet(it);
       });
     });
+    /* RULE (١٥ ديسمبر، من مراجعة عبدالله): مسح عمل من جوه صفحة القائمة — كان لازم تروح
+       لصفحة العمل وتدوس العلامة تاني. بقى × على كل صف، بتراجع ٥ ثواني. الأعمال نفسها
+       ما بتتأثرش — اللي بيتشال هو العلاقة بين العمل والقائمة بس. */
+    host.querySelectorAll('[data-lrowdel]').forEach(function(b){
+      b.addEventListener('click',function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        var it=items[+b.getAttribute('data-lrowdel')];
+        if(it&&it.i) lrowDel(L.id,it.i);
+      });
+    });
     go('listone');
     try{ history.replaceState(null,'','#/list/'+encodeURIComponent(id)) }catch(e){}; window.scrollTo(0,0);
   });
+}
+/* × جوه صفحة القائمة: تشيل العمل من القائمة وتفتح «تراجع» ٥ ثواني. التراجع بيرجّع
+   نفس ترتيب العناصر اللي كان قبل المسح (snapshot كامل مش إضافة في الآخر). */
+function lrowDel(listId, workId){
+  var L=mylGet(listId); if(!L||!L.items) return;
+  var idx=L.items.indexOf(workId); if(idx<0) return;
+  var snap=L.items.slice();
+  mylToggle(listId, workId);
+  try{ listOpen(listId) }catch(e){}
+  try{ listsIndex() }catch(e){}
+  lUndo(listId, snap);
+}
+function lUndo(listId, snap){
+  var old=document.getElementById('czUndo'); if(old) old.remove();
+  var d=document.createElement('div'); d.id='czUndo'; d.className='czundo';
+  d.innerHTML='<span>اتشال من القائمة</span><button type="button">تراجع</button>';
+  var t=setTimeout(function(){ try{ d.remove() }catch(e){} },5000);
+  d.querySelector('button').onclick=function(){
+    clearTimeout(t);
+    var L=mylGet(listId); if(L){ L.items=snap.slice(); L.ts=Date.now(); mylSave(); mylPush(L) }
+    try{ d.remove() }catch(e){}
+    try{ listOpen(listId) }catch(e){}
+    try{ listsIndex() }catch(e){}
+  };
+  document.body.appendChild(d);
 }
 function listSheet(it){
   if(!it) return;
