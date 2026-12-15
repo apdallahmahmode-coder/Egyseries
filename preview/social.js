@@ -1125,7 +1125,12 @@ function favSlot(k, id, ro) {
        بنخلي جواها أول حرف بس، والاسم الكامل مرة واحدة تحت. */
     /* RULE (١٥ ديسمبر): كارت المفضلة كان بيرسم حرف بدل بوستر العمل الأجنبي — نفس منطق
        القوايم: foreign/posters/<Qid>.webp. */
-    if (!u && res && res.k === "foreign") { try { u = (window.AZ ? window.AZ("foreign/posters/" + id + ".webp") : "foreign/posters/" + id + ".webp") } catch (e) {} }
+    if (!u && res && res.k === "foreign") {
+      try {
+        var _fp = "foreign/posters/" + id + ".webp";
+        u = (typeof window.AZ === "function") ? window.AZ(_fp) : ("https://apdallahmahmode-coder.github.io/cz-assets/" + _fp);
+      } catch (e) {}
+    }
     im = u ? '<img src="' + ea(u) + '" alt="" onerror="this.remove()">' : (window.ph ? window.ph(String(nm || "?").trim().charAt(0), "", "") : "");
     open = ro ? "" : 'data-fopen="work" data-fid="' + ea(id) + '"';
   }

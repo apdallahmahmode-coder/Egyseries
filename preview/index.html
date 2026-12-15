@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b433';
+var BUILD='2026-12-14b434';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -888,11 +888,11 @@ body.fx #fgch{display:none!important}
    فتفضل أعرض من الكروت العادية: ٢ في الصف على شبكة ٤، و٣ على شبكة ٦. الموبايل زي ما هو. */
 @media(min-width:900px){#fgrid{grid-template-columns:repeat(5,1fr)} #fgrid.gplc{grid-template-columns:repeat(4,1fr)} .fc.plc{grid-column:span 2}}
 @media(min-width:1440px){#fgrid{grid-template-columns:repeat(6,1fr)} #fgrid.gplc{grid-template-columns:repeat(6,1fr)}}
-/* RULE (١٥ ديسمبر): صف الإجراءات كان بيلف لسطر تاني فزرار «＋ قائمة» ينزل لوحده.
-   بقى سطر واحد بيتزحلق بالعرض. */
-.wqa{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin:12px 0 10px;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px}
-.wqa::-webkit-scrollbar{display:none;height:0}
-.wqa>*{flex:0 0 auto}
+/* RULE (١٥ ديسمبر): صف الإجراءات. السكرول الأفقي كان بيخفي التقييم والمراجعة — ممنوع.
+   بقى جريد ٤ أعمدة على صفين، وكل زرار أيقونة + ليبل صغير تحته، وكلهم ظاهرين على ٣٩٠px. */
+.wqa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px;overflow:visible}
+.wqa .b2,.wqa .b3{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 4px;font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media(max-width:360px){.wqa .b2,.wqa .b3{font-size:10px;padding:7px 2px}}
 /* قوائم المستخدم: خانة «قائمة جديدة» + بطاقة قائمة + ورقة «ضيف لقائمة» */
 .mylnew{cursor:pointer}
 .mylplus{display:flex;align-items:center;justify-content:center;font:800 34px AlmX,serif;color:#e8b64a;border:1px dashed #4a5468;border-radius:12px;min-height:96px}
@@ -7299,7 +7299,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-36"></script>
+<script type="module" src="social.js?v=2026-12-14-37"></script>
 <script type="module" src="community.js?v=2026-12-14-5"></script>
 <script type="module" src="notifications.js?v=2026-12-14-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
