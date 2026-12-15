@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T16:11:15+02:00",
+ "updated_at": "2026-12-15T16:12:40+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -1071,7 +1071,7 @@
    "d": "2026-12-13",
    "captured_at": "2026-12-14T16:11:20+02:00",
    "source": "cinema-track.com",
-   "status": "captured_not_published",
+   "status": "published",
    "total": 3315674,
    "tickets": 20415,
    "films": 5,
@@ -1131,7 +1131,8 @@
      "st": "Now Playing",
      "fetched": "2026-12-14T16:11:20+02:00"
     }
-   ]
+   ],
+   "corroboration": "Masr Times 788834 (2026-12-14 15:06): all five daily takes exact, day 3,315,674 / 20,415 tickets exact, cumulatives Hadoota 208,034,595 / Wala 47,763,238 / Matloub 82,520,883 exact. Leila daily 499,490 exact but its cumulative was not printed by any outlet; the tracker's 18,367,852 equals the published 12 Dec cumulative plus the take. Rejected: Film Yard series (youm7 7653680, klyoum, akher.news: Leila 505,285 / ~40m, Hadoota 3,396,388 on 12 Dec)."
   },
   {
    "d": "2026-12-14",
