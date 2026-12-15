@@ -395,6 +395,7 @@ function fb() {
       try { S.db = fs.initializeFirestore(a, { experimentalForceLongPolling: true }); }
       catch (e) { S.db = fs.getFirestore(a); }
       FB = Object.assign({ app: a }, au, fs);
+
       au.onAuthStateChanged(S.au, onUser);
       return FB;
     })().catch(e => { fbP = null; throw e; });
@@ -433,6 +434,13 @@ function fsDec(v) {
 }
 function fsDecFields(f) { const o = {}; Object.keys(f || {}).forEach(k => { o[k] = fsDec(f[k]) }); return o }
 
+/* b556: مستند المستخدم بيتقرأ في كل تحميل صفحة، ومحتواه تقريبًا ثابت. كاش ١٠ دقايق:
+   لو النسخة حديثة بنستخدمها من غير أي قراءة، ولو قديمة بنرسمها فورًا ونحدّثها في الخلفية.
+   أي كتابة ناجحة على المستند بتمسح الكاش عشان مايبقاش فيه نسخة قديمة. */
+const UDOC_TTL = 600000;
+function udocGet(uid) { try { const j = JSON.parse(localStorage.getItem("cz_udoc_" + uid) || "null"); return (j && j.d && j.t) ? j : null } catch (e) { return null } }
+function udocPut(uid, d) { try { localStorage.setItem("cz_udoc_" + uid, JSON.stringify({ t: Date.now(), d: d })) } catch (e) {} }
+function udocDrop(uid) { try { localStorage.removeItem("cz_udoc_" + uid) } catch (e) {} }
 async function fsTok() {
   if (!S.user) return null;
   try { return await S.user.getIdToken(); } catch (e) { return null }
@@ -607,16 +615,32 @@ async function onUser(u) {
      في onUser (libLoaded + إعادة رسم «حسابي») كان بيتخطّى. التعريف بقى قبل الـtry. */
   let d = null, dOK = false;
   try {
-    try {
-      const j = await fsReq("/users/" + encodeURIComponent(u.uid), { auth: true });
-      if (j && (j.fields || j.name)) { d = j.fields ? fsDecFields(j.fields) : {}; dOK = true }
-    } catch (e0) { d = null; }
-    if (!dOK) {
+    const _uc = udocGet(u.uid);
+    let _fromCache = false;
+    if (_uc && (Date.now() - _uc.t) < UDOC_TTL) { d = _uc.d; dOK = true; _fromCache = true }
+    else if (_uc) {
+      /* قديمة: بنرسمها فورًا من غير انتظار، والتحديث بيمشي في الخلفية للتحميل الجاي */
+      d = _uc.d; dOK = true; _fromCache = true;
+      (async () => {
+        try {
+          const j2 = await fsReq("/users/" + encodeURIComponent(u.uid), { auth: true });
+          if (j2 && j2.fields) udocPut(u.uid, fsDecFields(j2.fields) || {});
+        } catch (e2) {}
+      })();
+    }
+    if (!_fromCache) {
       try {
-        const { doc, getDoc } = await fb();
-        const snap = await getDoc(doc(S.db, "users", u.uid));
-        d = snap.exists() ? snap.data() : {}; dOK = true;
-      } catch (e1) { dOK = false }
+        const j = await fsReq("/users/" + encodeURIComponent(u.uid), { auth: true });
+        if (j && (j.fields || j.name)) { d = j.fields ? fsDecFields(j.fields) : {}; dOK = true }
+      } catch (e0) { d = null; }
+      if (!dOK) {
+        try {
+          const { doc, getDoc } = await fb();
+          const snap = await getDoc(doc(S.db, "users", u.uid));
+          d = snap.exists() ? snap.data() : {}; dOK = true;
+        } catch (e1) { dOK = false }
+      }
+      if (dOK && d) udocPut(u.uid, d);
     }
     /* RULE (١٥ ديسمبر b477، من مراجعة عبدالله): قراءة فاشلة (429/شبكة) **مش** معناها إن
        الحساب فاضي. قبل كده كان التطبيق يكمل ببيانات فاضية فيمسح المحلي ويرسم صفر ويكتب
@@ -1211,12 +1235,14 @@ async function saveProfileNow(extra) {
      «Could not reach Cloud Firestore backend» فالحفظ كان بيتأخر أو يضيع. */
   try {
     await fsSave("users/" + encodeURIComponent(S.user.uid), payload);
+    udocDrop(S.user.uid);
     unwiped();
   } catch (e) {
     try {
       if (!S.db) throw e;
       const { doc, setDoc } = await fb();
       await setDoc(doc(S.db, "users", S.user.uid), payload, { merge: true });
+      udocDrop(S.user.uid);
       unwiped();
     } catch (e2) { toast("مقدرناش نحفظ في حسابك"); }
   }
