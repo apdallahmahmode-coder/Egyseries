@@ -103,19 +103,19 @@ def main():
         seen.add(k)
         if k in eg:
             x = eg[k]
-            items.append({'t': x.get('t'), 'k': 'film', 'pl': 'السينما', 'd': None, 'dl': 'يعرض الآن', 'u': poster_eg(x), 'src': s})
+            items.append({'t': x.get('t'), 'k': 'film', 'pl': 'السينما', 'd': None, 'dl': 'يعرض الآن', 'u': poster_eg(x), 'src': s, 'id': x.get('i')})
             report.append(('EG', t, x.get('i')))
         elif k in fx:
             x = fx[k]
             items.append({'t': x[1], 'k': 'film', 'pl': 'السينما', 'd': None, 'dl': 'يعرض الآن',
                           'u': 'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/%s.webp' % x[0] if len(x) > 6 and x[6] else None,
-                          'src': s, 'q': x[0]})
+                          'src': s, 'q': x[0], 'id': x[0]})
             report.append(('FX', t, x[0]))
         else:
             # بوستر حقيقي متولّد مسبقًا في cz-assets/cinema/ (من صور elcinema/felcinema)
             _m = CPOST.get(t)
             _u = ('https://apdallahmahmode-coder.github.io/cz-assets/cinema/' + _m) if _m else None
-            items.append({'t': t, 'k': 'film', 'pl': 'السينما', 'd': None, 'dl': 'يعرض الآن', 'u': _u, 'src': s})
+            items.append({'t': t, 'k': 'film', 'pl': 'السينما', 'd': None, 'dl': 'يعرض الآن', 'u': _u, 'src': s, 'id': None})
             report.append(('—', t, None))
     # بنحافظ على بنود المنصات (شاهد/نتفليكس/WATCH IT/يانجو) اللي مش سينما — مصدرها ملف تاني
     try:
@@ -130,6 +130,14 @@ def main():
             _m = CPOST.get(_it.get('t'))
             if _m:
                 _it['u'] = 'https://apdallahmahmode-coder.github.io/cz-assets/cinema/' + _m
+    # RULE (١٥ ديسمبر): كل بند لازم يكون معاه id — من غيره أي حاجة عايزة تربط
+    # «يعرض الآن» بالكتالوج بالمعرّف مش قادرة. البنود اللي جاية من مصدر خارجي
+    # (منصات/سينما بلا مطابقة) بتتحل بالعنوان المطبَّع من الكتالوج المصري.
+    for _it in items:
+        if not _it.get('id'):
+            _w = eg.get(norm(_it.get('t') or ''))
+            if _w:
+                _it['id'] = _w.get('i')
     out = {'dv': datetime.date.today().isoformat(), 'items': items}
     print('sources: felcinema=%d elcinema=%d → merged=%d' % (len(felcinema_cairo()), len(elcinema_now()), len(items)))
     for r in report:
