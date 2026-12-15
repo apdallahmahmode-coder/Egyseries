@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b568';
+var BUILD='2026-12-15b569';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5574,9 +5574,12 @@ function slrender(){
 document.addEventListener('click',function(e){
   var gb=e.target.closest&&e.target.closest('[data-fxg]');
   if(gb){
-    FX.gen=gb.getAttribute('data-fxg')||null; fxgch(); fxgrid(1);
+    FX.gen=gb.getAttribute('data-fxg')||null;
     /* RULE (١٥ ديسمبر، بند ٤): الدوسة على تصنيف من صفحة العمل لازم ترجّع للشبكة المفلترة،
-       وإلا الفلتر بيتغيّر في مكان مخفي والمستخدم شايف صفحة العمل زي ما هي. */
+       وإلا الفلتر بيتغيّر في مكان مخفي والمستخدم شايف صفحة العمل زي ما هي.
+       ولو القسم الأجنبي مقفول (صفحة اتفتحت من البحث) بنفتحه، وإلا كنا رجعنا لشبكة مصرية. */
+    if(!FX.open){ try{ fxopen(true) }catch(eF){} }
+    fxgch(); fxgrid(1);
     try{ if(document.body.getAttribute('data-view')==='work'){ go('films'); window.scrollTo(0,0) } }catch(e){}
     return }
   var sb=e.target.closest&&e.target.closest('[data-fxs]');
@@ -6850,7 +6853,14 @@ function anperson(id){
     var p=t.closest&&t.closest('[data-anp]');
     if(p){ e.preventDefault(); anperson(p.getAttribute('data-anp')); return }
     var g=t.closest&&t.closest('[data-ang]');
-    if(g){ e.preventDefault(); AN.gen=g.getAttribute('data-ang')||null; angch(); if(document.body.getAttribute('data-view')!=='films'){ go('films') } angrid(1); window.scrollTo(0,0); return }
+    if(g){
+      e.preventDefault(); AN.gen=g.getAttribute('data-ang')||null;
+      /* RULE (١٥ ديسمبر): لو الصفحة اتفتحت من البحث، قسم الأنمي مقفول — الدوسة على تصنيف كانت
+         بتودّي لشبكة الأعمال المصرية والفلتر يضيع. بنفتح قسم الأنمي الأول. */
+      if(!AN.open){ try{ anopen(true) }catch(eA){} } else { angch(); angrid(1) }
+      try{ angch() }catch(eB){}
+      if(document.body.getAttribute('data-view')!=='films'){ go('films') }
+      window.scrollTo(0,0); return }
     var b=t.closest&&t.closest('[data-anback]');
     if(b){ e.preventDefault(); var v=document.body.getAttribute('data-view');
       if(v==='person'&&AN.pstack&&AN.pstack.work){ var pw=AN.pstack.work; AN.pstack=null; anwork(pw,1); return }
