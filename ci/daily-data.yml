@@ -1,0 +1,80 @@
+# Copy this file to .github/workflows/daily-data.yml to activate it.
+# It lives here because the deployment token cannot push workflow files (needs `workflow` scope).
+name: daily-data
+
+# Regenerates the two live data files that go stale on their own:
+#   preview/now.json              «يعرض الآن» (cinema rail)
+#   preview/schedule_section.json «على القنوات» (TV schedule, 30h validity)
+# Runs without any agent or laptop being online. If it fails one day the 30h window
+# still covers the gap; two runs a day keep a wide margin.
+
+on:
+  schedule:
+    - cron: '20 5 * * *'    # 07:20 Cairo
+    - cron: '20 17 * * *'   # 19:20 Cairo
+  workflow_dispatch:
+
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Regenerate the live sections
+        run: |
+          set +e
+          python3 tools/cinema_now.py;        echo "cinema_now exit=$?"
+          python3 tools/schedule_section.py;  echo "schedule exit=$?"
+
+      - name: Sanity check the output
+        run: |
+          python3 - <<'PY'
+          import json, sys, datetime
+          ok = True
+          try:
+              now = json.load(open('preview/now.json', encoding='utf-8'))
+              items = now.get('items') or []
+              print('now.json items:', len(items))
+              if not items:
+                  ok = False
+          except Exception as e:
+              print('now.json unreadable:', e); ok = False
+          try:
+              ss = json.load(open('preview/schedule_section.json', encoding='utf-8'))
+              u = ss.get('updated')
+              rows = sum(len(v) for v in (ss.get('days') or {}).values())
+              print('schedule updated:', u, 'rows:', rows)
+              t = datetime.datetime.fromisoformat(u)
+              age = (datetime.datetime.now(t.tzinfo) - t).total_seconds() / 3600
+              print('age hours: %.1f' % age)
+              if age > 29 or rows == 0:
+                  ok = False
+          except Exception as e:
+              print('schedule_section.json unreadable:', e); ok = False
+          if not ok:
+              print('refusing to commit: data looks empty or stale')
+              sys.exit(1)
+          PY
+
+      - name: Commit when the data actually changed
+        run: |
+          git config user.name  "Egyseries"
+          git config user.email "egyseries-app@users.noreply.github.com"
+          if git diff --quiet -- preview/now.json preview/schedule_section.json; then
+            echo "no change today"
+            exit 0
+          fi
+          git add preview/now.json preview/schedule_section.json
+          git commit -m "data: تحديث يومي — now.json + schedule_section.json"
+          git push
