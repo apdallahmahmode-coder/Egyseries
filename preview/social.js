@@ -1102,17 +1102,22 @@ async function deleteMyData() {
   clearTimeout(saveT); clearTimeout(revT);
 
   /* 6) الحساب نفسه + خروج إجباري */
+  /* RULE (b485): النداءات كانت غلط — `au` هو موديول فايربيز، و`au.currentUser` عليه
+     undefined و`au.signOut(au)` بياخد الموديول بدل نسخة الـauth. النتيجة: الحساب مكانش
+     بيتمسح والجلسة مكانتش بتتقفل (وبعد reload المستخدم كان بيرجع داخل تاني). الصح
+     `S.au` هو النسخة. */
   let loginGone = false;
   for (let _try = 0; _try < 2 && !loginGone; _try++) {
     try {
       const au = await fb();
-      if (!au.currentUser) break;
-      if (_try) { try { await au.currentUser.getIdToken(true) } catch (e) {} }
-      await au.deleteUser(au.currentUser);
+      const cur = S.au && S.au.currentUser;
+      if (!cur) break;
+      if (_try) { try { await cur.getIdToken(true) } catch (e) {} }
+      await au.deleteUser(cur);
       loginGone = true;
     } catch (e) { loginGone = false }
   }
-  try { const au = await fb(); await au.signOut(au) } catch (e) {}
+  try { const au = await fb(); if (S.au) await au.signOut(S.au) } catch (e) {}
   S.user = null; S.auth = "out"; S.nick = "";
   S.busy = false; S.delAsk = false;
   S.msg = loginGone
