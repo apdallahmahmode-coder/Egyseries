@@ -1,9 +1,9 @@
 {
  "s": {
   "i": "cz_singer_00320885d7b2",
-  "a": "ليدي جاجا",
   "e": "Lady Gaga",
-  "y": "1986",
+  "a": null,
+  "y": null,
   "s": [
    [
     "cz_song_ca913cc7462b",
@@ -2152,6 +2152,18 @@
     0,
     16,
     1
+   ],
+   [
+    "cz_song_d94421ecb7cf",
+    "Cheek to Cheek (Karaoke Version Originally Performed by Tony Bennett & Lady Gaga)",
+    null,
+    175000,
+    [
+     "album"
+    ],
+    0,
+    1,
+    1
    ]
   ],
   "al": [
@@ -2440,6 +2452,16 @@
      176,
      177,
      178
+    ]
+   ],
+   [
+    "cz_album_26c31c72c1b4",
+    "Cheek to Cheek (Karaoke Version Originally Performed by Tony Bennett & Lady Gaga)",
+    null,
+    "Album",
+    null,
+    [
+     358
     ]
    ]
   ]

@@ -1,9 +1,9 @@
 {
  "s": {
   "i": "cz_singer_2d3e4ab11a85",
-  "a": "برونو مارس",
   "e": "Bruno Mars",
-  "y": "1985",
+  "a": null,
+  "y": null,
   "s": [
    [
     "cz_song_e63e7063e959",
@@ -340,6 +340,246 @@
     0,
     8,
     1
+   ],
+   [
+    "cz_song_0bb4d5e60cd9",
+    "Grenade",
+    null,
+    222000,
+    [
+     "album"
+    ],
+    0,
+    1,
+    1
+   ],
+   [
+    "cz_song_e359eda47431",
+    "Just the Way You Are",
+    null,
+    220000,
+    [
+     "album"
+    ],
+    0,
+    2,
+    1
+   ],
+   [
+    "cz_song_7fda5daaa7bd",
+    "Our First Time",
+    null,
+    243000,
+    [
+     "album"
+    ],
+    0,
+    3,
+    1
+   ],
+   [
+    "cz_song_bb797e95a3d2",
+    "Runaway Baby",
+    null,
+    148000,
+    [
+     "album"
+    ],
+    0,
+    4,
+    1
+   ],
+   [
+    "cz_song_96fb33a025ea",
+    "The Lazy Song",
+    null,
+    189000,
+    [
+     "album"
+    ],
+    0,
+    5,
+    1
+   ],
+   [
+    "cz_song_ba7d576e747f",
+    "Marry You",
+    null,
+    230000,
+    [
+     "album"
+    ],
+    0,
+    6,
+    1
+   ],
+   [
+    "cz_song_1d8fdb98e3a7",
+    "Talking to the Moon",
+    null,
+    217000,
+    [
+     "album"
+    ],
+    0,
+    7,
+    1
+   ],
+   [
+    "cz_song_2ba14b71eea1",
+    "Liquor Store Blues (feat. Damian Marley)",
+    null,
+    229000,
+    [
+     "album"
+    ],
+    0,
+    8,
+    1
+   ],
+   [
+    "cz_song_6ee18c7f835d",
+    "Count on Me",
+    null,
+    197000,
+    [
+     "album"
+    ],
+    0,
+    9,
+    1
+   ],
+   [
+    "cz_song_a90956167444",
+    "The Other Side (feat. CeeLo Green and B.o.B)",
+    null,
+    228000,
+    [
+     "album"
+    ],
+    0,
+    10,
+    1
+   ],
+   [
+    "cz_song_d796e31dd387",
+    "Silk Sonic Intro",
+    null,
+    63000,
+    [
+     "album"
+    ],
+    0,
+    1,
+    1
+   ],
+   [
+    "cz_song_5b922469664c",
+    "Leave The Door Open",
+    null,
+    242000,
+    [
+     "album"
+    ],
+    0,
+    2,
+    1
+   ],
+   [
+    "cz_song_8847a8dc46ad",
+    "Fly As Me",
+    null,
+    219000,
+    [
+     "album"
+    ],
+    0,
+    3,
+    1
+   ],
+   [
+    "cz_song_8fcbe25a24e7",
+    "After Last Night (with Thundercat & Bootsy Collins)",
+    null,
+    249000,
+    [
+     "album"
+    ],
+    0,
+    4,
+    1
+   ],
+   [
+    "cz_song_ede7c1078669",
+    "Smokin Out The Window",
+    null,
+    197000,
+    [
+     "album"
+    ],
+    0,
+    5,
+    1
+   ],
+   [
+    "cz_song_0b64ef6daeef",
+    "Put On A Smile",
+    null,
+    255000,
+    [
+     "album"
+    ],
+    0,
+    6,
+    1
+   ],
+   [
+    "cz_song_8c5088cd0743",
+    "777",
+    null,
+    165000,
+    [
+     "album"
+    ],
+    0,
+    7,
+    1
+   ],
+   [
+    "cz_song_0e234669a890",
+    "Skate",
+    null,
+    203000,
+    [
+     "album"
+    ],
+    0,
+    8,
+    1
+   ],
+   [
+    "cz_song_7df13d18bf00",
+    "Love's Train",
+    null,
+    307000,
+    [
+     "album"
+    ],
+    0,
+    9,
+    1
+   ],
+   [
+    "cz_song_3b4403c846a7",
+    "Blast Off",
+    null,
+    284000,
+    [
+     "album"
+    ],
+    0,
+    10,
+    1
    ]
   ],
   "al": [
@@ -396,6 +636,44 @@
      25,
      26,
      27
+    ]
+   ],
+   [
+    "cz_album_b4c9008c1284",
+    "An Evening With Silk Sonic",
+    null,
+    "Album",
+    null,
+    [
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85
+    ]
+   ],
+   [
+    "cz_album_b08d9157f25e",
+    "Doo-Wops & Hooligans",
+    null,
+    "Album",
+    null,
+    [
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
     ]
    ]
   ]

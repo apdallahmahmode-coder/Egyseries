@@ -1,9 +1,9 @@
 {
  "s": {
   "i": "cz_singer_39d51bf37d1e",
-  "a": "دريك",
   "e": "Drake",
-  "y": "1986",
+  "a": null,
+  "y": null,
   "s": [
    [
     "cz_song_c57d2da2686a",
@@ -2836,6 +2836,258 @@
     0,
     14,
     1
+   ],
+   [
+    "cz_song_487fef4b261d",
+    "CN TOWER",
+    null,
+    241000,
+    [
+     "album"
+    ],
+    0,
+    1,
+    1
+   ],
+   [
+    "cz_song_d1b4c898d3c5",
+    "MOTH BALLS",
+    null,
+    212000,
+    [
+     "album"
+    ],
+    0,
+    2,
+    1
+   ],
+   [
+    "cz_song_248a12e8127e",
+    "SOMETHING ABOUT YOU",
+    null,
+    218000,
+    [
+     "album"
+    ],
+    0,
+    3,
+    1
+   ],
+   [
+    "cz_song_d84577dced01",
+    "CRYING IN CHANEL",
+    null,
+    199000,
+    [
+     "album"
+    ],
+    0,
+    4,
+    1
+   ],
+   [
+    "cz_song_671069d8da0f",
+    "SPIDER-MAN SUPERMAN",
+    null,
+    203000,
+    [
+     "album"
+    ],
+    0,
+    5,
+    1
+   ],
+   [
+    "cz_song_ad6aa4ef9de6",
+    "DEEPER",
+    null,
+    172000,
+    [
+     "album"
+    ],
+    0,
+    6,
+    1
+   ],
+   [
+    "cz_song_5bda0240d7a2",
+    "SMALL TOWN FAME",
+    null,
+    148000,
+    [
+     "album"
+    ],
+    0,
+    7,
+    1
+   ],
+   [
+    "cz_song_6286bcad7498",
+    "PIMMIE'S DILEMMA",
+    null,
+    118000,
+    [
+     "album"
+    ],
+    0,
+    8,
+    1
+   ],
+   [
+    "cz_song_7b46c94bb9de",
+    "BRIAN STEEL",
+    null,
+    111000,
+    [
+     "album"
+    ],
+    0,
+    9,
+    1
+   ],
+   [
+    "cz_song_a0f743a4cfad",
+    "GIMME A HUG",
+    null,
+    193000,
+    [
+     "album"
+    ],
+    0,
+    10,
+    1
+   ],
+   [
+    "cz_song_758b1f52a57f",
+    "RAINING IN HOUSTON",
+    null,
+    244000,
+    [
+     "album"
+    ],
+    0,
+    11,
+    1
+   ],
+   [
+    "cz_song_5f81659e16dd",
+    "LASERS",
+    null,
+    198000,
+    [
+     "album"
+    ],
+    0,
+    12,
+    1
+   ],
+   [
+    "cz_song_d3a886e7ecc5",
+    "MEET YOUR PADRE",
+    null,
+    271000,
+    [
+     "album"
+    ],
+    0,
+    13,
+    1
+   ],
+   [
+    "cz_song_a9c83dcc0394",
+    "NOKIA",
+    null,
+    241000,
+    [
+     "album"
+    ],
+    0,
+    14,
+    1
+   ],
+   [
+    "cz_song_b4c7e04a1835",
+    "DIE TRYING",
+    null,
+    195000,
+    [
+     "album"
+    ],
+    0,
+    15,
+    1
+   ],
+   [
+    "cz_song_4673037ce26d",
+    "SOMEBODY LOVES ME",
+    null,
+    182000,
+    [
+     "album"
+    ],
+    0,
+    16,
+    1
+   ],
+   [
+    "cz_song_2d51294b1225",
+    "CELIBACY",
+    null,
+    235000,
+    [
+     "album"
+    ],
+    0,
+    17,
+    1
+   ],
+   [
+    "cz_song_4569844f619a",
+    "OMW",
+    null,
+    233000,
+    [
+     "album"
+    ],
+    0,
+    18,
+    1
+   ],
+   [
+    "cz_song_9e99f2e46de3",
+    "GLORIOUS",
+    null,
+    205000,
+    [
+     "album"
+    ],
+    0,
+    19,
+    1
+   ],
+   [
+    "cz_song_74b6d26bd4bf",
+    "WHEN HE'S GONE",
+    null,
+    209000,
+    [
+     "album"
+    ],
+    0,
+    20,
+    1
+   ],
+   [
+    "cz_song_955e6608b23f",
+    "GREEDY",
+    null,
+    386000,
+    [
+     "album"
+    ],
+    0,
+    21,
+    1
    ]
   ],
   "al": [
@@ -2940,26 +3192,6 @@
     ]
    ],
    [
-    "cz_album_1e39f9a200d8",
-    "What a Time to Be Alive",
-    null,
-    "Album",
-    "2015",
-    [
-     64,
-     65,
-     66,
-     67,
-     68,
-     69,
-     70,
-     71,
-     72,
-     73,
-     74
-    ]
-   ],
-   [
     "cz_album_e3d454a62c6b",
     "If You're Reading This It's Too Late",
     null,
@@ -2983,6 +3215,26 @@
      89,
      90,
      91
+    ]
+   ],
+   [
+    "cz_album_1e39f9a200d8",
+    "What a Time to Be Alive",
+    null,
+    "Album",
+    "2015",
+    [
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74
     ]
    ],
    [
@@ -3096,29 +3348,6 @@
     ]
    ],
    [
-    "cz_album_df189ef0a2fb",
-    "Honestly, Nevermind",
-    null,
-    "Album",
-    "2022",
-    [
-     166,
-     167,
-     168,
-     169,
-     170,
-     171,
-     172,
-     173,
-     174,
-     175,
-     176,
-     177,
-     178,
-     179
-    ]
-   ],
-   [
     "cz_album_71b98cf04a6c",
     "Her Loss",
     null,
@@ -3141,6 +3370,29 @@
      193,
      194,
      195
+    ]
+   ],
+   [
+    "cz_album_df189ef0a2fb",
+    "Honestly, Nevermind",
+    null,
+    "Album",
+    "2022",
+    [
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179
     ]
    ],
    [
@@ -3208,6 +3460,36 @@
      233,
      234,
      235
+    ]
+   ],
+   [
+    "cz_album_7ee20467308d",
+    "$ome $exy $ongs 4 U",
+    null,
+    "Album",
+    null,
+    [
+     472,
+     473,
+     474,
+     475,
+     476,
+     477,
+     478,
+     479,
+     480,
+     481,
+     482,
+     483,
+     484,
+     485,
+     486,
+     487,
+     488,
+     489,
+     490,
+     491,
+     492
     ]
    ]
   ]
