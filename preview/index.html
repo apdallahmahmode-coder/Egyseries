@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b493';
+var BUILD='2026-12-15b494';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5183,6 +5183,14 @@ function czQSheet(id,mode){
     var U2=null; try{ U2=M2.user() }catch(e){}
     if(!U2){ try{ M2.toast('سجّل دخولك الأول عشان يتحفظ اللي هتكتبه'); M2.goAccount() }catch(e){} msg.textContent='محتاج تسجّل دخولك الأول'; return }
     M=M2; U=U2;
+    /* b494: حماية — ممنوع نحفظ تقييم/مراجعة على معرّف غير اللي الصفحة بترسمه دلوقتي */
+    var _pageId=null;
+    try{ _pageId=(window.WCUR&&String(window.WCUR))||((location.hash||'').match(/^#\/w\/(.+)$/)||[])[1]||null }catch(e){}
+    if(_pageId && String(id)!==String(_pageId) && String(canonWid(id))!==String(canonWid(_pageId))){
+      msg.textContent='الصفحة اتغيّرت — افتح العمل تاني وقيّمه.';
+      try{ M2.toast('معلش، الصفحة اتغيّرت — افتح العمل تاني وقيّمه') }catch(e){}
+      return;
+    }
     var kind='film'; try{ var h0=document.getElementById('czRevWork'); if(h0&&h0.getAttribute('data-kind')) kind=h0.getAttribute('data-kind') }catch(e){}
     var rid=czRid(U.uid,id);
     msg.textContent='بيتحفظ…';
@@ -5392,6 +5400,10 @@ function paintBtn(b){
 function paintAllQA(){ document.querySelectorAll('[data-qact]').forEach(paintBtn) }
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-qact]'); if(!b) return;
+  /* RULE (b494): أزرار الرئيسية (هيرو #hkb3/#hkb4) شايلة id العمل المميز وبتفضل في الـDOM
+     وهي مخفية. أي كليك/سكريبت بيلاقيها الأول كان بيقيّم عمل تاني غير اللي على الشاشة.
+     الزرار المخفي ممنوع ينفّذ أي إجراء. */
+  if(b.offsetParent===null) return;
   var id=b.getAttribute('data-id'); if(!id) return;
   e.preventDefault(); e.stopPropagation();
   var k=b.getAttribute('data-qact'), r=rec(id);
@@ -7613,7 +7625,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-66"></script>
+<script type="module" src="social.js?v=2026-12-15-67"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
