@@ -1,0 +1,204 @@
+{
+ "s": {
+  "i": "cz_singer_430087f4e083",
+  "a": "تشابل روان",
+  "e": "Chappell Roan",
+  "y": "1998",
+  "s": [
+   [
+    "cz_song_75e7a37f4d5a",
+    "Femininomenon",
+    null,
+    219711,
+    [
+     "album"
+    ],
+    0,
+    1,
+    1
+   ],
+   [
+    "cz_song_32d352672775",
+    "Red Wine Supernova",
+    null,
+    192721,
+    [
+     "album"
+    ],
+    0,
+    2,
+    1
+   ],
+   [
+    "cz_song_49dba8c296a6",
+    "After Midnight",
+    null,
+    204857,
+    [
+     "album"
+    ],
+    0,
+    3,
+    1
+   ],
+   [
+    "cz_song_89375f3b99dd",
+    "Coffee",
+    null,
+    205520,
+    [
+     "album"
+    ],
+    0,
+    4,
+    1
+   ],
+   [
+    "cz_song_80883de8ed3e",
+    "Casual",
+    null,
+    232796,
+    [
+     "album"
+    ],
+    0,
+    5,
+    1
+   ],
+   [
+    "cz_song_31f78241decd",
+    "Super Graphic Ultra Modern Girl",
+    null,
+    183888,
+    [
+     "album"
+    ],
+    0,
+    6,
+    1
+   ],
+   [
+    "cz_song_c5242d03b611",
+    "HOT TO GO!",
+    null,
+    184841,
+    [
+     "album"
+    ],
+    0,
+    7,
+    1
+   ],
+   [
+    "cz_song_0f55888eb694",
+    "My Kink Is Karma",
+    null,
+    222578,
+    [
+     "album"
+    ],
+    0,
+    8,
+    1
+   ],
+   [
+    "cz_song_748f324653d7",
+    "Picture You",
+    null,
+    187130,
+    [
+     "album"
+    ],
+    0,
+    9,
+    1
+   ],
+   [
+    "cz_song_a9a682cfb650",
+    "Kaleidoscope",
+    null,
+    222651,
+    [
+     "album"
+    ],
+    0,
+    10,
+    1
+   ],
+   [
+    "cz_song_81766f37e0fa",
+    "Pink Pony Club",
+    null,
+    258035,
+    [
+     "album"
+    ],
+    0,
+    11,
+    1
+   ],
+   [
+    "cz_song_6882de836da2",
+    "Naked In Manhattan",
+    null,
+    211058,
+    [
+     "album"
+    ],
+    0,
+    12,
+    1
+   ],
+   [
+    "cz_song_efd601e6d716",
+    "California",
+    null,
+    198089,
+    [
+     "album"
+    ],
+    0,
+    13,
+    1
+   ],
+   [
+    "cz_song_e06f0ab2f8d8",
+    "Guilty Pleasure",
+    null,
+    224584,
+    [
+     "album"
+    ],
+    0,
+    14,
+    1
+   ]
+  ],
+  "al": [
+   [
+    "cz_album_af4d7e040e92",
+    "The Rise and Fall of a Midwest Princess",
+    null,
+    "Album",
+    "2023",
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   ]
+  ]
+ },
+ "alc": {}
+}

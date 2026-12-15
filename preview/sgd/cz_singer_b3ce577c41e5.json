@@ -1,0 +1,178 @@
+{
+ "s": {
+  "i": "cz_singer_b3ce577c41e5",
+  "a": "نيو جينز",
+  "e": "NewJeans",
+  "y": "2022",
+  "s": [
+   [
+    "cz_song_5d4217828228",
+    "Ditto (250 Remix)",
+    null,
+    201867,
+    [
+     "album"
+    ],
+    0,
+    1,
+    1
+   ],
+   [
+    "cz_song_eae22f677e30",
+    "OMG (FRNK Remix)",
+    null,
+    210400,
+    [
+     "album"
+    ],
+    0,
+    2,
+    1
+   ],
+   [
+    "cz_song_01ace6d17392",
+    "Attention (250 Remix)",
+    null,
+    181400,
+    [
+     "album"
+    ],
+    0,
+    3,
+    1
+   ],
+   [
+    "cz_song_3163551c7efa",
+    "Hype Boy (250 Remix)",
+    null,
+    251000,
+    [
+     "album"
+    ],
+    0,
+    4,
+    1
+   ],
+   [
+    "cz_song_3983fed180b2",
+    "Cookie (FRNK Remix)",
+    null,
+    212400,
+    [
+     "album"
+    ],
+    0,
+    5,
+    1
+   ],
+   [
+    "cz_song_f27c67e94178",
+    "Hurt (250 Remix)",
+    null,
+    224000,
+    [
+     "album"
+    ],
+    0,
+    6,
+    1
+   ],
+   [
+    "cz_song_db6f652b976c",
+    "Ditto (250 Remix) [Alternate]",
+    null,
+    201880,
+    [
+     "album"
+    ],
+    0,
+    7,
+    1
+   ],
+   [
+    "cz_song_72d8a14bdfef",
+    "OMG (FRNK Remix) [Alternate]",
+    null,
+    210400,
+    [
+     "album"
+    ],
+    0,
+    8,
+    1
+   ],
+   [
+    "cz_song_be81ece32e8b",
+    "Attention (250 Remix) [Alternate]",
+    null,
+    181400,
+    [
+     "album"
+    ],
+    0,
+    9,
+    1
+   ],
+   [
+    "cz_song_460f95921847",
+    "Hype Boy (250 Remix) [Alternate]",
+    null,
+    251000,
+    [
+     "album"
+    ],
+    0,
+    10,
+    1
+   ],
+   [
+    "cz_song_d1faa8f28694",
+    "Cookie (FRNK Remix) [Alternate]",
+    null,
+    212400,
+    [
+     "album"
+    ],
+    0,
+    11,
+    1
+   ],
+   [
+    "cz_song_6412e5d3bad9",
+    "Hurt (250 Remix) [Alternate]",
+    null,
+    216547,
+    [
+     "album"
+    ],
+    0,
+    12,
+    1
+   ]
+  ],
+  "al": [
+   [
+    "cz_album_23f91e1343a9",
+    "NJWMX",
+    null,
+    "Album",
+    "2023",
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   ]
+  ]
+ },
+ "alc": {}
+}
