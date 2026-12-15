@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b577';
+var BUILD='2026-12-15b578';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7225,11 +7225,13 @@ function boNowHtml(){
   var last3=ds.slice(-3), films=[];
   Object.keys(F).forEach(function(k){
     var f=F[k]; if((f.status||'')!=='now') return;
-    var rs=all.filter(function(r){ return r.f===k });
-    var recent=rs.filter(function(r){ return last3.indexOf(r.d)>=0 });
-    if(!recent.length) return;
+    /* RULE (١٥ ديسمبر، بطلب عبدالله): الفيلم يظهر في تاب الإيراد بس لو ليه صف بأرقام في آخر يوم
+       منشور. قبل كده كان أي فيلم ليه صف في آخر ٣ أيام بيتعرض ولو مالوش رقم النهاردة، ويتكتب
+       مكان الرقم «لسه مفيش أرقام منشورة للفيلم ده» — وده كلام داخلي بيخلي التطبيق يبان ناقص.
+       نفس القاعدة اللي كروت «في دور العرض» بتمشي عليها في paintNowTotals. */
     var best=pub.rows.filter(function(r){ return r.f===k })[0];
-    films.push({k:k,f:f,best:best,rev:best?best.rev:0});
+    if(!best) return;
+    films.push({k:k,f:f,best:best,rev:best.rev||0});
   });
   films.sort(function(a,b){ return b.rev-a.rev });
   if(!films.length) return '<div class="wempty">مفيش أفلام معروضة في البيانات الحالية.</div>';
@@ -7238,7 +7240,7 @@ function boNowHtml(){
     h+='<div class="bonc"><div class="boph">'+esc(x.f.ar||x.f.en||'')+'</div><div style="flex:1;min-width:0">'+
        '<div class="bont">'+esc(x.f.ar||x.f.en||'')+'</div>'+
        '<div class="bons">في السينمات من '+esc(x.f.release_ar||x.f.release||'')+'</div>'+
-       (x.best?('<div class="bonn"><span dir="ltr">'+boNum(x.best.rev)+'</span> ج.م · '+boNum(x.best.tix)+' تذكرة · '+boNum(x.best.cin)+' سينما</div><div class="bonsrc">آخر يوم منشور: '+boDate(x.best.d)+'</div>'):'<div class="bonsrc">لسه مفيش أرقام منشورة للفيلم ده</div>')+
+       '<div class="bonn"><span dir="ltr">'+boNum(x.best.rev)+'</span> ج.م · '+boNum(x.best.tix)+' تذكرة · '+boNum(x.best.cin)+' سينما</div><div class="bonsrc">آخر يوم منشور: '+boDate(x.best.d)+'</div>'+
        (boTotals()[x.k]?('<div class="bonn" style="margin-top:4px"><b dir="ltr">'+boNum(boTotals()[x.k].v)+'</b> ج.م إجمالي لحد '+boDate(boTotals()[x.k].d)+'</div>'):'')+
        '</div></div>';
   });
