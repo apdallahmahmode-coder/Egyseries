@@ -758,13 +758,15 @@ function renderDel() {
     h += '<div class="ln" style="margin-top:6px">لو الحساب نفسه (البريد) مقدرش يتمسح في نفس المرة، هنقولك على طول وإيه اللي فاضل.</div>';
     h += '<div class="drow"><button class="dbtn go" id="czDelGo">أيوة، امسح كل حاجة</button><button class="dbtn no" id="czDelNo">لا، خلاص</button></div>';
   } else {
-    h += '<button class="dbtn" id="czDel">امسح بياناتي</button>';
+    h += '<button class="dbtn" id="czDelAsk">امسح بياناتي</button>';
   }
   h += '<p class="ln">الخطوات بالتفصيل، وإيه اللي بيتمسح وإيه اللي بيفضل، وطريقة الطلب لو مش قادر تدخل حسابك: <a href="delete-account.html" target="_blank" rel="noopener">صفحة حذف الحساب</a>.</p>';
   h += '</div>';
   host.innerHTML = h;
-  const del = $("#czDel");
-  if (del) del.onclick = () => { S.delAsk = true; S.err = ""; S.msg = ""; renderDel(); renderAcct(); };
+  /* b484: الهاندلر كان على الحاوية #czDel (ونفس الـid كان على الزرار جواها)، فأي كليك جوه
+     الكارت كان بيعيد الرسم وبيبلع الكليك على «أيوة». بقى على الزرار نفسه. */
+  const ask = $("#czDelAsk");
+  if (ask) ask.onclick = () => { S.delAsk = true; S.err = ""; S.msg = ""; renderDel(); renderAcct(); };
   const delNo = $("#czDelNo");
   if (delNo) delNo.onclick = () => { S.delAsk = false; renderDel(); };
   const delGo = $("#czDelGo");
@@ -1040,8 +1042,8 @@ function renderAcct() {
     try { const au = await fb(); await au.signOut(S.au); } catch (e) {}
     S.signingOut = false;
   };
-  const del = $("#czDel");
-  if (del) del.onclick = () => { S.delAsk = true; S.err = ""; S.msg = ""; renderAcct(); };
+  const ask2 = $("#czDelAsk");
+  if (ask2) ask2.onclick = () => { S.delAsk = true; S.err = ""; S.msg = ""; renderAcct(); };
   const delNo = $("#czDelNo");
   if (delNo) delNo.onclick = () => { S.delAsk = false; renderAcct(); };
   const delGo = $("#czDelGo");
