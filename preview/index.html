@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b463';
+var BUILD='2026-12-15b464';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6436,9 +6436,13 @@ function anitems(){
   });
   return a;
 }
+/* RULE (١٥ ديسمبر): بوسترات الأنمي المرسومة (أرشيف ١–٢٥) بتتحفظ على جذر cz-assets
+   باسم <id>.webp — كان المسار anime/posters/<id>.jpg بس. بنجرّب الاثنين بالترتيب:
+   cz-assets أولًا (الملفات الجديدة)، ولو مش موجود الرجوع للمسار القديم. */
+function anpurl(id){ return 'https://apdallahmahmode-coder.github.io/cz-assets/'+esc(id)+'.webp' }
 function anpost(x,lazy){
   if(!x||x[6]!==1) return '';
-  var u='anime/posters/'+esc(x[0])+'.jpg';
+  var u=anpurl(x[0]);
   return lazy?'<img data-src="'+u+'" alt="" loading="lazy" decoding="async">':'<img src="'+u+'" alt="" loading="lazy">';
 }
 function anhue(s){ var h=0; for(var i=0;i<String(s).length;i++) h=(h*31+String(s).charCodeAt(i))%360; return h }
@@ -6621,7 +6625,7 @@ function anperson(id){
     if(!AN.idx) return null;
     var a=AN.idx.films;
     for(var i=0;i<a.length;i++) if(a[i][0]===id){ var x=a[i];
-      return {k:'anime',id:id,x:{t:(x[7]||x[1]),y:x[2],i:'f'},img:(x[6]===1?('anime/posters/'+id+'.jpg'):null)} }
+      return {k:'anime',id:id,x:{t:(x[7]||x[1]),y:x[2],i:'f'},img:(x[6]===1?anpurl(id):null)} }
     return null;
   }
   function fxFind(id){
