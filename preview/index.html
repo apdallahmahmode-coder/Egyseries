@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b564';
+var BUILD='2026-12-15b565';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4557,7 +4557,13 @@ function czStatsExtra(){
     /* RULE (مراجعة): نفس حقل «شاهدته» بالظبط — قبل كده كان بيعدّ قائمتي والتقييم كمان
        فالرقم كان بيختلف عن تايل «شاهدته» في نفس الشاشة. */
     var r=UST[k]||{}; if(!r.h) continue;
-    var w=byId[wlid(k)]; if(!w) continue;
+    var w=byId[wlid(k)];
+    /* RULE (١٥ ديسمبر، بند ٣): محلّل المكتبة كان بيبني فهرسه من الأفلام والمسلسلات المصرية بس،
+       فالعمل الأجنبي (Q-id) اللي علّمته «شاهدته» ماكانش بيتحسب خالص والتايل يقول «لسه مفيش إحصائيات».
+       بنحلّه بنفس libResolve اللي المكتبة بتستخدمها. */
+    if(!w){ var _rr=null; try{ _rr=libResolve(wlid(k)) }catch(eR){}
+      if(_rr&&_rr.x){ w={i:_rr.id, t:_rr.x.t||'', y:_rr.x.y||'', k:(_rr.wk||( _rr.k==='series'?'series':'film')), c:''} } }
+    if(!w) continue;
     touched.push(w);
     if(w.k==='film') films++; else series++;
   }
@@ -8033,6 +8039,31 @@ document.addEventListener('click',function(e){
     var res=[]; for(var j=0;j<out.length;j++) res.push(out[j].x);
     return res;
   }
+  /* RULE (١٥ ديسمبر، بطلب عبدالله): البحث العام ماكانش بيشمّل الأنمي خالص — المستخدم بيكتب
+     اسم عمل ومايتوقعش إن الأنمي قسم لوحده. الفهرس صفوف [id, title, year, kind, eps, countries, poster, ar]. */
+  function anSearch(q,toks){
+    var a=(window.AN&&AN.idx&&AN.idx.films)||[], out=[];
+    for(var i=0;i<a.length;i++){
+      var z=a[i], n=z._anq;
+      if(n==null){ n=N(String(z[1]||'')+' '+String(z[7]||'')); try{ z._anq=n }catch(eN){} }
+      var ok=true;
+      for(var k=0;k<toks.length;k++){ if(n.indexOf(toks[k])<0){ ok=false; break } }
+      if(!ok) continue;
+      var r=(n.indexOf(q)===0)?0:(((' '+n).indexOf(' '+q)>=0)?1:2);
+      out.push({r:r,i:i,x:z});
+    }
+    out.sort(function(p,q2){ return p.r!==q2.r?p.r-q2.r:(((q2.x[2]||0)-(p.x[2]||0))||String(p.x[1]).localeCompare(String(q2.x[1]),'en')) });
+    var res=[]; for(var j=0;j<out.length;j++) res.push(out[j].x);
+    return res;
+  }
+  function ran(x){
+    var id=String(x[0]), y=x[2], ar=x[7]||'', en=x[1]||'', t=ar||en;
+    var u=(x[6]===1)?anpurl(id):'';
+    var ph2='<span class="gth np"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg>'+(y?('<i>'+E(String(y))+'</i>'):'')+'</span>';
+    var sub=((x[3]==='series')?'مسلسل أنمي':'فيلم أنمي')+(y?(' · '+E(String(y))):'')+((ar&&en)?(' · '+E(en)):'');
+    return '<div class="grow" data-anf="'+E(id)+'">'+(u?'<span class="gth" style="background-image:url('+E(u)+')"></span>':ph2)
+      +'<span class="gtx"><b dir="auto">'+E(t)+'</b><i dir="auto">'+sub+'</i></span></div>';
+  }
   function rfx(x){
     var id=String(x[0]), y=x[2], u=(x[6]===1)?fxPosterURL(id):'';
     var ph2='<span class="gth np"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg>'+(y?('<i>'+E(String(y))+'</i>'):'')+'</span>';
@@ -8087,7 +8118,7 @@ document.addEventListener('click',function(e){
     if(yn!==null&&isNaN(yn)) yn=null;
     var T=G.type, qq=q.length>0, any=qq||yn!==null;
     var toks=qq?q.split(/\s+/).filter(function(t){return t.length>0}):[];
-    var R={work:[],singer:[],alb:[],song:[],art:[],list:[],crew:[],cast:[],fx:[]}, i, x;
+    var R={work:[],singer:[],alb:[],song:[],art:[],list:[],crew:[],cast:[],fx:[],an:[]}, i, x;
     if(any){
       if(T==='all'||T==='work'){ var wl=[];
         for(i=0;i<G.works.length;i++){ x=G.works[i]; if(yn!==null&&parseInt(x.y,10)!==yn) continue; wl.push(x) }
@@ -8109,10 +8140,15 @@ document.addEventListener('click',function(e){
           R.fx=fxSearch(q,toks);
           if(yn!==null) R.fx=R.fx.filter(function(z){ return parseInt(z[2],10)===yn });
         }
+        if((T==='all'||T==='work')&&window.AN&&AN.idx){
+          R.an=anSearch(q,toks);
+          if(yn!==null) R.an=R.an.filter(function(z){ return parseInt(z[2],10)===yn });
+        }
+        if((T==='all'||T==='work')&&qq&&!(window.AN&&AN.idx)){ try{ anload(function(){ if(G.open) run() }) }catch(e){} }
       }
       if((T==='all'||T==='work')&&qq&&!(window.FX&&FX.idx)){ try{ fxload(function(){ if(G.open) run() }) }catch(e){} }
     }
-    var cap=(T==='all')?12:80, total=R.work.length+R.singer.length+R.alb.length+R.song.length+R.art.length+R.list.length+R.crew.length+R.cast.length+R.fx.length;
+    var cap=(T==='all')?12:80, total=R.work.length+R.singer.length+R.alb.length+R.song.length+R.art.length+R.list.length+R.crew.length+R.cast.length+R.fx.length+R.an.length;
     var gm=el('gmeta'); if(gm) gm.textContent=any?(total?total+' نتيجة':''):'';
     if(!any){ host.innerHTML='<div class="gempty">اكتب اسم عمل أو مطرب أو أغنية أو مقال أو قائمة أو مخرج.<br>وبيتحقّق الهمزات و«ي/ى» و«ة/ه» تلقائيًا، وتقدر تحدّد سنة واحدة.</div>'; return }
     if(!total){
@@ -8126,6 +8162,7 @@ document.addEventListener('click',function(e){
     h+=sec('مطربون',R.singer.slice(0,cap).map(rs),R.singer.length,(T==='all'&&R.singer.length>cap)?['singer']:null);
     h+=sec('أعمال',R.work.slice(0,cap).map(rw),R.work.length,(T==='all'&&R.work.length>cap)?['work']:null);
     h+=sec('أعمال أجنبية',R.fx.slice(0,cap).map(rfx),R.fx.length,(T==='all'&&R.fx.length>cap)?['work']:null);
+    h+=sec('أنمي',R.an.slice(0,cap).map(ran),R.an.length,(T==='all'&&R.an.length>cap)?['work']:null);
     h+=sec('أغاني',R.song.slice(0,cap).map(rg),R.song.length,(T==='all'&&R.song.length>cap)?['song']:null);
     h+=sec('ألبومات',R.alb.slice(0,cap).map(ral),R.alb.length,(T==='all'&&R.alb.length>cap)?['alb']:null);
     h+=sec('مقالات',R.art.slice(0,cap).map(ra),R.art.length,(T==='all'&&R.art.length>cap)?['art']:null);
@@ -8163,9 +8200,10 @@ document.addEventListener('click',function(e){
   document.addEventListener('click',function(e){
     /* RULE (١٥ ديسمبر): `data-gfx` (نتايج الأجنبي) كانت ناقصة من قايمة الـclosest، فالفرع اللي
        بينادي fxwork كان مستحيل يشتغل — الصف بيتعرض والدوسة مابتعملش حاجة. */
-    var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gfx],[data-gsing],[data-gsong],[data-gtrk],[data-galbum],[data-galb],[data-gcrew],[data-gmore]'):null;
+    var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gfx],[data-anf],[data-gsing],[data-gsong],[data-gtrk],[data-galbum],[data-galb],[data-gcrew],[data-gmore]'):null;
     if(!t) return;
     if(t.hasAttribute('data-gfx')){ var _fxid=t.getAttribute('data-gfx'); try{ if(window.fxwork) fxwork(_fxid) }catch(errF){} return }
+    if(t.hasAttribute('data-anf')){ var _anid=t.getAttribute('data-anf'); try{ anwork(_anid) }catch(errN){} return }
     if(t.hasAttribute('data-gwork')){ try{ wopen(t.getAttribute('data-gwork')) }catch(err){} return }
     if(t.hasAttribute('data-galb')){ var gAid=t.getAttribute('data-galb')||'', gSg=t.getAttribute('data-gsinger')||'', gTi=t.getAttribute('data-gtitle')||'';
       try{ if(typeof alxLoad==='function'){ alxLoad(function(){ try{ albumOpen(gAid,gSg,gTi) }catch(e3){} }) } else albumOpen(gAid,gSg,gTi) }catch(errA){} return }
