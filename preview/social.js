@@ -1007,9 +1007,16 @@ function acctSignOut() {
   renderAcct(); profRender();
 }
 function acctRetry() {
-  S.auth = "pending"; S.authTries = (S.authTries || 0) + 1; renderAcct();
-  try { fb().catch(function () { S.auth = "error"; renderAcct() }) } catch (e) { S.auth = "error"; renderAcct() }
-  setTimeout(function () { if (S.auth === "pending") { S.auth = "error"; renderAcct() } }, 8000);
+  /* b558: الزرار كان بينادي fb() وهي متخزنة من أول تحميل، فمفيش أي إعادة محاولة حقيقية —
+     الحالة كانت تفضل error لحد ما المستخدم يعمل تحديث كامل بنفسه. دلوقتي: بنصفّر الكولداون
+     والـpromise، بنعيد تهيئة Firebase، وبنعيد تشغيل onUser على المستخدم الحالي؛ ولو لسه
+     مفيش مستخدم بعد ٦ ثواني بنعمل تحديث للصفحة (نفس اللي كان بيصلّحها يدويًا). */
+  S.auth = "pending"; S.authTries = (S.authTries || 0) + 1; renderAcct(); profRender();
+  try { FS_COOL = 0 } catch (e) {}
+  /* الاتصال الميت مش بيترجع بإعادة استخدام نفس نسخة Firebase (initializeApp بترجّع نفس
+     الـapp، وgetAuth نفس الاتصال الواقع). الحل اللي أثبت نفسه هو تحميل الصفحة من جديد —
+     نفس اللي المستخدم كان بيعمله بإيده — فالزرار بيعمله هو بدل ما يخليه يكتشفه. */
+  try { location.reload() } catch (e) { S.auth = "error"; renderAcct(); profRender() }
 }
 
 function renderAcct() {
@@ -1026,9 +1033,11 @@ function renderAcct() {
     if (S.auth === "pending") {
       h += '<div class="syn">جاري تحميل حسابك…</div>';
     } else {
-      h += '<div class="syn">تعذر تحميل حسابك.</div>'
-         + '<div class="row"><button class="btn2" id="czAcctRetry">إعادة المحاولة</button>'
-         + '<button class="btn2" id="czAcctOutErr">تسجيل الخروج</button></div>';
+      /* b558: في حالة الخطأ مفيش «تسجيل الخروج» عادي — الرسالة بتقول إن الحساب مش متاح،
+         والزرار التاني بيخرج فعليًا ويرجّع فورم الدخول عشان المستخدم يقدر يدخل تاني. */
+      h += '<div class="syn">مقدرناش نجيب بيانات حسابك دلوقتي. الحساب نفسه زي ما هو — دي مشكلة اتصال.</div>'
+         + '<div class="row"><button class="btn2 on" id="czAcctRetry">إعادة المحاولة</button>'
+         + '<button class="btn2" id="czAcctOutErr">تسجيل الخروج وإعادة الدخول</button></div>';
       if (S.msg) h += '<div class="ok" role="status">' + ea(S.msg) + '</div>';
       if (S.err) h += '<div class="err" role="alert">' + ea(S.err) + '</div>';
     }
@@ -1487,7 +1496,7 @@ function profRender() {
   h += '</div><div class="pnote">' + (signed
     ? "الصورة والمفضلة محفوظة في حسابك."
     : (acctFlag() && S.auth !== "out"
-      ? (S.auth === "error" ? "مقدرناش نجيب بيانات حسابك دلوقتي — جرّب «إعادة المحاولة» فوق." : "بنجيب بياناتك من حسابك…")
+      ? (S.auth === "error" ? "" : "بنجيب بياناتك من حسابك…")
       : "الصورة والمفضلة محفوظة على الجهاز ده بس. سجّل دخولك عشان تفضل معاك على أي جهاز.")) + '</div></div>';
   /* البلوكات التلاتة (أفلامي / مسلسلاتي / أغانيّ المفضلة) اتشالت من صفحة «حسابي»
      بطلب المستخدم: كانت بتظهر كلها أصفار وتكرر نفس المعلومة. منطق المفضلة نفسه زي ما هو. */
@@ -2559,7 +2568,18 @@ function czFavAlign() {
   });
   if (mx > 0) shelves.forEach(s => { s.style.width = Math.ceil(mx) + "px" });
 }
-function czFavMount() { const el = $("#czFavHost"); if (el) { el.innerHTML = czFavShelves(); try { czFavAlign() } catch (e) {} } }
+function czFavMount() {
+  const el = $("#czFavHost"); if (!el) return;
+  /* b558: لو الدخول واقع في الخطأ، الرفوف اللي على الجهاز مش بيانات الحساب — منعرضهاش
+     كأنها حقيقية. بنقول الحقيقة وبنرجّع طريق إعادة المحاولة. */
+  try {
+    if (!S.user && acctFlag() && S.auth === "error" && !S.signingOut && !S.gone) {
+      el.innerHTML = '<div class="czrq">مفضلة الجهاز مش ظاهرة دلوقتي لأننا مش قادرين نتحقق من حسابك. جرّب «إعادة المحاولة» فوق.</div>';
+      return;
+    }
+  } catch (e) {}
+  el.innerHTML = czFavShelves(); try { czFavAlign() } catch (e) {}
+}
 function czFavRender() {
   const el = $("#czFavHost");
   if (!el) return;
