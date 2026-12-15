@@ -1,1 +1,174 @@
-{"s":{"i":"cz_singer_449e17fcfa73","a":"Marilyne Naaman","e":"Marilyne Naaman","y":null,"s":[["cz_song_bda47d15ad11","Ya Denyi Nsina","يا دنيي نسينا",262000,["single"],0],["cz_song_3cb048164a0f","Taa Neshar Sawa (Humming Version","تعا نسهر سوا",205000,["single"],0],["cz_song_c1ed29aa9938","Taa Neshar Sawa","تعا نسهر سوا",256000,["single"],0],["cz_song_001a7db8422a","Mech Nafs El Chi","مش نفس الشي",225000,["single"],0],["cz_song_3e4e3f54597d","Ana Min","أنا مين",189000,["single"],0],["cz_song_112b6882b6c9","Ana Min (Acoustic","أنا مين",162000,["single"],0],["cz_song_22918ccee767","Nachez (Harp Version","نشاز",189000,["single"],0],["cz_song_e70b0f0148f3","Nachez","نشاز",242000,["single"],0],["cz_song_b44614bf6b1c","Masafi","مسافة",215000,["single"],0],["cz_song_28d023e7e6e9","5 minutes","٥ دقائق",254000,["single"],0],["cz_song_1789ec6b010c","Btetzakari (Lockdown Session","بتتذكري",145000,["single"],0],["cz_song_f75bad40dcc7","Basmet Hitan",null,159000,["single"],0],["cz_song_b347963c8985","Maaloumat Mesh Akidi (Cover","معلومات مش اكيدة",267000,["single"],0]],"al":[["cz_album_0f8024dd5e00","أغانٍ منفردة",null,"Single",null,[0,7,8,11,12,14,15,16,20,22,23,24,25]],["cz_album_df2e775e1746","حفلات مباشرة",null,"Live",null,[1,2,3,4,5,6,9,10,13,17,18,19,21]]],"g":"new"},"alc":{}}
+{
+ "s": {
+  "i": "cz_singer_449e17fcfa73",
+  "e": "Marilyne Naaman",
+  "a": "Marilyne Naaman",
+  "y": null,
+  "s": [
+   [
+    "cz_song_bda47d15ad11",
+    "Ya Denyi Nsina",
+    "يا دنيي نسينا",
+    262000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_3cb048164a0f",
+    "Taa Neshar Sawa (Humming Version",
+    "تعا نسهر سوا",
+    205000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_c1ed29aa9938",
+    "Taa Neshar Sawa",
+    "تعا نسهر سوا",
+    256000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_001a7db8422a",
+    "Mech Nafs El Chi",
+    "مش نفس الشي",
+    225000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_3e4e3f54597d",
+    "Ana Min",
+    "أنا مين",
+    189000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_112b6882b6c9",
+    "Ana Min (Acoustic",
+    "أنا مين",
+    162000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_22918ccee767",
+    "Nachez (Harp Version",
+    "نشاز",
+    189000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_e70b0f0148f3",
+    "Nachez",
+    "نشاز",
+    242000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_b44614bf6b1c",
+    "Masafi",
+    "مسافة",
+    215000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_28d023e7e6e9",
+    "5 minutes",
+    "٥ دقائق",
+    254000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_1789ec6b010c",
+    "Btetzakari (Lockdown Session",
+    "بتتذكري",
+    145000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_f75bad40dcc7",
+    "Basmet Hitan",
+    null,
+    159000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_b347963c8985",
+    "Maaloumat Mesh Akidi (Cover",
+    "معلومات مش اكيدة",
+    267000,
+    [
+     "single"
+    ],
+    0
+   ]
+  ],
+  "al": [
+   [
+    "cz_album_0f8024dd5e00",
+    "أغانٍ منفردة",
+    null,
+    "Single",
+    null,
+    [
+     0,
+     7,
+     8,
+     11,
+     12
+    ]
+   ],
+   [
+    "cz_album_df2e775e1746",
+    "حفلات مباشرة",
+    null,
+    "Live",
+    null,
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     9,
+     10
+    ]
+   ]
+  ]
+ },
+ "alc": {}
+}

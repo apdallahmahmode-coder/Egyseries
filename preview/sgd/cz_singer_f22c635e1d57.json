@@ -1,1 +1,2879 @@
-{"s":{"i":"cz_singer_f22c635e1d57","a":"عبد الحليم حافظ","e":"Abdel Halim Hafez","y":"1929","s":[["cz_song_223a78c13822","Zay El Hawa","زي الهوا",2316000,["single"],0],["cz_song_9f6bfe81ae6d","Haga Ghariba","حاجه غريبه",451721,["album"],0],["cz_song_5c419f397641","Balash Itab",null,709292,["album"],0],["cz_song_46ed5d26d7ab","Lasta Kalbi",null,741212,["album"],0],["cz_song_4260260629a8","Gabbar",null,1251821,["album"],0],["cz_song_0c8a1c0ee861","Ahebbak",null,628193,["album"],0],["cz_song_10eb5aff008d","Ya Halbi Khabbi",null,374000,["album"],0],["cz_song_222f3c3dfc49","Fatet Ganbena","فاتت جنبنا",2957426,["album"],0,{"au":"حسين السيد","co":"محمد عبد الوهاب"}],["cz_song_fc0806a3e01c","Hawel Teftekrny","حاول تفتكرنى",3256000,["album"],0,{"au":"محمد حمزة","co":"بليغ حمدي","ar":"بليغ حمدي"}],["cz_song_fb0ac532e8b7","حبك نار","حبك نار",522306,["album"],0,{"au":"مرسي جميل عزيز","co":"محمد الموجي"}],["cz_song_95795dfc75fe","بتلوموني ليه","بتلوموني ليه",509114,["album"],0],["cz_song_83e9e339f6dd","إسبقني يا قلبي","إسبقني يا قلبي",313431,["album"],0],["cz_song_e137556b26be","في يوم في شهر في سنة","في يوم في شهر في سنة",699233,["album"],0,{"au":"مرسي جميل عزيز","co":"كمال الطويل"}],["cz_song_70de12d0cbea","بحلم بيك","بحلم بيك",540043,["album"],0],["cz_song_a74ea9167a2e","Ehna Kuna Fein","احنا كنا فين",354298,["album"],0],["cz_song_e8ae483ec908","Elly Inshaghalt Aleh","اللى إنشغلت عليه",363152,["album"],0],["cz_song_55e006a02ac2","Kan Fee Zaman",null,414765,["album"],0],["cz_song_31713bbf16ba","Habib Hayati",null,327891,["album"],0],["cz_song_f9f34dbcd635","Haram Ya Nar","حرام يانار",348052,["album"],0,{"au":"حسين السيد"}],["cz_song_8d1488897117","Qouloulou",null,551674,["album"],0],["cz_song_d8a70cdf6b96","El Layali",null,970348,["album"],0],["cz_song_54dca45c8965","Na'am Ya Habibi Na'am",null,537545,["album"],0],["cz_song_73e7619c09f4","أهواك","أهواك",298292,["album"],0,{"au":"حسين السيد","co":"محمد عبد الوهاب"}],["cz_song_80dfdfc4f4f5","عقبالك يوم ميلادك","عقبالك يوم ميلادك",354293,["album"],0],["cz_song_1f90aae74939","يا قلبي يا خالي","يا قلبي يا خالي",296453,["album"],0],["cz_song_9fc6bc697c71","عشانك يا قمر","عشانك يا قمر",195653,["album"],0],["cz_song_200b709b82cf","توبة","توبة",353026,["album"],0,{"au":"حسين السيد","co":"محمد عبد الوهاب"}],["cz_song_0283a3573130","كنت فين","كنت فين",305373,["album"],0],["cz_song_dbf1c682d5b1","أنا ليك على طول","أنا ليك على طول",417133,["album"],0],["cz_song_9cca6e74b196","زي الهوى = Zay El Hawa","زي الهوى",2310000,["album"],0],["cz_song_8ed95c1ed78e","قوللي حاجة = Oulli Haga","قوللي حاجة",767000,["album"],0],["cz_song_e658877d9f32","Mawood","موعود",3356000,["album"],0],["cz_song_bd729e2a9189","قارئة الفنجان","قارئة الفنجان",2609133,["album"],0,{"au":"نزار قباني","co":"محمد الموجي"}],["cz_song_16a1de06ec5b","Awel Marrah Teheb = أول مره تحب","أول مره تحب",222000,["album"],0],["cz_song_5e2f1c60ccef","Ya Qalbi Khabbi = يا قلبي خبي","يا قلبي خبي",374000,["album"],0],["cz_song_6ff661832cdc","Zalamouh = ظلموه","ظلموه",549000,["album"],0],["cz_song_079a283a4a94","Fi Youm Min Al Ayam = فى يوم من الايام","فى يوم من الايام",505000,["album"],0],["cz_song_b4bdb70a63e8","Safeni Mara = صافيني مرة","صافيني مرة",401000,["album"],0],["cz_song_db1648815077","Ashanak Ya Amar = عشانك ياقمر","عشانك ياقمر",199000,["album"],0],["cz_song_0e99e0ca8290","Ala Add El Shouk = على قد الشوق","على قد الشوق",413000,["album"],0],["cz_song_d01b2f1d9152","Al Gawab = الجواب","الجواب",476000,["album"],0],["cz_song_cabb34a133ab","Sawah = سواح","سواح",824000,["album"],0],["cz_song_a0c87b179669","Fi Sekoun el Leil",null,355000,["album"],0],["cz_song_79a82b4859de","Ya Mugramin Ya Ashe'een",null,238000,["album"],0],["cz_song_088841e5ee05","Gana el Hawa","جانا الهوا",742000,["album"],0],["cz_song_2d42223199f9","Isterad el Talaba",null,383000,["album"],0],["cz_song_913cdf728d7c","Gawab","جواب",270240,["album"],0,{"au":"مرسي جميل عزيز"}],["cz_song_19c4484e9494","Betlomoni Leh",null,185186,["album"],0],["cz_song_371d1d5acd39","Halefny","حلفنى",0,["album"],0],["cz_song_6c1f7ad21ba6","Maw'oud",null,178866,["album"],0],["cz_song_2e45a07974e7","Qa Ri Et Al Fingan",null,245746,["album"],0],["cz_song_239ac3cd52a4","Balash Etab","بلاش عتاب",197600,["album"],0],["cz_song_f6d332334c30","Gabar",null,204440,["album"],0],["cz_song_4321fa2766ef","Tekhunoh We Emro Ma Khankom",null,0,["album"],0],["cz_song_4b3fd3b4ecfb","Naam ya Habeby","نعم ياحبيبى نعم",280213,["album"],0],["cz_song_e0ec8befaf52","لا تكذبي (La Takzebi)","لا تكذبي",1128000,["album"],0],["cz_song_419aabe08165","يا هلي - Ya Hali","يا هلي",541000,["album"],0],["cz_song_fb65d784fd05","يا مالكا قلبي - Ya Malikan Kalbi","يا مالكا قلبي",1816000,["album"],0],["cz_song_9ae5ddd4b4ff","لست أدري - Lastu Adri","لست أدري",316000,["album"],0],["cz_song_9269625e523a","يا فرحة السمار - Ya Farhat El Summar","يا فرحة السمار",635000,["album"],0],["cz_song_d1f47d4fd47f","كفاية نورك علي - Kifaia Nourak Alaya","كفاية نورك علي",371000,["album"],0],["cz_song_13d72f04d66b","Rabeeh Shaer",null,864000,["album"],0],["cz_song_b44475403a43","Dehk Welaab",null,550000,["album"],0],["cz_song_a3600bbd9580","Rubbama",null,1092000,["album"],0],["cz_song_d68b6a3b5501","Helou W’Kaddab",null,296000,["album"],0],["cz_song_6dc04d852f11","Lika’a",null,390000,["album"],0],["cz_song_d7dfaf106b7a","وحياة قلبي وأفراحه","وحياة قلبي وأفراحه",0,["album"],0],["cz_song_771c33aa4532","مغرور","مغرور",0,["album"],0],["cz_song_09f249a16106","الحلوة","الحلوة",558000,["album"],0],["cz_song_616a17d4189d","Adok Ya Same Doaya",null,210535,["album"],0],["cz_song_552fd0bbc21a","Akool makoolsh",null,349898,["album"],0],["cz_song_0d327c9ebc91","Law Kont Youm Ala Albi",null,618000,["album"],0],["cz_song_8c395b994694","Awel Marah Teheb",null,0,["album"],0],["cz_song_9ea7f05f5541","Law Kont Youm Ansak","لو كنت يوم انساك",387000,["album"],0,{"au":"مأمون الشناوى"}],["cz_song_96f38b2c3454","Sodfa","صدفه",241000,["album"],0],["cz_song_0d641bcdd534","Beny Oubenak Eih",null,220000,["album"],0],["cz_song_b5da182a890d","Helwe Wa Kaddab",null,295000,["album"],0],["cz_song_c5f6bf29adfd","Mashi el Tariek","ماشي الطريق",259000,["album"],0],["cz_song_6b5ae347a223","Ya Ellah el Kon",null,350000,["album"],0],["cz_song_651874269cfe","Dhak Eid el Nada",null,362000,["album"],0],["cz_song_e10111d01149","Baini We Bain Albi",null,434000,["album"],0],["cz_song_bb52b4d9cb4c","Asmar Ya Asmarani",null,453000,["album"],0],["cz_song_327e32213d8d","Neda el Madi",null,873000,["album"],0],["cz_song_f3c81609f496","Bahlam Be Youm","بحلم بيوم",319000,["album"],0],["cz_song_e7f62a0086fe","Law Kont Yom ala Albi",null,625000,["album"],0],["cz_song_cc43d10f69ba","Kan Fi Zaman",null,412000,["album"],0],["cz_song_85209a9d2e89","Bea' Albak","بيع قلبك",414000,["album"],0],["cz_song_04a9787c0c9c","Abou Ouyon Gareaa",null,547000,["album"],0],["cz_song_44287dd8c732","باحلم بيك","باحلم بيك",541297,["album"],0],["cz_song_cd791cb084f1","خسارة","خسارة",420872,["album"],0],["cz_song_15b7ea10311b","أول مرة","أول مرة",215707,["album"],0],["cz_song_355330766966","تخونوه","تخونوه",416823,["album"],0,{"au":"إسماعيل الحبروك","co":"بليغ حمدي"}],["cz_song_58226622073c","Lika",null,392000,["album"],0],["cz_song_38e958a87711","Ya Khali Al Alb",null,1121000,["album"],0],["cz_song_be4302a7a2ee","Kady el Belag","قاضى البلاج",835000,["album"],0],["cz_song_4ba1cd6c542c","Maddah El Amar","مداح القمر",3073000,["album"],0],["cz_song_9df65e98e576","Wehyat Albi Wafraho",null,276000,["album"],0],["cz_song_f09cb9ffeb45","Magrour",null,653000,["album"],0],["cz_song_8ed95c1ed78e","Oulli Haga",null,764000,["album"],0],["cz_song_d14563269be0","Aai Damait Hozen La",null,3153000,["album"],0],["cz_song_4897f32706d7","بأمر الحب","بأمر الحب",695000,["album"],0],["cz_song_c8072327f47f","كامل الأوصاف","كامل الأوصاف",792000,["album"],0],["cz_song_090fb0f84277","بيني وبينك إيه","بيني وبينك إيه",217000,["album"],0,{"au":"مأمون الشناوي","co":"كمال الطويل"}],["cz_song_e301741db685","خايف مرة أحب","خايف مرة أحب",400000,["album"],0],["cz_song_ecca93078c8b","Heya Bi Heya",null,225493,["other"],0],["cz_song_479d4205b0de","AlachanaK Ya Amar",null,205373,["other"],0],["cz_song_9ba9ff7eafa2","El Helon Hayati",null,486933,["other"],0],["cz_song_34ea735bc25b","Khossan ya garah",null,195600,["other"],0],["cz_song_2e052839b412","Chaghalouni",null,212093,["other"],0],["cz_song_5d4eb413a868","Layek Alek El Khal",null,379400,["other"],0],["cz_song_cf450486fe08","Elgawab",null,408866,["other"],0],["cz_song_3b88f0671bee","مشغول وحياتك Machghoul Wehyatik","مشغول وحياتك",0,["other"],0],["cz_song_f322d37eba6a","تخونوه وعمره ماخانكم Tekhounouh","تخونوه وعمره ماخانكم",0,["other"],0],["cz_song_9aeb2167d5e1","إيه ذنبي إيه Eh Zanbi Eh","إيه ذنبي إيه",0,["other"],0],["cz_song_b16463f496d7","Resala",null,3088146,["album"],0],["cz_song_4ec8a5a367e5","Kariat Al Fengan",null,3377574,["album"],0],["cz_song_c60dd9877f3d","أحضان الحبايب","أحضان الحبايب",927831,["album"],0],["cz_song_74e5761d3e86","يا خلي القلب","يا خلي القلب",639047,["album"],0],["cz_song_3bb816f881e1","الهوا هوايا","الهوا هوايا",456895,["album"],0],["cz_song_af652b51f5bd","Shaghalouni",null,217427,["album"],0],["cz_song_f21ef1b7e79e","Eh Dhanbi Eh",null,399590,["album"],0],["cz_song_23b002ec2919","Khosara Khosara",null,433258,["album"],0],["cz_song_6e6d271f9c67","Rouhi Hayati",null,237719,["album"],0],["cz_song_59327fb249bb","Bokra Wu Ba'dou",null,342283,["album"],0],["cz_song_e79d61557fd3","Akbalak",null,362000,["album"],0],["cz_song_7e8e96f0e3a6","Hiyya di Hiyya",null,208000,["album"],0],["cz_song_ba70b1acec67","El Helw Hayati","الحلو حياتى",228000,["album"],0],["cz_song_32b3be0cdff1","Leih Tishghel Balak",null,221000,["album"],0],["cz_song_7f19b27036fc","لو كنت يوم على قلبي تهون - Law Kont Youm Ala Albi","لو كنت يوم على قلبي تهون",618000,["album"],0],["cz_song_23fe56b746a0","أجمل صدفة - Sodfa","أجمل صدفة",241000,["album"],0],["cz_song_22c914f7ffac","حلو وكداب - Helwe Wa Kaddab","حلو وكداب",295000,["album"],0],["cz_song_aba2b6094765","Al Rissal",null,1521680,["album"],0],["cz_song_406261ac629e","Safini Marra",null,401773,["album"],0],["cz_song_bd4dd581baef","Habibaha",null,1239413,["album"],0],["cz_song_9f9420742d02","Fouk Ek Shouk",null,580520,["album"],0],["cz_song_e1953770a12d","سواح - إن لاقاكم حبيبي","سواح إن لاقاكم حبيبي",0,["other"],0],["cz_song_f2b3116243fe","Fouq Elchouk",null,0,["album"],0],["cz_song_a9c095b804b1","Esbbakni Ya Albi",null,0,["album"],0],["cz_song_067d2c2d6ae6","Nar Hobbak Nar",null,0,["album"],0],["cz_song_ffce9a731db4","El Yalali",null,0,["album"],0],["cz_song_2e84b6d9fb58","Ouloulou",null,0,["album"],0],["cz_song_deeea50260cd","La Takzabi",null,1681000,["album"],0],["cz_song_672f68f6f77c","Ba'd Eih",null,700000,["album"],0],["cz_song_84e0789758d0","Dehk Wa Laab",null,542000,["album"],0],["cz_song_00b94ea5b645","Zalem",null,1025185,["album"],0],["cz_song_73188155535f","Taali Aoolek",null,208000,["album"],0],["cz_song_a0b5be6293cf","Lahn El Wafa","لحن الوفاء",518919,["album"],0],["cz_song_b6e92abb0cc7","Ahenn Elek","أحن إليك",175000,["album"],0],["cz_song_a22e97031495","Hallifni",null,380418,["album"],0],["cz_song_b7c595b7ac64","Ya Seedi Amrak",null,333454,["album"],0],["cz_song_8fc1a3958d2d","Kifaia Noural Alaya",null,371746,["album"],0],["cz_song_48d32a6162cf","A'oul Ma Oulshi",null,359313,["album"],0],["cz_song_7f030745fbaf","Fatoni Altiqy Wa'do",null,486726,["album"],0],["cz_song_da4e67b99f49","Rah",null,495058,["album"],0],["cz_song_e083051005e6","Jawab",null,481737,["album"],0],["cz_song_0e4d9a1d1bbb","Okbalak Yom Miladak",null,402000,["album"],0],["cz_song_681ea578766f","Machghoul Wehyatik",null,208000,["album"],0],["cz_song_d83d4a538216","Eh Zanbi Eh",null,393000,["album"],0],["cz_song_682ed459bf9c","Halefni",null,398000,["album"],0],["cz_song_a13c759f0496","Bi Qalbak",null,395000,["album"],0],["cz_song_a359e42d58bf","Fouk el Shouk = فوق الشوك","فوق الشوك",580000,["album"],0],["cz_song_b1c90c14a222","Ala Hasb Weddad","على حسب وداد قلبى",638000,["album"],0,{"au":"صلاح أبو سالم"}],["cz_song_2fdf329d863b","Day al Kanadil","ضى القناديل",764000,["album"],0],["cz_song_787b356f3f2e","Alway...",null,936000,["album"],0],["cz_song_96ff9d5c5ccd","Aes Alnass",null,455000,["album"],0],["cz_song_727e7a47c33d","Habibati Man Takoon?","حبيبتى من تكون",1817000,["album"],0],["cz_song_d54236172d95","Betloumouni Leh",null,521878,["album"],0],["cz_song_913a109e9608","Esbakni Ya Kalbi",null,351420,["album"],0],["cz_song_643a143bd491","Ehtar khayali","إحتار خيالى",278681,["album"],0],["cz_song_b03bf04df04b","Taala a'oulak","تعالى أقولك",210000,["album"],0],["cz_song_2047000007b9","Lahen El Wafaa",null,517991,["album"],0],["cz_song_990abf6f2eab","La talomny","لا تلومني",186000,["album"],0],["cz_song_bb97e154cc20","Fi Yom Min El-ayam",null,519741,["album"],0],["cz_song_3392b09f5aff","Mashghoul Wehyatik",null,208276,["album"],0],["cz_song_863032095da7","Awal Marah Teheb",null,219758,["album"],0],["cz_song_626f16a9532c","Naam Ya Habibi","هاني شاكر",667306,["album"],0],["cz_song_9b93fac96ccd","Ya'Ibi Khabi",null,373866,["album"],0],["cz_song_9580d3de7cfa","Heya de Heya","هى دى هى",208560,["album"],0],["cz_song_6f160e13a4ce","Alhelo Hayati",null,228680,["album"],0],["cz_song_0dbdd7584436","Ala A'Ad Al-Shouk",null,410906,["album"],0],["cz_song_378fc8238412","Shagalouni",null,215813,["album"],0],["cz_song_14f048b4c58a","Abo A'Alb Khali",null,292933,["album"],0],["cz_song_eb6a406a4493","Rah... Rah","راح راح",475773,["album","other"],0],["cz_song_380123b8938c","Safeni Mara",null,402000,["album"],0],["cz_song_4244924d7d91","Ala Add El Shouk","على قد الشوق",413017,["album"],0],["cz_song_d1bfca239e3f","Sawah","سواح",824720,["album"],0,{"au":"محمد حمزة","co":"بليغ حمدي"}],["cz_song_b40375bf7fb3","Zalamouh","ظلموه",549800,["album"],0],["cz_song_b29cc4feab5f","Awel Marrah Teheb",null,222707,["album"],0],["cz_song_7a5b8898c53e","Al Gawab",null,476493,["album"],0],["cz_song_5e8561d04dbb","Fi Youm Min Al Ayam",null,505627,["album"],0]],"al":[["cz_album_cfdc45e0f7d8","Zay El Hawa",null,"Single",null,[0]],["cz_album_62dfe0c7d882","Maaboudet Al-Jamaheer",null,"Album",1997,[4,5,3,1,2]],["cz_album_c37c4f5885e5","Double Best",null,"Album",2012,[7,6,8]],["cz_album_099b80fa3aa0","Fatet Ganbena",null,"Album",null,[9]],["cz_album_f4c5726f501c","Anthology 1970-1975",null,"Album",2000,[10]],["cz_album_b2c48487f071","أغاني فيلم حكاية حب","أغاني فيلم حكاية حب","Album",1958,[15,12,11,13,14]],["cz_album_adb0a906c7dc","Dalila & Sharea el Hob",null,"Album",1998,[22,21,17,16,20,23,18,19]],["cz_album_a65d8dfee2b7","روائع عبدالحليم 5","روائع عبدالحليم 5","Album",1975,[26,30,27,25,24,29,28]],["cz_album_afd4878b302f","قارئة الفنجان","قارئة الفنجان","Album",1975,[34]],["cz_album_85575548a46b","Zay El Hawa",null,"Album",1996,[31,32]],["cz_album_65d2f980d00e","Mawood",null,"Album",null,[33]],["cz_album_2bfac20e8679","Awel Marrah Teheb = أول مره تحب","Awel Marrah Teheb = أول مره تحب","Album",2021,[41,35,39,44,38,40,43,37,42,36]],["cz_album_5bd59b116c44","Anthology 1965-1969",null,"Album",2000,[45,48,47,46]],["cz_album_7a9b2c508d52","موعود (Mawoud)","موعود (Mawoud)","Album",1971,[49]],["cz_album_3ba453ff5f39","ABD ELHALIM",null,"Album",null,[51,57,55,54,56,59,53,60,52,58,50]],["cz_album_db59563927bd","لا تكذبي (La Takzebi)","لا تكذبي (La Takzebi)","Album",1975,[62,61]],["cz_album_b60872e3aba3","يا مالكا قلبي=Ya Malekan Kalby","يا مالكا قلبي=Ya Malekan Kalby","Album",1973,[64,66,65,63,67]],["cz_album_952c963775bc","Helou W’Kaddab",null,"Album",1996,[71,68,70,69,72]],["cz_album_849c874199a6","أغاني فيلم الخطايا","أغاني فيلم الخطايا","Album",1990,[77,73,75,74,76]],["cz_album_f0a002aa853a","Abd El Halim Hafez",null,"Album",1976,[78,80,79]],["cz_album_af79fa0e0068","Double Best: Abdelhalim Hafez",null,"Album",2012,[7,6,8]],["cz_album_196e7a07e3ac","Maweed Gharam",null,"Album",1996,[81,160,83,154,85,86,82,155,84,156,158,157,159]],["cz_album_aa3aac02bd7c","Mashi el Tariek",null,"Album",1999,[92,89,88,93,87,90,91]],["cz_album_e2f74daee957","Anthology 1955-1959",null,"Album",2000,[98,97,96,94,95]],["cz_album_a8909fb5508a","روائع عبدالحليم 1","روائع عبدالحليم 1","Album",1956,[100,99,102,101,103]],["cz_album_4f86dac60ebc","Mister Abdel Halim Hafez",null,"Album",2000,[105,106,104]],["cz_album_c98974fee440","Abi Foq El Shagara",null,"Album",1997,[107]],["cz_album_9f891287fcc3","Maddah El Amar",null,"Album",1994,[108]],["cz_album_15542cc2999f","Alkhataya",null,"Album",1997,[111,110,109]],["cz_album_51f60cdfbdca","Aai Damait Hozen....La",null,"Album",1999,[112]],["cz_album_d7e3ca0324bb","بأمر الحب","بأمر الحب","Album",1996,[114,113,115,116]],["cz_album_071021272ec2","Ya albi Khabi",null,"Album",null,[122,121,117,124,118,119,123,120]],["cz_album_9059881550ee","العندليب الأسمر عبد الحليم حافظ Abdel Halim Hafez","العندليب الأسمر عبد الحليم حافظ Abdel Halim Hafez","Album",1991,[128,132,126,127,129,130,131,125]],["cz_album_11e627b9d4fc","Resala Men Taht Al Maa",null,"Album",null,[133]],["cz_album_8e6680eb1577","Kariat Al Fengan",null,"Album",null,[134]],["cz_album_cbd8a56171b4","أغاني فيلم أبي فوق الشجرة","أغاني فيلم أبي فوق الشجرة","Album",1968,[137,139,138,135,136]],["cz_album_95e4aa0da109","Ayam We Layali / Fatah Ahlam",null,"Album",1998,[146,141,145,143,142,144,140]],["cz_album_697dd14953c6","Nebtedi Menien El Hikaya (Live)",null,"Album",null,[147]],["cz_album_4994c7c26ab8","Banat El Youm & Ayamna El Helwa",null,"Album",1998,[151,148,150,149,152]],["cz_album_d5a3889d1657","Kariat Al Fengan (Live)",null,"Album",2002,[153]],["cz_album_998cb70dfe15","Abdel Halim Hafez - The Best Of",null,"Album",2000,[161,170,163,168,166,167,164,165,162,169]],["cz_album_ab74ba670849","سواح - إن لاقاكم حبيبي","سواح - إن لاقاكم حبيبي","Album",1966,[171]],["cz_album_c930d364fef1","عبد الحليم حافظ = Abdel Halim Hafez","عبد الحليم حافظ = Abdel Halim Hafez","Album",1990,[176,172,174,175,173]],["cz_album_ddb185870f62","Anthology 1960-1964",null,"Album",2000,[177]],["cz_album_3d3a83b8989c","Yom Min Omri",null,"Album",1999,[179,178]],["cz_album_87d939939b4a","Anthology 1950-1954",null,"Album",2000,[183,182,180,184,181]],["cz_album_380c82d30e16","Layali El Hob / El Banat Wel Saif",null,"Album",1998,[191,189,185,186,188,187,190]],["cz_album_82c9ee369208","Bahlam Bik",null,"Album",1991,[195,196,193,192,194]],["cz_album_6b687cb56ddc","Hafiz = حافظ","Hafiz = حافظ","Album",2000,[198,197]],["cz_album_c5690973ea8d","على حسب وداد قلبي","على حسب وداد قلبي","Single",1966,[199]],["cz_album_843b992a1376","Ala Hasb Weddad",null,"Album",1996,[179,203,200,201,202]],["cz_album_d8829cd863c3","Hawel Teftekerny",null,"Album",1996,[204]],["cz_album_942ee201eae8","Habibati Man Takoon & Habibaha",null,"Album",1999,[205]],["cz_album_b743d78395e9","Hikayet Hob",null,"Album",1998,[206,208,207]],["cz_album_66d0a5190d32","Lahen El Wafaa / El Wesada Al Khalia",null,"Album",2000,[212,214,210,217,211,216,215,213,209]],["cz_album_5c597a512dd5","عبد الحليم حافظ","عبد الحليم حافظ","Album",null,[224,223,221,218,220,219,222]]]},"alc":{}}
+{
+ "s": {
+  "i": "cz_singer_f22c635e1d57",
+  "e": "Abdel Halim Hafez",
+  "a": "عبد الحليم حافظ",
+  "y": "1929",
+  "s": [
+   [
+    "cz_song_223a78c13822",
+    "Zay El Hawa",
+    "زي الهوا",
+    2316000,
+    [
+     "single"
+    ],
+    0
+   ],
+   [
+    "cz_song_9f6bfe81ae6d",
+    "Haga Ghariba",
+    "حاجه غريبه",
+    451721,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_5c419f397641",
+    "Balash Itab",
+    null,
+    709292,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_46ed5d26d7ab",
+    "Lasta Kalbi",
+    null,
+    741212,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_4260260629a8",
+    "Gabbar",
+    null,
+    1251821,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_0c8a1c0ee861",
+    "Ahebbak",
+    null,
+    628193,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_10eb5aff008d",
+    "Ya Halbi Khabbi",
+    null,
+    374000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_222f3c3dfc49",
+    "Fatet Ganbena",
+    "فاتت جنبنا",
+    2957426,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "حسين السيد",
+     "co": "محمد عبد الوهاب"
+    }
+   ],
+   [
+    "cz_song_fc0806a3e01c",
+    "Hawel Teftekrny",
+    "حاول تفتكرنى",
+    3256000,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "محمد حمزة",
+     "co": "بليغ حمدي",
+     "ar": "بليغ حمدي"
+    }
+   ],
+   [
+    "cz_song_fb0ac532e8b7",
+    "حبك نار",
+    "حبك نار",
+    522306,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "مرسي جميل عزيز",
+     "co": "محمد الموجي"
+    }
+   ],
+   [
+    "cz_song_95795dfc75fe",
+    "بتلوموني ليه",
+    "بتلوموني ليه",
+    509114,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_83e9e339f6dd",
+    "إسبقني يا قلبي",
+    "إسبقني يا قلبي",
+    313431,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_e137556b26be",
+    "في يوم في شهر في سنة",
+    "في يوم في شهر في سنة",
+    699233,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "مرسي جميل عزيز",
+     "co": "كمال الطويل"
+    }
+   ],
+   [
+    "cz_song_70de12d0cbea",
+    "بحلم بيك",
+    "بحلم بيك",
+    540043,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_a74ea9167a2e",
+    "Ehna Kuna Fein",
+    "احنا كنا فين",
+    354298,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_e8ae483ec908",
+    "Elly Inshaghalt Aleh",
+    "اللى إنشغلت عليه",
+    363152,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_55e006a02ac2",
+    "Kan Fee Zaman",
+    null,
+    414765,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_31713bbf16ba",
+    "Habib Hayati",
+    null,
+    327891,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_f9f34dbcd635",
+    "Haram Ya Nar",
+    "حرام يانار",
+    348052,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "حسين السيد"
+    }
+   ],
+   [
+    "cz_song_8d1488897117",
+    "Qouloulou",
+    null,
+    551674,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_d8a70cdf6b96",
+    "El Layali",
+    null,
+    970348,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_54dca45c8965",
+    "Na'am Ya Habibi Na'am",
+    null,
+    537545,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_73e7619c09f4",
+    "أهواك",
+    "أهواك",
+    298292,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "حسين السيد",
+     "co": "محمد عبد الوهاب"
+    }
+   ],
+   [
+    "cz_song_80dfdfc4f4f5",
+    "عقبالك يوم ميلادك",
+    "عقبالك يوم ميلادك",
+    354293,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_1f90aae74939",
+    "يا قلبي يا خالي",
+    "يا قلبي يا خالي",
+    296453,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_9fc6bc697c71",
+    "عشانك يا قمر",
+    "عشانك يا قمر",
+    195653,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_200b709b82cf",
+    "توبة",
+    "توبة",
+    353026,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "حسين السيد",
+     "co": "محمد عبد الوهاب"
+    }
+   ],
+   [
+    "cz_song_0283a3573130",
+    "كنت فين",
+    "كنت فين",
+    305373,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_dbf1c682d5b1",
+    "أنا ليك على طول",
+    "أنا ليك على طول",
+    417133,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_9cca6e74b196",
+    "زي الهوى = Zay El Hawa",
+    "زي الهوى",
+    2310000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_8ed95c1ed78e",
+    "قوللي حاجة = Oulli Haga",
+    "قوللي حاجة",
+    767000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_e658877d9f32",
+    "Mawood",
+    "موعود",
+    3356000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_bd729e2a9189",
+    "قارئة الفنجان",
+    "قارئة الفنجان",
+    2609133,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "نزار قباني",
+     "co": "محمد الموجي"
+    }
+   ],
+   [
+    "cz_song_16a1de06ec5b",
+    "Awel Marrah Teheb = أول مره تحب",
+    "أول مره تحب",
+    222000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_5e2f1c60ccef",
+    "Ya Qalbi Khabbi = يا قلبي خبي",
+    "يا قلبي خبي",
+    374000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_6ff661832cdc",
+    "Zalamouh = ظلموه",
+    "ظلموه",
+    549000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_079a283a4a94",
+    "Fi Youm Min Al Ayam = فى يوم من الايام",
+    "فى يوم من الايام",
+    505000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_b4bdb70a63e8",
+    "Safeni Mara = صافيني مرة",
+    "صافيني مرة",
+    401000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_db1648815077",
+    "Ashanak Ya Amar = عشانك ياقمر",
+    "عشانك ياقمر",
+    199000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_0e99e0ca8290",
+    "Ala Add El Shouk = على قد الشوق",
+    "على قد الشوق",
+    413000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_d01b2f1d9152",
+    "Al Gawab = الجواب",
+    "الجواب",
+    476000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_cabb34a133ab",
+    "Sawah = سواح",
+    "سواح",
+    824000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_a0c87b179669",
+    "Fi Sekoun el Leil",
+    null,
+    355000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_79a82b4859de",
+    "Ya Mugramin Ya Ashe'een",
+    null,
+    238000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_088841e5ee05",
+    "Gana el Hawa",
+    "جانا الهوا",
+    742000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_2d42223199f9",
+    "Isterad el Talaba",
+    null,
+    383000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_913cdf728d7c",
+    "Gawab",
+    "جواب",
+    270240,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "مرسي جميل عزيز"
+    }
+   ],
+   [
+    "cz_song_19c4484e9494",
+    "Betlomoni Leh",
+    null,
+    185186,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_371d1d5acd39",
+    "Halefny",
+    "حلفنى",
+    0,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_6c1f7ad21ba6",
+    "Maw'oud",
+    null,
+    178866,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_2e45a07974e7",
+    "Qa Ri Et Al Fingan",
+    null,
+    245746,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_239ac3cd52a4",
+    "Balash Etab",
+    "بلاش عتاب",
+    197600,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_f6d332334c30",
+    "Gabar",
+    null,
+    204440,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_4321fa2766ef",
+    "Tekhunoh We Emro Ma Khankom",
+    null,
+    0,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_4b3fd3b4ecfb",
+    "Naam ya Habeby",
+    "نعم ياحبيبى نعم",
+    280213,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_e0ec8befaf52",
+    "لا تكذبي (La Takzebi)",
+    "لا تكذبي",
+    1128000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_419aabe08165",
+    "يا هلي - Ya Hali",
+    "يا هلي",
+    541000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_fb65d784fd05",
+    "يا مالكا قلبي - Ya Malikan Kalbi",
+    "يا مالكا قلبي",
+    1816000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_9ae5ddd4b4ff",
+    "لست أدري - Lastu Adri",
+    "لست أدري",
+    316000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_9269625e523a",
+    "يا فرحة السمار - Ya Farhat El Summar",
+    "يا فرحة السمار",
+    635000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_d1f47d4fd47f",
+    "كفاية نورك علي - Kifaia Nourak Alaya",
+    "كفاية نورك علي",
+    371000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_13d72f04d66b",
+    "Rabeeh Shaer",
+    null,
+    864000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_b44475403a43",
+    "Dehk Welaab",
+    null,
+    550000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_a3600bbd9580",
+    "Rubbama",
+    null,
+    1092000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_d68b6a3b5501",
+    "Helou W’Kaddab",
+    null,
+    296000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_6dc04d852f11",
+    "Lika’a",
+    null,
+    390000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_d7dfaf106b7a",
+    "وحياة قلبي وأفراحه",
+    "وحياة قلبي وأفراحه",
+    0,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_771c33aa4532",
+    "مغرور",
+    "مغرور",
+    0,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_09f249a16106",
+    "الحلوة",
+    "الحلوة",
+    558000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_616a17d4189d",
+    "Adok Ya Same Doaya",
+    null,
+    210535,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_552fd0bbc21a",
+    "Akool makoolsh",
+    null,
+    349898,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_0d327c9ebc91",
+    "Law Kont Youm Ala Albi",
+    null,
+    618000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_8c395b994694",
+    "Awel Marah Teheb",
+    null,
+    0,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_9ea7f05f5541",
+    "Law Kont Youm Ansak",
+    "لو كنت يوم انساك",
+    387000,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "مأمون الشناوى"
+    }
+   ],
+   [
+    "cz_song_96f38b2c3454",
+    "Sodfa",
+    "صدفه",
+    241000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_0d641bcdd534",
+    "Beny Oubenak Eih",
+    null,
+    220000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_b5da182a890d",
+    "Helwe Wa Kaddab",
+    null,
+    295000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_c5f6bf29adfd",
+    "Mashi el Tariek",
+    "ماشي الطريق",
+    259000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_6b5ae347a223",
+    "Ya Ellah el Kon",
+    null,
+    350000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_651874269cfe",
+    "Dhak Eid el Nada",
+    null,
+    362000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_e10111d01149",
+    "Baini We Bain Albi",
+    null,
+    434000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_bb52b4d9cb4c",
+    "Asmar Ya Asmarani",
+    null,
+    453000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_327e32213d8d",
+    "Neda el Madi",
+    null,
+    873000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_f3c81609f496",
+    "Bahlam Be Youm",
+    "بحلم بيوم",
+    319000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_e7f62a0086fe",
+    "Law Kont Yom ala Albi",
+    null,
+    625000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_cc43d10f69ba",
+    "Kan Fi Zaman",
+    null,
+    412000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_85209a9d2e89",
+    "Bea' Albak",
+    "بيع قلبك",
+    414000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_04a9787c0c9c",
+    "Abou Ouyon Gareaa",
+    null,
+    547000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_44287dd8c732",
+    "باحلم بيك",
+    "باحلم بيك",
+    541297,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_cd791cb084f1",
+    "خسارة",
+    "خسارة",
+    420872,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_15b7ea10311b",
+    "أول مرة",
+    "أول مرة",
+    215707,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_355330766966",
+    "تخونوه",
+    "تخونوه",
+    416823,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "إسماعيل الحبروك",
+     "co": "بليغ حمدي"
+    }
+   ],
+   [
+    "cz_song_58226622073c",
+    "Lika",
+    null,
+    392000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_38e958a87711",
+    "Ya Khali Al Alb",
+    null,
+    1121000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_be4302a7a2ee",
+    "Kady el Belag",
+    "قاضى البلاج",
+    835000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_4ba1cd6c542c",
+    "Maddah El Amar",
+    "مداح القمر",
+    3073000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_9df65e98e576",
+    "Wehyat Albi Wafraho",
+    null,
+    276000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_f09cb9ffeb45",
+    "Magrour",
+    null,
+    653000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_8ed95c1ed78e",
+    "Oulli Haga",
+    null,
+    764000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_d14563269be0",
+    "Aai Damait Hozen La",
+    null,
+    3153000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_4897f32706d7",
+    "بأمر الحب",
+    "بأمر الحب",
+    695000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_c8072327f47f",
+    "كامل الأوصاف",
+    "كامل الأوصاف",
+    792000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_090fb0f84277",
+    "بيني وبينك إيه",
+    "بيني وبينك إيه",
+    217000,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "مأمون الشناوي",
+     "co": "كمال الطويل"
+    }
+   ],
+   [
+    "cz_song_e301741db685",
+    "خايف مرة أحب",
+    "خايف مرة أحب",
+    400000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_ecca93078c8b",
+    "Heya Bi Heya",
+    null,
+    225493,
+    [
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_479d4205b0de",
+    "AlachanaK Ya Amar",
+    null,
+    205373,
+    [
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_9ba9ff7eafa2",
+    "El Helon Hayati",
+    null,
+    486933,
+    [
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_34ea735bc25b",
+    "Khossan ya garah",
+    null,
+    195600,
+    [
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_2e052839b412",
+    "Chaghalouni",
+    null,
+    212093,
+    [
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_5d4eb413a868",
+    "Layek Alek El Khal",
+    null,
+    379400,
+    [
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_cf450486fe08",
+    "Elgawab",
+    null,
+    408866,
+    [
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_3b88f0671bee",
+    "مشغول وحياتك Machghoul Wehyatik",
+    "مشغول وحياتك",
+    0,
+    [
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_f322d37eba6a",
+    "تخونوه وعمره ماخانكم Tekhounouh",
+    "تخونوه وعمره ماخانكم",
+    0,
+    [
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_9aeb2167d5e1",
+    "إيه ذنبي إيه Eh Zanbi Eh",
+    "إيه ذنبي إيه",
+    0,
+    [
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_b16463f496d7",
+    "Resala",
+    null,
+    3088146,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_4ec8a5a367e5",
+    "Kariat Al Fengan",
+    null,
+    3377574,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_c60dd9877f3d",
+    "أحضان الحبايب",
+    "أحضان الحبايب",
+    927831,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_74e5761d3e86",
+    "يا خلي القلب",
+    "يا خلي القلب",
+    639047,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_3bb816f881e1",
+    "الهوا هوايا",
+    "الهوا هوايا",
+    456895,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_af652b51f5bd",
+    "Shaghalouni",
+    null,
+    217427,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_f21ef1b7e79e",
+    "Eh Dhanbi Eh",
+    null,
+    399590,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_23b002ec2919",
+    "Khosara Khosara",
+    null,
+    433258,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_6e6d271f9c67",
+    "Rouhi Hayati",
+    null,
+    237719,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_59327fb249bb",
+    "Bokra Wu Ba'dou",
+    null,
+    342283,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_e79d61557fd3",
+    "Akbalak",
+    null,
+    362000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_7e8e96f0e3a6",
+    "Hiyya di Hiyya",
+    null,
+    208000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_ba70b1acec67",
+    "El Helw Hayati",
+    "الحلو حياتى",
+    228000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_32b3be0cdff1",
+    "Leih Tishghel Balak",
+    null,
+    221000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_7f19b27036fc",
+    "لو كنت يوم على قلبي تهون - Law Kont Youm Ala Albi",
+    "لو كنت يوم على قلبي تهون",
+    618000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_23fe56b746a0",
+    "أجمل صدفة - Sodfa",
+    "أجمل صدفة",
+    241000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_22c914f7ffac",
+    "حلو وكداب - Helwe Wa Kaddab",
+    "حلو وكداب",
+    295000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_aba2b6094765",
+    "Al Rissal",
+    null,
+    1521680,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_406261ac629e",
+    "Safini Marra",
+    null,
+    401773,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_bd4dd581baef",
+    "Habibaha",
+    null,
+    1239413,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_9f9420742d02",
+    "Fouk Ek Shouk",
+    null,
+    580520,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_e1953770a12d",
+    "سواح - إن لاقاكم حبيبي",
+    "سواح إن لاقاكم حبيبي",
+    0,
+    [
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_f2b3116243fe",
+    "Fouq Elchouk",
+    null,
+    0,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_a9c095b804b1",
+    "Esbbakni Ya Albi",
+    null,
+    0,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_067d2c2d6ae6",
+    "Nar Hobbak Nar",
+    null,
+    0,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_ffce9a731db4",
+    "El Yalali",
+    null,
+    0,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_2e84b6d9fb58",
+    "Ouloulou",
+    null,
+    0,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_deeea50260cd",
+    "La Takzabi",
+    null,
+    1681000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_672f68f6f77c",
+    "Ba'd Eih",
+    null,
+    700000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_84e0789758d0",
+    "Dehk Wa Laab",
+    null,
+    542000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_00b94ea5b645",
+    "Zalem",
+    null,
+    1025185,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_73188155535f",
+    "Taali Aoolek",
+    null,
+    208000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_a0b5be6293cf",
+    "Lahn El Wafa",
+    "لحن الوفاء",
+    518919,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_b6e92abb0cc7",
+    "Ahenn Elek",
+    "أحن إليك",
+    175000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_a22e97031495",
+    "Hallifni",
+    null,
+    380418,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_b7c595b7ac64",
+    "Ya Seedi Amrak",
+    null,
+    333454,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_8fc1a3958d2d",
+    "Kifaia Noural Alaya",
+    null,
+    371746,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_48d32a6162cf",
+    "A'oul Ma Oulshi",
+    null,
+    359313,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_7f030745fbaf",
+    "Fatoni Altiqy Wa'do",
+    null,
+    486726,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_da4e67b99f49",
+    "Rah",
+    null,
+    495058,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_e083051005e6",
+    "Jawab",
+    null,
+    481737,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_0e4d9a1d1bbb",
+    "Okbalak Yom Miladak",
+    null,
+    402000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_681ea578766f",
+    "Machghoul Wehyatik",
+    null,
+    208000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_d83d4a538216",
+    "Eh Zanbi Eh",
+    null,
+    393000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_682ed459bf9c",
+    "Halefni",
+    null,
+    398000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_a13c759f0496",
+    "Bi Qalbak",
+    null,
+    395000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_a359e42d58bf",
+    "Fouk el Shouk = فوق الشوك",
+    "فوق الشوك",
+    580000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_b1c90c14a222",
+    "Ala Hasb Weddad",
+    "على حسب وداد قلبى",
+    638000,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "صلاح أبو سالم"
+    }
+   ],
+   [
+    "cz_song_2fdf329d863b",
+    "Day al Kanadil",
+    "ضى القناديل",
+    764000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_787b356f3f2e",
+    "Alway...",
+    null,
+    936000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_96ff9d5c5ccd",
+    "Aes Alnass",
+    null,
+    455000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_727e7a47c33d",
+    "Habibati Man Takoon?",
+    "حبيبتى من تكون",
+    1817000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_d54236172d95",
+    "Betloumouni Leh",
+    null,
+    521878,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_913a109e9608",
+    "Esbakni Ya Kalbi",
+    null,
+    351420,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_643a143bd491",
+    "Ehtar khayali",
+    "إحتار خيالى",
+    278681,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_b03bf04df04b",
+    "Taala a'oulak",
+    "تعالى أقولك",
+    210000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_2047000007b9",
+    "Lahen El Wafaa",
+    null,
+    517991,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_990abf6f2eab",
+    "La talomny",
+    "لا تلومني",
+    186000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_bb97e154cc20",
+    "Fi Yom Min El-ayam",
+    null,
+    519741,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_3392b09f5aff",
+    "Mashghoul Wehyatik",
+    null,
+    208276,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_863032095da7",
+    "Awal Marah Teheb",
+    null,
+    219758,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_626f16a9532c",
+    "Naam Ya Habibi",
+    "هاني شاكر",
+    667306,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_9b93fac96ccd",
+    "Ya'Ibi Khabi",
+    null,
+    373866,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_9580d3de7cfa",
+    "Heya de Heya",
+    "هى دى هى",
+    208560,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_6f160e13a4ce",
+    "Alhelo Hayati",
+    null,
+    228680,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_0dbdd7584436",
+    "Ala A'Ad Al-Shouk",
+    null,
+    410906,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_378fc8238412",
+    "Shagalouni",
+    null,
+    215813,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_14f048b4c58a",
+    "Abo A'Alb Khali",
+    null,
+    292933,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_eb6a406a4493",
+    "Rah... Rah",
+    "راح راح",
+    475773,
+    [
+     "album",
+     "other"
+    ],
+    0
+   ],
+   [
+    "cz_song_380123b8938c",
+    "Safeni Mara",
+    null,
+    402000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_4244924d7d91",
+    "Ala Add El Shouk",
+    "على قد الشوق",
+    413017,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_d1bfca239e3f",
+    "Sawah",
+    "سواح",
+    824720,
+    [
+     "album"
+    ],
+    0,
+    {
+     "au": "محمد حمزة",
+     "co": "بليغ حمدي"
+    }
+   ],
+   [
+    "cz_song_b40375bf7fb3",
+    "Zalamouh",
+    "ظلموه",
+    549800,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_b29cc4feab5f",
+    "Awel Marrah Teheb",
+    null,
+    222707,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_7a5b8898c53e",
+    "Al Gawab",
+    null,
+    476493,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_5e8561d04dbb",
+    "Fi Youm Min Al Ayam",
+    null,
+    505627,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_da0d30b96621",
+    "Sawah",
+    null,
+    824720,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_c48f0639d6e3",
+    "Fi Youm Min Al Ayam",
+    null,
+    505627,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_ad167bef8027",
+    "Safeni Mara",
+    null,
+    401773,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_0ba716c82375",
+    "Awel Marrah Teheb",
+    null,
+    222707,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_880be48a2792",
+    "Al Gawab",
+    null,
+    476493,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_69cc9424fdec",
+    "Ya Halbi Khabbi",
+    null,
+    374813,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_c2fdd36b8710",
+    "Bahlam Bik",
+    null,
+    442920,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_51cad8884e49",
+    "Tobah",
+    null,
+    361173,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_ba1a31532fc5",
+    "Fouk Ek Shouk",
+    null,
+    580520,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_d51d9d1c54c3",
+    "Ashanak Ya Amar",
+    null,
+    199200,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_6e75b828ad3a",
+    "Zalamouh",
+    null,
+    549800,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_3a0997d50acd",
+    "Ala Add El Shouk",
+    null,
+    413017,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_03ac85ef3c2d",
+    "Ala Hesb Wedad Live",
+    null,
+    636000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_dd893941f65f",
+    "Day El Anadeel",
+    null,
+    765000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_34455624849e",
+    "El Toba Live",
+    null,
+    0,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_da0b5156af59",
+    "El Wayl El Wayl Live",
+    null,
+    936000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_6bed5d020b0f",
+    "Aaaz El Nas",
+    null,
+    455000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_53017292251f",
+    "Sodfa",
+    null,
+    243000,
+    [
+     "album"
+    ],
+    0
+   ],
+   [
+    "cz_song_8db1e87f8bea",
+    "Hawel Teftekerny Live",
+    null,
+    3256000,
+    [
+     "album"
+    ],
+    0
+   ]
+  ],
+  "al": [
+   [
+    "cz_album_cfdc45e0f7d8",
+    "Zay El Hawa",
+    null,
+    "Single",
+    null,
+    [
+     0
+    ]
+   ],
+   [
+    "cz_album_62dfe0c7d882",
+    "Maaboudet Al-Jamaheer",
+    null,
+    "Album",
+    1997,
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   [
+    "cz_album_c37c4f5885e5",
+    "Double Best",
+    null,
+    "Album",
+    2012,
+    [
+     6,
+     7,
+     8
+    ]
+   ],
+   [
+    "cz_album_099b80fa3aa0",
+    "Fatet Ganbena",
+    null,
+    "Album",
+    null,
+    [
+     9
+    ]
+   ],
+   [
+    "cz_album_f4c5726f501c",
+    "Anthology 1970-1975",
+    null,
+    "Album",
+    2000,
+    [
+     10
+    ]
+   ],
+   [
+    "cz_album_b2c48487f071",
+    "أغاني فيلم حكاية حب",
+    "أغاني فيلم حكاية حب",
+    "Album",
+    1958,
+    [
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   ],
+   [
+    "cz_album_adb0a906c7dc",
+    "Dalila & Sharea el Hob",
+    null,
+    "Album",
+    1998,
+    [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ]
+   ],
+   [
+    "cz_album_a65d8dfee2b7",
+    "روائع عبدالحليم 5",
+    "روائع عبدالحليم 5",
+    "Album",
+    1975,
+    [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ]
+   ],
+   [
+    "cz_album_afd4878b302f",
+    "قارئة الفنجان",
+    "قارئة الفنجان",
+    "Album",
+    1975,
+    [
+     34
+    ]
+   ],
+   [
+    "cz_album_85575548a46b",
+    "Zay El Hawa",
+    null,
+    "Album",
+    1996,
+    [
+     31,
+     32
+    ]
+   ],
+   [
+    "cz_album_65d2f980d00e",
+    "Mawood",
+    null,
+    "Album",
+    null,
+    [
+     33
+    ]
+   ],
+   [
+    "cz_album_2bfac20e8679",
+    "Awel Marrah Teheb = أول مره تحب",
+    "Awel Marrah Teheb = أول مره تحب",
+    "Album",
+    2021,
+    [
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44
+    ]
+   ],
+   [
+    "cz_album_5bd59b116c44",
+    "Anthology 1965-1969",
+    null,
+    "Album",
+    2000,
+    [
+     45,
+     46,
+     47,
+     48
+    ]
+   ],
+   [
+    "cz_album_7a9b2c508d52",
+    "موعود (Mawoud)",
+    "موعود (Mawoud)",
+    "Album",
+    1971,
+    [
+     49
+    ]
+   ],
+   [
+    "cz_album_3ba453ff5f39",
+    "ABD ELHALIM",
+    null,
+    "Album",
+    null,
+    [
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60
+    ]
+   ],
+   [
+    "cz_album_db59563927bd",
+    "لا تكذبي (La Takzebi)",
+    "لا تكذبي (La Takzebi)",
+    "Album",
+    1975,
+    [
+     61,
+     62
+    ]
+   ],
+   [
+    "cz_album_b60872e3aba3",
+    "يا مالكا قلبي=Ya Malekan Kalby",
+    "يا مالكا قلبي=Ya Malekan Kalby",
+    "Album",
+    1973,
+    [
+     63,
+     64,
+     65,
+     66,
+     67
+    ]
+   ],
+   [
+    "cz_album_952c963775bc",
+    "Helou W’Kaddab",
+    null,
+    "Album",
+    1996,
+    [
+     68,
+     69,
+     70,
+     71,
+     72
+    ]
+   ],
+   [
+    "cz_album_849c874199a6",
+    "أغاني فيلم الخطايا",
+    "أغاني فيلم الخطايا",
+    "Album",
+    1990,
+    [
+     73,
+     74,
+     75,
+     76,
+     77
+    ]
+   ],
+   [
+    "cz_album_f0a002aa853a",
+    "Abd El Halim Hafez",
+    null,
+    "Album",
+    1976,
+    [
+     78,
+     79,
+     80
+    ]
+   ],
+   [
+    "cz_album_af79fa0e0068",
+    "Double Best: Abdelhalim Hafez",
+    null,
+    "Album",
+    2012,
+    [
+     6,
+     7,
+     8
+    ]
+   ],
+   [
+    "cz_album_196e7a07e3ac",
+    "Maweed Gharam",
+    null,
+    "Album",
+    1996,
+    [
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160
+    ]
+   ],
+   [
+    "cz_album_aa3aac02bd7c",
+    "Mashi el Tariek",
+    null,
+    "Album",
+    1999,
+    [
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93
+    ]
+   ],
+   [
+    "cz_album_e2f74daee957",
+    "Anthology 1955-1959",
+    null,
+    "Album",
+    2000,
+    [
+     94,
+     95,
+     96,
+     97,
+     98
+    ]
+   ],
+   [
+    "cz_album_a8909fb5508a",
+    "روائع عبدالحليم 1",
+    "روائع عبدالحليم 1",
+    "Album",
+    1956,
+    [
+     99,
+     100,
+     101,
+     102,
+     103
+    ]
+   ],
+   [
+    "cz_album_4f86dac60ebc",
+    "Mister Abdel Halim Hafez",
+    null,
+    "Album",
+    2000,
+    [
+     104,
+     105,
+     106
+    ]
+   ],
+   [
+    "cz_album_c98974fee440",
+    "Abi Foq El Shagara",
+    null,
+    "Album",
+    1997,
+    [
+     107
+    ]
+   ],
+   [
+    "cz_album_9f891287fcc3",
+    "Maddah El Amar",
+    null,
+    "Album",
+    1994,
+    [
+     108
+    ]
+   ],
+   [
+    "cz_album_15542cc2999f",
+    "Alkhataya",
+    null,
+    "Album",
+    1997,
+    [
+     109,
+     110,
+     111
+    ]
+   ],
+   [
+    "cz_album_51f60cdfbdca",
+    "Aai Damait Hozen....La",
+    null,
+    "Album",
+    1999,
+    [
+     112
+    ]
+   ],
+   [
+    "cz_album_d7e3ca0324bb",
+    "بأمر الحب",
+    "بأمر الحب",
+    "Album",
+    1996,
+    [
+     113,
+     114,
+     115,
+     116
+    ]
+   ],
+   [
+    "cz_album_071021272ec2",
+    "Ya albi Khabi",
+    null,
+    "Album",
+    null,
+    [
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124
+    ]
+   ],
+   [
+    "cz_album_9059881550ee",
+    "العندليب الأسمر عبد الحليم حافظ Abdel Halim Hafez",
+    "العندليب الأسمر عبد الحليم حافظ Abdel Halim Hafez",
+    "Album",
+    1991,
+    [
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132
+    ]
+   ],
+   [
+    "cz_album_11e627b9d4fc",
+    "Resala Men Taht Al Maa",
+    null,
+    "Album",
+    null,
+    [
+     133
+    ]
+   ],
+   [
+    "cz_album_8e6680eb1577",
+    "Kariat Al Fengan",
+    null,
+    "Album",
+    null,
+    [
+     134
+    ]
+   ],
+   [
+    "cz_album_cbd8a56171b4",
+    "أغاني فيلم أبي فوق الشجرة",
+    "أغاني فيلم أبي فوق الشجرة",
+    "Album",
+    1968,
+    [
+     135,
+     136,
+     137,
+     138,
+     139
+    ]
+   ],
+   [
+    "cz_album_95e4aa0da109",
+    "Ayam We Layali / Fatah Ahlam",
+    null,
+    "Album",
+    1998,
+    [
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146
+    ]
+   ],
+   [
+    "cz_album_697dd14953c6",
+    "Nebtedi Menien El Hikaya (Live)",
+    null,
+    "Album",
+    null,
+    [
+     147
+    ]
+   ],
+   [
+    "cz_album_4994c7c26ab8",
+    "Banat El Youm & Ayamna El Helwa",
+    null,
+    "Album",
+    1998,
+    [
+     148,
+     149,
+     150,
+     151,
+     152
+    ]
+   ],
+   [
+    "cz_album_d5a3889d1657",
+    "Kariat Al Fengan (Live)",
+    null,
+    "Album",
+    2002,
+    [
+     153
+    ]
+   ],
+   [
+    "cz_album_998cb70dfe15",
+    "Abdel Halim Hafez - The Best Of",
+    null,
+    "Album",
+    2000,
+    [
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170
+    ]
+   ],
+   [
+    "cz_album_ab74ba670849",
+    "سواح - إن لاقاكم حبيبي",
+    "سواح - إن لاقاكم حبيبي",
+    "Album",
+    1966,
+    [
+     171
+    ]
+   ],
+   [
+    "cz_album_c930d364fef1",
+    "عبد الحليم حافظ = Abdel Halim Hafez",
+    "عبد الحليم حافظ = Abdel Halim Hafez",
+    "Album",
+    1990,
+    [
+     172,
+     173,
+     174,
+     175,
+     176
+    ]
+   ],
+   [
+    "cz_album_ddb185870f62",
+    "Anthology 1960-1964",
+    null,
+    "Album",
+    2000,
+    [
+     177
+    ]
+   ],
+   [
+    "cz_album_3d3a83b8989c",
+    "Yom Min Omri",
+    null,
+    "Album",
+    1999,
+    [
+     178,
+     179
+    ]
+   ],
+   [
+    "cz_album_87d939939b4a",
+    "Anthology 1950-1954",
+    null,
+    "Album",
+    2000,
+    [
+     180,
+     181,
+     182,
+     183,
+     184
+    ]
+   ],
+   [
+    "cz_album_380c82d30e16",
+    "Layali El Hob / El Banat Wel Saif",
+    null,
+    "Album",
+    1998,
+    [
+     185,
+     186,
+     187,
+     188,
+     189
+    ]
+   ],
+   [
+    "cz_album_82c9ee369208",
+    "Bahlam Bik",
+    null,
+    "Album",
+    1991,
+    []
+   ],
+   [
+    "cz_album_6b687cb56ddc",
+    "Hafiz = حافظ",
+    "Hafiz = حافظ",
+    "Album",
+    2000,
+    [
+     190,
+     191,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200,
+     201
+    ]
+   ],
+   [
+    "cz_album_c5690973ea8d",
+    "على حسب وداد قلبي",
+    "على حسب وداد قلبي",
+    "Single",
+    1966,
+    [
+     199
+    ]
+   ],
+   [
+    "cz_album_843b992a1376",
+    "Ala Hasb Weddad",
+    null,
+    "Album",
+    1996,
+    [
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     179,
+     200,
+     201
+    ]
+   ],
+   [
+    "cz_album_d8829cd863c3",
+    "Hawel Teftekerny",
+    null,
+    "Album",
+    1996,
+    [
+     208,
+     204
+    ]
+   ],
+   [
+    "cz_album_942ee201eae8",
+    "Habibati Man Takoon & Habibaha",
+    null,
+    "Album",
+    1999,
+    [
+     205
+    ]
+   ],
+   [
+    "cz_album_b743d78395e9",
+    "Hikayet Hob",
+    null,
+    "Album",
+    1998,
+    [
+     206,
+     207,
+     208
+    ]
+   ],
+   [
+    "cz_album_66d0a5190d32",
+    "Lahen El Wafaa / El Wesada Al Khalia",
+    null,
+    "Album",
+    2000,
+    []
+   ],
+   [
+    "cz_album_5c597a512dd5",
+    "عبد الحليم حافظ",
+    "عبد الحليم حافظ",
+    "Album",
+    null,
+    []
+   ]
+  ]
+ },
+ "alc": {}
+}
