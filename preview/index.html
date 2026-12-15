@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b539';
+var BUILD='2026-12-15b540';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7882,10 +7882,13 @@ document.addEventListener('click',function(e){
     el('czBkImp').onclick=function(){
       var u=null; try{ u=(window.czSocial&&window.czSocial.user)?window.czSocial.user():null }catch(e){}
       var own=''; try{ own=(window.czSocial&&window.czSocial.libOwner)?(window.czSocial.libOwner()||''):'' }catch(e){}
-      var warn='';
-      if(!u) warn='انت مش مسجّل دخول: اللي هيتارجع هيتحفظ على الجهاز ده بس، ومش هيترفع على أي حساب. سجّل دخول الأول لو عايزه يفضل معاك على أي جهاز.';
-      else if(own && own!=='local' && own!==u.uid) warn='المكتبة اللي على الجهاز ده مسجّلة لحساب تاني. الاستعادة هتدمج فيها وهتختمها بحسابك الحالي.';
-      if(warn && bkAck!==2){ bkAck=2; msg.textContent=warn+' (دوس «استعادة من ملف» تاني لو موافق)'; return }
+      /* RULE (b540): مكتبة الجهاز مربوطة بحساب تاني = المسار مقفول، مش تحذير ودوسة تانية.
+         ممنوع ندمج مكتبة حد أو نعيد نسبتها للحساب الحالي من الواجهة قبل التحقق. المحلي زي ما هو. */
+      if(u && own && own!=='local' && own!==u.uid){
+        msg.textContent='المكتبة اللي على الجهاز ده مسجّلة لحساب تاني، فالاستعادة مقفولة هنا عشان ما ننسبش بيانات حد لحساب مختلف. مكتبتك الحالية زي ما هي. لو المكتبة دي بتاعتك، سجّل خروج وادخل بالحساب بتاعها.';
+        return;
+      }
+      if(!u && bkAck!==2){ bkAck=2; msg.textContent='انت مش مسجّل دخول: اللي هيتارجع هيتحفظ على الجهاز ده بس، ومش هيترفع على أي حساب. سجّل دخول الأول لو عايزه يفضل معاك على أي جهاز. (دوس «استعادة من ملف» تاني لو موافق)'; return }
       bkAck=0;
       var f=el('czBkFile'); if(f){ f.value=''; f.click() }
     };
