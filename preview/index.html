@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b467';
+var BUILD='2026-12-15b468';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -435,7 +435,10 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .ctl{display:flex;align-items:center;gap:8px;margin-top:10px}
 .st{position:relative;display:inline-block;direction:ltr;font-size:15px;line-height:1;letter-spacing:1.5px;cursor:pointer;-webkit-user-select:none;user-select:none}
 .st .stb{color:#4a5468}
-.st .stf{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--ac)}#czUpd{position:static;left:0;right:0;z-index:99999;display:flex;align-items:center;justify-content:center;gap:10px;background:#e8b64a;color:#10141d;font:800 12.5px Alm,sans-serif;padding:9px 12px;box-shadow:0 2px 10px rgba(0,0,0,.4)}#czUpd button{background:#10141d;color:#f6e3b4;border:0;border-radius:8px;padding:6px 14px;font:800 12px Alm,sans-serif;cursor:pointer}.stclr{display:block;margin-top:4px;background:none;border:0;padding:0;font:600 10.5px Alm,sans-serif;color:#8b93a7;text-decoration:underline;cursor:pointer}
+.st .stf{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--ac)}#czUpd{position:static;left:0;right:0;z-index:99999;display:flex;align-items:center;justify-content:center;gap:10px;background:#e8b64a;color:#10141d;font:800 12.5px Alm,sans-serif;padding:9px 12px;box-shadow:0 2px 10px rgba(0,0,0,.4)}#czUpd button{background:#10141d;color:#f6e3b4;border:0;border-radius:8px;padding:6px 14px;font:800 12px Alm,sans-serif;cursor:pointer}
+/* RULE (١٥ ديسمبر): زرار الإشعارات ثابت في أعلى الشمال، فكان بيركب على بانر التحديث.
+   لما البانر يظهر بنزّله بقيمته الحقيقية (متغيّر --czupdh) عشان مايتغطاش. */
+body.czupd-on #czBell{top:calc(10px + var(--czupdh,44px))}.stclr{display:block;margin-top:4px;background:none;border:0;padding:0;font:600 10.5px Alm,sans-serif;color:#8b93a7;text-decoration:underline;cursor:pointer}
 .spacer2{flex:1}
 .ib{background:none;border:0;padding:3px 4px;cursor:pointer;color:#6b7590;display:flex;align-items:center;line-height:0}
 .ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round}
@@ -2414,6 +2417,7 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
       /* RULE (١٥ ديسمبر، من مراجعة b465): البانر كان fixed فوق الهيدر فكان بيغطي عنوان الصفحة
          وزرار الرجوع («البحث» مدفون تحته). بقى أول عنصر في الصفحة، بيدفع المحتوى لتحت. */
       try{ document.body.insertBefore(d, document.body.firstChild) }catch(e){ document.body.appendChild(d) }
+      try{ var _h=d.getBoundingClientRect().height||44; document.documentElement.style.setProperty('--czupdh',_h+'px'); document.body.classList.add('czupd-on') }catch(e){}
       document.getElementById('czUpdBtn').onclick=function(){
         var b=document.getElementById('czUpdBtn'); if(b){ b.disabled=true; b.textContent='بيحدّث…' }
         (async function(){
