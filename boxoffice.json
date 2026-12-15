@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T16:12:40+02:00",
+ "updated_at": "2026-12-15T16:12:40+02:00",
  "days": [
   {
    "d": "2026-11-30",
@@ -98,6 +98,14 @@
    "tickets": 27481,
    "films": 5,
    "src": "figures: cinema-track.com (captured 2026-12-13T16:11). corroborated: Egypt Telegraph 305270 (2026-12-13 12:59) gives Hadoota 3,277,449 and cumulative 205,657,956 to the pound; Masr Times 788398 (12:54) prints the whole day (4,463,743 EGP / 27,481 tickets; Leila 645,284; Wala 247,270; Matloub 216,146; Crybto 77,594; cumulatives 205,657,956 / 47,548,193 / 82,358,039); almasryalyoum 4436700 (Hadoota 3.277m, 19.6k tickets, 73 cinemas, cumulative 205.657m) and 4436886 (Leila 645.2k, 4,118 tickets, 62 cinemas, cumulative 17.868m, credited to distributor Mahmoud El Dafrawy). All five cumulatives equal the published 11 Dec cumulative plus this day's take. rejected: the Film Yard series carried by youm7 7653680 and sahafah24 (Hadoota 3,396,388, Leila 704,957, cumulatives 210m / 38m), arithmetically impossible against the published 11 Dec cumulatives. alraeesnews 351854 rounds Hadoota to '4 million', loose rounding it also used on 11 Dec. Cinema counts and week-on-week change are Cinema Track only."
+  },
+  {
+   "d": "2026-12-13",
+   "published": true,
+   "total": 3315674,
+   "tickets": 20415,
+   "films": 5,
+   "src": "figures: cinema-track.com (captured 2026-12-14T16:11). corroborated: masrtimes 788834 (14 Dec 15:06) matches all five daily takes, the 3,315,674 / 20,415 totals and the Hadoota (208,034,595), Wala and Matloub cumulatives; Leila's cumulative is tracker-only but equals the published 12 Dec cumulative plus its take. Film Yard series (youm7, klyoum, akher.news) rejected as impossible. Cinemas and week-on-week are tracker only."
   }
  ],
  "rows": [
@@ -859,6 +867,61 @@
    "total": 47548193,
    "st": "Now Playing",
    "fetched": "2026-12-13T16:11:30+02:00"
+  },
+  {
+   "d": "2026-12-13",
+   "f": "crybto",
+   "rev": 61656,
+   "tix": 410,
+   "cin": 15,
+   "vs": -40.3,
+   "total": 4656238,
+   "st": "Now Playing",
+   "fetched": "2026-12-14T16:11:20+02:00"
+  },
+  {
+   "d": "2026-12-13",
+   "f": "hadoota",
+   "rev": 2376639,
+   "tix": 14099,
+   "cin": 73,
+   "vs": -31.0,
+   "total": 208034595,
+   "st": "Now Playing",
+   "fetched": "2026-12-14T16:11:20+02:00"
+  },
+  {
+   "d": "2026-12-13",
+   "f": "leila-bazet-khalis",
+   "rev": 499490,
+   "tix": 3248,
+   "cin": 62,
+   "vs": -29.1,
+   "total": 18367852,
+   "st": "Now Playing",
+   "fetched": "2026-12-14T16:11:20+02:00"
+  },
+  {
+   "d": "2026-12-13",
+   "f": "matloub-aaeleyan",
+   "rev": 162844,
+   "tix": 1129,
+   "cin": 43,
+   "vs": -18.4,
+   "total": 82520883,
+   "st": "Now Playing",
+   "fetched": "2026-12-14T16:11:20+02:00"
+  },
+  {
+   "d": "2026-12-13",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 215045,
+   "tix": 1529,
+   "cin": 42,
+   "vs": -19.2,
+   "total": 47763238,
+   "st": "Now Playing",
+   "fetched": "2026-12-14T16:11:20+02:00"
   }
  ],
  "films": {
