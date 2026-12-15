@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b554';
+var BUILD='2026-12-15b555';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4368,15 +4368,22 @@ function sxLoad(cb){
 }
 window.sxLoad=sxLoad;
 function sxChipsTop(x){
+  /* b555: مطرب أجنبي (fx) كان بياخد شيبس البلد/النوع/الميلاد بس، فعدد الأغاني والألبومات
+     كان ناقص من هيدر صفحته. العدّادين بقوا بيتحسبوا لكل الصفحات، والشيبس الخاصة تزيد فوقهم. */
+  var sn;
+  if(x&&x.fx){ sn=(x.n||0) }
+  else { sn=(window.SV&&SV.entries)?(function(){ var n=0; for(var i2=0;i2<SV.entries.length;i2++){ if(!SV.entries[i2].h) n++ } return n })():(x.n||0) }
+  var aln=(x&&x.albums&&x.albums.length)||0;
+  var cnt='<div class="chip3 on">'+(sn?sn+' أغنية':'لسه من غير أغاني')+'</div>'+(aln?'<div class="chip3">'+aln+' ألبوم</div>':'');
   if(x&&x.fx){
-    return (x.co?'<div class="chip3">بلد: '+esc(x.co)+'</div>':'')
+    return cnt+(x.co?'<div class="chip3">بلد: '+esc(x.co)+'</div>':'')
       +(x.ge?'<div class="chip3">النوع: '+esc(x.ge)+'</div>':'')
       +(x.year?'<div class="chip3">مواليد '+esc(String(x.year))+'</div>':'')
       +(x.dy?'<div class="chip3">توفي '+esc(String(x.dy))+'</div>':'');
   }
-  var sn=(window.SV&&SV.entries)?(function(){ var n=0; for(var i=0;i<SV.entries.length;i++){ if(!SV.entries[i].h) n++ } return n })():(x.n||0);
-  return '<div class="chip3 on">'+(sn?sn+' أغنية':'لسه من غير أغاني')+'</div>'+(x.albums.length?'<div class="chip3">'+x.albums.length+' ألبوم</div>':'')+(x.year?'<div class="chip3">مواليد '+x.year+'</div>':'');
+  return cnt+(x.year?'<div class="chip3">مواليد '+x.year+'</div>':'');
 }
+
 /* the singer page is already on screen when the extra songs land: repaint its counts and its
    list in place instead of running the page again (running it again re-pushes the route) */
 function sxPaint(x){
