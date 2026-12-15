@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b573';
+var BUILD='2026-12-15b574';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5313,6 +5313,10 @@ function czQSheet(id,mode){
       try{ window._czMine=window._czMine||{}; window._czMine[id]=stars }catch(e){}
       try{ czRatBump(id,stars) }catch(e){}
       try{ if(window.czRvCache) window.czRvCache.clear(id) }catch(e){}
+      /* RULE (١٥ ديسمبر، من مراجعة عبدالله): كاش مستند المستخدم (١٠ دقايق) كان بيرجّع التقييم
+         القديم بعد الحفظ، فالمستخدم يشوف قيمته القديمة بعد تحديث كامل ويفتكر إن الحفظ فشل.
+         بعد أي حفظ ناجح بنمسح الكاش، والتحميل الجاي بيقرا من السيرفر. */
+      try{ if(M2&&M2.udocDrop) M2.udocDrop(U.uid) }catch(e){}
       msg.textContent = text? 'اتنشرت مراجعتك' : (stars>0? 'اتسجّل تقييمك '+rvNum(Number(stars).toFixed(1))+' من ٥' : 'اتمسح تقييمك');
       try{ M.toast(text?'نشرت مراجعتك':(stars>0?'اتسجّل تقييمك':'اتمسح تقييمك')) }catch(e){}
       var host=document.getElementById('czRevWork');
@@ -7893,7 +7897,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-76"></script>
+<script type="module" src="social.js?v=2026-12-15-77"></script>
 <script type="module" src="community.js?v=2026-12-15-7"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */

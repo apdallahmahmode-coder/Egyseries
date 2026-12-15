@@ -498,7 +498,7 @@ function fsDecFields(f) { const o = {}; Object.keys(f || {}).forEach(k => { o[k]
 /* b556: مستند المستخدم بيتقرأ في كل تحميل صفحة، ومحتواه تقريبًا ثابت. كاش ١٠ دقايق:
    لو النسخة حديثة بنستخدمها من غير أي قراءة، ولو قديمة بنرسمها فورًا ونحدّثها في الخلفية.
    أي كتابة ناجحة على المستند بتمسح الكاش عشان مايبقاش فيه نسخة قديمة. */
-const UDOC_TTL = 600000;
+const UDOC_TTL = 60000;   /* RULE (١٥ ديسمبر): كان ١٠ دقايق، فقيمة تقييم قديمة كانت تفضل تظهر بعد الحفظ. دقيقة كفاية للتوفير ومش بتخبّي الرد. */
 function udocGet(uid) { try { const j = JSON.parse(localStorage.getItem("cz_udoc_" + uid) || "null"); return (j && j.d && j.t) ? j : null } catch (e) { return null } }
 function udocPut(uid, d) { try { localStorage.setItem("cz_udoc_" + uid, JSON.stringify({ t: Date.now(), d: d })) } catch (e) {} }
 function udocDrop(uid) { try { localStorage.removeItem("cz_udoc_" + uid) } catch (e) {} }
@@ -3067,7 +3067,7 @@ else boot();
    the same Firestore reviews the module already reads and writes. Expose just
    those entry points; nothing else changes. */
 window.czSocial = {
-  fb, probePublic, likeState, likeToggle, paintReviews, hash36, toast, goAccount, paintUser, openUser,
+  fb, probePublic, likeState, likeToggle, paintReviews, hash36, toast, goAccount, paintUser, openUser, udocDrop,
   listReviews, saveReview, fsReq, fsRunQuery, fsSave, fsDel,
   czPosts: window.czPosts, czApplyLibMap: window.czApplyLibMap,
   state: S,
