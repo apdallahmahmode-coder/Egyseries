@@ -520,8 +520,12 @@ async function onUser(u) {
   /* RULE (مراجعة): شريط «مكتبتك على الجهاز بس» كان بيفضل ظاهر بعد تسجيل الدخول — بيتشال هنا */
   try { const _sb = document.getElementById("czSignBar"); if (_sb) _sb.remove(); } catch (e) {}
   S.gone = false; S.delAsk = false;
+  /* RULE (١٥ ديسمبر b472، من قراءة الكونسول): `d` كان معرّف بـlet **جوه** الـtry، والسطور اللي
+     بعد الـtry (applyLibMap و czApplyRemote) بتقراه — فكان بيرمي ReferenceError: d is not defined
+     والـcatch بيلقطه، يعني مكتبة الحساب عمرها ما كانت بتتطبّق على الجهاز، وكل اللي بعد السطر ده
+     في onUser (libLoaded + إعادة رسم «حسابي») كان بيتخطّى. التعريف بقى قبل الـtry. */
+  let d = null;
   try {
-    let d = null;
     try {
       const j = await fsReq("/users/" + encodeURIComponent(u.uid), { auth: true });
       d = (j && j.fields) ? fsDecFields(j.fields) : {};
