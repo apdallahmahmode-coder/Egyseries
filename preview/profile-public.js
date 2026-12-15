@@ -47,7 +47,11 @@ export function favsFromContract(f) {
 export function publicPayload(prof) {
   const out = {};
   const nick = (typeof prof.nick === "string" ? prof.nick : "").trim();
-  out.nick = (nick || "عضو").slice(0, NAME_MAX);
+  /* RULE (١٥ ديسمبر، من مراجعة عبدالله): «عضو» كانت بتتكتب في المستند العام نفسه لما الاسم
+     لسه ماوصلش، فالزائر يفتح البروفايل ويلاقي «عضو» بدل الاسم الحقيقي المخزَّن. الاسم الناقص
+     مايتكتبش خالص — القاعدة بترفض اسم فاضي، فالكتابة بترجع false وبنجرّب تاني بعد ما الاسم يوصل.
+     «عضو» فضلت بديل عرض فقط (profileView)، مش بيانات بتتخزّن. */
+  out.nick = nick.slice(0, NAME_MAX);
   const av = (typeof prof.av === "number" && isFinite(prof.av)) ? Math.trunc(prof.av) : 0;
   out.av = Math.min(AVATAR_MAX, Math.max(0, av));
   if (typeof prof.photo === "string" && prof.photo && prof.photo.length <= PHOTO_MAX) out.photo = prof.photo;

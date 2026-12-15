@@ -8,7 +8,7 @@
    only appends to what the app already renders.
    ========================================================================== */
 
-import { publicPayload, readPublicProfile, profileView, validateContract, writePublicProfile } from "./profile-public.js?v=2026-12-15-4";
+import { publicPayload, readPublicProfile, profileView, validateContract, writePublicProfile } from "./profile-public.js?v=2026-12-15-5";
 
 /* محلي فقط: فلاج المحاكي — بيحوّل REST والـSDK على محاكي Firebase. */
 const EMU = (typeof location !== "undefined") && /(^|[?&])emu=1(&|$)/.test(location.search);
@@ -370,6 +370,8 @@ async function pubProfileSync() {
   if (!S.user || !S.db || S.gone) return false;
   /* ممنوع نكتب قبل ما البروفايل يتحمّل: الكتابة بقيم فاضية بتعمل «عضو» فوق اسم المستخدم */
   if (!S.profReady && !S.profSaving) return false;
+  /* b592: ممنوع نكتب مستند عام بلا اسم — ده اللي كان بيخلي الزوار يشوفوا «عضو». */
+  if (!String(PROF.nick || "").trim()) return false;
   try {
     const sdk = await fb();
     const res = await writePublicProfile({
@@ -1153,6 +1155,9 @@ function renderAcct() {
   if (S.err) h += '<div class="err" id="czErr" role="alert">' + ea(S.err) + '</div>';
   if (S.msg) h += '<div class="ok" id="czOk" role="status">' + ea(S.msg) + '</div>';
   h += '<div class="who">مسجّل الدخول: <b dir="ltr">' + ea(S.nick || u.email || "") + '</b></div>';
+  /* RULE (١٥ ديسمبر، طلب عبدالله): مفيش أي حاجة في «حسابي» كانت بتوصل لصفحة البروفايل.
+     زرار «بروفايلي» بيفتح #/u/{uid}، وجانبه زرار بينسخ نفس اللينك للشير. */
+  h += '<div class="row"><button class="btn2 on" id="czMyProf">بروفايلي</button><button class="btn2" id="czCopyProf">انسخ لينك البروفايل</button></div>';
   h += '<div class="syn" id="czSync">' + syncLabel() + '</div>';
   h += '<label>الاسم اللي هيظهر مع مراجعاتك</label>';
   h += '<input id="czNick" maxlength="30" value="' + ea(S.nick) + '" placeholder="اسم مستعار، ما تكتبش اسمك الحقيقي">';
@@ -1165,6 +1170,15 @@ function renderAcct() {
   host.innerHTML = h;
   const _lrb = $("#czLibRetry");
   if (_lrb) _lrb.onclick = function () { try { location.reload() } catch (e) {} };
+  const _mp = $("#czMyProf");
+  if (_mp) _mp.onclick = function () { try { location.hash = '#/u/' + encodeURIComponent(u.uid) } catch (e) {} };
+  const _cp = $("#czCopyProf");
+  if (_cp) _cp.onclick = async function () {
+    const link = location.origin + location.pathname + '#/u/' + encodeURIComponent(u.uid);
+    try { await navigator.clipboard.writeText(link); S.msg = 'اتنسخ لينك البروفايل.'; }
+    catch (e) { S.msg = 'لينك البروفايل: ' + link; }
+    renderAcct();
+  };
   $("#czNickSave").onclick = async () => {
     const v = ($("#czNick").value || "").trim().slice(0, 30);
     /* RULE (مراجعة): مفيش رفض صامت ولا إجباري — الاسم اختياري، ومسحه بيتحفظ فعلاً
