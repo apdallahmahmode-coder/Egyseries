@@ -1369,6 +1369,16 @@ async function likeState(ids) {
   return out;
 }
 
+/* رسالة واحدة لكل فشل كتابة على السيرفر — بتفرّق بين «الخدمة مشغولة» (كوتا/429) وبين فشل عادي */
+function fsErrMsg(e, fallback) {
+  const m = String((e && (e.message || e.status)) || "");
+  if (/RESOURCE_EXHAUSTED|429/i.test(m)) return "الخدمة مشغولة دلوقتي (حد الطلبات) — جرّب بعد شوية";
+  if (/PERMISSION_DENIED|403/i.test(m)) return "مش مسموح بالحفظ دلوقتي";
+  if (/timeout|ETIMEDOUT|network/i.test(m)) return "الشبكة مش مساعدة، جرّب تاني";
+  return fallback || "مقدرناش نحفظ، جرّب تاني";
+}
+window.czFsErrMsg = fsErrMsg;
+
 async function likeToggle(btn) {
   if (!S.user) { toast("سجّل دخولك الأول"); return; }
   const rid = btn.getAttribute("data-rid") || "";
@@ -1387,7 +1397,17 @@ async function likeToggle(btn) {
     /* RULE: الإعجاب بـREST */
     if (wasOn) await fsDel("rlikes/" + encodeURIComponent(docId));
     else await fsSave("rlikes/" + encodeURIComponent(docId), { rid: rid, uid: S.user.uid, ts: Date.now() });
-  } catch (e) { /* quiet: the local state above is what the user sees */ }
+  } catch (e) {
+    /* RULE (١٥ ديسمبر): كان الفشل بيتبلّع والزرار يفضل «معجب» لحد الريفريش، فيضيع الإعجاب
+       والعدّاد يبقى غلط. دلوقتي بنرجّع الحالة زي ما كانت وبنقول السبب. */
+    btn.classList.toggle("on", wasOn);
+    btn.setAttribute("data-on", wasOn ? "1" : "0");
+    if (nEl) nEl.textContent = String(Math.max(0, n));
+    const l2 = lkLocal();
+    if (wasOn) l2[rid] = 1; else delete l2[rid];
+    lkSave(l2);
+    toast(fsErrMsg(e, "مقدرناش نسجّل الإعجاب، جرّب تاني"));
+  }
 }
 
 /* ---------- حجب المستخدمين + بلاغ عن المراجعات (متطلب جوجل بلاي للـUGC) ----------
@@ -1758,7 +1778,7 @@ async function galUpload(host, k, w, file) {
       wid: galDoc(k, w),
       ts: Date.now()
     });
-    /* لو الشبكة أو القواعد رفضت، الـSDK ممكن يفضل معلّق: مؤقت ١٢ ثانية يطلّع رسالة فشل واضحة */
+    /* لو الشبكة أو القواعد رفضت، الـSDK ممكن يفضل معلّق: مؤقت ٣٠ ثانية يطلّع رسالة فشل واضحة */
     const ref = await Promise.race([
       up,
       new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 30000))
@@ -1767,8 +1787,9 @@ async function galUpload(host, k, w, file) {
     say("اترفعت. هتظهر للناس أول ما تتعتمد.");
     await galPaint(host, k, w);
   } catch (e) {
-    say("مقدرناش نرفع الصورة. جرّب تاني بعد شوية.");
-    toast("مقدرناش نرفع الصورة، جرّب تاني");
+    const m = fsErrMsg(e, "مقدرناش نرفع الصورة، جرّب تاني");
+    say(m);
+    toast(m);
   }
 }
 
