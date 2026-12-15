@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b608';
+var BUILD='2026-12-15b609';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2556,6 +2556,9 @@ function czCardFor(im){
     var f=card&&card.getAttribute('data-fid');
     if(f&&window.wfind){ var w=wfind(f); if(w&&w.w){ t=w.w.t||''; y=w.w.y||'' } }
     if(!t&&card){ var te=card.querySelector('.t,.arct,.wct,.ncw b'); if(te) t=te.textContent||''; var ye=card.querySelector('.y,.arcy'); if(ye){ var ym=(ye.textContent||'').match(/\d{4}/); if(ym) y=ym[0] } }
+    /* RULE (١٥ ديسمبر): البوستر اللي بيفشل بسرعة بيوصل الحدث قبل ما الكارت يتم بناؤه،
+       فالعنوان كان بيطلع فاضي والمكان بيبان مربع فاضي. العنوان بقى على الصورة نفسها. */
+    if(!t&&im.getAttribute){ t=im.getAttribute('data-t')||''; if(!y) y=im.getAttribute('data-y')||'' }
   }catch(e2){}
   return ph(t,y);
 }
@@ -3337,7 +3340,11 @@ function clRender(keep){
   var shown=Math.min((CLPAGE+1)*CLPER, out.length);
   var h='';
   for(i=0;i<shown;i++){ var y=out[i];
-    h+='<div class="fc" data-fid="'+esc(y.i)+'"><div class="fb">'+(y.u?'<img class="in" src="'+esc(y.u)+'" alt="" loading="lazy" decoding="async">':ph(y.t,yl(y.y),kindOf(y)))+'</div>'+(y.u?'<div class="t">'+esc(y.t||'')+'</div><div class="y">'+esc(yl(y.y))+'</div>':'')+'</div>';
+    /* RULE (١٥ ديسمبر): أول ١٢ كارت في شبكة الكلاسيكيات بيتحمّلوا فورًا (مش lazy) — الصور الـlazy
+       كانت بتطلع مربعات فاضية في أول صفين في أي لقطة شاشة أو أول تحميل. ولو بوستر فشل، الكارت
+       بيرجع لبديل فيه العنوان بدل مربع فاضي. */
+    var _lz=(i<12)?'':' loading="lazy"';
+    h+='<div class="fc" data-fid="'+esc(y.i)+'"><div class="fb">'+(y.u?'<img class="in" data-t="'+esc(y.t||'')+'" data-y="'+esc(yl(y.y))+'" data-kind="'+esc(kindOf(y))+'" alt=""'+_lz+' decoding="async" src="'+esc(y.u)+'">':ph(y.t,yl(y.y),kindOf(y)))+'</div>'+(y.u?'<div class="t">'+esc(y.t||'')+'</div><div class="y">'+esc(yl(y.y))+'</div>':'')+'</div>';
   }
   if(out.length>shown){ h+='<div class="clmore"><button type="button" onclick="clMore()">حمّل المزيد</button><span>معروض '+shown.toLocaleString('en-US')+' من '+out.length.toLocaleString('en-US')+'</span></div>' }
   host.innerHTML=h||'<div class="lempty"><b>مفيش نتايج</b>جرّب اسم مسلسل أو ممثل أو سنة تانية.</div>';
