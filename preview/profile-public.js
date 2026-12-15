@@ -61,7 +61,12 @@ export async function readPublicProfile(req, uid) {
   try {
     const j = await req("/profiles/" + encodeURIComponent(uid));
     return (j && j.fields) ? j : null;
-  } catch (e) { return null }
+  } catch (e) {
+    /* ٤٠٤ معناها «مفيش مستند عام». أي فشل تاني (شبكة، 429، رد مش مفهوم) مش دليل على
+       إن الشخص ملوش بروفايل — بنرميه للنداء عشان الواجهة تقول «مقدرناش نحمّل» بدل ما تدّعي. */
+    if (e && (e.status === 404 || /not-found|NOT_FOUND/i.test(String(e.message || "")))) return null;
+    throw e;
+  }
 }
 
 /* عرض المرحلة الأولى: اسم، أفاتار، مفضلة. المراجعات من مسارها العام المستقل. */

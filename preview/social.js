@@ -12,7 +12,6 @@ import { publicPayload, readPublicProfile, profileView, validateContract, writeP
 
 /* محلي فقط: فلاج المحاكي — بيحوّل REST والـSDK على محاكي Firebase. */
 const EMU = (typeof location !== "undefined") && /(^|[?&])emu=1(&|$)/.test(location.search);
-const FSR_EMU = "http://127.0.0.1:8090/v1/projects/demo-cz/databases/(default)/documents";
 
 const CFG = {
   apiKey: "AIzaSyAH-9A-j0xQQP6LeYy6ZA1gB17ButGbfa4",
@@ -22,6 +21,9 @@ const CFG = {
   messagingSenderId: "393794597228",
   appId: "1:393794597228:web:3ff830961363e6d6578349"
 };
+/* محلي فقط: نفس مشروع CFG بالظبط — المحاكي بيفصل البيانات لكل project id،
+   فأي اختلاف بين REST والـSDK يخلي الكتابة تروح مكان والقراءة من مكان تاني. */
+const FSR_EMU = "http://127.0.0.1:8090/v1/projects/" + CFG.projectId + "/databases/(default)/documents";
 const FBV = "https://www.gstatic.com/firebasejs/12.6.0/";
 
 const FAVMAX = 100000; /* RULE: المفضلة من غير حد أقصى (رجوع لقرار عبدالله) */
@@ -364,24 +366,47 @@ function profilePayload() {
    بياخد بس الحقول المنشورة أصلًا النهاردة (اسم/صورة/مفضلة) عن طريق `publicPayload`،
    فمفيش أي احتمال يتحط `lib` أو `watched` في مستند عام. مفيش ترحيل جماعي: المستند بيتعمل
    لما صاحب الحساب يحفظ بروفايله أو يفتح بروفايله بنفسه، والباقي بيفضل زي ما هو. */
+const PUBLOG = (window.__pubLog = window.__pubLog || []);
 async function pubProfileSync() {
+  PUBLOG.push("sync:start user=" + !!(S.user) + " db=" + !!(S.db) + " gone=" + !!(S.gone) + " ready=" + !!(S.profReady));
   if (!S.user || !S.db || S.gone) return false;
+  /* ممنوع نكتب قبل ما البروفايل يتحمّل: الكتابة بقيم فاضية بتعمل «عضو» فوق اسم المستخدم */
+  if (!S.profReady && !S.profSaving) return false;
   try {
     const sdk = await fb();
     const res = await writePublicProfile({
       setDoc: sdk.setDoc, doc: sdk.doc, db: S.db, serverTimestamp: sdk.serverTimestamp
     }, S.user.uid, { nick: PROF.nick, av: PROF.av, photo: PROF.photo, favs: PROF.favs });
+    PUBLOG.push("sync:res ok=" + !!res.ok + " why=" + (res.why || ""));
     if (!res.ok) { try { console.warn("pubProfileSync rejected:", res.why) } catch (x) {} }
     return !!res.ok;
-  } catch (e) { try { console.warn("pubProfileSync threw:", e && (e.code || e.message)) } catch (x) {} return false }
+  } catch (e) { PUBLOG.push("sync:threw " + (e && (e.code || e.message))); try { console.warn("pubProfileSync threw:", e && (e.code || e.message)) } catch (x) {} return false }
 }
 /* إنشاء كسول: لو مفيش مستند عام بنعمله من الحقول المنشورة أصلًا، ولو موجود مابنتلمسش.
    بتتنادى أول دخول (من غير ما المستخدم يعمل أي حاجة) وبعد حفظ البروفايل وبفتح البروفايل نفسه. */
 async function pubProfileEnsure() {
-  if (!S.user || !S.db || S.gone) return false;
+  if (!S.user || !S.db || S.gone || !S.profReady) return false;
+  const uid = S.user.uid;
+  if (S.pubEnsuredUid === uid) return false;
+  S.pubEnsuredUid = uid;
+  let d = null;
   try {
-    const j = await readPublicProfile(function (path) { return fsReq(path, { timeout: FS_T }) }, S.user.uid);
-    if (j) return false;
+    const j = await readPublicProfile(function (path) { return fsReq(path, { timeout: FS_T }) }, uid);
+    d = (j && j.fields) ? (fsDecFields(j.fields) || {}) : null;
+    PUBLOG.push("ensure:uid=" + uid.slice(0, 6) + " exists=" + !!d);
+  } catch (e) { PUBLOG.push("ensure:readthrew " + (e && (e.code || e.message))); return false }
+  if (!d) return pubProfileSync();
+  /* المستند موجود: بنقارنه بالحقول المنشورة محليًا. لو مختلف (اسم قديم أو مفضلة قديمة)
+     بنحدّثه؛ لو مطابق مابنلمسوش. المقارنة بعد تحميل البروفايل، مش قبله. */
+  try {
+    const want = publicPayload({ nick: S.nick, av: PROF.av, photo: PROF.photo, favs: PROF.favs });
+    const wf = want.favs || {}, df = (d.favs && typeof d.favs === "object") ? d.favs : {};
+    const same = String(d.nick || "") === want.nick
+      && ((typeof d.av === "number" ? d.av : 0) === want.av)
+      && String(d.photo || "") === String(want.photo || "")
+      && FAVKINDS.every(k => String(df[k] || "") === String(wf[k] || ""));
+    PUBLOG.push("ensure:same=" + same);
+    if (same) return false;
   } catch (e) {}
   return pubProfileSync();
 }
@@ -616,7 +641,8 @@ window.czRvCache = {
 };
 
 async function onUser(u) {
-  if (S.user && u && S.user.uid !== u.uid) S.pubEnsured = false;
+  if (S.user && u && S.user.uid !== u.uid) { S.pubEnsuredUid = ""; S.profReady = false; }
+  if (!u) { S.pubEnsuredUid = ""; S.profReady = false; }
   S.user = u || null;
   S.libLoaded = false;
   S.libPullComplete = null;
@@ -703,7 +729,6 @@ async function onUser(u) {
     S.nick = String(d.nick || "").slice(0, 30);
     /* أول دخول: بعد ما البروفايل اتحمّل (مش بمؤقت) بنضمن المستند العام من غير أي تدخل
        من المستخدم. لو فشل، حفظ البروفايل أو فتح البروفايل نفسه بيعيد المحاولة. */
-    if (!S.pubEnsured) { S.pubEnsured = true; try { pubProfileEnsure() } catch (e) {} }
     const rem = d.favs || {};
     let missing = false;
     FAVKINDS.forEach(k => {
@@ -721,6 +746,10 @@ async function onUser(u) {
       if (d.termsVer) S.termsVer = String(d.termsVer);
     } catch (e) {}
     profSaveLocal();
+    /* أول دخول: بعد ما الاسم والصورة والمفضلة اتحمّلوا كلهم بنضمن المستند العام من غير أي
+       تدخل من المستخدم. التنفيذ قبل التحميل كان بيكتب «عضو» فوق الاسم المحفوظ. */
+    S.profReady = true;
+    try { pubProfileEnsure() } catch (e) {}
     if (missing && !wasWiped(u.uid)) saveProfile({});
   } catch (e) {}
   /* RULE (١٥ ديسمبر): المكتبة بقت جوه مستند المستخدم (`lib`) اللي بنقراه أصلًا للبروفايل —
@@ -1046,7 +1075,7 @@ function acctSignOut() {
   try { libWipeLocal(); libSetOwner(""); S.libOther = false } catch (e) {}
   try { if (window.czListsIdentity) window.czListsIdentity("local") } catch (e) {}
   S.libIncomplete = false;
-  S.user = null; S.nick = ""; S.pubEnsured = false; S.auth = "out"; S.authTries = 0;
+  S.user = null; S.nick = ""; S.pubEnsuredUid = ""; S.profReady = false; S.auth = "out"; S.authTries = 0;
   try { if (S.au) fb().then(function (au) { return au.signOut(S.au) }).catch(function () {}) } catch (e) {}
   setTimeout(function () { S.signingOut = false }, 1200);
   renderAcct(); profRender();
@@ -1148,8 +1177,10 @@ function renderAcct() {
     /* الاسم بيتحفظ على الجهاز الأول (profSaveLocal جوه saveProfileNow) فالريفريش مايضيّعوش
        حتى لو كتابة السحابة فشلت. */
     try { profSaveLocal() } catch (e) {}
+    S.profSaving = true;
     try { await saveProfileNow({ nick: v }); }
     catch (e) { S.err = "الاسم اتحفظ على جهازك، بس مقدرناش نزامنه مع حسابك دلوقتي."; S.msg = ""; renderAcct(); return; }
+    S.profSaving = false;
     S.msg = v ? "تم حفظ الاسم." : "اتمسح الاسم — هتظهر باسم «مستخدم» لحد ما تكتب واحد.";
     S.err = "";
     renderAcct();
@@ -2344,11 +2375,16 @@ async function paintUser(uid) {
   const host = $("#userView");
   if (!host) return;
   host.innerHTML = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الحساب</h1></div><div class="wnote">جارٍ التحميل…</div>';
-  let d = {}, revs = [], j0 = null;
+  let d = {}, revs = [], j0 = null, readErr = false;
+  const readOnce = async function () {
+    return await readPublicProfile(function (path) { return fsReq(path, { timeout: FS_T }) }, uid);
+  };
   try {
     /* b546 (محلي): البروفايل العام بيقرا `profiles/{uid}` بس. مفيش fallback لمستند
        users/{uid} المختلط، فالمكتبة الخاصة ماتتنزّلش لمتصفح أي زائر. */
-    const j = await readPublicProfile(function (path) { return fsReq(path, { timeout: FS_T }) }, uid);
+    let j = null;
+    try { j = await readOnce(); }
+    catch (e1) { await new Promise(function (r) { setTimeout(r, 700) }); j = await readOnce(); }
     j0 = j;
     d = (j && j.fields) ? (fsDecFields(j.fields) || {}) : {};
     const { collection, query, where, limit, getDocs } = await fb();
@@ -2356,13 +2392,15 @@ async function paintUser(uid) {
     const rs = await getDocs(q);
     rs.forEach(x => revs.push(Object.assign({ _id: x.id }, x.data())));
     revs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-  } catch (e) {}
+  } catch (e) { readErr = true }
   const v = profileView(j0, d);
   const isMe = !!(S.user && S.user.uid && S.user.uid === uid);
   const head = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الحساب</h1></div>';
   if (!v.exists) {
     /* مفيش مستند عام: بنقولها بصراحة، ومفيش أي قراءة للمستند الخاص كبديل. */
     if (isMe) { try { pubProfileSync() } catch (e) {} }
+    /* قراءة فشلت ≠ بروفايل مش موجود: بنقول الحقيقة بدل ما ندّعي إنه مش فاتح بروفيله. */
+    if (readErr && !isMe) { host.innerHTML = head + '<div class="czrq">مقدرناش نحمّل البروفايل دلوقتي. حدّث الصفحة وجرّب تاني.</div>'; return }
     host.innerHTML = head + '<div class="czrq">' + (isMe ? "بنجهّز بروفايلك العام… افتح الصفحة تاني بعد لحظة." : "عضو. لسه مش فاتح بروفايله.") + "</div>";
     return;
   }
