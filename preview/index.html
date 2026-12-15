@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b607';
+var BUILD='2026-12-15b608';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1386,6 +1386,11 @@ body.vf-sched-small #schrail .nowrow{grid-template-columns:repeat(3,1fr);gap:8px
 .schrail .ct{font-size:12px;line-height:1.25;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .schrail .tps{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .schrail .tp{font:700 10.5px Alm,sans-serif;color:#f6e3b4;background:rgba(232,182,74,.12);border:1px solid rgba(232,182,74,.35);border-radius:6px;padding:1px 5px;direction:ltr}
+/* RULE (١٥ ديسمبر): زرار «ذكّرني» جوه كارت «على القنوات» — بيظهر بس جوه التطبيق اللي بيوفّر
+   window.CzReminder، ومش بيترسم خالص في المتصفح العادي. */
+.schrail .tpbtn{display:inline-flex;align-items:center;margin-inline-start:4px;padding:1px 6px;border-radius:6px;border:1px solid rgba(232,182,74,.55);background:rgba(232,182,74,.16);color:#f6e3b4;font:700 10px Alm,sans-serif;cursor:pointer;vertical-align:middle;direction:rtl}
+.schrail .tpbtn:active{background:rgba(232,182,74,.3)}
+.schrail .tpbtn.done{color:#8b93a7;border-color:rgba(139,147,167,.5);background:rgba(139,147,167,.12);cursor:default}
 .schrail .tp .tpd{font:700 9px Alm,sans-serif;color:#e8b64a;opacity:.95;margin-inline-end:4px;letter-spacing:.3px}
 /* فاصل بين اليوم والساعة عشان «١٦/١٢٠٣:٠٠» مايتقريش رقم واحد */
 .schrail .tp .tpd:after{content:'·';margin-inline-start:3px;opacity:.75;font-weight:700}
@@ -8513,7 +8518,8 @@ function schPaint(){
       var _o=w.ts[tl[m]]||{}, _p=!!_o.p, _nx=(w.nx&&w.nx===tl[m]);
       var _dl=(!_p&&_o.d&&_o.d!==today)?schDay(_o.d):'';
       ps+='<span class="tp'+(_p?' past':'')+(_nx?' nxt':'')+(_dl?' day':'')+'">'+( _dl?'<b class="tpd">'+_dl+'</b>':'')+sch12(tl[m])
-        +(_p?'<i class="tpk">فات</i>':(_nx?'<i class="tpk nx">الجاي</i>':''))+'</span>';
+        +(_p?'<i class="tpk">فات</i>':(_nx?'<i class="tpk nx">الجاي</i>':''))
+        +((!_p&&window.CzReminder&&schMillis(_o.d||today,tl[m])>Date.now())?'<button type="button" class="tpbtn" data-rem="'+esc(order[n])+'|'+esc(_o.d||today)+'|'+esc(tl[m])+'">ذكّرني</button>':'')+'</span>';
     }
     h+='<div class="ccard" data-sch="'+esc(order[n])+'"><div class="cb">'
       +(w.po?'<img src="'+esc(w.po)+'" alt="" loading="lazy" decoding="async">':'')
@@ -8524,13 +8530,31 @@ function schPaint(){
   if(rh) rh.style.display=order.length?'':'none';
   host.style.display=order.length?'':'none';
 }
+/* RULE (١٥ ديسمبر): التذكير بيتسجّل في التطبيق بس عبر window.CzReminder؛ في المتصفح مفيش زرار أصلًا. */
+function schMillis(day,hm){ var dp=String(day||'').split('-'), tp=String(hm||'').split(':'); if(dp.length<3||tp.length<2) return 0; var t=new Date(+dp[0],(+dp[1])-1,+dp[2],+tp[0],+tp[1],0,0).getTime(); return isNaN(t)?0:t }
+function schRemind(btn){
+  try{
+    if(!window.CzReminder||!window.CzReminder.schedule) return;
+    var p=String(btn.getAttribute('data-rem')||'').split('|');
+    var wid=p[0], day=p[1], hm=p[2]; if(!wid||!day||!hm) return;
+    var ms=schMillis(day,hm); if(!(ms>Date.now())) return;
+    var card=btn.closest?btn.closest('.ccard'):null;
+    var ttl=card&&card.querySelector('.ct')?String(card.querySelector('.ct').textContent||'').trim():'';
+    window.CzReminder.schedule(String(wid)+'@'+day+'T'+hm, ttl, 'حلقة النهاردة الساعة '+sch12(hm), ms);
+    btn.className='tpbtn done'; btn.textContent='✓ اتسجّل'; btn.disabled=true;
+  }catch(e){}
+}
 document.addEventListener('click',function(ev){
+  var rb=ev.target.closest&&ev.target.closest('[data-rem]');
+  if(rb){ ev.preventDefault(); ev.stopPropagation(); schRemind(rb); return }
   var pc=ev.target.closest&&ev.target.closest('.czc');
   if(pc&&pc.getAttribute('data-pn')&&window.popen){ popen(pc.getAttribute('data-pn')); return }
   var c=ev.target.closest&&ev.target.closest('[data-sch]');
   if(c){ var id=c.getAttribute('data-sch'); if(window.wopen) wopen(id,1); }
 });
 schBuild();
+/* لو التطبيق بيحقن الجسر بعد تحميل الصفحة، نعيد رسم الشريط مرة واحدة عشان الزرار يظهر */
+if(!window.CzReminder) setTimeout(function(){ try{ if(window.CzReminder&&SCH) schPaint() }catch(e){} },800);
 </script>
 <script>
 /* استعادة مكتبة النسخة القديمة: يظهر الصندوق بس لو المكتبة فاضية */
