@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b443';
+var BUILD='2026-12-15b444';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2300,7 +2300,14 @@ function czColdRoute(){
            if(_tn) trkOpen(_tn.a||'',_tn.t||'','', ''); else czErr('coldTrk:noname',_tid); }catch(e){ czErr('coldTrk',e) }
       return true;
     }
-    try{ czOpenSongById(_tid) }catch(e){}
+    /* RULE (١٥ ديسمبر، من جولة عبدالله): رابط #/trk/<id> كان بيفتح صامت لو الـid مش أغنية
+       بالشكل cz_song_… — والمستخدم جرّب it1745375268 وهو id ألبوم في albums_v10.
+       بقى: أغنية لو موجودة، وإلا ألبوم لو الشكل ألبوم، وإلا رسالة واضحة بدل السكون. */
+    try{ czOpenSongById(_tid,function(ok){
+      if(ok) return;
+      if(/^it\d+$/.test(_tid)||/^cz_album_/.test(_tid)){ try{ czAlbumOpen(_tid,0); return }catch(eA){} }
+      try{ toast('مفيش أغنية أو ألبوم بالرابط ده') }catch(eT){}
+    }) }catch(e){}
     return true;
   }
   m=h.match(/^#\/(?:notifications|notif)$/);
@@ -2855,7 +2862,13 @@ function fapply(){
     if(fmode==='all') base=base.concat(cartItems()).concat(playItems());
   }
   if(fcty||fgen) base=base.filter(function(x){ return !x.ct && !x.pl });
-  flist=base.filter(function(x){ if(!fq) return true; if(norm(x.t).indexOf(fq)>=0) return true; return norm(String(x.y||'')).indexOf(fq)>=0 });
+  /* RULE (١٥ ديسمبر، من جولة عبدالله): البحث باسم ممثل في «أعمال» كان بيرجّع صفر — الفلتر
+     كان بيبص على العنوان والسنة بس، مع إن البحث العام بيلاقي الاسم من البطالة. بقى يبص
+     على البطالة كمان، وبمفتاح مطبَّع متخزّن على العمل عشان مايتحسبش مع كل ضغطة زرار. */
+  flist=base.filter(function(x){ if(!fq) return true;
+    var n=x._fqk; if(n==null){ n=norm((x.t||'')+' '+(x.c||'')); try{ x._fqk=n }catch(eQ){} }
+    if(n.indexOf(fq)>=0) return true;
+    return norm(String(x.y||'')).indexOf(fq)>=0 });
   if(fcty) flist=flist.filter(function(x){ return hasC(x.i,fcty) });
   if(fgen){ flist=flist.filter(function(x){ var g=GD[x.i]; return !!(g&&g.indexOf(fgen)>=0) }) }
   if(fdec){ flist=flist.filter(function(x){ var n=fnum(x.y); return n!==null && n>=fdec && n<fdec+10 }) }
@@ -3502,15 +3515,16 @@ function czFindSongId(title, artist){
     return exact||loose||'';
   }catch(e){ return '' }
 }
-function czOpenSongById(id){
+function czOpenSongById(id,cb){
   var run=function(){
     var sg=null, list=(window.SD&&SD.singers)?SD.singers:[];
     for(var i=0;i<list.length && !sg;i++){ var rows=list[i].s||[]; for(var j=0;j<rows.length;j++){ if(rows[j]&&rows[j][0]===id){ sg=list[i]; break } } }
-    if(!sg) return;
+    if(!sg){ cb&&cb(false); return }
     try{ SCUR=sg }catch(e){}
     try{ songSheet(id,sg) }catch(e){ try{ console.warn('cz songSheet threw', e&&e.message) }catch(x){} }
+    cb&&cb(true);
   };
-  if(window.SD&&SD.singers&&SD.singers.length) run(); else if(window.sdLoad) sdLoad(run);
+  if(window.SD&&SD.singers&&SD.singers.length) run(); else if(window.sdLoad) sdLoad(run); else cb&&cb(false);
 }
 function songSheet(id,sgArg){
   /* RULE (مراجعة): الكارت كان بيرجع بصمت لو الأغنية مش في قايمة SCUR الحالية —
@@ -3976,6 +3990,23 @@ function fgnPage(x){
   try{ if(window.czViewPaint) window.czViewPaint() }catch(e){}
   go('singer');
 }
+/* RULE (١٥ ديسمبر، من جولة عبدالله): صفحة المطرب كانت أغاني بس، وصفحة «الفنان» (#/a/)
+   فيها الأعمال. بقى في صفحة المطرب قسم «أعمال» من نفس كتالوج البطالة (aidx) + رابط
+   لصفحة الفنان، وفي صفحة الفنان قسم «أغاني وألبومات» — الاتنين بقى فيهم الاتنين. */
+function singerWorks(x){
+  var host=document.getElementById('singworks'); if(!host) return;
+  if(!(window.FD&&FD.film&&FD.series)){
+    if(!singerWorks._t) singerWorks._t=setTimeout(function(){ singerWorks._t=0; try{ singerWorks(x) }catch(e){} },700);
+    return;
+  }
+  var key=''; try{ key=pnorm((x&&x.name)||'').replace(/\s+/g,'') }catch(e){}
+  var ix=null; try{ ix=key?(aidx()[key]||null):null }catch(e){}
+  if(!ix||!ix.w||!ix.w.length){ host.style.display='none'; return }
+  host.innerHTML='<div class="agh"><h2>أعمال</h2><span class="agc">'+ix.w.length+'</span></div>'
+    +arows(ix.w.slice(0,30))
+    +'<div class="pgoto" data-wgo-p="'+esc(ix.n)+'">صفحة الفنان ←</div>';
+  host.style.display='';
+}
 function singerPage(x){
   if(!SD && !window.CZSG){ sdLoad(function(){ singerPage(x) }); return }
   if(x && x.fx && !(x.s&&x.s.length)){ fgnPage(x); return }
@@ -3996,6 +4027,7 @@ function singerPage(x){
     +((!SX&&sxHas(x.id))?'<div class="sxnote">بيتم تحميل باقي الأغاني…</div>':'')+'<div class="sqbox" id="sqbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input id="sqs" type="search" placeholder="دوّر على أغنية" autocomplete="off" autocorrect="off" enterkeyhint="search"><span class="sqc" id="sqc"></span><span class="sqx" id="sqx" aria-label="مسح">×</span></div>'
     +'<div class="sfilters" id="sfilt">'+sChips()+'</div>'
     +'<div class="songl" id="songlist"></div>'
+    +'<div class="agrp" id="singworks" style="display:none"></div>'
     +'<div class="albsec" id="albsec" style="display:none"><h2>ألبومات على يوتيوب</h2><div class="albchips" id="albchips"></div><div class="albstrip" id="albstrip"></div></div>'
     +'<div class="sqno" id="sqno" style="display:none">مفيش أغنية بالاسم ده</div>'+((x.n===0)?'<div class="noSongs">مفيش أغاني متاحة لسه</div>':'')+'<div class="moreb" id="moreS" style="display:none"><button id="moreSb">المزيد</button></div>';
   document.querySelector('[data-back2]').addEventListener('click',function(){ back() });
@@ -4015,6 +4047,7 @@ function singerPage(x){
     this.querySelectorAll('button').forEach(function(q){ q.classList.remove('on') }); b.classList.add('on');
     SFILT=b.getAttribute('data-sf'); sRepaint(); });
   svRender();
+  try{ singerWorks(x) }catch(eSW){}
   alxLoad(function(){ if(SCUR&&SCUR.id===x.id){ try{ sRepaint() }catch(e){}; albPaint(x) } });
   albPaint(x);
   try{ if(window.czViewPaint) window.czViewPaint() }catch(eV){}
@@ -4331,6 +4364,20 @@ function libKeep(r,f){
 
 /* ---------- إحصائيات حسابي: أفلام/مسلسلات + أكتر ممثلين ومخرجين ---------- */
 var CZST={crew:null,loading:false,busy:false};
+/* RULE (١٥ ديسمبر، من جولة عبدالله): حالة الحساب صريحة قبل أي رقم — عشان المستخدم
+   المسجّل مايشوفش «سجّل دخولك» ولا عدّادات صفر وهو لسه مستني قراءة حسابه. */
+function czAcctState(){
+  try{
+    var on=false; try{ on=(localStorage.getItem('cz_acct_on')==='1') }catch(e){}
+    var C=window.czSocial; if(!C) return on?'pending':'none';
+    var st=C.state||{};
+    if(st.auth==='error') return 'error';
+    if(st.auth==='out') return 'out';
+    if(!on&&!st.user) return 'out';
+    if(st.auth!=='in') return 'pending';
+    return (typeof C.libReady==='function'&&C.libReady())?'in':'pending';
+  }catch(e){ return 'none' }
+}
 function czStatsCrew(cb){
   if(CZST.crew){ cb&&cb(); return }
   if(CZST.loading){ setTimeout(function(){ czStatsCrew(cb) },200); return }
@@ -4361,6 +4408,8 @@ function czStatsExtra(){
   var box=document.getElementById('czStats'); if(!box) return;
   var slot=document.getElementById('czStatsX');
   if(!slot){ slot=document.createElement('div'); slot.id='czStatsX'; box.appendChild(slot) }
+  /* المستخدم مسجّل وحسابه لسه بيوصل: ما نكتبش «لسه مفيش إحصائيات» — ده ادعا مش صح */
+  var _as2=czAcctState(); if(_as2==='pending'||_as2==='error'){ slot.innerHTML=''; return }
   if(!FD||!FD.film||!FD.series){ slot.innerHTML=''; return }
   var byId={}, i;
   for(i=0;i<FD.film.length;i++) byId[FD.film[i].i]=FD.film[i];
@@ -4440,6 +4489,7 @@ function libRender(){
   /* RULE: المفضلة من غير أي حد أقصى — القيد ده كان اتشال قبل كده ورجع بالغلط. */
   var fs=items.filter(function(e){ return libKeep(e.r,LIBF) }), ss=songs.filter(function(e){ return libKeep(e.r,LIBS) });
   /* لوحة حسابي: أربعة أرقام على طول واحد، بنفس لغة تصميم الكروت */
+  var _acs=czAcctState();
   var st=document.getElementById('czStats');
   if(st){
     /* RULE (مراجعة): أرقام حسابي إحصائية شخصية مش نتائج فلتر — بتتحسب على كل المكتبة
@@ -4470,9 +4520,14 @@ function libRender(){
     var tile=function(n,lab){ return '<div style="flex:1 1 0;min-width:0;background:#283042;border:1px solid #3a4358;border-radius:14px;padding:12px 6px;text-align:center">'
       +'<div style="font-size:20px;font-weight:800;color:#e8b64a;line-height:1.15">'+n+'</div>'
       +'<div style="font-size:11px;color:#b3b9c6;margin-top:5px;white-space:nowrap">'+lab+'</div></div>' };
-    st.innerHTML='<div style="display:flex;gap:8px;margin:12px 0 8px">'+tile(cW,'قائمتي')+tile(cH,'شاهدته')+tile(cR,'تقييماتي')+tile(cL,'المفضلة')+'</div>';
-        /* RULE: بلوك واحد بس لإحصائيات المتابعة — اللي تحت ده هو الوحيد (مفيش شرايط مكررة). */
-    try{ czStatsExtra() }catch(e){}
+    if(_acs==='pending'&&!ids.length){
+      /* لا صفر ولا «سجّل دخولك» وانت مسجّل — بنقول بنجيب بياناتك */
+      st.innerHTML='<div style="background:#283042;border:1px solid #3a4358;border-radius:14px;padding:14px;margin:12px 0 8px;text-align:center;font:700 12.5px Alm,sans-serif;color:#cfd6e4">بنجيب بياناتك من حسابك…</div>';
+    } else {
+      st.innerHTML='<div style="display:flex;gap:8px;margin:12px 0 8px">'+tile(cW,'قائمتي')+tile(cH,'شاهدته')+tile(cR,'تقييماتي')+tile(cL,'المفضلة')+'</div>';
+      /* RULE: بلوك واحد بس لإحصائيات المتابعة — اللي تحت ده هو الوحيد (مفيش شرايط مكررة). */
+      try{ czStatsExtra() }catch(e){}
+    }
 
   }
   var am=document.getElementById('ameta');
@@ -4487,7 +4542,9 @@ function libRender(){
   var chip=function(k,cur,txt){ return '<span class="lchip'+(cur===k?' on':'')+'" data-lf="'+k+'">'+txt+'</span>' };
   var h='<div class="libhd"><div class="libt">الأفلام والمسلسلات</div><div class="libc">'+items.length+'</div></div>';
   if(!items.length){
-    h+='<div class="lempty"><b>رفّ فاضي</b>ما تقيّمه أو تحبه أو تضيفه لقائمتك من الأفلام والمسلسلات يظهر هنا.</div>';
+    if(_acs==='pending') h+='<div class="lempty"><b>بنجيب مكتبتك…</b>بيانات حسابك بتوصل، والرف هيتعبّى لوحده.</div>';
+    else if(_acs==='error') h+='<div class="lempty"><b>مش قادرين نجيب مكتبتك دلوقتي</b>القراءة من حسابك فشلت — جرّب تحديث الصفحة، أو «إعادة المحاولة» في حسابي.</div>';
+    else h+='<div class="lempty"><b>رفّ فاضي</b>ما تقيّمه أو تحبه أو تضيفه لقائمتك من الأفلام والمسلسلات يظهر هنا.</div>';
   }else{
     h+='<div class="libchips">'+chip('all',LIBF,'الكل')+chip('r',LIBF,'تقييماتي')+chip('l',LIBF,'أعجبني')+chip('w',LIBF,'قائمتي')+chip('h',LIBF,'شاهدته')+'</div>';
     if(!fs.length) h+='<div class="lempty"><b>لا شيء هنا بعد</b>جرّب قسماً آخر من الأقسام فوق.</div>';
@@ -5518,6 +5575,15 @@ function pdraw(key){
      An empty «مسرح 0» block on every artist page reads as a broken section, so it is
      left out entirely rather than shown with a zero. */
   if(th.length) h+='<div class="agrp"><div class="agh"><h2>مسرح</h2><span class="agc">'+th.length+'</span></div>'+arows(th)+'</div>';   cw.sort(function(a,b){ var ay=parseInt(a.y,10)||0, by2=parseInt(b.y,10)||0; return by2-ay || String(a.t).localeCompare(String(b.t),'ar') });   if(cw.length) h+='<div class="agrp"><div class="agh"><h2>خلف الكاميرا</h2><span class="agc">'+cw.length+'</span></div>'+arows(cw)+'</div>';
+  /* RULE (١٥ ديسمبر، من جولة عبدالله): صفحة «الفنان» كانت أعمال بس — صفحة «المطرب»
+     فيها الأغاني. بقى هنا قسم «أغاني وألبومات» من سجل المطرب، والصف بيفتح الألبوم. */
+  if(sg&&sg.albums&&sg.albums.length){
+    var _albh='';
+    for(var _aq=0;_aq<sg.albums.length&&_aq<20;_aq++){ var _a0=sg.albums[_aq]; if(!_a0||!_a0.title) continue;
+      _albh+='<div class="arow" data-galb="'+esc(_a0.id)+'" data-gsinger="'+esc(sg.name||'')+'" data-gtitle="'+esc(_a0.title)+'"><span class="at2">'+esc(_a0.title)+'</span><span class="ay">'+(_a0.year||'')+((_a0.tracks&&_a0.tracks.length)?(' · '+_a0.tracks.length+' أغنية'):'')+'</span></div>';
+    }
+    if(_albh) h+='<div class="agrp"><div class="agh"><h2>أغاني وألبومات</h2><span class="agc">'+sg.albums.length+' ألبوم'+((sg.n)?(' · '+sg.n+' أغنية'):'')+'</span></div>'+_albh+'</div>';
+  }
   host.innerHTML=h;
 }
 /* RULE (مراجعة): رابط الفنان بقى بالـid اللاتيني بدل الاسم العربي المرمّز.
@@ -5936,7 +6002,7 @@ function fxwork(id,keep){
        /* RULE (١٥ ديسمبر): صفحة العمل الأجنبي كانت من غير أي أزرار إجراء (تقييم، مفضلة،
           قائمتي، شاهدته، مراجعة، قائمة) — كانت نسخة مصغّرة من صفحة العمل المصري.
           دلوقتي نفس صف الإجراءات بالظبط، وبيرسم بنفس paintAllQA. */
-       +'<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(id)+'">＋ قائمتي</button><button class="b3" data-qact="love" data-id="'+esc(id)+'" aria-label="المفضلة">♡ المفضلة</button><button class="b3" data-qact="watched" data-id="'+esc(id)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(id)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-qact="review" data-id="'+esc(id)+'" aria-label="مراجعة">✎ مراجعة</button><button class="b3" data-myl="'+esc(id)+'" aria-label="ضيف لقائمة">＋ قائمة</button></div>'
+       +'<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(id)+'">＋ قائمتي</button><button class="b3" data-qact="love" data-id="'+esc(id)+'" aria-label="المفضلة">♡ المفضلة</button><button class="b3" data-qact="watched" data-id="'+esc(id)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(id)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-qact="review" data-id="'+esc(id)+'" aria-label="مراجعة">✎ مراجعة</button><button class="b3" data-share="'+esc(id)+'" aria-label="شارك">⤴ شارك</button><button class="b3" data-myl="'+esc(id)+'" aria-label="ضيف لقائمة">＋ قائمة</button></div>'
        +'</div></div>';
     h+='<div class="wgrid"><div class="wcol1">';
     h+=wtabbar();
@@ -7306,7 +7372,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-40"></script>
+<script type="module" src="social.js?v=2026-12-15-41"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-14-4"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
@@ -7488,6 +7554,29 @@ document.addEventListener('click',function(e){
   function rs(x){
     return '<div class="grow" data-gsing="'+E(x.i)+'"><span class="gth rd">'+E((x.a||x.e||'?').charAt(0))+'</span><span class="gtx"><b>'+E(x.a||x.e||'')+'</b><i>'+E(((x.s||[]).length)+' أغنية'+(x.y?' · '+x.y:''))+'</i></span></div>';
   }
+  /* RULE (١٥ ديسمبر): البحث في الأجنبي — الفهرس صفوف [qid,title,year,kind,pop,countries,poster].
+     الترتيب: العنوان يبدأ بالكلمة، ثم أول كلمة، ثم أي مكان، وبعدين الأحدث. */
+  function fxSearch(q,toks){
+    var a=(window.FX&&FX.idx&&FX.idx.films)||[], out=[];
+    for(var i=0;i<a.length;i++){
+      var z=a[i], t=String(z[1]||''), n=z._fxq;
+      if(n==null){ n=t.toLowerCase(); try{ z._fxq=n }catch(eN){} }
+      var ok=true;
+      for(var k=0;k<toks.length;k++){ if(n.indexOf(toks[k])<0){ ok=false; break } }
+      if(!ok) continue;
+      var r=(n.indexOf(q)===0)?0:(((' '+n).indexOf(' '+q)>=0)?1:2);
+      out.push({r:r,i:i,x:z});
+    }
+    out.sort(function(p,q2){ return p.r!==q2.r?p.r-q2.r:(((q2.x[2]||0)-(p.x[2]||0))||String(p.x[1]).localeCompare(String(q2.x[1]),'en')) });
+    var res=[]; for(var j=0;j<out.length;j++) res.push(out[j].x);
+    return res;
+  }
+  function rfx(x){
+    var id=String(x[0]), y=x[2], u=(x[6]===1)?AZ('foreign/posters/'+id+'.webp'):'';
+    var ph2='<span class="gth np"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg>'+(y?('<i>'+E(String(y))+'</i>'):'')+'</span>';
+    return '<div class="grow" data-gfx="'+E(id)+'">'+(u?'<span class="gth" style="background-image:url('+E(u)+')"></span>':ph2)
+      +'<span class="gtx"><b dir="ltr" style="unicode-bidi:isolate;text-align:start">'+E(x[1])+'</b><i>'+((x[3]==='series')?'مسلسل أجنبي':'فيلم أجنبي')+(y?(' · '+E(String(y))):'')+'</i></span></div>';
+  }
   function rg(x){
     if(x.album) return '<div class="grow" data-galbum="'+E(x.album)+'" data-gsinger="'+E(x.sn)+'"><span class="gth rd">♪</span><span class="gtx"><b>'+E(x.en||'')+'</b><i>'+E(x.sn)+'</i></span></div>';
     return '<div class="grow" data-gtrk="'+E(x.id)+'" data-gsinger="'+E(x.si)+'"><span class="gth rd">♪</span><span class="gtx"><b>'+E(x.ar||x.en||'')+'</b><i>'+E(x.sn)+(x.en&&x.ar?' · '+E(x.en):'')+'</i></span></div>';
@@ -7536,7 +7625,7 @@ document.addEventListener('click',function(e){
     if(yn!==null&&isNaN(yn)) yn=null;
     var T=G.type, qq=q.length>0, any=qq||yn!==null;
     var toks=qq?q.split(/\s+/).filter(function(t){return t.length>0}):[];
-    var R={work:[],singer:[],alb:[],song:[],art:[],list:[],crew:[],cast:[]}, i, x;
+    var R={work:[],singer:[],alb:[],song:[],art:[],list:[],crew:[],cast:[],fx:[]}, i, x;
     if(any){
       if(T==='all'||T==='work'){ var wl=[];
         for(i=0;i<G.works.length;i++){ x=G.works[i]; if(yn!==null&&parseInt(x.y,10)!==yn) continue; wl.push(x) }
@@ -7550,9 +7639,14 @@ document.addEventListener('click',function(e){
         if(T==='all'||T==='list') R.list=gmatch(G.lists||[],function(z){return (z.t||'')+' '+(z.d||'')},function(z){return z.t||''},q,toks,'list');
         if(T==='all'||T==='crew') R.cast=gmatch(G.cast||[],function(z){return z.n},function(z){return z.n},q,toks,'cast');
         if(T==='all'||T==='crew') R.crew=gmatch(G.crew||[],function(z){return z.n||''},function(z){return z.n||''},q,toks,'crew');
+        /* RULE (١٥ ديسمبر، من جولة عبدالله): البحث العام ماكانش بيشمّل الأجنبي خالص —
+           «Band of Brothers» كان بيرجّع «مفيش نتائج» مع إن ١٦٬٤٧٧ عمل أجنبي في الكتالوج.
+           الفهرس بيتحمّل مرة واحدة، والبحث بيطابق العنوان الأصلي بالحروف اللاتينية. */
+        if((T==='all'||T==='work')&&window.FX&&FX.idx) R.fx=fxSearch(q,toks);
       }
+      if((T==='all'||T==='work')&&qq&&!(window.FX&&FX.idx)){ try{ fxload(function(){ if(G.open) run() }) }catch(e){} }
     }
-    var cap=(T==='all')?12:80, total=R.work.length+R.singer.length+R.alb.length+R.song.length+R.art.length+R.list.length+R.crew.length+R.cast.length;
+    var cap=(T==='all')?12:80, total=R.work.length+R.singer.length+R.alb.length+R.song.length+R.art.length+R.list.length+R.crew.length+R.cast.length+R.fx.length;
     var gm=el('gmeta'); if(gm) gm.textContent=any?(total?total+' نتيجة':''):'';
     if(!any){ host.innerHTML='<div class="gempty">اكتب اسم عمل أو مطرب أو أغنية أو مقال أو قائمة أو مخرج.<br>وبيتحقّق الهمزات و«ي/ى» و«ة/ه» تلقائيًا، وتقدر تحدّد سنة واحدة.</div>'; return }
     if(!total){
@@ -7565,6 +7659,7 @@ document.addEventListener('click',function(e){
     h+=sec('مخرجون',R.crew.slice(0,cap).map(rc),R.crew.length,(T==='all'&&R.crew.length>cap)?['crew']:null);
     h+=sec('مطربون',R.singer.slice(0,cap).map(rs),R.singer.length,(T==='all'&&R.singer.length>cap)?['singer']:null);
     h+=sec('أعمال',R.work.slice(0,cap).map(rw),R.work.length,(T==='all'&&R.work.length>cap)?['work']:null);
+    h+=sec('أعمال أجنبية',R.fx.slice(0,cap).map(rfx),R.fx.length,(T==='all'&&R.fx.length>cap)?['work']:null);
     h+=sec('أغاني',R.song.slice(0,cap).map(rg),R.song.length,(T==='all'&&R.song.length>cap)?['song']:null);
     h+=sec('ألبومات',R.alb.slice(0,cap).map(ral),R.alb.length,(T==='all'&&R.alb.length>cap)?['alb']:null);
     h+=sec('مقالات',R.art.slice(0,cap).map(ra),R.art.length,(T==='all'&&R.art.length>cap)?['art']:null);
@@ -7602,6 +7697,7 @@ document.addEventListener('click',function(e){
   document.addEventListener('click',function(e){
     var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gsing],[data-gsong],[data-gtrk],[data-galbum],[data-galb],[data-gcrew],[data-gmore]'):null;
     if(!t) return;
+    if(t.hasAttribute('data-gfx')){ var _fxid=t.getAttribute('data-gfx'); try{ if(window.fxwork) fxwork(_fxid) }catch(errF){} return }
     if(t.hasAttribute('data-gwork')){ try{ wopen(t.getAttribute('data-gwork')) }catch(err){} return }
     if(t.hasAttribute('data-galb')){ var gAid=t.getAttribute('data-galb')||'', gSg=t.getAttribute('data-gsinger')||'', gTi=t.getAttribute('data-gtitle')||'';
       try{ if(typeof alxLoad==='function'){ alxLoad(function(){ try{ albumOpen(gAid,gSg,gTi) }catch(e3){} }) } else albumOpen(gAid,gSg,gTi) }catch(errA){} return }
@@ -7810,8 +7906,18 @@ schBuild();
 
 <script>
 /* ---------- بطاقة المشاركة: رسم محلي على canvas، مشاركة أو تنزيل PNG ---------- */
+/* RULE (١٥ ديسمبر): صفحة العمل الأجنبي بقى فيها «⤴ شارك» زي المصرية — فالبطاقة بقت تعرف
+   ترسم عملاً أجنبياً (بوستر من foreign/posters + العنوان الأصلي + النوع + السنة). */
+function fxCardHit(id){
+  var r=null;
+  try{ var a=(window.FX&&FX.idx&&FX.idx.films)||[]; for(var i=0;i<a.length;i++){ if(String(a[i][0])===String(id)){ r=a[i]; break } } }catch(e){}
+  if(!r) return null;
+  var pu=(r[6]===1)?AZ('foreign/posters/'+id+'.webp'):'';
+  return {w:{i:id,t:r[1],y:r[2],k:(r[3]==='series'?'series':'film'),u:pu},p:null};
+}
 function czCardDraw(id, cb){
   var hit=null; try{ hit=wfind(id) }catch(e){ hit=null }
+  if((!hit||!hit.w)&&/^Q\d+$/.test(String(id))) hit=fxCardHit(id);
   if(!hit||!hit.w){ cb(null); return }
   var w=hit.w, node=hit.p||w;
   var t=String(node.t||w.t||''), y=String(node.y||''), src=node.u||node.v||w.u||w.v||null;
@@ -7899,7 +8005,9 @@ function czCardDraw(id, cb){
   try{ if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(go).catch(go) } else go() }catch(e){ go() }
 }
 function czShare(id){
-  var link=location.origin+location.pathname+'#/w/'+id;
+  /* RULE (١٥ ديسمبر): العمل الأجنبي بيتشارك برابطه الصح #/fx/<Qid> — كان بياخد #/w/ ويفتح صفحة غلط */
+  var _isFx=/^Q\d+$/.test(String(id));
+  var link=location.origin+location.pathname+(_isFx?('#/fx/'+encodeURIComponent(id)):('#/w/'+id));
   var copyLink=function(){
     var ok=function(){ toast('اتنسخ اللينك') };
     var legacy=function(){

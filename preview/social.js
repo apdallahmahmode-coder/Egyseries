@@ -28,7 +28,7 @@ const LSK_ON = "cz_acct_on";
 const PHOTO_MAX = 40000;
 
 const PROF = { photo: null, av: 0, favs: { film: [], series: [], song: [] } };
-const S = { au: null, db: null, user: null, nick: "", pub: null, err: "", msg: "", busy: false, delAsk: false, gone: false };
+const S = { au: null, db: null, user: null, nick: "", pub: null, err: "", msg: "", busy: false, delAsk: false, gone: false, libLoaded: false };
 window.S = S;
 const WIPED = "cz_wiped";
 
@@ -495,6 +495,7 @@ window.czRvCache = {
 
 async function onUser(u) {
   S.user = u || null;
+  S.libLoaded = false;
   if (!u) {
     /* فشل استرجاع الجلسة مش زي تسجيل خروج: لو العلامة موجودة والمستخدم ماطلبش خروج،
        بنقول «تعذر تحميل حسابك» مع إعادة محاولة — عمرها ما تقول «سجّل دخولك». */
@@ -552,7 +553,7 @@ async function onUser(u) {
   } catch (e) {}
   /* RULE (١٥ ديسمبر): المكتبة بقت جوه مستند المستخدم (`lib`) اللي بنقراه أصلًا للبروفايل —
      يعني **صفر قراءة إضافية**. السحب القديم (٣٠٠ مستند) بقى مرة واحدة بس لو `lib` مش موجود. */
-  try { if (d && d.lib && typeof d.lib === "object") { applyLibMap(d.lib); try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {} try { if (typeof window.libRender === "function") window.libRender() } catch (e) {} try { czFavRender() } catch (e) {} } } catch (e) {}
+  try { if (d && d.lib && typeof d.lib === "object") { applyLibMap(d.lib); S.libLoaded = true; try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {} try { if (typeof window.libRender === "function") window.libRender() } catch (e) {} try { czFavRender() } catch (e) {} } } catch (e) {}
   if (window.czApplyRemote && !(d && d.lib && typeof d.lib === "object")) {
     let map = null;
     /* RULE (مراجعة): قراءة المكتبة من السيرفر بقت على REST كمان (الـSDK كان بيفشل في الصامت
@@ -575,6 +576,7 @@ async function onUser(u) {
     }
     if (map) {
       try { window.czApplyRemote(map); } catch (e) {}
+      S.libLoaded = true;
       /* هجرة لمرة واحدة: بعد السحب القديم بنكتب المكتبة كلها في المستند، فالفتحات الجاية
          بتقرا مستند واحد بس. */
       try {
@@ -590,6 +592,11 @@ async function onUser(u) {
       try { czFavRender(); } catch (e) {}
     }
   }
+  /* RULE (١٥ ديسمبر، من جولة عبدالله): بعد مسح الكاش، المستخدم المسجّل كان يشوف «سجّل دخولك»
+     وعدّادات صفر وهو داخل بالفعل. الحالة بقت صريحة: لحد ما مكتبته تتحل، الشاشة بتقول
+     «بنجيب بياناتك» مش صفر — والقراءة لو فشلت بتتحول لحالة خطأ مع إعادة محاولة. */
+  S.libLoaded = true;
+  try { if (typeof window.libRender === "function") window.libRender(); } catch (e) {}
   renderAcct();
   profRender();
   refreshReviews();
@@ -1218,7 +1225,9 @@ function profRender() {
   for (let a = 0; a < AVN; a++) h += '<img src="avatars/a' + (a + 1) + '.svg" alt="" data-pav="' + a + '" class="' + (!PROF.photo && PROF.av === a ? "cur" : "") + '">';
   h += '</div><div class="pnote">' + (signed
     ? "الصورة والمفضلة محفوظة في حسابك."
-    : "الصورة والمفضلة محفوظة على الجهاز ده بس. سجّل دخولك عشان تفضل معاك على أي جهاز.") + '</div></div>';
+    : (acctFlag() && S.auth !== "out"
+      ? (S.auth === "error" ? "مقدرناش نجيب بيانات حسابك دلوقتي — جرّب «إعادة المحاولة» فوق." : "بنجيب بياناتك من حسابك…")
+      : "الصورة والمفضلة محفوظة على الجهاز ده بس. سجّل دخولك عشان تفضل معاك على أي جهاز.")) + '</div></div>';
   /* البلوكات التلاتة (أفلامي / مسلسلاتي / أغانيّ المفضلة) اتشالت من صفحة «حسابي»
      بطلب المستخدم: كانت بتظهر كلها أصفار وتكرر نفس المعلومة. منطق المفضلة نفسه زي ما هو. */
   host.innerHTML = h;
@@ -2680,5 +2689,8 @@ window.czSocial = {
   czPosts: window.czPosts, czApplyLibMap: window.czApplyLibMap,
   state: S,
   user: () => S.user,
-  nick: () => S.nick
+  nick: () => S.nick,
+  acctFlag: acctFlag,
+  libReady: () => !!S.libLoaded,
+  authState: () => S.auth
 };
