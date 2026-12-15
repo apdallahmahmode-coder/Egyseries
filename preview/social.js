@@ -8,6 +8,8 @@
    only appends to what the app already renders.
    ========================================================================== */
 
+import { pubView, sanitizePublic } from "./profile-public.js?v=2026-12-15-1";
+
 const CFG = {
   apiKey: "AIzaSyAH-9A-j0xQQP6LeYy6ZA1gB17ButGbfa4",
   authDomain: "cinemazika.firebaseapp.com",
@@ -354,6 +356,27 @@ function profilePayload() {
   if (PROF.photo) out.photo = PROF.photo;
   return out;
 }
+/* b546 (محلي): كتابة المستند العام `profiles/{uid}` بمفاتيح العرض بس.
+   مابتتنفذش غير لما صاحب الحساب يفعّل مشاركة قسم بنفسه، فمفيش نشر رجعي لأي بيانات قديمة. */
+async function pubProfileSave() {
+  if (!S.user || !S.db || S.gone) return false;
+  const share = (PROF && PROF.share) || {};
+  const on = Object.keys(share).some(k => share[k] === true);
+  if (!on) return false;                       /* مفيش اختيار مشاركة، مفيش مستند عام */
+  const payload = sanitizePublic({
+    nick: (PROF.nick || "").trim(),
+    av: (typeof PROF.av === "number") ? PROF.av : 0,
+    photo: PROF.photo || "",
+    favs: PROF.favs || {},
+    watched: Array.isArray(PROF.watchedPublic) ? PROF.watchedPublic : [],
+    share: share,
+    u: Date.now()
+  });
+  try { await fsSave("profiles/" + encodeURIComponent(S.user.uid), payload); return true }
+  catch (e) { return false }
+}
+window.czPubProfileSave = pubProfileSave;
+
 /* account write: debounced, merge so nothing else in the document is lost */
 function saveProfile(extra) {
   if (S.libIncomplete) return;
@@ -2300,20 +2323,32 @@ async function paintUser(uid) {
   host.innerHTML = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الحساب</h1></div><div class="wnote">جارٍ التحميل…</div>';
   let d = {}, revs = [];
   try {
-    const { doc, getDoc, collection, query, where, limit, getDocs } = await fb();
-    const snap = await getDoc(doc(S.db, "users", uid));
-    d = snap.exists() ? snap.data() : {};
+    /* b546 (محلي): البروفايل العام بيقرا `profiles/{uid}` بس. مفيش fallback لمستند
+       users/{uid} المختلط، فالمكتبة الخاصة ماتتنزّلش لمتصفح أي زائر. */
+    try {
+      const j = await fsReq("/profiles/" + encodeURIComponent(uid), { timeout: FS_T });
+      d = (j && j.fields) ? (fsDecFields(j.fields) || {}) : {};
+    } catch (e) { d = {} }
+    const { collection, query, where, limit, getDocs } = await fb();
     const q = query(collection(S.db, "reviews"), where("uid", "==", uid), limit(50));
     const rs = await getDocs(q);
     rs.forEach(x => revs.push(Object.assign({ _id: x.id }, x.data())));
     revs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
   } catch (e) {}
-  const nm = String(d.nick || "").trim() || "مستخدم";
-  const av = d.photo || ("avatars/a" + (((typeof d.av === "number" ? d.av : 0) % AVN) + 1) + ".svg");
-  let h = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الحساب</h1></div>';
+  const v = pubView(d, (S.user && S.user.uid) || "", uid);
+  const head = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الحساب</h1></div>';
+  if (!v.exists || (v.hidden && !v.owner)) {
+    /* مفيش مستند عام أو صاحبه قافله: بنقولها بصراحة بدل ما نعرض نسخة من المستند الخاص. */
+    host.innerHTML = head + '<div class="czrq">' + (v.owner ? "بروفايلك العام لسه مقفول. لما تفتحه، اللي تختاره بس هو اللي هيظهر للناس." : "لسه مش فاتح بروفايله.") + "</div>";
+    return;
+  }
+  const nm = v.nick;
+  const av = v.avatar;
+  let h = head;
   h += '<div class="uhd"><div class="uav"><img id="czUav" src="' + ea(av) + '" alt="" onerror="this.onerror=null;this.src=window.__czAVFB"></div>';
   h += "<div><div class=\"un\">" + ea(nm) + "</div><div class=\"uc\">" + (revs.length ? revs.length + " مراجعة" : "لسه مفيش مراجعات") + "</div></div></div>";
-  const favs = d.favs || {};
+  const secFav = v.sections.filter(x => x.id === "favourites")[0];
+  const favs = secFav ? (secFav.items || {}) : {};
   FAVKINDS.forEach(k => {
     const arr = (Array.isArray(favs[k]) ? favs[k] : []).filter(x => typeof x === "string").slice(0, FAVMAX);
     const cells = [];
@@ -2323,6 +2358,16 @@ async function paintUser(uid) {
     h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + favLabel(arr.length) + "</div></div>";
     h += '<div class="fvr">' + cells.join("") + "</div></div>";
   });
+  const secWatch = v.sections.filter(x => x.id === "watched")[0];
+  if (secWatch && Array.isArray(secWatch.items) && secWatch.items.length) {
+    h += '<div class="fvs"><div class="fvh"><div class="fvt">شاهدته</div><div class="fvc">' + secWatch.items.length + "</div></div>";
+    h += '<div class="fvr">';
+    secWatch.items.slice(0, 20).forEach(function (wid) {
+      const t = workTitle(wid) || wid;
+      h += '<div class="uitem"><div class="uib"><div class="uwt">' + ea(t) + "</div></div></div>";
+    });
+    h += "</div></div>";
+  }
   h += '<div class="urev"><div class="fvh"><div class="fvt">مراجعاته</div><div class="fvc" dir="ltr">' + revs.length + "</div></div>";
   if (!revs.length) h += '<div class="czrq">لسه مفيش مراجعات مكتوبة.</div>';
   else revs.forEach(r => {
@@ -2961,7 +3006,7 @@ else boot();
    the same Firestore reviews the module already reads and writes. Expose just
    those entry points; nothing else changes. */
 window.czSocial = {
-  fb, probePublic, likeState, likeToggle, paintReviews, hash36, toast, goAccount, paintUser,
+  fb, probePublic, likeState, likeToggle, paintReviews, hash36, toast, goAccount, paintUser, openUser,
   listReviews, saveReview, fsReq, fsRunQuery, fsSave, fsDel,
   czPosts: window.czPosts, czApplyLibMap: window.czApplyLibMap,
   state: S,

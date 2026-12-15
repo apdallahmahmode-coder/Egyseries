@@ -16,7 +16,7 @@ var VER='cz2-272';
 var SHELL='cz2-shell-'+VER, ASSET='cz2-asset-'+VER;
 var SHELL_FILES=['./','./index.html','./offline.html','./manifest.json',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',
-  './cz-cache.js','./list-store.js?v=2','./social.js','./singer_filters.js','./numerals.js','./i18n.js'];
+  './cz-cache.js','./list-store.js?v=2','./social.js','./profile-public.js','./singer_filters.js','./numerals.js','./i18n.js'];
 var ASSET_MAX_ENTRIES=700;
 var ASSET_MAX_BYTES=60*1024*1024;
 var SHELL_MAX_AGE=7*24*3600*1000;
