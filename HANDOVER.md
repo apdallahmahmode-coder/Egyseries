@@ -130,7 +130,7 @@ These come from the owner and are not negotiable:
 
 ## 6. Status (2026-12-15)
 
-**Live build:** `b435` — service worker `cz2-147`.
+**Live build:** `b440` — service worker `cz2-152`.
 
 **Catalogue numbers**
 
