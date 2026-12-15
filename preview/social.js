@@ -1009,6 +1009,9 @@ function renderAcct() {
   h += '<div class="ah">حسابك</div>';
   /* b479: الرسالة كانت متحطة بالغلط في فرع الخطأ مش هنا، فماكانتش تظهر للمستخدم الداخل */
   if (S.libIncomplete) h += '<div class="err" id="czErr" role="alert">مقدرناش نحمّل مكتبتك من حسابك — مفيش أي حاجة اتكتبت على حسابك ولا اتمسحت من جهازك. جرّب تاني.</div>';
+  /* b487: رسائل الخطأ/النجاح في كارت الحساب وهي داخل — مكانتش بتتعرض خالص */
+  if (S.err) h += '<div class="err" id="czErr" role="alert">' + ea(S.err) + '</div>';
+  if (S.msg) h += '<div class="ok" id="czOk" role="status">' + ea(S.msg) + '</div>';
   h += '<div class="who">مسجّل الدخول: <b dir="ltr">' + ea(S.nick || u.email || "") + '</b></div>';
   h += '<div class="syn" id="czSync">' + syncLabel() + '</div>';
   h += '<label>الاسم اللي هيظهر مع مراجعاتك</label>';
@@ -1060,7 +1063,7 @@ async function deleteMyData() {
   const passEl = $("#czDelPass");
   const pass = passEl ? String(passEl.value || "") : "";
   S.err = ""; S.msg = "";
-  if (!pass) { S.err = "اكتب كلمة السر الأول عشان نمسح الحساب نهائيًا."; renderDel(); return }
+  if (!pass) { S.err = "اكتب كلمة السر الأول عشان نمسح الحساب نهائيًا."; renderAcct(); return }
   S.busy = true;
   let reauth = "skip";
   try {
@@ -1077,7 +1080,7 @@ async function deleteMyData() {
     S.err = /wrong-password|invalid-credential|invalid-login/i.test(c)
       ? "كلمة السر مش صح — مكتبناش حاجة ولا مسحنا حاجة."
       : "مقدرناش نتأكد من كلمة السر دلوقتي — جرّب تاني.";
-    renderDel(); return;
+    renderAcct(); return;
   }
   S.busy = true;
   const btn = $("#czDelGo");
