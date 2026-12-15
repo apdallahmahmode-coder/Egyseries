@@ -1020,8 +1020,7 @@ function renderAcct() {
     + (S.libIncomplete ? '<button class="btn2" id="czLibRetry">إعادة المحاولة</button>' : '')
     + '<button class="btn2 on" id="czNickSave">حفظ الاسم</button><button class="btn2" id="czOut">تسجيل الخروج</button></div>';
   h += '</div>';
-  if (S.err) h += '<div class="err">' + ea(S.err) + '</div>';
-  if (S.msg) h += '<div class="ok">' + ea(S.msg) + '</div>';
+  /* b489: الرسالة كانت بتترسم مرتين (جوه الكارت وتحته) — اتشال التكرار */
   h += '</div>';
   host.innerHTML = h;
   const _lrb = $("#czLibRetry");
@@ -1810,21 +1809,11 @@ async function paintReviews(host, workId, kind) {
         bs.forEach(x => {
           const i = +x.getAttribute("data-star");
           x.classList.toggle("on", v >= i);
-          x.classList.toggle("half", v >= i - 0.5 && v < i);
+          x.classList.remove("half");
         });
       };
-      const valAt = x => {
-        let L = 1e9, R = -1e9;
-        bs.forEach(b2 => { const r = b2.getBoundingClientRect(); if (r.left < L) L = r.left; if (r.right > R) R = r.right });
-        const ratio = (R - x) / Math.max(1, (R - L));
-        let k = Math.ceil(ratio * 10); if (k < 1) k = 1; if (k > 10) k = 10;
-        return k / 2;
-      };
-      let down = false;
-      box.addEventListener("pointerdown", ev => { down = true; try { box.setPointerCapture(ev.pointerId) } catch (e) {} paintRow(valAt(ev.clientX)) });
-      box.addEventListener("pointermove", ev => { if (down) paintRow(valAt(ev.clientX)) });
-      box.addEventListener("pointerup", ev => { if (!down) return; down = false; paintRow(valAt(ev.clientX)) });
-      box.addEventListener("pointercancel", () => { down = false });
+      /* b489: نفس قاعدة التقييم — كل نجمة = رقمها، مفيش أنصاف نجوم ومفيش حساب بالبكسل */
+      bs.forEach(b2 => { b2.onclick = () => paintRow(+b2.getAttribute("data-star")) });
       bs.forEach(b => { b.onclick = ev => { paintRow(valAt(ev.clientX)) } });
       paintRow(+box.getAttribute("data-stars") || 0);
     });

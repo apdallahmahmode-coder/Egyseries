@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b488';
+var BUILD='2026-12-15b489';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -935,9 +935,9 @@ body.fx #fgch{display:none!important}
 #czQSheet .qshx{background:none;border:1px solid #3a4358;color:#c9cfdb;border-radius:10px;width:30px;height:30px;font:700 13px Alm,serif;cursor:pointer}
 #czQSheet .qshn{font:600 11.5px Alm,serif;color:#e8b64a;line-height:1.7;margin-bottom:6px}
 #czQSheet .qsts{display:flex;gap:6px;justify-content:flex-end;margin:6px 0 2px}
-#czQSheet .qst{background:none;border:0;font-size:31px;line-height:1;color:#4a5468;cursor:pointer;padding:0 1px}
+#czQSheet .qst{background:none;border:0;font-size:31px;line-height:1;color:#4a5468;cursor:pointer;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 #czQSheet .qst.on{color:#e8b64a}
-#czQSheet .qst.half{background:linear-gradient(90deg,#4a5468 50%,#e8b64a 50%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* b489: مفيش أنصاف نجوم — النجمة بتساوي رقمها بالظبط */
 #czQSheet .qshv{font:700 11.5px Alm,serif;color:#b3b9c6;margin:2px 0 8px}
 #czQSheet textarea{width:100%;min-height:76px;background:#0f1219;color:#e9eef7;border:1px solid #2b3346;border-radius:12px;padding:9px;font:13px/1.7 Alm,serif;direction:rtl;text-align:right;resize:vertical;margin-bottom:8px}
 #czQSheet .qshb{display:flex;gap:8px;align-items:center}
@@ -5153,16 +5153,14 @@ function czQSheet(id,mode){
      * بعد القديم («من السحابةمراجعة على b423: …»). الخانة بقت فاضية، والقديمة بتتعرض فوقها
      * كملاحظة، والنشر بيستبدل. */
   var ta=document.getElementById('czQText'); if(ta) ta.value='';
-  function paint(v){ box.setAttribute('data-v',String(v)); bs.forEach(function(b){ var i=+b.getAttribute('data-qs'); b.classList.toggle('on', v>=i); b.classList.toggle('half', v>=i-0.5 && v<i) });
-    valEl.textContent = v? ('اخترت '+rvNum(Number(v).toFixed(1))+' من ٥') : 'لسه مختارتش نجوم' }
-  function valAt(x){ var L=1e9,R=-1e9; bs.forEach(function(b){ var r=b.getBoundingClientRect(); if(r.left<L)L=r.left; if(r.right>R)R=r.right });
-    if(!(R>L)){ var r0=box.getBoundingClientRect(); L=r0.left; R=r0.right }
-    var k=Math.ceil((R-x)/Math.max(1,(R-L))*10); if(k<1)k=1; if(k>10)k=10; return k/2 }
-  var down=false;
-  box.addEventListener('pointerdown',function(e){ down=true; try{ box.setPointerCapture(e.pointerId) }catch(_e){}; paint(valAt(e.clientX)) });
-  box.addEventListener('pointermove',function(e){ if(down) paint(valAt(e.clientX)) });
-  box.addEventListener('pointerup',function(e){ if(!down) return; down=false; paint(valAt(e.clientX)) });
-  bs.forEach(function(b){ b.onclick=function(e){ paint(valAt(e.clientX)) } });
+  /* RULE (١٥ ديسمبر b489، من مراجعة عبدالله): التقييم كان بيتحدد من **مكان الضغطة بالبكسل**،
+     فدوسة على مركز النجمة ١ كانت تسجّل ٠٫٥، والنجمة ٣ تسجّل ٢٫٥، والنجمة ٤ تسجّل ٤.
+     دلوقتي كل نجمة عنصر واحد، والقيمة = رقمها بالظبط (١..٥)، والمساحة ٤٤×٤٤ على الأقل للمس.
+     ده بيستبدل قاعدة «نص النجمة» القديمة — الواجهة كلها نجوم كاملة. */
+  function paint(v){ v=Math.round(+v||0); box.setAttribute('data-v',String(v));
+    bs.forEach(function(b){ var i=+b.getAttribute('data-qs'); b.classList.toggle('on', v>=i); b.classList.remove('half') });
+    valEl.textContent = v? ('اخترت '+rvNum(String(v))+' من ٥') : 'لسه مختارتش نجوم' }
+  bs.forEach(function(b){ b.onclick=function(){ paint(+b.getAttribute('data-qs')) } });
   paint(cur);
   document.getElementById('czQClose').onclick=czSheetClose;
   ov.addEventListener('click',function(e){ if(e.target===ov) czSheetClose() });
@@ -7596,7 +7594,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-61"></script>
+<script type="module" src="social.js?v=2026-12-15-62"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
