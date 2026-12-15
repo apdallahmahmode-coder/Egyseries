@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b530';
+var BUILD='2026-12-15b531';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -8200,8 +8200,11 @@ function schBuild(){
     .then(function(j){ SCH=(j&&j.days)?j:null; schPaint() })
     .catch(function(){ SCH=null; schPaint() });
 }
-function schAr(x){ return String(x).padStart(2,'0').replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}) }
-function sch12(t){ var p=t.split(':'), H=+p[0], ap=(H<12?'ص':'م'), hh=H%12; if(hh===0) hh=12; return schAr(hh)+':'+schAr(p[1])+' '+ap }
+/* RULE (١٥ ديسمبر، طلب عبدالله ١١:٠٦): الساعة بالعربي من غير صفر زيادة — «٧:٠٠ ص» مش «٠٧:٠٠ ص»،
+   والدقايق تفضل منزلين خانتين زي الصورة. */
+function schNum(x){ return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}) }
+function schAr(x){ return schNum(String(x).padStart(2,'0')) }
+function sch12(t){ var p=t.split(':'), H=+p[0], ap=(H<12?'ص':'م'), hh=H%12; if(hh===0) hh=12; return schNum(hh)+':'+schAr(p[1])+' '+ap }
 /* RULE (مراجعة): ميعاد بعد نص الليل مش «النهاردة» — لو الميعاد على يوم جاي بنكتب يومه جنبه (١٦/١٢)،
    و«فات» بتتحسب على أقرب يوم لسه مجاش، مش على أول يوم في الملف. */
 function schDay(k){ var p=String(k||'').split('-'); if(p.length<3) return ''; return schAr(p[2])+'/'+schAr(p[1]) }
