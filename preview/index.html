@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b495';
+var BUILD='2026-12-15b496';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6896,7 +6896,10 @@ function boShort(v){
 function boTotLine(t){
   if(!t||t.v==null) return '';
   if(!boFresh()) return '';
-  return '<div class="bocc"><span class="bl">الإجمالي</span><b>'+esc(boShort(t.v))+'</b></div>';
+  /* b496: السطر بيتعلّم بـnctot عشان يبقى ممكن يتشال قبل ما يتضاف تاني. قبل كده كان بيتضاف
+     من غير علامة والتنضيف بيدوّر على .nctot، فكل نداء لـpaintNowTotals كان بيزوّد سطر
+     «الإجمالي» جديد — ٤ سطور بنفس الرقم تحت كل فيلم. */
+  return '<div class="bocc nctot"><span class="bl">الإجمالي</span><b>'+esc(boShort(t.v))+'</b></div>';
 }
 function paintNowTotals(){
   /* RULE: الأرقام تظهر من أول تحميل — لو الكروت لسه ما اتبنتش أو الداتا لسه ما وصلتش، نعيد المحاولة
@@ -6914,6 +6917,9 @@ function paintNowTotals(){
   var hit=0, tot=0;
   [].slice.call(host.querySelectorAll('.ncw')).forEach(function(c){
     tot++;
+    /* b496: استبدال مش إضافة — نشيل أي سطر إجمالي سابق (أي .bocc ابن مباشر للكارت) قبل الإضافة.
+       سطر الإيراد اليومي جوّه .ncd ومش بيتلمس. */
+    [].slice.call(c.children).forEach(function(x){ if(x.classList&&x.classList.contains('bocc')) c.removeChild(x) });
     var old=c.querySelector('.nctot'); if(old&&old.parentNode) old.parentNode.removeChild(old);
     var nm=c.querySelector('.nct');
     var k=nm?norm(nm.textContent):'';
