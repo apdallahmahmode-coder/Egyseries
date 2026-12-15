@@ -24,6 +24,32 @@ const FAVKINDS = ["film", "series", "song"];
 const FAVTITLE = { film: "أفلامي المفضلة", series: "مسلسلاتي المفضلة", song: "أغانيّ المفضلة" };
 const LSK = "cz_profile_v1";
 const LSK_ON = "cz_acct_on";
+/* ---------------------------------------------------------------- ملكية المكتبة المحلية
+   RULE (١٥ ديسمبر b474، من مراجعة عبدالله): المكتبة المحلية كانت بتترفع على أي حساب يدخل،
+   فكل حساب جديد على نفس الجهاز كان بيورث مكتبة اللي قبله (١٩ عمل، ١٤٥ عنصر، ٩ شاهدته).
+   دلوقتي كل مكتبة على الجهاز ليها مالك: `cz_lib_owner` = uid أو "local" (اتعملت من غير حساب).
+   والرفع ميتنفذش غير لما المالك يطابق الحساب الداخل. */
+const LIBOWN = "cz_lib_owner";
+function libOwner() { try { return localStorage.getItem(LIBOWN) || "" } catch (e) { return "" } }
+function libSetOwner(v) { try { if (v) localStorage.setItem(LIBOWN, String(v)); else localStorage.removeItem(LIBOWN) } catch (e) {} }
+function libHasData() {
+  try {
+    const o = JSON.parse(localStorage.getItem("cz_user_v1") || "{}");
+    for (const k in o) { if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
+      const r = o[k] || {};
+      if (r.r || r.l || r.w || r.h || r.ls || r.c) return true;
+    }
+    return false;
+  } catch (e) { return false }
+}
+function libWipeLocal() {
+  try { const U = window.UST; if (U) { for (const k in U) { if (Object.prototype.hasOwnProperty.call(U, k)) delete U[k] } } } catch (e) {}
+  try { localStorage.removeItem("cz_user_v1") } catch (e) {}
+  try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {}
+  try { if (typeof window.libRender === "function") window.libRender() } catch (e) {}
+  try { if (typeof czFavRender === "function") czFavRender() } catch (e) {}
+}
+function libMayPush() { return !!(S.user && libOwner() === S.user.uid) }
 /* حالة قراءة الحساب: pending / in / out / error (شوف acctFlag فوق) */
 const PHOTO_MAX = 40000;
 
@@ -575,8 +601,21 @@ async function onUser(u) {
   } catch (e) {}
   /* RULE (١٥ ديسمبر): المكتبة بقت جوه مستند المستخدم (`lib`) اللي بنقراه أصلًا للبروفايل —
      يعني **صفر قراءة إضافية**. السحب القديم (٣٠٠ مستند) بقى مرة واحدة بس لو `lib` مش موجود. */
-  try { if (d && d.lib && typeof d.lib === "object") { applyLibMap(d.lib); S.libLoaded = true; try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {} try { if (typeof window.libRender === "function") window.libRender() } catch (e) {} try { czFavRender() } catch (e) {} } } catch (e) {}
-  if (window.czApplyRemote && !(d && d.lib && typeof d.lib === "object")) {
+  /* RULE (b474): الترتيب بالحرف — السيرفر عنده مكتبة؟ نزّلها وخلاص ومفيش رفع للمحلي.
+     السيرفر فاضي والمحلي بتاع نفس الحساب أو "local"؟ ارفعه مرة واحدة.
+     السيرفر فاضي والمحلي بتاع حساب تاني؟ مفيش رفع، والافتراضي إنه يبدأ فاضي. */
+  const _own = libOwner(), _mine = (_own === S.user.uid), _srvLib = !!(d && d.lib && typeof d.lib === "object" && Object.keys(d.lib).length);
+  S.libOther = false;
+  if (_srvLib) {
+    if (!_mine) libWipeLocal();
+    libSetOwner(S.user.uid);
+    try { applyLibMap(d.lib); S.libLoaded = true; try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {} try { if (typeof window.libRender === "function") window.libRender() } catch (e) {} try { czFavRender() } catch (e) {} } catch (e) {}
+  } else if (libHasData() && _own && _own !== "local" && !_mine) {
+    libWipeLocal(); libSetOwner(S.user.uid); S.libOther = true;
+  } else {
+    libSetOwner(S.user.uid);
+  }
+  if (window.czApplyRemote && !_srvLib && !S.libOther) {
     let map = null;
     /* RULE (مراجعة): قراءة المكتبة من السيرفر بقت على REST كمان (الـSDK كان بيفشل في الصامت
        فالعدّادات كانت بتفضل صفر على أي جهاز تاني). لو REST فشل بنرجع للـSDK. */
@@ -723,6 +762,8 @@ window.czPosts = async function (n, opt) {
 
 window.czCloudPushNow = async function (id) {
   if (!S.user) { syncState("local"); return false; }
+  /* b474: مفيش رفع على حساب مش مالك المكتبة المحلية */
+  if (!libMayPush()) { syncState("local"); return false; }
   const payload = itemPayload(id);
   try {
     await fsPatchLib(String(id), payload);
@@ -770,6 +811,7 @@ function applyLibMap(map) {
 window.czApplyLibMap = applyLibMap;
 window.czCloudPush = function (id) {
   if (!S.user || !S.db) { syncState("local"); return; }
+  if (!libMayPush()) { syncState("local"); return; }
   syncState("pending");
   clearTimeout(ITEMD[id]);
   ITEMD[id] = setTimeout(async function () {
@@ -779,6 +821,7 @@ window.czCloudPush = function (id) {
   }, 1200);
 };
 async function pushNewer(map) {
+  if (!libMayPush()) return;
   try {
     const U = window.UST || {};
     const ids = Object.keys(U);
@@ -833,6 +876,9 @@ function acctFlag() { try { return localStorage.getItem(LSK_ON) === "1" } catch 
 function acctSignOut() {
   S.signingOut = true;
   try { localStorage.removeItem(LSK_ON); } catch (e) {}
+  /* b474: المكتبة المحلية تتشال عند الخروج (محفوظة على السيرفر تحت صاحبها) والملك يرجع فاضي،
+     فاللي يدخل بعد كده مايشوفهاش. */
+  try { libWipeLocal(); libSetOwner(""); S.libOther = false } catch (e) {}
   S.user = null; S.nick = ""; S.auth = "out"; S.authTries = 0;
   try { if (S.au) fb().then(function (au) { return au.signOut(S.au) }).catch(function () {}) } catch (e) {}
   setTimeout(function () { S.signingOut = false }, 1200);
@@ -2741,6 +2787,7 @@ window.czSocial = {
   acctFlag: acctFlag,
   signOut: acctSignOut,
   rvCacheDrop: rvCacheDrop,
+  libOwner: libOwner, libSetOwner: libSetOwner, libHasData: libHasData, libWipeLocal: libWipeLocal,
   libReady: () => !!S.libLoaded,
   authState: () => S.auth
 };
