@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b537';
+var BUILD='2026-12-15b538';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1105,8 +1105,8 @@ body.fx #fxsrt{display:flex}
 .czfl-fx{display:none}
 body.fx .czfl-fx{display:flex}
 body.fx .czfl-gen{display:none}
-/* ---------- فلاتر جديدة: فين تشوفه / أبيض وأسود / التقييم / الترتيب ---------- */
-#fplat,#fbw,#frate,#fsrt{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;padding:2px 0}
+/* ---------- فلاتر: أبيض وأسود / التقييم / الترتيب (صف «فين تشوفه» اتشال في b398، والـCSS الميت اتنضف في b538) ---------- */
+#fbw,#frate,#fsrt{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;padding:2px 0}
 /* RULE (مراجعة): على الموبايل أزرار الترتيب تفضل في سطر واحد بتمرير أفقي، بدل ما «الأعلى تقييمًا» ينزل لوحده */
 /* RULE (مراجعة): «الأعلى تقييمًا» كان بينزل سطر لوحده — على الموبايل الشريط كله سطر واحد بتمرير أفقي */
 @media(max-width:700px){#fsrt{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}#fsrt::-webkit-scrollbar{display:none}
@@ -1114,13 +1114,13 @@ body.fx .czfl-gen{display:none}
 /* RULE (مراجعة): جرس الإشعارات ثابت فوق شمال، وكان بيتداخل مع سطر «N في مكتبتك» في حسابي.
    بنسيب مساحة فوق المحتوى لما الجرس يكون ظاهر. */
 body:has(#czBell.on) .wrap.view.account{padding-top:46px}
-#fplat::-webkit-scrollbar,#fbw::-webkit-scrollbar,#frate::-webkit-scrollbar,#fsrt::-webkit-scrollbar{display:none}
-#fplat button,#fbw button,#frate button,#fsrt button{scroll-snap-align:start;flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 11px;font:700 11.5px Alm,sans-serif;cursor:pointer;white-space:nowrap}
+#fbw::-webkit-scrollbar,#frate::-webkit-scrollbar,#fsrt::-webkit-scrollbar{display:none}
+#fbw button,#frate button,#fsrt button{scroll-snap-align:start;flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--mut);border-radius:999px;padding:6px 11px;font:700 11.5px Alm,sans-serif;cursor:pointer;white-space:nowrap}
 /* RULE (مراجعة): الخمسة أزرار كانت ٣٣٣px في مساحة ٣٠٤px فآخر زرار («الأعلى تقييمًا») كان مقصوص
    من الشمال (x=−13). القاعدة دي لازم تيجي بعد القاعدة الأساسية فوق عشان تكسبها، وتقليل الحشو
    ٣px في كل ناحية بيخلّي الخمسة يدخلوا في السطر من غير قص. */
 @media(max-width:700px){#fsrt button{padding:6px 8px}}
-#fplat button.on,#fsrt button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
+#fsrt button.on{background:rgba(232,182,74,.16);border-color:rgba(232,182,74,.6);color:var(--ac)}
 #fbw button[disabled],#frate button[disabled],#fsrt button[disabled]{opacity:.45;cursor:default}
 .czfl-lock .flockn{flex:0 0 auto;font:600 10px Alm,sans-serif;color:#7f8798;font-style:normal}
 body.fx #fsrtw{display:none}
@@ -1431,7 +1431,7 @@ body.an #anseg{display:flex}body.an #angch{display:flex;gap:6px;overflow-x:auto;
 /* الصفحة اللايف فيها ترتيب الأعمال المصرية ظاهر فوق الشبكة، وصفوف العقد/المدة/فين تشوفه ظاهرة في لوحة الفلتر؛
    الأنمي مالوش فيها حاجة، فبتتخفي وقت ما القسم شغال وترتيبه وتصنيفاته بتاخد مكانهم. */
 body.an #fsrt{display:none}
-body.an #fdchw,body.an #fdurw,body.an #fplatw,body.an #fbww{display:none!important}
+body.an #fdchw,body.an #fdurw,body.an #fbww{display:none!important}
 /* صفحة العمل المصرية فيها بانر (whero) فوق البوستر، فقاعدة الصفحة اللي بتسحب .wph لفوق بـ٥٠px مالهاش مقابل في صفحة الأنمي
    وكانت بتغطّي شريط العنوان وزرار الرجوع. صفحة الأنمي بتبدأ من تحت الشريط على طول. */
 body[data-view="work"] .wph.anwph{margin-top:2px}
@@ -3333,7 +3333,6 @@ function sheetFor(x){
 document.getElementById('sheet').addEventListener('click',function(e){ if(e.target.id==='sheet'||e.target.className==='x'){ if(navState().sheet){ back() } else { this.classList.remove('on') } } });
 document.getElementById('fseg').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); fmode=b.getAttribute('data-m'); fload(fmode,function(){fcounts();fapply()}) });
 document.getElementById('fdur').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); fdur=b.getAttribute('data-du')||''; if(RT){ fapply(); try{ if(window.FX&&FX.open) fxgrid(1) }catch(_){} } else { rtload(function(){ fapply(); try{ if(window.FX&&FX.open) fxgrid(1) }catch(_){} }) } });
-/* فين تشوفه */
 /* الترتيب */
 document.getElementById('fsrt').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b || b.disabled) return; document.querySelectorAll('#fsrt button').forEach(function(x){ x.classList.remove('on') }); b.classList.add('on'); FSORT=b.getAttribute('data-sort')||'new'; fapply(); });
 document.getElementById('fdch').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); fdec=+b.getAttribute('data-d'); fapply() });
