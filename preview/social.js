@@ -444,12 +444,30 @@ async function fsSave(path, obj) {
 }
 async function fsDel(path) { return fsReq("/" + path, { method: "DELETE", auth: true }) }
 
+/* RULE (١٥ ديسمبر b473، من مراجعة عبدالله: «خفّف قراءات Firebase»): كل فتحة صفحة عمل كانت
+   بتقرا المراجعات من القاعدة (حتى ١٢ مستند) كل مرة، والإعجابات كانت متخزنة ٦ ساعات بس
+   المراجعات لأ. دلوقتي المراجعات متخزنة على الجهاز بنفس المدة، وبتتمسح فورًا لما المستخدم
+   يكتب أو يمسح مراجعة، فالقراءة بتحصل مرة واحدة كل ٦ ساعات لكل عمل بدل كل فتحة. */
+const RV_TTL = 6 * 3600 * 1000;
+function rvCacheGet(workId) {
+  try { const o = JSON.parse(localStorage.getItem("cz_rvc_" + workId) || "null"); if (!o || !o.at || Date.now() - o.at > RV_TTL) return null; return o.v } catch (e) { return null }
+}
+function rvCacheSet(workId, v) { try { localStorage.setItem("cz_rvc_" + workId, JSON.stringify({ at: Date.now(), v: v })) } catch (e) {} }
+function rvCacheDrop(workId) { try { if (workId) localStorage.removeItem("cz_rvc_" + workId) } catch (e) {} }
+
 async function listReviews(workId) {
+  const c = rvCacheGet(workId);
+  if (c) return c;
   /* ١٢ مراجعة كفاية للعرض الأول — ٥٠ كانت بتتحسب ٥٠ قراءة على كل فتحة صفحة */
-  try { return await fsRunQuery("reviews", "workId", workId, 12) } catch (e) { if (e) S.lastErr = e.status || e.message; return null }
+  try {
+    const l = await fsRunQuery("reviews", "workId", workId, 12);
+    rvCacheSet(workId, l);
+    return l;
+  } catch (e) { if (e) S.lastErr = e.status || e.message; return null }
 }
 async function saveReview(rid, payload) {
   await fsSave("reviews/" + encodeURIComponent(rid), payload);
+  try { rvCacheDrop(payload && payload.workId) } catch (e) {}
   return rid;
 }
 /* RULE (١٤ ديسمبر): حصة قراءات Firestore خلصت (429) لأن كل فتحة صفحة عمل كانت بتقرا
@@ -1607,8 +1625,13 @@ function revBlock(workId, kind, list, lk) {
 
 async function paintReviews(host, workId, kind) {
   if (!host || !workId) return;
-  const ok = await probePublic();
-  if (!ok) { host.innerHTML = ""; return; }
+  /* RULE (b473): لو فيه قايمة متخزنة بنرسمها على طول من غير أي قراءة ومن غير فحص،
+     وكمان لو الفحص فشل (كوتة/شبكة) الشريط بيعرض المتخزن بدل ما يفضى تمامًا. */
+  const _cached = rvCacheGet(workId);
+  if (!_cached) {
+    const ok = await probePublic();
+    if (!ok) { host.innerHTML = ""; return; }
+  }
   try {
     /* RULE: قراءة المراجعات بـREST مباشرة — مفيش SDK على مسار مشترك */
     const list = ((await listReviews(workId)) || []).filter(r => !blkHas(r.uid));
@@ -2717,6 +2740,7 @@ window.czSocial = {
   nick: () => S.nick,
   acctFlag: acctFlag,
   signOut: acctSignOut,
+  rvCacheDrop: rvCacheDrop,
   libReady: () => !!S.libLoaded,
   authState: () => S.auth
 };

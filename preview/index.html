@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b472';
+var BUILD='2026-12-15b473';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4970,6 +4970,7 @@ async function czRevDelete(id){
   var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
   try{
     await M.fsDel('reviews/'+encodeURIComponent(rid));
+    try{ if(M.rvCacheDrop) M.rvCacheDrop(id) }catch(_e){}
   }catch(e){ M.toast('مقدرناش نمسح المراجعة، جرّب تاني'); return }
   try{ setRec(id,'r',0); setRec(id,'rv',''); setRec(id,'t','') }catch(e){}
   try{ paintAllQA() }catch(e){}
@@ -7499,7 +7500,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-45"></script>
+<script type="module" src="social.js?v=2026-12-15-46"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-14-4"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
