@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b469';
+var BUILD='2026-12-15b470';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -438,7 +438,10 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .st .stf{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--ac)}#czUpd{position:static;left:0;right:0;z-index:99999;display:flex;align-items:center;justify-content:center;gap:10px;background:#e8b64a;color:#10141d;font:800 12.5px Alm,sans-serif;padding:9px 12px;box-shadow:0 2px 10px rgba(0,0,0,.4)}#czUpd button{background:#10141d;color:#f6e3b4;border:0;border-radius:8px;padding:6px 14px;font:800 12px Alm,sans-serif;cursor:pointer}
 /* RULE (١٥ ديسمبر): زرار الإشعارات ثابت في أعلى الشمال، فكان بيركب على بانر التحديث.
    لما البانر يظهر بنزّله بقيمته الحقيقية (متغيّر --czupdh) عشان مايتغطاش. */
-body.czupd-on #czBell{top:calc(10px + var(--czupdh,44px))}.stclr{display:block;margin-top:4px;background:none;border:0;padding:0;font:600 10.5px Alm,sans-serif;color:#8b93a7;text-decoration:underline;cursor:pointer}
+body.czupd-on #czBell{top:calc(10px + var(--czupdh,44px))}
+/* RULE (١٥ ديسمبر، من مراجعة b470): النافبار السفلي (٦٧px) وشريط «مكتبك على الجهاز» (٥٤px)
+   كانوا بياكلوا آخر كارت في «حسابي» — المحتوى بقى يقف قبلهم بمسافة. */
+.wrap.view.account{padding-bottom:172px}.stclr{display:block;margin-top:4px;background:none;border:0;padding:0;font:600 10.5px Alm,sans-serif;color:#8b93a7;text-decoration:underline;cursor:pointer}
 .spacer2{flex:1}
 .ib{background:none;border:0;padding:3px 4px;cursor:pointer;color:#6b7590;display:flex;align-items:center;line-height:0}
 .ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round}
@@ -1781,7 +1784,7 @@ window.tzInit=tzInit;
   <div id="czAcct"></div>
   <!-- RULE (١٥ ديسمبر، من مراجعة b468): مفيش زرار خروج في الصفحة لو الحالة مش متوقعة.
        الزرار ده مستقل عن #czAcct وبيظهر لو العلامة cz_acct_on موجودة أو فيه مستخدم داخل. -->
-  <div id="czOutRow" style="display:none;margin:12px 0 6px"><button class="btn2" id="czOutBtn">تسجيل الخروج من الحساب</button><div id="czOutMsg" style="margin-top:6px;font:700 12px Alm,sans-serif;color:#8fc7a0"></div></div>
+  <div id="czOutRow" style="display:none;margin:12px 0 6px"><button class="btn2" id="czAcctOut">تسجيل الخروج من الحساب</button><div id="czOutMsg" style="margin-top:6px;font:700 12px Alm,sans-serif;color:#8fc7a0"></div></div>
   <div id="czDel"></div>
   <div id="czVer" data-nonum dir="ltr" style="text-align:center;color:#7f8798;font:600 11px Alm,sans-serif;padding:18px 0 26px">build <span id="czVerN"></span></div>
   <div id="czBk"></div>
@@ -4408,7 +4411,7 @@ function czOutGo(btn){
   }catch(e){ if(msg) msg.textContent='مش قادر ينفّذ الخروج دلوقتي.'; if(btn) btn.disabled=false }
 }
 document.addEventListener('click',function(e){
-  var b=e.target.closest&&e.target.closest('#czOutBtn'); if(!b) return;
+  var b=e.target.closest&&e.target.closest('#czAcctOut'); if(!b) return;
   e.preventDefault(); czOutGo(b);
 });
 setInterval(function(){ try{ if(document.body.getAttribute('data-view')==='account') czOutSync() }catch(e){} },1200);
@@ -4554,8 +4557,7 @@ function libRender(){
        فالأرقام تطلع أكبر من عدد الكروت اللي المستخدم شايفها. */
     for(var _pi=0;_pi<_pool.length;_pi++){ var rr=_pool[_pi].r||{};
       if(rr.r){cR++; rSum+=rr.r}
-      if(rr.h)cH++;
-      if(rr.w)cW++;
+      /* «شاهدته» و«قائمتي» بيتحسبوا من UST تحت — مش من هنا، عشان مايتحسبوش مرتين */
     }
     /* «المفضلة» لازم يساوي عدد الكروت في التابات التلاتة (أفلام + مسلسلات + أغاني)،
        والكروت بتشمل أي سجل ليه نوع معروف حتى لو مش في الكتالوج — بنعدّ بنفس القاعدة. */
@@ -7501,7 +7503,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-42"></script>
+<script type="module" src="social.js?v=2026-12-15-43"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-14-4"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
