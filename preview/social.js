@@ -2369,7 +2369,11 @@ function openUser(uid) {
 async function paintUser(uid) {
   const host = $("#userView");
   if (!host) return;
-  host.innerHTML = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الحساب</h1></div><div class="wnote">جارٍ التحميل…</div>';
+  /* RULE (١٥ ديسمبر): هيدر البروفايل كان مكتوب فيه «الحساب» دايمًا، فبروفايل حد تاني كان
+     بيتقرأ كأن الزائر فاتح حسابه. العنوان بقى اسم صاحب البروفايل، و«بروفايل» لو مفيش اسم،
+     و«الحساب» بس لما تكون بتشوف حسابك انت. */
+  const isMev = !!(S.user && S.user.uid && S.user.uid === uid);
+  host.innerHTML = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>' + (isMev ? 'الحساب' : 'بروفايل') + '</h1></div><div class="wnote">جارٍ التحميل…</div>';
   let d = {}, revs = [], j0 = null, readErr = false;
   const readOnce = async function () {
     return await readPublicProfile(function (path) { return fsReq(path, { timeout: FS_T }) }, uid);
@@ -2390,7 +2394,8 @@ async function paintUser(uid) {
   } catch (e) { readErr = true }
   const v = profileView(j0, d);
   const isMe = !!(S.user && S.user.uid && S.user.uid === uid);
-  const head = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الحساب</h1></div>';
+  const headTitle = isMe ? "الحساب" : ((v.exists && v.nick) ? v.nick : "بروفايل");
+  const head = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>' + ea(headTitle) + '</h1></div>';
   if (!v.exists) {
     /* مفيش مستند عام: بنقولها بصراحة، ومفيش أي قراءة للمستند الخاص كبديل. */
     if (isMe) { try { pubProfileSync() } catch (e) {} }
