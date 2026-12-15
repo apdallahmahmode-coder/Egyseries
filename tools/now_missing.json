@@ -1,0 +1,91 @@
+{
+ "dv": "2026-12-15",
+ "note": "بنود «يعرض الآن» اللي مالهاش صف في الكتالوج — مطلوبة عشان تتضاف. الكارت في التطبيق بيفتح بحث بالعنوان، ولو مفيش نتايج بيعرض «اطلب إضافة».",
+ "count": 12,
+ "items": [
+  {
+   "title": "The Beloved",
+   "platform": "السينما",
+   "kind": "film",
+   "source": "felcinema",
+   "poster": "https://apdallahmahmode-coder.github.io/cz-assets/cinema/the_beloved.webp"
+  },
+  {
+   "title": "Violent Night 2",
+   "platform": "السينما",
+   "kind": "film",
+   "source": "felcinema",
+   "poster": "https://apdallahmahmode-coder.github.io/cz-assets/cinema/violent_night_2.webp"
+  },
+  {
+   "title": "Above The Below",
+   "platform": "السينما",
+   "kind": "film",
+   "source": "felcinema",
+   "poster": "https://apdallahmahmode-coder.github.io/cz-assets/cinema/above_the_below.webp"
+  },
+  {
+   "title": "Bury The Devil",
+   "platform": "السينما",
+   "kind": "film",
+   "source": "felcinema",
+   "poster": "https://apdallahmahmode-coder.github.io/cz-assets/cinema/bury_the_devil.webp"
+  },
+  {
+   "title": "GRIN",
+   "platform": "السينما",
+   "kind": "film",
+   "source": "felcinema",
+   "poster": "https://apdallahmahmode-coder.github.io/cz-assets/cinema/grin.webp"
+  },
+  {
+   "title": "Jumbo",
+   "platform": "السينما",
+   "kind": "film",
+   "source": "felcinema",
+   "poster": "https://apdallahmahmode-coder.github.io/cz-assets/cinema/jumbo.webp"
+  },
+  {
+   "title": "Maserati: The Brothers",
+   "platform": "السينما",
+   "kind": "film",
+   "source": "elcinema",
+   "poster": "https://apdallahmahmode-coder.github.io/cz-assets/cinema/maserati_the_brothers.webp"
+  },
+  {
+   "title": "Belkis",
+   "platform": "السينما",
+   "kind": "film",
+   "source": "elcinema",
+   "poster": "https://apdallahmahmode-coder.github.io/cz-assets/cinema/belkis.webp"
+  },
+  {
+   "title": "بيت بابا 2",
+   "platform": "شاهد · MBC مصر",
+   "kind": "series",
+   "source": null,
+   "poster": "now/babababa2.webp"
+  },
+  {
+   "title": "حب أسود",
+   "platform": "شاهد",
+   "kind": "series",
+   "source": null,
+   "poster": "now/hobaswad.webp"
+  },
+  {
+   "title": "حب محتمل",
+   "platform": "شاهد",
+   "kind": "series",
+   "source": null,
+   "poster": "now/hobmohtamal.webp"
+  },
+  {
+   "title": "المدينة البعيدة",
+   "platform": "شاهد",
+   "kind": "series",
+   "source": null,
+   "poster": "now/madina.webp"
+  }
+ ]
+}

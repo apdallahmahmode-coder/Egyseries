@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b447';
+var BUILD='2026-12-15b448';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6215,10 +6215,55 @@ function nowCard(x){
   var plat=(x.pl||'').split('·')[0].trim()||'منصة';
   var bad=cine?'دور العرض':plat;
   var sub=cine?'':esc(x.pl||'');
-  return '<div class="ccard"><div class="cb"><span class="cbad">'+esc(bad)+'</span>'+art+'</div><div class="ct">'+esc(x.t)+'</div>'
+  /* RULE (١٥ ديسمبر، بطلب عبدالله): كروت «يعرض الآن» كانت **ميتة كلها** — مفيش أي ربط
+     بالكتالوج، فدوسة المستخدم مش بتعمل حاجة. الكارت بقى شايل id، واللي معندوش id
+     بيفتح بحث بالعنوان (وشوف nwOpen). */
+  return '<div class="ccard" data-nwid="'+esc(x.id||'')+'" data-nwt="'+esc(x.t||'')+'"><div class="cb"><span class="cbad">'+esc(bad)+'</span>'+art+'</div><div class="ct">'+esc(x.t)+'</div>'
     +(sub?'<div class="cy">'+sub+'</div>':'')
     +'<div class="cy" style="opacity:.65">'+esc(x.dl||'')+'</div></div>';
 }
+/* RULE (١٥ ديسمبر، بطلب عبدالله): كل كارت «يعرض الآن» بقى بيعمل حاجة:
+   عنده id → بيفتح العمل. من غير id → بيفتح البحث بالعنوان، ولو مفيش نتايج
+   بيقول صريح إن العمل مش في الكتالوج وبيسمح للمستخدم يطلب إضافته. */
+function nwOpen(id,title){
+  if(id){
+    try{ if(/^Q\d+$/.test(String(id))){ if(window.fxwork){ fxwork(id); return } } }catch(e){}
+    try{ wopen(id); return }catch(e){}
+  }
+  if(!title) return;
+  try{ go('gsearch') }catch(e){}
+  setTimeout(function(){
+    var inp=document.getElementById('gq');
+    if(inp){ inp.value=title; try{ inp.dispatchEvent(new Event('input',{bubbles:true})) }catch(e){} }
+    setTimeout(function(){ nwNoHit(title) },1800);
+  },250);
+}
+function nwNoHit(title){
+  var host=document.getElementById('gres'); if(!host) return;
+  var old=document.getElementById('nwMiss'); if(old) old.parentNode.removeChild(old);
+  if(host.querySelector('.grow')) return;
+  var box=document.createElement('div');
+  box.className='gempty'; box.id='nwMiss';
+  box.innerHTML='<b>«'+esc(title)+'» لسه مش في الكتالوج</b><br>مفيش عمل بالاسم ده عندنا دلوقتي — قولنا نضيفه وهنشوفه.<br>'
+    +'<button class="btn2" id="nwReq" style="margin-top:10px">اطلب إضافة العمل</button><div id="nwReqMsg" style="margin-top:8px;font-size:12px;color:#8fc7a0"></div>';
+  host.appendChild(box);
+  var b=document.getElementById('nwReq');
+  if(b) b.onclick=function(){
+    var msg=document.getElementById('nwReqMsg');
+    if(!window.czReport){ if(msg) msg.textContent='مش قادر يبعت دلوقتي — جرّب تاني بعد شوية.'; return }
+    b.disabled=true; if(msg) msg.textContent='بيبعت…';
+    try{
+      window.czReport({type:'طلب إضافة',workId:'',title:title,year:'',text:'طلب إضافة عمل من «يعرض الآن»: '+title})
+        .then(function(){ if(msg) msg.textContent='تم، وصلنا طلبك.' })
+        .catch(function(){ if(msg) msg.textContent='مش قادر يبعت دلوقتي — جرّب تاني بعد شوية.'; b.disabled=false });
+    }catch(e){ if(msg) msg.textContent='مش قادر يبعت دلوقتي.'; b.disabled=false }
+  };
+}
+document.addEventListener('click',function(e){
+  var c=e.target.closest&&e.target.closest('#newrail .ccard'); if(!c) return;
+  e.preventDefault();
+  nwOpen(c.getAttribute('data-nwid')||'', c.getAttribute('data-nwt')||'');
+});
 function nowKey(s){
   return String(s==null?'':s).replace(/[\u0640\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
 }
