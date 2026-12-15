@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b468';
+var BUILD='2026-12-15b469';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1779,6 +1779,9 @@ window.tzInit=tzInit;
   <div id="libfilms"></div>
   <div id="libsongs"></div>
   <div id="czAcct"></div>
+  <!-- RULE (١٥ ديسمبر، من مراجعة b468): مفيش زرار خروج في الصفحة لو الحالة مش متوقعة.
+       الزرار ده مستقل عن #czAcct وبيظهر لو العلامة cz_acct_on موجودة أو فيه مستخدم داخل. -->
+  <div id="czOutRow" style="display:none;margin:12px 0 6px"><button class="btn2" id="czOutBtn">تسجيل الخروج من الحساب</button><div id="czOutMsg" style="margin-top:6px;font:700 12px Alm,sans-serif;color:#8fc7a0"></div></div>
   <div id="czDel"></div>
   <div id="czVer" data-nonum dir="ltr" style="text-align:center;color:#7f8798;font:600 11px Alm,sans-serif;padding:18px 0 26px">build <span id="czVerN"></span></div>
   <div id="czBk"></div>
@@ -2531,6 +2534,8 @@ function czPop(){
 }
 window.addEventListener('popstate',czPop);
 function go(v){
+  /* RULE (١٥ ديسمبر): شيت التقييم/الأغنية كان بيفضل مفتوح فوق الصفحة الجديدة بعد التنقّل. */
+  try{ var _sh=document.getElementById('sheet'); if(_sh) _sh.classList.remove('on') }catch(e){}
   /* RULE: «كرتون» مش شاشة لوحدها في الكود — بياناتها في cartoons.json وبتتعرض جوه أرشيف
      الأعمال على وضع «كرتون». فالراوت بيروح هناك ويفتح الوضع، بدل صفحة بيضا. */
   if(v==='toons'){ try{ go('films'); setTimeout(function(){ var b=document.querySelector('#fseg button[data-m="toon"]'); if(b) b.click() },140) }catch(e){} return }
@@ -4382,6 +4387,31 @@ function libKeep(r,f){
 var CZST={crew:null,loading:false,busy:false};
 /* RULE (١٥ ديسمبر، من جولة عبدالله): حالة الحساب صريحة قبل أي رقم — عشان المستخدم
    المسجّل مايشوفش «سجّل دخولك» ولا عدّادات صفر وهو لسه مستني قراءة حسابه. */
+/* زرار الخروج المستقل: بيظهر لو العلامة موجودة أو فيه مستخدم، وبيخرج بنفس مسار social.js */
+function czOutSync(){
+  try{
+    var row=document.getElementById('czOutRow'); if(!row) return;
+    var on=false; try{ on=(localStorage.getItem('cz_acct_on')==='1') }catch(e){}
+    var u=null; try{ u=(window.czSocial&&window.czSocial.user)?window.czSocial.user():null }catch(e){}
+    row.style.display=(on||u)?'':'none';
+  }catch(e){}
+}
+function czOutGo(btn){
+  var msg=document.getElementById('czOutMsg');
+  try{
+    var C=window.czSocial;
+    if(!C){ if(msg) msg.textContent='مش قادر ينفّذ الخروج دلوقتي.'; return }
+    if(btn) btn.disabled=true;
+    if(typeof C.signOut==='function'){ C.signOut(); if(msg) msg.textContent='تم تسجيل الخروج.'; }
+    else if(C.fb){ C.fb().then(function(au){ return au.signOut(C.state&&C.state.au) }).then(function(){ if(msg) msg.textContent='تم تسجيل الخروج.' }).catch(function(){ if(msg) msg.textContent='مش قادر ينفّذ الخروج دلوقتي.' }) }
+    setTimeout(function(){ if(btn) btn.disabled=false; czOutSync() },800);
+  }catch(e){ if(msg) msg.textContent='مش قادر ينفّذ الخروج دلوقتي.'; if(btn) btn.disabled=false }
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#czOutBtn'); if(!b) return;
+  e.preventDefault(); czOutGo(b);
+});
+setInterval(function(){ try{ if(document.body.getAttribute('data-view')==='account') czOutSync() }catch(e){} },1200);
 function czAcctState(){
   try{
     var on=false; try{ on=(localStorage.getItem('cz_acct_on')==='1') }catch(e){}
@@ -4514,6 +4544,9 @@ function libRender(){
        قبل كده «شاهدته» كان بيقرأ items بعد الفلتر فيطلع ٠ بينما التفرعات (اللي بتقرأ
        cz_user_v1) بتطلع ٣+١ — رقمين لنفس الحاجة على نفس الشاشة. */
     var cR=0,cL=0,cH=0,cW=0,rSum=0;
+    /* RULE (١٥ ديسمبر، من مراجعة b468): «شاهدته» كان بيتحسب من _pool (السجلات اللي ليها صفحة)،
+       فسجل معلّم شاهدته ومعرّفه مش محلول ماكانش بيتعدّ — ٦ في الشاشة و٩ في البيانات.
+       بقى بيتحسب من المكتبة المخزّنة بنفس قاعدة «المفضلة». */
     /* _pool لسه مستخدم تحت في حساب «N في مكتبتك» — كان اتشال بالغلط مع تعديل الأرقام */
     var _pool=items.concat(songs);
     /* RULE (١٥ ديسمبر): الأرقام بتتحسب من نفس المصدر اللي الكروت بترسم منه (_pool = السجلات
@@ -4527,11 +4560,14 @@ function libRender(){
     /* «المفضلة» لازم يساوي عدد الكروت في التابات التلاتة (أفلام + مسلسلات + أغاني)،
        والكروت بتشمل أي سجل ليه نوع معروف حتى لو مش في الكتالوج — بنعدّ بنفس القاعدة. */
     for(var _lk in UST){ if(!UST.hasOwnProperty(_lk)) continue;
-      var _lr=UST[_lk]||{}; if(!_lr.l) continue;
+      var _lr=UST[_lk]||{};
       var _known=false;
       try{ _known = !!(window.libResolve&&libResolve(_lk)) }catch(e){}
       if(!_known && /^(Q\d+|cz_song_)/.test(String(_lk))) _known=true;
-      if(_known) cL++;
+      if(!_known) continue;
+      if(_lr.l) cL++;
+      if(_lr.h) cH++;
+      if(_lr.w) cW++;
     }
     var tile=function(n,lab){ return '<div style="flex:1 1 0;min-width:0;background:#283042;border:1px solid #3a4358;border-radius:14px;padding:12px 6px;text-align:center">'
       +'<div style="font-size:20px;font-weight:800;color:#e8b64a;line-height:1.15">'+n+'</div>'
@@ -7465,7 +7501,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-41"></script>
+<script type="module" src="social.js?v=2026-12-15-42"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-14-4"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */

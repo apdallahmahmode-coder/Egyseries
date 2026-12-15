@@ -2691,6 +2691,7 @@ window.czSocial = {
   user: () => S.user,
   nick: () => S.nick,
   acctFlag: acctFlag,
+  signOut: acctSignOut,
   libReady: () => !!S.libLoaded,
   authState: () => S.auth
 };
