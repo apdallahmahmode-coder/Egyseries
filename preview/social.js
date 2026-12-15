@@ -1419,11 +1419,21 @@ const LKKEY = "cz_likes_v1";
 function lkLocal() { try { return JSON.parse(localStorage.getItem(LKKEY) || "{}") } catch (e) { return {} } }
 function lkSave(o) { try { localStorage.setItem(LKKEY, JSON.stringify(o)) } catch (e) {} }
 
+/* RULE (١٥ ديسمبر): حالة الإعجابات كانت بتتقرا (حتى ١٠٠ مستند) مع كل عرض لمراجعات عمل.
+   بقت متخزنة مع قايمة المراجعات ٦ ساعات في نفس الكاش. */
+const LK_TTL = 6 * 3600 * 1000;
+function lkCacheGet(key) {
+  try { const o = JSON.parse(localStorage.getItem("cz_lkc_" + key) || "null"); if (!o || !o.at || Date.now() - o.at > LK_TTL) return null; return o.v } catch (e) { return null }
+}
+function lkCacheSet(key, v) { try { localStorage.setItem("cz_lkc_" + key, JSON.stringify({ at: Date.now(), v: v })) } catch (e) {} }
 async function likeState(ids) {
   const out = {}, local = lkLocal();
   (ids || []).forEach(id => { if (id) out[id] = { n: 0, on: !!local[id] } });
   const list = (ids || []).filter(Boolean);
   if (!list.length) return out;
+  const _key = list.slice(0, 8).join(",").replace(/[^A-Za-z0-9_,-]/g, "").slice(0, 140);
+  const _c = lkCacheGet(_key);
+  if (_c) { for (const k in _c) { if (out[k]) { out[k].n = _c[k].n; out[k].on = _c[k].on || out[k].on } } return out }
   try {
     /* RULE: عدّ الإعجابات بـREST — مفيش SDK على مسار مشترك */
     for (let i = 0; i < list.length; i += 10) {
@@ -1440,6 +1450,7 @@ async function likeState(ids) {
       });
     }
   } catch (e) { /* مفيش أخطاء بتتعرض: العدّ يفضل ٠ والإعجاب يفضل محلي */ }
+  try { lkCacheSet(_key, out) } catch (e) {}
   return out;
 }
 
@@ -1466,6 +1477,7 @@ async function likeToggle(btn) {
   const local = lkLocal();
   if (wasOn) delete local[rid]; else local[rid] = 1;
   lkSave(local);
+  try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf("cz_lkc_") === 0) localStorage.removeItem(k) }) } catch (e) {}
   const docId = (rid + "_" + S.user.uid).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 300);
   try {
     /* RULE: الإعجاب بـREST */
@@ -1745,6 +1757,18 @@ function galBlock(k, w) {
   return h;
 }
 
+/* RULE (١٥ ديسمبر): صور العمل كانت بتتقرا (حتى ٨٠ مستند) مع **كل** فتح صفحة عمل، حتى لو
+   المستخدم عمره ما فتح قسم الصور. دلوقتي القراءة بتحصل لما القسم يقرّب من الشاشة بس. */
+function galLazy(host, k, w) {
+  try {
+    if (!host) return;
+    if (!("IntersectionObserver" in window)) { galPaint(host, k, w); return }
+    var io = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { io.disconnect(); try { galPaint(host, k, w) } catch (e) {} ; return }
+    }, { rootMargin: "200px" });
+    io.observe(host);
+  } catch (e) { try { galPaint(host, k, w) } catch (e2) {} }
+}
 async function galPaint(host, k, w) {
   if (!GAL_ON) return;
   if (!host) return;
@@ -2413,7 +2437,7 @@ function injectWorkFav() {
     }
     if (gal.parentNode === host) host.insertBefore(gal, rev);
     gal.innerHTML = galBlock(k, hit.w.i);
-    galPaint(gal, k, hit.w.i);
+    galLazy(gal, k, hit.w.i);
     rev.setAttribute("data-wid", hit.w.i);
     rev.setAttribute("data-kind", k);
     paintReviews(rev, hit.w.i, k);
@@ -2447,7 +2471,7 @@ function injectSongFav(id) {
     }
     if (gal.parentNode === sheet) sheet.insertBefore(gal, rev);
     gal.innerHTML = galBlock("song", id);
-    galPaint(gal, "song", id);
+    galLazy(gal, "song", id);
     rev.setAttribute("data-wid", id);
     paintReviews(rev, id, "song");
   } catch (e) {}
