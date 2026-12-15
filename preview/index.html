@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b505';
+var BUILD='2026-12-15b506';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4070,6 +4070,8 @@ function singerPage(x){
           rec.id=x.id; rec.name=x.name||rec.name; rec.en=x.en||rec.en;
           rec.b=x.b||rec.b; rec.co=x.co||rec.co; rec.coe=x.coe||rec.coe; rec.ge=x.ge||rec.ge; rec.wk=x.wk||rec.wk;
           rec.dy=x.dy||rec.dy; rec.era=x.era||rec.era; rec.fx=1;
+          /* b506: السجل البارد مابيعرفش صورة المطرب — ناخدها من __PICS[id] وإلا تفضل دايرة فاضية */
+          rec.pic=!!((window.__PICS||{})[x.id])||!!x.pic;
           try{ var i=(window.SD&&SD.singers)?SD.singers.indexOf(x):-1; if(i>=0) SD.singers[i]=rec }catch(e){}
           singerPage(rec);
         })
