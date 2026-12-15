@@ -18,7 +18,9 @@ DAYS = 3
 BASE = 'https://apdallahmahmode-coder.github.io/cz-assets/p/'
 import os as _os
 _HERE = _os.path.dirname(_os.path.abspath(__file__))
-OUT = _os.path.join(_os.path.dirname(_HERE), 'preview', 'schedule_section.json')
+# الملف المنشور schedule_section.json محفوظ كمرجع (مواعيد صورة عبدالله) — المولّد اليومي بيكتب
+# ملف منفصل عشان مايبدّلوش ولا يشيل الستة.
+OUT = _os.path.join(_os.path.dirname(_HERE), 'preview', 'schedule_section_daily.json')
 
 # مواعيد مؤكدة يدويًا (مش من المصادر)
 MANUAL = [{'work_key': 'n163', 'title': 'علي الزيبق', 'channel': 'نايل دراما',

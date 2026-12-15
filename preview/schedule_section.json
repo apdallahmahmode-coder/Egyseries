@@ -1,5 +1,7 @@
 {
- "updated": "2026-12-15T10:59:17+02:00",
+ "updated": "2026-12-15T11:23:20+02:00",
+ "src": "user-image-2026-12-15",
+ "note": "المواعيد دي من صورة عبدالله (الشبكة)، مش تحديث مصدر رسمي — الستة كاملة",
  "days": {
   "2026-12-15": [
    {
@@ -10,21 +12,37 @@
     "times": [
      {
       "start": "00:00",
-      "end": "01:00",
-      "past": true
+      "end": "01:00"
      },
      {
       "start": "07:00",
-      "end": "08:00",
-      "past": true
+      "end": "08:00"
      },
      {
       "start": "15:00",
-      "end": "16:00",
-      "past": false
+      "end": "16:00"
      }
-    ],
-    "next": "15:00"
+    ]
+   },
+   {
+    "work_key": "n129",
+    "title": "الحفار",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n129.webp",
+    "times": [
+     {
+      "start": "09:00",
+      "end": "10:00"
+     },
+     {
+      "start": "10:00",
+      "end": "11:00"
+     },
+     {
+      "start": "18:00",
+      "end": "19:00"
+     }
+    ]
    },
    {
     "work_key": "s1654800",
@@ -33,37 +51,18 @@
     "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1654800.webp",
     "times": [
      {
-      "start": "03:00",
-      "end": "04:00",
-      "past": true
-     },
-     {
-      "start": "04:00",
-      "end": "05:00",
-      "past": true
+      "start": "03:30",
+      "end": "04:30"
      },
      {
       "start": "10:00",
-      "end": "11:00",
-      "past": true
-     },
-     {
-      "start": "11:00",
-      "end": "12:00",
-      "past": false
+      "end": "11:00"
      },
      {
       "start": "19:00",
-      "end": "20:00",
-      "past": false
-     },
-     {
-      "start": "20:00",
-      "end": "20:30",
-      "past": false
+      "end": "20:00"
      }
-    ],
-    "next": "11:00"
+    ]
    },
    {
     "work_key": "s1235226",
@@ -73,11 +72,13 @@
     "times": [
      {
       "start": "09:00",
-      "end": "10:00",
-      "past": true
+      "end": "10:00"
+     },
+     {
+      "start": "23:00",
+      "end": "00:00"
      }
-    ],
-    "next": null
+    ]
    },
    {
     "work_key": "n16",
@@ -87,16 +88,13 @@
     "times": [
      {
       "start": "10:30",
-      "end": "11:00",
-      "past": true
+      "end": "11:30"
      },
      {
       "start": "18:30",
-      "end": "19:00",
-      "past": false
+      "end": "19:30"
      }
-    ],
-    "next": "18:30"
+    ]
    },
    {
     "work_key": "n163",
@@ -106,184 +104,13 @@
     "times": [
      {
       "start": "12:00",
-      "end": "13:00",
-      "past": false
+      "end": "13:00"
      },
      {
       "start": "17:00",
-      "end": "18:00",
-      "past": false
+      "end": "18:00"
      }
-    ],
-    "next": "12:00"
-   }
-  ],
-  "2026-12-16": [
-   {
-    "work_key": "n145",
-    "title": "وجه القمر",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n145.webp",
-    "times": [
-     {
-      "start": "00:00",
-      "end": "01:00",
-      "past": false
-     },
-     {
-      "start": "07:00",
-      "end": "08:00",
-      "past": false
-     },
-     {
-      "start": "15:00",
-      "end": "16:00",
-      "past": false
-     }
-    ],
-    "next": "15:00"
-   },
-   {
-    "work_key": "s1654800",
-    "title": "الرجل الآخر",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1654800.webp",
-    "times": [
-     {
-      "start": "03:00",
-      "end": "04:00",
-      "past": false
-     },
-     {
-      "start": "04:00",
-      "end": "05:00",
-      "past": false
-     },
-     {
-      "start": "10:00",
-      "end": "11:00",
-      "past": false
-     },
-     {
-      "start": "11:00",
-      "end": "12:00",
-      "past": false
-     },
-     {
-      "start": "19:00",
-      "end": "20:00",
-      "past": false
-     },
-     {
-      "start": "20:00",
-      "end": "20:30",
-      "past": false
-     }
-    ],
-    "next": "11:00"
-   },
-   {
-    "work_key": "n163",
-    "title": "علي الزيبق",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n163.webp",
-    "times": [
-     {
-      "start": "12:00",
-      "end": "13:00",
-      "past": false
-     },
-     {
-      "start": "17:00",
-      "end": "18:00",
-      "past": false
-     }
-    ],
-    "next": "12:00"
-   }
-  ],
-  "2026-12-17": [
-   {
-    "work_key": "n145",
-    "title": "وجه القمر",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n145.webp",
-    "times": [
-     {
-      "start": "00:00",
-      "end": "01:00",
-      "past": false
-     },
-     {
-      "start": "07:00",
-      "end": "08:00",
-      "past": false
-     },
-     {
-      "start": "15:00",
-      "end": "16:00",
-      "past": false
-     }
-    ],
-    "next": "15:00"
-   },
-   {
-    "work_key": "s1654800",
-    "title": "الرجل الآخر",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1654800.webp",
-    "times": [
-     {
-      "start": "03:00",
-      "end": "04:00",
-      "past": false
-     },
-     {
-      "start": "04:00",
-      "end": "05:00",
-      "past": false
-     },
-     {
-      "start": "10:00",
-      "end": "11:00",
-      "past": false
-     },
-     {
-      "start": "11:00",
-      "end": "12:00",
-      "past": false
-     },
-     {
-      "start": "19:00",
-      "end": "20:00",
-      "past": false
-     },
-     {
-      "start": "20:00",
-      "end": "21:00",
-      "past": false
-     }
-    ],
-    "next": "11:00"
-   },
-   {
-    "work_key": "n163",
-    "title": "علي الزيبق",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n163.webp",
-    "times": [
-     {
-      "start": "12:00",
-      "end": "13:00",
-      "past": false
-     },
-     {
-      "start": "17:00",
-      "end": "18:00",
-      "past": false
-     }
-    ],
-    "next": "12:00"
+    ]
    }
   ]
  }
