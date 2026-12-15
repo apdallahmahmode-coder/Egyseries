@@ -56,7 +56,11 @@ const PROWN = "cz_prof_owner";
 function profOwner() { try { return localStorage.getItem(PROWN) || "" } catch (e) { return "" } }
 function profSetOwner(v) { try { if (v) localStorage.setItem(PROWN, String(v)); else localStorage.removeItem(PROWN) } catch (e) {} }
 function profReset() {
+  /* b480: الاسم المستعار كان بيفضل في الذاكرة (S.nick/PROF.nick) بعد تبديل الحساب،
+     فأي مراجعة جديدة كانت تطلع باسم صاحب الحساب القديم. بيتشال هنا مع الباقي. */
   PROF.photo = null; PROF.av = 0; PROF.favs = { film: [], series: [], song: [] };
+  try { PROF.nick = "" } catch (e) {}
+  S.nick = "";
   try { localStorage.removeItem(LSK) } catch (e) {}
   profSetOwner("");
   try { profRender() } catch (e) {}
