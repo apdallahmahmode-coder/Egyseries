@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b430';
+var BUILD='2026-12-14b431';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7184,10 +7184,12 @@ function mylNewForm(){
     +'<input id="mylDesc" type="text" maxlength="200" placeholder="وصف (اختياري) — يعني إيه القايمة دي" autocomplete="off">'
     +'<div class="mylbtns"><button id="mylGo" type="button">أنشئ</button><button id="mylNo" type="button">إلغاء</button></div></div>';
   var inp=document.getElementById('mylName'); if(inp){ try{ inp.focus() }catch(e){} }
+  /* RULE (١٥ ديسمبر): بنمسك العنصرين وقت بناء الفورم. البحث عن الوصف وقت الضغط كان بيرجع
+     فاضي لو الخانة اتبدلت أو الفورم اتعاد بناؤه، فالوصف يتخزن "". */
+  var dInp=document.getElementById('mylDesc');
   var go=document.getElementById('mylGo'), no=document.getElementById('mylNo');
   function create(){
-    var dEl=document.getElementById('mylDesc');
-    var L=mylCreate(inp?inp.value:'', dEl?dEl.value:''); if(!L){ if(inp) inp.focus(); return }
+    var L=mylCreate(inp?inp.value:'', dInp?dInp.value:''); if(!L){ if(inp) inp.focus(); return }
     listsIndex(); try{ window.czSocial&&window.czSocial.toast('اتعملت القائمة «'+L.t+'»') }catch(e){}
   }
   if(go) go.onclick=create;
