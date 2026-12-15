@@ -7,7 +7,7 @@
 export const FAV_KINDS = ["film", "series", "song"];
 export const ID_RE = /^[A-Za-z0-9_]{1,32}$/;
 export const MAX_PER_KIND = 500;
-export const NAME_MAX = 40;
+export const NAME_MAX = 30;   /* حد stage1c النهائي، زي خانة «حسابي» */
 export const PHOTO_MAX = 40000;
 export const AVATAR_MAX = 5;
 

@@ -10,6 +10,10 @@
 
 import { publicPayload, readPublicProfile, profileView, validateContract, writePublicProfile } from "./profile-public.js?v=2026-12-15-4";
 
+/* محلي فقط: فلاج المحاكي — بيحوّل REST والـSDK على محاكي Firebase. */
+const EMU = (typeof location !== "undefined") && /(^|[?&])emu=1(&|$)/.test(location.search);
+const FSR_EMU = "http://127.0.0.1:8090/v1/projects/demo-cz/databases/(default)/documents";
+
 const CFG = {
   apiKey: "AIzaSyAH-9A-j0xQQP6LeYy6ZA1gB17ButGbfa4",
   authDomain: "cinemazika.firebaseapp.com",
@@ -367,8 +371,9 @@ async function pubProfileSync() {
     const res = await writePublicProfile({
       setDoc: sdk.setDoc, doc: sdk.doc, db: S.db, serverTimestamp: sdk.serverTimestamp
     }, S.user.uid, { nick: PROF.nick, av: PROF.av, photo: PROF.photo, favs: PROF.favs });
+    if (!res.ok) { try { console.warn("pubProfileSync rejected:", res.why) } catch (x) {} }
     return !!res.ok;
-  } catch (e) { return false }
+  } catch (e) { try { console.warn("pubProfileSync threw:", e && (e.code || e.message)) } catch (x) {} return false }
 }
 /* إنشاء كسول: لو مفيش مستند عام بنعمله من الحقول المنشورة أصلًا، ولو موجود مابنتلمسش.
    بتتنادى أول دخول (من غير ما المستخدم يعمل أي حاجة) وبعد حفظ البروفايل وبفتح البروفايل نفسه. */
@@ -425,6 +430,13 @@ function fb() {
       catch (e) { S.db = fs.getFirestore(a); }
       FB = Object.assign({ app: a }, au, fs);
 
+      /* محلي فقط: ?emu=1 يوصّل الـSDK بمحاكي Firebase (auth 9098 / firestore 8090). */
+      try {
+        if (/(^|[?&])emu=1(&|$)/.test(location.search)) {
+          au.connectAuthEmulator(S.au, "http://127.0.0.1:9098", { disableWarnings: true });
+          fs.connectFirestoreEmulator(S.db, "127.0.0.1", 8090);
+        }
+      } catch (e) {}
       au.onAuthStateChanged(S.au, onUser);
       return FB;
     })().catch(e => { fbP = null; throw e; });
@@ -490,7 +502,7 @@ async function fsReq(path, opt) {
     headers.Authorization = "Bearer " + t;
   }
   try {
-    const r = await fetch(FSR + path, {
+    const r = await fetch((EMU ? FSR_EMU : FSR) + path, {
       method: opt.method || "GET",
       headers,
       body: opt.body ? JSON.stringify(opt.body) : undefined,
@@ -604,9 +616,8 @@ window.czRvCache = {
 };
 
 async function onUser(u) {
+  if (S.user && u && S.user.uid !== u.uid) S.pubEnsured = false;
   S.user = u || null;
-  /* أول دخول: نضمن إن المستند العام موجود من غير أي تدخل من المستخدم. */
-  if (u) { setTimeout(function () { try { pubProfileEnsure() } catch (e) {} }, 4000) }
   S.libLoaded = false;
   S.libPullComplete = null;
   if (!u) {
@@ -690,6 +701,9 @@ async function onUser(u) {
     if (profOwner() && profOwner() !== u.uid && profOwner() !== "local") profReset();
     profSetOwner(u.uid);
     S.nick = String(d.nick || "").slice(0, 30);
+    /* أول دخول: بعد ما البروفايل اتحمّل (مش بمؤقت) بنضمن المستند العام من غير أي تدخل
+       من المستخدم. لو فشل، حفظ البروفايل أو فتح البروفايل نفسه بيعيد المحاولة. */
+    if (!S.pubEnsured) { S.pubEnsured = true; try { pubProfileEnsure() } catch (e) {} }
     const rem = d.favs || {};
     let missing = false;
     FAVKINDS.forEach(k => {
@@ -1032,7 +1046,7 @@ function acctSignOut() {
   try { libWipeLocal(); libSetOwner(""); S.libOther = false } catch (e) {}
   try { if (window.czListsIdentity) window.czListsIdentity("local") } catch (e) {}
   S.libIncomplete = false;
-  S.user = null; S.nick = ""; S.auth = "out"; S.authTries = 0;
+  S.user = null; S.nick = ""; S.pubEnsured = false; S.auth = "out"; S.authTries = 0;
   try { if (S.au) fb().then(function (au) { return au.signOut(S.au) }).catch(function () {}) } catch (e) {}
   setTimeout(function () { S.signingOut = false }, 1200);
   renderAcct(); profRender();
