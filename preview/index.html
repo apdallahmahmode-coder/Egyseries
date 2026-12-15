@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b548';
+var BUILD='2026-12-15b549';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -3819,7 +3819,7 @@ function albPaint(x){
     if(ALBF==='studio'&&r.type==='live') continue;
     var key=r.album_id||(r.singer+'|'+r.title);
     h+='<div class="albc" data-alb="'+esc(key)+'" data-albt="'+esc(r.title||'')+'" data-albs="'+esc(r.singer||(x&&x.name)||'')+'">'+(r.cover?'<div class="albcv" style="background-image:url('+esc(r.cover)+')"></div>':albCard(r,'albcv'))
-      +'<div class="albt2">'+esc(czLatT(r.title))+' '+albBadge(r.type)+'</div><div class="albm2">'+(yrOk(r.year)?esc(yrOk(r.year))+' · ':'')+((r.n||0)+' أغنية')+'</div></div>' }
+      +'<div class="albt2">'+esc(czLatT(r.title))+' '+albBadge(r.type)+'</div><div class="albm2">'+(yrOk(r.year)?esc(yrOk(r.year))+' · ':'')+(((r.n||0)>0)?((r.n||0)+' أغنية'):'مجموعة بدون تراكات')+'</div></div>' }
   host.innerHTML=h||'<div class="albm2">مفيش ألبومات في التصنيف ده.</div>';
   sec.style.display='';
 }
@@ -5817,7 +5817,7 @@ document.addEventListener('click',function(e){
 /* RULE (مراجعة): عدد التراكات بكلمة عربية بدل رقم ملزوق — «٤» في الخط ده بيتقري E */
 function trkCount(n){
   n=+n||0;
-  if(n<=0) return '';
+  if(n<=0) return 'مجموعة بدون تراكات';
   if(n===1) return 'أغنية واحدة';
   if(n===2) return 'أغنيتين';
   var w=['','','','ثلاث أغاني','أربع أغاني','خمس أغاني','ست أغاني','سبع أغاني','ثماني أغاني','تسع أغاني','عشر أغاني'];
