@@ -1,59 +1,105 @@
-/* b546 (محلي، غير منشور): طبقة البروفايل العام.
-   قاعدة واحدة: المستند العام `profiles/{uid}` بيحتوي مفاتيح عرض بس، والمكتبة الخاصة
-   (`users/{uid}.lib` و`users/{uid}/items`) مالهاش أي طريق للوصول من هنا.
-   مفيش fallback للمستند المختلط: لو مفيش مستند عام، الصفحة تقول «لسه مش فاتح بروفايله». */
+/* b546 (محلي، غير منشور): المرحلة الأولى من فصل البروفايل العام — عقد stage1b/cutover2.
+   المستند العام `profiles/{uid}` مفاتيحه بالظبط: n (اسم ١..٤٠)، a (أفاتار ٠..٥)،
+   p (صورة اختيارية ≤ ٤٠٠٠٠ حرف)، f (film/series/song، كل واحدة نص IDs مفصولة بفاصلة)،
+   t (server timestamp). مفيش أي مفتاح تاني، ومفيش watched/share/hidden في المرحلة دي.
+   الباني بيبني كائن جديد من قايمة مقفولة، فمستحيل `lib` يوصل للمستند العام من هنا. */
 
-export const PUBLIC_KEYS = ["nick", "av", "photo", "favs", "watched", "share", "hidden", "u"];
+export const FAV_KINDS = ["film", "series", "song"];
+export const ID_RE = /^[A-Za-z0-9_]{1,32}$/;
+export const MAX_PER_KIND = 500;
+export const NAME_MAX = 40;
+export const PHOTO_MAX = 40000;
+export const AVATAR_MAX = 5;
 
-/* تقليم دفاعي: أي مفتاح مش في القائمة يتشال، وأي قيمة مش نص/رقم/مصفوفة نصوص تتشال. */
-export function sanitizePublic(doc) {
-  const out = {};
-  if (!doc || typeof doc !== "object") return out;
-  for (const k of PUBLIC_KEYS) {
-    const v = doc[k];
-    if (v === undefined || v === null) continue;
-    if (k === "favs" || k === "share") {
-      if (typeof v !== "object" || Array.isArray(v)) continue;
-      const o = {};
-      for (const kk of Object.keys(v)) {
-        const vv = v[kk];
-        if (Array.isArray(vv)) o[kk] = vv.filter(x => typeof x === "string").slice(0, 40);
-        else if (typeof vv === "boolean") o[kk] = vv;
-        else if (typeof vv === "number") o[kk] = vv;
-      }
-      out[k] = o;
-    } else if (k === "watched") {
-      if (Array.isArray(v)) out[k] = v.filter(x => typeof x === "string").slice(0, 400);
-    } else if (k === "hidden") {
-      if (typeof v === "boolean") out[k] = v;
-    } else if (k === "av" || k === "u") {
-      if (typeof v === "number") out[k] = v;
-    } else if (typeof v === "string") {
-      out[k] = v.slice(0, 4000);
+/* تحويل المفضلة من شكل التطبيق (مصفوفات IDs) لشكل العقد (نص مفصول بفواصل).
+   بيرجّع كمان تقرير باللي اتشال، عشان مايكونش في حذف صامت. */
+export function favsToContract(favs) {
+  const out = { film: "", series: "", song: "" };
+  const report = { dropped: {}, truncated: {}, seen: {} };
+  if (!favs || typeof favs !== "object") return { f: out, report };
+  for (const k of FAV_KINDS) {
+    const v = Array.isArray(favs[k]) ? favs[k] : [];
+    const seen = [];
+    for (const x of v) {
+      if (typeof x !== "string" || !ID_RE.test(x)) { report.dropped[k] = (report.dropped[k] || 0) + 1; continue }
+      if (seen.indexOf(x) >= 0) continue;
+      seen.push(x);
     }
+    report.seen[k] = seen.length;
+    if (seen.length > MAX_PER_KIND) report.truncated[k] = seen.length - MAX_PER_KIND;
+    out[k] = seen.slice(0, MAX_PER_KIND).join(",");
+  }
+  return { f: out, report };
+}
+
+export function favsFromContract(f) {
+  const out = {};
+  if (!f || typeof f !== "object") return out;
+  for (const k of FAV_KINDS) {
+    const s = typeof f[k] === "string" ? f[k] : "";
+    const arr = s ? s.split(",").filter(x => ID_RE.test(x)) : [];
+    if (arr.length) out[k] = arr;
   }
   return out;
 }
 
-/* المنطق اللي بيقرر إيه اللي يظهر لمين. دالة نقية، مفيش أي قراءة جواها. */
-export function pubView(doc, viewerUid, ownerUid) {
-  const d = sanitizePublic(doc);
-  const exists = Object.keys(d).length > 0;
-  const owner = !!(viewerUid && ownerUid && viewerUid === ownerUid);
-  if (!exists) return { exists: false, owner, nick: "", avatar: "", sections: [] };
-  if (d.hidden === true) return { exists: true, owner, nick: "", avatar: "", sections: [], hidden: true };
-  const sh = d.share || {};
-  const favs = d.favs || {};
-  const sections = [];
-  const hasFavs = ["film", "series", "song"].some(k => Array.isArray(favs[k]) && favs[k].length);
-  if (owner || sh.favourites === true) {
-    if (hasFavs) sections.push({ id: "favourites", items: favs });
+/* الباني اللي بيتكتب فعليًا. `t` بيتحدد من السيرفر وقت الحفظ. */
+export function publicPayload(prof) {
+  const out = {};
+  const nick = (typeof prof.nick === "string" ? prof.nick : "").trim();
+  out.nick = (nick || "عضو").slice(0, NAME_MAX);
+  const av = (typeof prof.av === "number" && isFinite(prof.av)) ? Math.trunc(prof.av) : 0;
+  out.av = Math.min(AVATAR_MAX, Math.max(0, av));
+  if (typeof prof.photo === "string" && prof.photo && prof.photo.length <= PHOTO_MAX) out.photo = prof.photo;
+  out.favs = favsToContract(prof.favs).f;
+  return out;
+}
+
+/* قراءة المستند العام: 404/403 معناها «مفيش بروفايل عام» مش خطأ يوقف الصفحة. */
+export async function readPublicProfile(req, uid) {
+  if (!uid || typeof req !== "function") return null;
+  try {
+    const j = await req("/profiles/" + encodeURIComponent(uid));
+    return (j && j.fields) ? j : null;
+  } catch (e) { return null }
+}
+
+/* عرض المرحلة الأولى: اسم، أفاتار، مفضلة. المراجعات من مسارها العام المستقل. */
+export function profileView(doc, decoded) {
+  if (!doc) return { exists: false, nick: "عضو", avatar: "avatars/a1.svg", favourites: {} };
+  const d = decoded || {};
+  const nick = (typeof d.nick === "string" ? d.nick.trim() : "");
+  const av = (typeof d.av === "number") ? d.av : 0;
+  const p = (typeof d.photo === "string") ? d.photo : "";
+  return {
+    exists: true,
+    nick: nick || "عضو",
+    avatar: p || ("avatars/a" + ((av % 6) + 1) + ".svg"),
+    favourites: favsFromContract(d.favs)
+  };
+}
+
+/* تحقق محلي من العقد قبل الكتابة (نسخة من قواعد stage1b/cutover2 للمحاكاة والاختبار). */
+export function validateContract(payload) {
+  const errs = [];
+  const keys = Object.keys(payload || {});
+  if (!keys.every(k => ["nick", "photo", "av", "favs", "t"].indexOf(k) >= 0)) errs.push("keys");
+  const n = payload && payload.nick;
+  if (typeof n !== "string" || !n.length || n.length > NAME_MAX) errs.push("n");
+  const a = payload && payload.av;
+  if (!Number.isInteger(a) || a < 0 || a > AVATAR_MAX) errs.push("av");
+  if (payload && "photo" in payload && (typeof payload.photo !== "string" || payload.photo.length > PHOTO_MAX)) errs.push("photo");
+  const f = payload && payload.favs;
+  if (!f || typeof f !== "object" || Object.keys(f).sort().join(",") !== "film,series,song") errs.push("f-keys");
+  else for (const k of FAV_KINDS) {
+    const s = f[k];
+    if (typeof s !== "string") { errs.push("f-" + k); continue }
+    if (s !== "") {
+      const parts = s.split(",");
+      if (parts.length > MAX_PER_KIND) errs.push("f-" + k + "-count");
+      if (!parts.every(x => ID_RE.test(x))) errs.push("f-" + k + "-id");
+    }
   }
-  if (owner || sh.watched === true) {
-    const w = Array.isArray(d.watched) ? d.watched : [];
-    if (w.length) sections.push({ id: "watched", items: w });
-  }
-  const nick = typeof d.nick === "string" ? d.nick.trim() : "";
-  const av = typeof d.av === "number" ? d.av : 0;
-  return { exists: true, owner, nick: nick || "مستخدم", avatar: d.photo || ("avatars/a" + ((av % 12) + 1) + ".svg"), sections };
+  if (!payload || !("t" in payload)) errs.push("t");
+  return errs;
 }

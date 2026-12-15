@@ -8,7 +8,7 @@
    only appends to what the app already renders.
    ========================================================================== */
 
-import { pubView, sanitizePublic } from "./profile-public.js?v=2026-12-15-1";
+import { publicPayload, readPublicProfile, profileView, validateContract } from "./profile-public.js?v=2026-12-15-3";
 
 const CFG = {
   apiKey: "AIzaSyAH-9A-j0xQQP6LeYy6ZA1gB17ButGbfa4",
@@ -356,26 +356,24 @@ function profilePayload() {
   if (PROF.photo) out.photo = PROF.photo;
   return out;
 }
-/* b546 (محلي): كتابة المستند العام `profiles/{uid}` بمفاتيح العرض بس.
-   مابتتنفذش غير لما صاحب الحساب يفعّل مشاركة قسم بنفسه، فمفيش نشر رجعي لأي بيانات قديمة. */
-async function pubProfileSave() {
+/* b546 (محلي): تزامن المستند العام `profiles/{uid}` — المرحلة الأولى.
+   بياخد بس الحقول المنشورة أصلًا النهاردة (اسم/صورة/مفضلة) عن طريق `publicPayload`،
+   فمفيش أي احتمال يتحط `lib` أو `watched` في مستند عام. مفيش ترحيل جماعي: المستند بيتعمل
+   لما صاحب الحساب يحفظ بروفايله أو يفتح بروفايله بنفسه، والباقي بيفضل زي ما هو. */
+async function pubProfileSync() {
   if (!S.user || !S.db || S.gone) return false;
-  const share = (PROF && PROF.share) || {};
-  const on = Object.keys(share).some(k => share[k] === true);
-  if (!on) return false;                       /* مفيش اختيار مشاركة، مفيش مستند عام */
-  const payload = sanitizePublic({
-    nick: (PROF.nick || "").trim(),
-    av: (typeof PROF.av === "number") ? PROF.av : 0,
-    photo: PROF.photo || "",
-    favs: PROF.favs || {},
-    watched: Array.isArray(PROF.watchedPublic) ? PROF.watchedPublic : [],
-    share: share,
-    u: Date.now()
-  });
-  try { await fsSave("profiles/" + encodeURIComponent(S.user.uid), payload); return true }
-  catch (e) { return false }
+  const body = publicPayload({ nick: PROF.nick, av: PROF.av, photo: PROF.photo, favs: PROF.favs });
+  const bad = validateContract(Object.assign({ t: true }, body));
+  if (bad.length) { try { console.warn("pub profile payload rejected:", bad.join(",")) } catch (e) {} return false }
+  try {
+    /* القواعد بتشترط t == request.time، فالكتابة بالـSDK بـserverTimestamp.
+       أي فشل هنا مابيأثرش على حفظ البروفايل الخاص (المسارين منفصلين). */
+    const { doc, setDoc, serverTimestamp } = await fb();
+    await setDoc(doc(S.db, "profiles", S.user.uid), Object.assign({}, body, { t: serverTimestamp() }));
+    return true;
+  } catch (e) { return false }
 }
-window.czPubProfileSave = pubProfileSave;
+window.czPubProfileSync = pubProfileSync;
 
 /* account write: debounced, merge so nothing else in the document is lost */
 function saveProfile(extra) {
@@ -1277,7 +1275,8 @@ async function saveProfileNow(extra) {
       udocDrop(S.user.uid);
       unwiped();
     } catch (e2) { toast("مقدرناش نحفظ في حسابك"); }
-  }
+  }  /* المرحلة الأولى: نفس الحقول المنشورة أصلًا تتزامن للمستند العام (اسم/صورة/مفضلة). */
+  try { await pubProfileSync() } catch (e) {}
 }
 
 async function authGo(kind) {
@@ -2321,25 +2320,26 @@ async function paintUser(uid) {
   const host = $("#userView");
   if (!host) return;
   host.innerHTML = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الحساب</h1></div><div class="wnote">جارٍ التحميل…</div>';
-  let d = {}, revs = [];
+  let d = {}, revs = [], j0 = null;
   try {
     /* b546 (محلي): البروفايل العام بيقرا `profiles/{uid}` بس. مفيش fallback لمستند
        users/{uid} المختلط، فالمكتبة الخاصة ماتتنزّلش لمتصفح أي زائر. */
-    try {
-      const j = await fsReq("/profiles/" + encodeURIComponent(uid), { timeout: FS_T });
-      d = (j && j.fields) ? (fsDecFields(j.fields) || {}) : {};
-    } catch (e) { d = {} }
+    const j = await readPublicProfile(function (path) { return fsReq(path, { timeout: FS_T }) }, uid);
+    j0 = j;
+    d = (j && j.fields) ? (fsDecFields(j.fields) || {}) : {};
     const { collection, query, where, limit, getDocs } = await fb();
     const q = query(collection(S.db, "reviews"), where("uid", "==", uid), limit(50));
     const rs = await getDocs(q);
     rs.forEach(x => revs.push(Object.assign({ _id: x.id }, x.data())));
     revs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
   } catch (e) {}
-  const v = pubView(d, (S.user && S.user.uid) || "", uid);
+  const v = profileView(j0, d);
+  const isMe = !!(S.user && S.user.uid && S.user.uid === uid);
   const head = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الحساب</h1></div>';
-  if (!v.exists || (v.hidden && !v.owner)) {
-    /* مفيش مستند عام أو صاحبه قافله: بنقولها بصراحة بدل ما نعرض نسخة من المستند الخاص. */
-    host.innerHTML = head + '<div class="czrq">' + (v.owner ? "بروفايلك العام لسه مقفول. لما تفتحه، اللي تختاره بس هو اللي هيظهر للناس." : "لسه مش فاتح بروفايله.") + "</div>";
+  if (!v.exists) {
+    /* مفيش مستند عام: بنقولها بصراحة، ومفيش أي قراءة للمستند الخاص كبديل. */
+    if (isMe) { try { pubProfileSync() } catch (e) {} }
+    host.innerHTML = head + '<div class="czrq">' + (isMe ? "بنجهّز بروفايلك العام… افتح الصفحة تاني بعد لحظة." : "عضو. لسه مش فاتح بروفايله.") + "</div>";
     return;
   }
   const nm = v.nick;
@@ -2347,8 +2347,7 @@ async function paintUser(uid) {
   let h = head;
   h += '<div class="uhd"><div class="uav"><img id="czUav" src="' + ea(av) + '" alt="" onerror="this.onerror=null;this.src=window.__czAVFB"></div>';
   h += "<div><div class=\"un\">" + ea(nm) + "</div><div class=\"uc\">" + (revs.length ? revs.length + " مراجعة" : "لسه مفيش مراجعات") + "</div></div></div>";
-  const secFav = v.sections.filter(x => x.id === "favourites")[0];
-  const favs = secFav ? (secFav.items || {}) : {};
+  const favs = v.favourites || {};
   FAVKINDS.forEach(k => {
     const arr = (Array.isArray(favs[k]) ? favs[k] : []).filter(x => typeof x === "string").slice(0, FAVMAX);
     const cells = [];
@@ -2358,16 +2357,6 @@ async function paintUser(uid) {
     h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc">' + favLabel(arr.length) + "</div></div>";
     h += '<div class="fvr">' + cells.join("") + "</div></div>";
   });
-  const secWatch = v.sections.filter(x => x.id === "watched")[0];
-  if (secWatch && Array.isArray(secWatch.items) && secWatch.items.length) {
-    h += '<div class="fvs"><div class="fvh"><div class="fvt">شاهدته</div><div class="fvc">' + secWatch.items.length + "</div></div>";
-    h += '<div class="fvr">';
-    secWatch.items.slice(0, 20).forEach(function (wid) {
-      const t = workTitle(wid) || wid;
-      h += '<div class="uitem"><div class="uib"><div class="uwt">' + ea(t) + "</div></div></div>";
-    });
-    h += "</div></div>";
-  }
   h += '<div class="urev"><div class="fvh"><div class="fvt">مراجعاته</div><div class="fvc" dir="ltr">' + revs.length + "</div></div>";
   if (!revs.length) h += '<div class="czrq">لسه مفيش مراجعات مكتوبة.</div>';
   else revs.forEach(r => {
