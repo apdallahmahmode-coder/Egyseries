@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b566';
+var BUILD='2026-12-15b567';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5573,7 +5573,12 @@ function slrender(){
 }
 document.addEventListener('click',function(e){
   var gb=e.target.closest&&e.target.closest('[data-fxg]');
-  if(gb){ FX.gen=gb.getAttribute('data-fxg')||null; fxgch(); fxgrid(1); return }
+  if(gb){
+    FX.gen=gb.getAttribute('data-fxg')||null; fxgch(); fxgrid(1);
+    /* RULE (١٥ ديسمبر، بند ٤): الدوسة على تصنيف من صفحة العمل لازم ترجّع للشبكة المفلترة،
+       وإلا الفلتر بيتغيّر في مكان مخفي والمستخدم شايف صفحة العمل زي ما هي. */
+    try{ if(document.body.getAttribute('data-view')==='work'){ go('films'); window.scrollTo(0,0) } }catch(e){}
+    return }
   var sb=e.target.closest&&e.target.closest('[data-fxs]');
   if(sb){ FX.sort=sb.getAttribute('data-fxs')||'new';
     document.querySelectorAll('#fxsrt button').forEach(function(x){ x.classList.toggle('on', x===sb) });
@@ -5930,11 +5935,20 @@ function fxload(cb){
     .then(function(){ cb&&cb() });
 }
 
-function fxgdLoad(){
-  if(FX.gd||FX.gdl) return; FX.gdl=1;
+function fxgenHTML(id){
+  var g=(FX.gd&&FX.gd.w&&FX.gd.w[id])||'';
+  if(!g) return wnote('مفيش تصنيفات مسجّلة للعمل ده.');
+  var ar=(FX.gd.ar)||{}, keys=String(g).split(',').filter(function(x){ return !!x });
+  if(!keys.length) return wnote('مفيش تصنيفات مسجّلة للعمل ده.');
+  return '<div class="wgch">'+keys.map(function(k){ return '<a class="chip2" data-fxg="'+esc(k)+'">'+esc(ar[k]||k)+'</a>' }).join('')+'</div>';
+}
+function fxgdLoad(cb){
+  if(FX.gd){ cb&&cb(); return }
+  if(FX.gdl){ if(cb){ (FX.gdcl=FX.gdcl||[]).push(cb) } return }
+  FX.gdl=1; FX.gdcl=cb?[cb]:[];
   fetch(AZ('foreign/genres.json')).then(function(r){ return r.ok?r.json():null }).then(function(j){
     if(j&&j.v){ FX.gd=j; fxgch(); if(FX.open) fxgrid(1) }
-  }).catch(function(){});
+  }).catch(function(){}).then(function(){ var q=FX.gdcl||[]; FX.gdcl=null; for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} } });
 }
 function fxpLoad(){
   if(FX.pi||FX.pil) return; FX.pil=1;
@@ -6213,7 +6227,10 @@ function fxwork(id,keep){
     if(f.mu&&f.mu.length) crewF+='<div class="wrow"><span>الموسيقى</span><b>'+fxpeople(f.mu)+'</b></div>';
     if(f.co&&f.co.length) crewF+='<div class="wrow"><span>شركة الإنتاج</span><b>'+esc(f.co.join('، '))+'</b></div>';
     h+=wpanel('crew', crewF);
-    h+=wpanel('gen', wnote('مفيش تصنيفات مسجّلة للعمل ده.'));
+    /* RULE (١٥ ديسمبر، بند ٤): تاب «التصنيف» في صفحة العمل الأجنبي كان مكتوب فيه
+       «مفيش تصنيفات مسجّلة» **دايمًا**، مع إن التصنيفات موجودة في foreign/genres.json
+       وفلتر الشبكة بيستخدمها. بقى بيعرضها شيبس، والدوسة بتفلتر الشبكة. */
+    h+=wpanel('gen', fxgenHTML(id));
     h+='</div><div class="wcol2">';
     var facts='';
     /* RULE (مراجعة): التاريخ الناقص مايتعرضش كـ«00-00» ولا «01-01» — لو الشهر/اليوم مش معروفين
@@ -6232,6 +6249,8 @@ function fxwork(id,keep){
     /* تقييمات ومراجعات العمل الأجنبي — نفس بلوك صفحة العمل المصري */
     try{ paintAllQA() }catch(e){}
     try{ czRatLazy(id) }catch(e){}
+    /* لينك مباشر لصفحة عمل: التصنيفات لسه ماجتش، فبنرسم تاني بعد تحميلها */
+    if(!FX.gd){ try{ fxgdLoad(function(){ if(FX.cur===id && document.body.getAttribute('data-view')==='work') fxwork(id,true) }) }catch(e){} }
   });
 }
 
