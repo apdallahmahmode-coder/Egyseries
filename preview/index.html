@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b545';
+var BUILD='2026-12-15b546';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6618,7 +6618,12 @@ function anitems(){
     else if(sort!=='pop'){ if(qy!==py) return qy-py }
     return String(p[1]).localeCompare(String(q[1]),'en');
   });
-  return a;
+  /* RULE (b546، طلب عبدالله): الأنمي اللي ليه بوستر حقيقي يظهر الأول، وترتيب الاختيار
+     (الأحدث/الأقدم/الأكثر شعبية) بيفضل زي ما هو جوه كل مجموعة. البوستر الحقيقي = خانة
+     الفهرس رقم ٧ = ١ (اللي anpost بيرسم لها <img>)؛ الباقي بطاقة مولدة ancover. */
+  var withP=[], without=[];
+  for(var ai=0; ai<a.length; ai++){ if(a[ai] && a[ai][6]===1) withP.push(a[ai]); else without.push(a[ai]) }
+  return withP.concat(without);
 }
 /* RULE (١٥ ديسمبر): بوسترات الأنمي المرسومة (أرشيف ١–٢٥) بتتحفظ على جذر cz-assets
    باسم <id>.webp — كان المسار anime/posters/<id>.jpg بس. بنجرّب الاثنين بالترتيب:
