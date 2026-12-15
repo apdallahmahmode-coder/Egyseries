@@ -578,12 +578,13 @@ function rvCacheGet(workId) {
 function rvCacheSet(workId, v) { try { localStorage.setItem("cz_rvc_" + workId, JSON.stringify({ at: Date.now(), v: v })) } catch (e) {} }
 function rvCacheDrop(workId) { try { if (workId) localStorage.removeItem("cz_rvc_" + workId) } catch (e) {} }
 
-async function listReviews(workId) {
+async function listReviews(workId, limit) {
   const c = rvCacheGet(workId);
   if (c) return c;
-  /* ١٢ مراجعة كفاية للعرض الأول — ٥٠ كانت بتتحسب ٥٠ قراءة على كل فتحة صفحة */
+  /* RULE (١٥ ديسمبر): العرض الأول ٥ مراجعات بس (كان ١٢) — كل مستند راجع = قراءة مفوترة.
+     الباقي بييجي بزرار «اعرض كل المراجعات» بـlimit أكبر. */
   try {
-    const l = await fsRunQuery("reviews", "workId", workId, 12);
+    const l = await fsRunQuery("reviews", "workId", workId, limit || 5);
     rvCacheSet(workId, l);
     return l;
   } catch (e) { if (e) S.lastErr = e.status || e.message; return null }

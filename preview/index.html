@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b571';
+var BUILD='2026-12-15b572';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5138,8 +5138,10 @@ async function czRatPaint(id){
     try{
       /* RULE: قراءة المراجعات بـREST من social.js — مفيش SDK على مسار مشترك */
       var qids=[id].concat(waliasOf(id));
+      /* RULE (١٥ ديسمبر): أول عرض ٥ مراجعات، والباقي لما المستخدم يدوس «اعرض كل المراجعات». */
+      var _lim=(window._czRatAll&&window._czRatAll[id])?20:5;
       for(var _qi=0;_qi<qids.length;_qi++){
-        var _rows=await _to(M.listReviews(qids[_qi]),20000);
+        var _rows=await _to(M.listReviews(qids[_qi],_lim),20000);
         if(_rows===null) throw new Error('rest');
         _rows.forEach(function(o){ if(!list.some(function(x){ return x._id===o._id })) list.push(o) });
       }
@@ -5150,7 +5152,11 @@ async function czRatPaint(id){
   try{ window._czRatCache=window._czRatCache||{}; window._czRatCache[id]=list.slice() }catch(e){}
   var h=czRatNums(list);
   h+='<div class="rvbtns"><button class="rvb1" id="czRvBtn">قيّم العمل</button><button class="rvb2" id="czRvWrite">اكتب مراجعة</button><span class="rvmine" id="czRvMine"></span></div>';
+  /* RULE (١٥ ديسمبر): لو فيه مراجعات أكتر من اللي عرضناها، زرار حقيقي (مش سطر نص) بيجيب الباقي. */
+  if(list.length>=5 && !(window._czRatAll&&window._czRatAll[id])) h+='<button class="rvb2" id="czRvMore" style="width:100%;margin-top:8px">اعرض كل المراجعات</button>';
   body.innerHTML=h;
+  var _mb=document.getElementById('czRvMore');
+  if(_mb) _mb.onclick=function(){ window._czRatAll=window._czRatAll||{}; window._czRatAll[id]=1; try{ var _C=window.czRvCache; if(_C&&_C.drop) _C.drop(id) }catch(e){}; try{ czRatPaint(id) }catch(e){} };
   var mine=null; try{ var U=M.user(); if(U) mine=list.filter(function(r){ return r.uid===U.uid })[0]||null }catch(e){}
   var cur=mine?(+mine.s||0):0;
   /* RULE (مراجعة): التقييم بيتحفظ في المكتبة المحلية كمان، فلو السيرفر لسه مارجّعش التقييم بنقرأ المحلي */
@@ -7887,7 +7893,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-75"></script>
+<script type="module" src="social.js?v=2026-12-15-76"></script>
 <script type="module" src="community.js?v=2026-12-15-7"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
