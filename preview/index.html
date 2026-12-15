@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b570';
+var BUILD='2026-12-15b571';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1523,6 +1523,7 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
   <div class="czfl" id="fbww" style="display:none"><span>أبيض وأسود</span><div id="fbw"><button data-bw="1">أبيض وأسود</button></div></div>
 <div class="czfl czfl-gen"><span>التصنيف</span><div class="gch" id="fgch"></div></div>
   <div class="czfl czfl-fx"><span>تصنيف أجنبي</span><div class="gch" id="fxgch"></div></div>
+  <div class="czfl czfl-fx"><span>بلد الإنتاج</span><div class="gch" id="fxcty"></div></div>
   <div class="czfl czfl-fx"><span>الترتيب</span><div id="fxsrt"><button data-fxs="new" class="on">الأحدث</button><button data-fxs="old">الأقدم</button><button data-fxs="pop">الأكثر مشاهدة</button><button data-fxs="short">الأقصر</button><button data-fxs="long">الأطول</button></div></div>
     </div>
   </div>
@@ -4455,6 +4456,14 @@ function libResolve(id){
   if(si) return {k:'song',sg:si.sg,t:si.t,d:si.d};
   /* RULE (١٥ ديسمبر): الأعمال الأجنبية (Q-ids) كانت مش بتتحل في المكتبة، فالمفضلة و«مكتبتي»
      كانت بتعرضها من غير عنوان أو ماتحسبهاش خالص. بنقراها من فهرس الأجنبي. */
+  /* RULE (١٥ ديسمبر): الأنمي كان بيتحسب «فيلم» في إحصائيات المكتبة — بنحلّه من فهرس الأنمي بنوعه. */
+  if(/^an\d+$/.test(String(id))){
+    var ar2=null;
+    try{ var af=(window.AN&&AN.idx&&AN.idx.films)||[]; for(var az=0;az<af.length;az++){ if(af[az][0]===id){ ar2=af[az]; break } } }catch(e2){}
+    if(ar2) return {k:'anime',wk:(ar2[3]==='series'?'series':'film'),id:id,x:{i:id,t:(ar2[7]||ar2[1]),y:ar2[2]}};
+    if(!window.__anl){ window.__anl=1; try{ anload(function(){ try{ libRender() }catch(e3){} }) }catch(e4){} }
+    return null;
+  }
   if(/^Q\d+$/.test(String(id))){
     var fr=null;
     try{ if(window.FX&&FX.idx){ var farr=FX.idx.films||[]; for(var z=0;z<farr.length;z++){ if(farr[z][0]===id){ fr=farr[z]; break } } } }catch(e){}
@@ -5573,6 +5582,8 @@ function slrender(){
 }
 document.addEventListener('click',function(e){
   var gb=e.target.closest&&e.target.closest('[data-fxg]');
+  var cb2=e.target.closest&&e.target.closest('[data-fcty]');
+  if(cb2){ e.preventDefault(); fcty=cb2.getAttribute('data-fcty')||null; ctysync(); fxctyChips(); fxgrid(1); return }
   if(gb){
     FX.gen=gb.getAttribute('data-fxg')||null;
     /* RULE (١٥ ديسمبر، بند ٤): الدوسة على تصنيف من صفحة العمل لازم ترجّع للشبكة المفلترة،
@@ -6043,6 +6054,18 @@ function fxgtext(qid){
   return out.join(' · ');
 }
 function fxc(qid){ var r=UST[qid]; if(!r) return 0; return (r.c||0)+(r.r||0) }
+/* RULE (١٥ ديسمبر، بند ٤): فلتر بلد الإنتاج في شبكة الأجنبي كان مخفي — الـchip ماكانش
+   بيظهر غير بعد ما تفتح صفحة عمل. الصف بقى ظاهر في الشبكة مع أكتر البلاد إنتاجًا. */
+function fxctyChips(){
+  var host=document.getElementById('fxcty'); if(!host) return;
+  if(!CT){ try{ cload().then(function(){ fxctyChips() }) }catch(e){} return }
+  var a=(FX.idx&&FX.idx.films)||[], c={}, i, j;
+  for(i=0;i<a.length;i++){ var arr=CT[a[i][0]]||[]; for(j=0;j<arr.length;j++){ var nm=CN[arr[j]]; if(nm) c[nm]=(c[nm]||0)+1 } }
+  var ks=Object.keys(c).sort(function(x,y){ return c[y]-c[x] });
+  var h='<button data-fcty=""'+(!fcty?' class="on"':'')+'>كل البلاد</button>';
+  for(var k=0;k<ks.length&&k<20;k++){ var n=ks[k]; h+='<button data-fcty="'+esc(n)+'"'+(fcty===n?' class="on"':'')+'>'+esc(n)+' '+c[n].toLocaleString('en-US')+'</button>' }
+  host.innerHTML=h;
+}
 function fxgch(){
   var host=document.getElementById('fxgch'); if(!host) return;
   if(!FX.gd){ host.innerHTML=''; return }
@@ -6156,7 +6179,7 @@ function fxopen(on){
   fxsync();
   var q=document.getElementById('fq'); if(q) q.setAttribute('placeholder',FX.open?'ابحث باسم الفيلم أو الممثل أو المخرج أو السنة':'ابحث في الأفلام والمسلسلات');
   if(FX.open) fxhitsClear();
-  if(FX.open){ fxload(function(){ fxdirLoad(function(){ fapply() }) }); fxgdLoad(); fxpLoad(); } else { fapply() }
+  if(FX.open){ fxload(function(){ fxdirLoad(function(){ fapply(); fxctyChips() }) }); fxgdLoad(); fxpLoad(); fxctyChips(); } else { fapply() }
 }
 
 /* ---- one work ---- */
@@ -6781,7 +6804,8 @@ function anwork(id,keep){
     h+='<div class="wph anwph"><div class="wpcol"><div class="wpost">'+(fpu2?'<img src="'+fpu2+'" alt="">':ancover([f.id,f.t,f.y,f.k,0,['JP'],0,ar]))+'</div></div>'+
       '<div class="whead">'+(ar?'<h1 dir="auto">'+esc(ar)+'</h1><div class="analt" dir="ltr">'+esc(f.t)+'</div>':'<h1 dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>')+
       '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أنمي':'فيلم أنمي')+'</span>'+(f.y?'<span class="wy">'+esc(String(yl(f.y)))+'</span>':'')+(isS&&f.eps?'<span class="wy">'+esc(String(f.eps))+' حلقة</span>':'')+'</div></div></div>';
-    h+='<div class="anqa"><button data-qact="watched" data-id="'+esc(f.id)+'">✓ شاهدته</button><button class="b3star" data-qact="rate" data-id="'+esc(f.id)+'">★ قيّم</button><button data-qact="list" data-id="'+esc(f.id)+'">＋ قائمتي</button></div>';
+    /* RULE (١٥ ديسمبر): صفحة الأنمي كان فيها ٣ أزرار بس — بقت زي أي عمل تاني. */
+    h+='<div class="anqa"><button data-qact="list" data-id="'+esc(f.id)+'">＋ قائمتي</button><button data-qact="love" data-id="'+esc(f.id)+'" aria-label="المفضلة">♡ المفضلة</button><button data-qact="watched" data-id="'+esc(f.id)+'">✓ شاهدته</button><button class="b3star" data-qact="rate" data-id="'+esc(f.id)+'">★ قيّم</button><button data-qact="review" data-id="'+esc(f.id)+'" aria-label="مراجعة">✎ مراجعة</button><button data-share="'+esc(f.id)+'" aria-label="شارك">⤴ شارك</button></div>';
     h+=wtabbar();
     h+=wpanel('cast',(f.cast&&f.cast.length)?ancast(f.cast):'<div class="wnote">مفيش بيانات بطولة مسجّلة للعمل ده.</div>');
     var ccode=(f.cc&&f.cc.length)?f.cc.map(function(c){return c[1]||c[0]}).join('، '):'اليابان'; var crew='<div class="wrowc"><span>بلد الإنتاج</span>'+esc(ccode)+'</div>';
@@ -7863,7 +7887,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-74"></script>
+<script type="module" src="social.js?v=2026-12-15-75"></script>
 <script type="module" src="community.js?v=2026-12-15-7"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
