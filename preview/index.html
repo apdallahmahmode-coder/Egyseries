@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b503';
+var BUILD='2026-12-15b504';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4058,7 +4058,26 @@ function singerWorks(x){
 }
 function singerPage(x){
   if(!SD && !window.CZSG){ sdLoad(function(){ singerPage(x) }); return }
-  if(x && x.fx && !(x.s&&x.s.length)){ fgnPage(x); return }
+  /* b504: مطرب أجنبي عنده ملف بارد sgd/<id>.json — بنجرّبه قبل ما نرسم صفحة النبذة،
+     فالصفحة تتحول للشكل الكامل (ألبومات + تراكات + بحث) من غير ما نضخّم songs.json.
+     لو الملف مش موجود أو فاضي، بنرجع لصفحة النبذة زي ما كانت. */
+  if(x && x.fx && !(x.s&&x.s.length)){
+    if(!x._sgdtry){
+      x._sgdtry=1;
+      fetch('sgd/'+encodeURIComponent(x.id)+'.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
+        .then(function(j){
+          var rec=czSingRec(j); if(!rec||!(rec.s&&rec.s.length)) throw 0;
+          rec.id=x.id; rec.name=x.name||rec.name; rec.en=x.en||rec.en;
+          rec.b=x.b||rec.b; rec.co=x.co||rec.co; rec.coe=x.coe||rec.coe; rec.ge=x.ge||rec.ge; rec.wk=x.wk||rec.wk;
+          rec.dy=x.dy||rec.dy; rec.era=x.era||rec.era; rec.fx=1;
+          try{ var i=(window.SD&&SD.singers)?SD.singers.indexOf(x):-1; if(i>=0) SD.singers[i]=rec }catch(e){}
+          singerPage(rec);
+        })
+        .catch(function(){ try{ fgnPage(x) }catch(e){} });
+      return;
+    }
+    fgnPage(x); return
+  }
   sxNeed(x);
   SCUR=x;
   SVREL=sRelMap(x);
