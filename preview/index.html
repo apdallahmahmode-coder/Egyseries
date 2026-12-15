@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b549';
+var BUILD='2026-12-15b550';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -3665,7 +3665,7 @@ function svRender(){
     if(e.h){ d.className='albh'; if(e.id) d.setAttribute('data-alb',e.id); var acv=(ALBD&&e.id&&ALBD.cv&&ALBD.cv[e.id])||'';
       if(e.title) d.setAttribute('data-albt',e.title);
       if(SCUR&&SCUR.name) d.setAttribute('data-albs',SCUR.name);
-      d.innerHTML=(acv?'<span class="albhcv" style="background-image:url('+esc(acv)+')"></span>':'')+'<div class="albhtx"><div class="albt">'+esc(czLatT(e.title))+' '+albBadge(e.ty)+'</div><div class="albm">'+(yrOk(e.year)?yrOk(e.year)+' · ':'')+e.n+' أغنية</div></div>' }
+      d.innerHTML=(acv?'<span class="albhcv" style="background-image:url('+esc(acv)+')"></span>':'')+'<div class="albhtx"><div class="albt">'+esc(czLatT(e.title))+' '+albBadge(e.ty)+'</div><div class="albm">'+(yrOk(e.year)?yrOk(e.year)+' · ':'')+(((+e.n)>0)?(e.n+' أغنية</div></div>'):'مجموعة بدون تراكات</div></div>') }
     else { d.className='srow2'; d.setAttribute('data-song',e.id); d.innerHTML=songHTML(e) }
     f.appendChild(d);
   }
@@ -3902,7 +3902,7 @@ function albumPaint(){
   }
   var h=hd+'<div class="albhd">'+(_acv?'<div class="albcv2" style="background-image:url('+esc(_acv)+')"></div>':albCard(a,'albcv2'))
     +'<div class="albmeta"><div class="nm">'+esc(czLatT(a.title))+'</div>'
-    +'<div class="sub">'+(yrOk(_ayear)?esc(yrOk(_ayear))+' · ':'')+(a.n||T.length)+' أغنية</div>'
+    +'<div class="sub">'+(yrOk(_ayear)?esc(yrOk(_ayear))+' · ':'')+(((a.n||T.length)>0)?((a.n||T.length)+' أغنية</div>'):'مجموعة بدون تراكات</div>')
     +'<div class="tyb">'+esc(ty)+'</div>'
     +(a.singer?'<div class="who" data-albsing="'+esc(a.singer)+'">'+esc(a.singer)+' ←</div>':'')
     +'</div></div>';
