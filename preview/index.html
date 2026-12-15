@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b559';
+var BUILD='2026-12-15b560';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2559,7 +2559,9 @@ function czPop(){
       go('films'); return;
     }
     if(/^#\/a\//.test(h)){ proute(); return }
-    if(/^#\/u\//.test(h)){ try{ if(window.czSocial&&window.czSocial.paintUser) window.czSocial.paintUser(decodeURIComponent(h.slice(5))) }catch(e){} return }
+    /* RULE (١٥ ديسمبر): كان بياخد slice(5) و«#/u/» طولها ٤، فأول حرف من الـuid كان بيتقص
+       واللينك المباشر بيروح لبروفايل غلط (404). بناخد الـcapture نفسه. */
+    if((m=h.match(/^#\/u\/(.+)$/))){ try{ if(window.czSocial&&window.czSocial.paintUser) window.czSocial.paintUser(decodeURIComponent(m[1])) }catch(e){} return }
   }catch(e){}
   NAVLOCK=true;
   try{
