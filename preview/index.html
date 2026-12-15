@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b500';
+var BUILD='2026-12-15b501';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -3032,6 +3032,13 @@ function nbuild(){
 
 /* ---------- اختيار الليلة: rotates every 12h, only works with a YouTube link ---------- */
 function hkCard(x){  var t=String((x&&x.t)||''), y=(x&&x.y)?String(x.y):'', k=(x&&x.ty)?'\u0633\u0647\u0631\u0629':(x&&x.k==='film'?'\u0641\u064a\u0644\u0645':'\u0645\u0633\u0644\u0633\u0644');  var ws=t.split(/\s+/), lines=[], cur='';  for(var i=0;i<ws.length;i++){ var nx=(cur?cur+' ':'')+ws[i]; if(nx.length>13 && cur){ lines.push(cur); cur=ws[i] } else cur=nx }  if(cur) lines.push(cur);  if(lines.length>3){ lines=lines.slice(0,3); lines[2]=lines[2].slice(0,12)+'\u2026' }  var fs=(lines.length>=3)?28:((lines.length===2)?36:42), y0=486-(lines.length-1)*fs*0.62, tx='';  for(var q=0;q<lines.length;q++){ tx+='<text x="300" y="'+(y0+q*fs*1.28)+'" text-anchor="middle" font-family="sans-serif" font-size="'+fs+'" font-weight="700" fill="#ffffff">'+esc(lines[q])+'</text>' }  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">'   +'<rect width="600" height="900" fill="#283042"/>'   +'<rect x="22" y="22" width="556" height="856" rx="16" fill="none" stroke="#e8b64a" stroke-opacity=".45" stroke-width="3"/>'   +'<g fill="none" stroke="#e8b64a" stroke-opacity=".85" stroke-width="7" stroke-linecap="round"><rect x="225" y="286" width="150" height="105" rx="12"/><path d="M270 286v105M330 286v105M225 323h45M225 354h45M330 323h45M330 354h45"/></g>'   +tx   +(y?'<text x="300" y="'+(y0+lines.length*fs*1.28+18)+'" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#b3b9c6">'+esc(y)+'</text>':'')   +'<text x="300" y="'+(y0+lines.length*fs*1.28+(y?70:40))+'" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#e8b64a">'+esc(k)+'</text>'   +'</svg>';  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg) } var HK=null,HKOFF=0;
+/* b501: كشف سطر القالب — أي وصف مبني على قالب «فيلم/مسلسل … من سنة …، ومن بطولته …» مابيتعرضش */
+function isTplDesc(s){
+  s=String(s||'').trim(); if(!s) return true;
+  if(/ويضمّ في قائمة أبطاله|ومن بطولته|ويشارك في بطولته|ويقوم على بطولة|ويقوم ببطولته/.test(s)) return true;
+  if(/^(فيلم|مسلسل)\s+[\u0600-\u06FF]+\s+من سنة\s*\d{4}/.test(s)) return true;
+  return false;
+}
 function whyLine(x){
   if(!x) return '';
   if(WHY && WHY[x.i]) return 'ليه تشوفه الليلة؟ '+WHY[x.i];
@@ -3058,7 +3065,10 @@ function heroPick(){
     var kind=x.ty?'سهرة تلفزيونية':(x.k==='film'?'فيلم':'مسلسل');
     var eps=epl(x.d)||parseInt(x.e,10)||0;
     var mm=document.getElementById('hkm'); if(mm) mm.textContent=kind+(x.y?' · '+yl(x.y):'')+(eps?' · '+eps+' حلقة':'');
-    var dd=document.getElementById('hkd'); if(dd) dd.textContent=String(x.d||'').slice(0,230);
+    /* b501: حقل d في films/series سطور قالب مش قصة («مسلسل مصري من سنة …، ومن بطولته …»).
+       الهيرو مابيعرضش سطر قالب خالص — السطر اللي بيفضح نفسه أسوأ من مفيش سطر.
+       (النبذات الحقيقية جاية كملف بعدين، وساعتها هتتعرض عادي.) */
+    var dd=document.getElementById('hkd'); if(dd) dd.textContent=(typeof isTplDesc==='function'&&isTplDesc(x.d))?'':String(x.d||'').slice(0,230);
     var wy=document.getElementById('hkwhy'); if(wy) wy.textContent=whyLine(x);
     if(!GDL){ try{ gload(function(){ try{ heroPick() }catch(e){} }) }catch(e){} }
     var b1=document.getElementById('hkb1'); if(b1){ b1.setAttribute('data-fid',x.i); b1.textContent=x.k==='film'?'افتح الفيلم':'افتح المسلسل' }
