@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b589';
+var BUILD='2026-12-15b590';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1443,6 +1443,11 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
 لحد ما الصفحة تخلص تحميل، وبعدها بترجع. مفيش صورة بتتشال — بس بتستنى دورها. */
 (function(){
   window.__czIMG=0;
+  /* RULE (15 ديسمبر): now.json وboxoffice.json صغيرين (٤١ عمل + ٥ أفلام) وبيهم «يعرض الآن»،
+     فبنبدأ تحميلهم من أول البودي بدل ما نستنى آخر الملف حيث الدالة معرّفة. */
+  window.__preF={};
+  try{ fetch('now.json').then(function(r){ return r.ok?r.json():null }).then(function(j){ window.__preF.now=j||[] }).catch(function(){}) }catch(e){}
+  try{ fetch('boxoffice.json').then(function(r){ return r.ok?r.json():null }).then(function(j){ window.__preF.bo=j||null }).catch(function(){}) }catch(e){}
   function hold(el){ try{ var s=el.getAttribute&&el.getAttribute('src'); if(!s) return; if(/^data:/.test(s)) return; el.setAttribute('data-hold',s); el.removeAttribute('src') }catch(e){} }
   try{
     new MutationObserver(function(ms){
@@ -6481,7 +6486,9 @@ var NOW=null,NOWL=0;
 function nowBuild(){
   var host=document.getElementById('newrail'); if(!host) return;
   if(NOWL) return; NOWL=1;
-  fetch('now.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
+  var _pf=(window.__preF&&window.__preF.now)||null;
+  if(_pf){ NOW=(_pf&&_pf.items)||[]; nowPaint() }
+  else fetch('now.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
     .then(function(j){ NOW=(j&&j.items)||[]; nowPaint() })
     .catch(function(){ NOW=[]; nowPaint() });
   /* قاعدة: «في دور العرض» مصدره واحد مع تاب شباك التذاكر — صفوف boxoffice.json
