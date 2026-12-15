@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b474';
+var BUILD='2026-12-15b475';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7311,10 +7311,84 @@ function mylToggle(id,workId){
   L.ts=Date.now(); mylSave(); mylPush(L); return on;
 }
 function mylDel(id){ MYL=MYL.filter(function(x){ return x.id!==id }); mylSave(); }
+/* RULE (١٥ ديسمبر b475، من مراجعة عبدالله): القوائم كانت بتترفع للسيرفر ومبتنزلش تاني،
+   فورقة «＋ قائمة» كانت بتقول «لسه مفيش قوائم» حتى لو المستخدم عنده ١٦ قائمة.
+   دلوقتي ليها مالك زي المكتبة (cz_lists_owner) وبتتنزّل من users/<uid>/lists عند الدخول. */
+var LOWN='cz_lists_owner';
+function lOwner(){ try{ return localStorage.getItem(LOWN)||'' }catch(e){ return '' } }
+function lSetOwner(v){ try{ if(v) localStorage.setItem(LOWN,String(v)); else localStorage.removeItem(LOWN) }catch(e){} }
+function mylReset(){ MYL=[]; try{ mylSave() }catch(e){} lSetOwner(''); try{ listsIndex() }catch(e){} }
+function mylPull(uid){
+  if(!uid) return;
+  if(lOwner() && lOwner()!==uid && lOwner()!=='local'){ MYL=[]; mylSave(); }
+  lSetOwner(uid);
+  var M=window.czSocial;
+  if(!M||!M.fsReq){ try{ listsIndex() }catch(e){} return }
+  M.fsReq('users/'+encodeURIComponent(uid)+'/lists?pageSize=100',{auth:true}).then(function(j){
+    var docs=(j&&j.documents)||[];
+    var byId={}; (MYL||[]).forEach(function(L){ byId[L.id]=L });
+    docs.forEach(function(d){
+      var id=String(d.name||'').split('/').pop(); if(!id) return;
+      var f=(d.fields&&M.fsDecFields)?M.fsDecFields(d.fields):null; if(!f) return;
+      var srv={id:id,t:String(f.t||''),d:String(f.d||''),items:(f.items&&f.items.length)?f.items.slice():[],ts:+f.ts||0};
+      var loc=byId[id];
+      if(!loc){ MYL.push(srv); return }
+      if((srv.ts||0)>(loc.ts||0)){ loc.t=srv.t; loc.d=srv.d; loc.items=srv.items; loc.ts=srv.ts }
+    });
+    mylSave(); try{ listsIndex() }catch(e){}
+  }).catch(function(){ try{ listsIndex() }catch(e){} });
+}
+window.czListsPull=mylPull; window.czListsReset=mylReset;
+/* ورقة «أضف عمل» جوه صفحة القائمة — بحث في الكتالوج وضغط يضيف أو يشيل */
+function mylAddSheet(listId){
+  var L=mylGet(listId); if(!L) return;
+  var old=document.getElementById('mylAdd'); if(old) old.remove();
+  var ov=document.createElement('div'); ov.id='mylAdd';
+  ov.style.cssText='position:fixed;inset:0;z-index:440;background:rgba(8,10,16,.9);display:flex;align-items:flex-end;justify-content:center';
+  function pick(q){
+    var all=(window.FD&&FD.film?FD.film:[]).concat(window.FD&&FD.series?FD.series:[]);
+    q=String(q||'').trim(); var out=[];
+    for(var i=0;i<all.length&&out.length<30;i++){ var w=all[i]; if(!w||!w.i||!w.t) continue;
+      if(q && String(w.t).indexOf(q)<0 && String(w.i).indexOf(q)<0) continue; out.push(w) }
+    return out;
+  }
+  function draw(q){
+    var rows=pick(q), h='';
+    for(var i=0;i<rows.length;i++){ var w=rows[i], on=(L.items||[]).indexOf(w.i)>=0;
+      h+='<div class="mylrow" data-myladdrow="'+esc(w.i)+'" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 10px;border:1px solid #2b3346;border-radius:10px;margin-bottom:6px;cursor:pointer">'
+        +'<span dir="auto" style="font:600 13px Alm,serif">'+esc(w.t)+'</span>'
+        +'<b style="color:'+(on?'#e8b64a':'#8d97a8')+'">'+(on?'✓':'＋')+'</b></div>';
+    }
+    if(!rows.length) h='<div style="font-size:12.5px;color:#9aa3b5;padding:6px 2px">'+(q?'مفيش نتائج بالاسم ده.':'الكتالوج لسه بيتحمّل…')+'</div>';
+    ov.innerHTML='<div style="background:#161b26;border:1px solid #2b3346;border-radius:16px 16px 0 0;width:100%;max-width:520px;padding:14px 14px 18px;color:#e9eef7;font-family:Alm,serif;max-height:78vh;overflow:auto">'
+      +'<div style="font:800 15px AlmX,serif;margin-bottom:10px">أضف عمل لـ«'+esc(L.t)+'»</div>'
+      +'<input id="mylAddQ" maxlength="40" placeholder="اكتب اسم العمل" autocomplete="off" value="'+esc(q||'')+'" style="width:100%;background:#0f141d;border:1px solid #2b3346;border-radius:10px;padding:10px;color:#e9eef7;font:600 13px Alm,serif">'
+      +'<div style="margin-top:10px">'+h+'</div>'
+      +'<button id="mylAddClose" type="button" style="margin-top:8px;width:100%;background:none;border:1px solid #3a4358;color:#c9cfdb;border-radius:10px;padding:10px;font:700 13px Alm,serif;cursor:pointer">خلصت</button></div>';
+    var q2=document.getElementById('mylAddQ');
+    if(q2){ q2.oninput=function(){ draw(q2.value) }; try{ if(!q) q2.focus() }catch(e){} }
+    var cl=document.getElementById('mylAddClose');
+    if(cl) cl.onclick=function(){ ov.remove(); try{ listOpen(listId) }catch(e){} };
+    ov.querySelectorAll('[data-myladdrow]').forEach(function(r){
+      r.onclick=function(){
+        var id=r.getAttribute('data-myladdrow');
+        var on=mylToggle(listId,id);
+        try{ window.czSocial&&window.czSocial.toast(on?'اتضاف للقائمة':'اتشال من القائمة') }catch(e){}
+        draw(q2?q2.value:'');
+      };
+    });
+  }
+  ov.addEventListener('click',function(e){ if(e.target===ov) ov.remove() });
+  document.body.appendChild(ov); draw('');
+  try{ if(!(window.FD&&FD.film)){ fload('all',function(){ try{ draw('') }catch(e){} }) } }catch(e){}
+}
 /* القوائم على الجهاز هي المصدر الأول؛ النسخة السحابية بتمشي في نفس مسار المكتبة (REST) */
 function mylPush(L){
   try{
     var M=window.czSocial; if(!M||!M.user||!M.user()||!M.fsSave) return;
+    /* b475: نفس قاعدة المكتبة — مفيش رفع على حساب مش مالك القوائم المحلية */
+    var _o=lOwner(); if(_o && _o!=='local' && _o!==M.user().uid) return;
+    if(!_o || _o==='local') lSetOwner(M.user().uid);
     M.fsSave('users/'+encodeURIComponent(M.user().uid)+'/lists/'+encodeURIComponent(L.id),{t:L.t,items:L.items,ts:L.ts});
   }catch(e){}
 }
@@ -7437,6 +7511,7 @@ function mylPicker(workId){
 document.addEventListener('click',function(e){
   var t=e.target; if(!t||!t.closest) return;
   var b=t.closest('[data-myl]'); if(b){ e.preventDefault(); mylPicker(b.getAttribute('data-myl')); return }
+  var ad=t.closest('[data-myladd]'); if(ad){ e.preventDefault(); mylAddSheet(ad.getAttribute('data-myladd')); return }
   var d=t.closest('[data-myldel]');
   if(d){ e.preventDefault(); var id=d.getAttribute('data-myldel'), L=mylGet(id);
     if(L&&window.confirm('تمسح قائمة «'+L.t+'»؟ الأعمال نفسها مش هتتأثر.')){ mylDel(id); listsIndex() }
@@ -7457,6 +7532,10 @@ function listOpen(id){
     var u0=lpic(items[0])||L.cov||'';
     if(u0) h+='<div class="lband"><img src="'+esc(u0)+'" alt="" loading="lazy"></div>';
     h+='<div class="ahd"><h1 dir="auto">'+esc(L.t)+'</h1><div class="adate">'+items.length+' عمل</div></div>';
+    /* b475: صفحة القائمة بقى فيها مدخل واضح للإضافة وحذف القائمة (لقوايم المستخدم بس) */
+    if(L.mine) h+='<div class="row" style="display:flex;gap:8px;margin:0 0 12px">'
+      +'<button class="btn2" data-myladd="'+esc(L.id)+'" style="flex:1">＋ أضف عمل</button>'
+      +'<button class="btn2" data-myldel="'+esc(L.id)+'" style="flex:0 0 auto">امسح القائمة</button></div>';
     if(L.d) h+='<p style="font-size:12.5px;line-height:1.95;color:var(--mut);margin:0 0 12px">'+esc(L.d)+'</p>';
     h+='<div class="lrows">';
     for(var j=0;j<items.length;j++){ var it=items[j], u=lpic(it), inlib=!!(it.i&&u!==undefined&&window.wfind&&wfind(it.i)), has=!!((it.cs&&it.cs.length)||(it.mu&&it.mu.length)||(it.cc&&it.cc.length));
@@ -7500,7 +7579,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-47"></script>
+<script type="module" src="social.js?v=2026-12-15-48"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-14-4"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */

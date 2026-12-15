@@ -657,6 +657,8 @@ async function onUser(u) {
      وعدّادات صفر وهو داخل بالفعل. الحالة بقت صريحة: لحد ما مكتبته تتحل، الشاشة بتقول
      «بنجيب بياناتك» مش صفر — والقراءة لو فشلت بتتحول لحالة خطأ مع إعادة محاولة. */
   S.libLoaded = true;
+  /* b475: قوائم المستخدم تتنزّل من users/<uid>/lists بعد ما الحساب يتحل */
+  try { if (window.czListsPull) window.czListsPull(u.uid) } catch (e) {}
   try { if (typeof window.libRender === "function") window.libRender(); } catch (e) {}
   renderAcct();
   profRender();
@@ -879,6 +881,7 @@ function acctSignOut() {
   /* b474: المكتبة المحلية تتشال عند الخروج (محفوظة على السيرفر تحت صاحبها) والملك يرجع فاضي،
      فاللي يدخل بعد كده مايشوفهاش. */
   try { libWipeLocal(); libSetOwner(""); S.libOther = false } catch (e) {}
+  try { if (window.czListsReset) window.czListsReset() } catch (e) {}
   S.user = null; S.nick = ""; S.auth = "out"; S.authTries = 0;
   try { if (S.au) fb().then(function (au) { return au.signOut(S.au) }).catch(function () {}) } catch (e) {}
   setTimeout(function () { S.signingOut = false }, 1200);
@@ -2787,6 +2790,7 @@ window.czSocial = {
   acctFlag: acctFlag,
   signOut: acctSignOut,
   rvCacheDrop: rvCacheDrop,
+  fsDecFields: fsDecFields, fsReq: fsReq,
   libOwner: libOwner, libSetOwner: libSetOwner, libHasData: libHasData, libWipeLocal: libWipeLocal,
   libReady: () => !!S.libLoaded,
   authState: () => S.auth
