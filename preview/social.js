@@ -438,7 +438,9 @@ async function fsReq(path, opt) {
     const j = await r.json().catch(() => null);
     if (!r.ok) {
       const st = (j && j.error && j.error.status) || "";
-      if (r.status === 429 || /RESOURCE_EXHAUSTED/i.test(String(st))) FS_COOL = Date.now() + 60000;
+      /* b476: بعد 429 كنا بنستنى دقيقة واحدة بس ونرجع نضرب القاعدة تاني — كل محاولة بتزوّد المشكلة.
+     بقى ١٠ دقايق، والتطبيق بيعرض المتخزن بدل ما يفضل يحاول. */
+      if (r.status === 429 || /RESOURCE_EXHAUSTED/i.test(String(st))) FS_COOL = Date.now() + 600000;
       const e = new Error(st || ("http-" + r.status)); e.status = r.status; e.body = j; throw e
     }
     return j;
@@ -474,7 +476,8 @@ async function fsDel(path) { return fsReq("/" + path, { method: "DELETE", auth: 
    بتقرا المراجعات من القاعدة (حتى ١٢ مستند) كل مرة، والإعجابات كانت متخزنة ٦ ساعات بس
    المراجعات لأ. دلوقتي المراجعات متخزنة على الجهاز بنفس المدة، وبتتمسح فورًا لما المستخدم
    يكتب أو يمسح مراجعة، فالقراءة بتحصل مرة واحدة كل ٦ ساعات لكل عمل بدل كل فتحة. */
-const RV_TTL = 6 * 3600 * 1000;
+/* b476: المراجعات بتتغيّر ببطء — الكاش ١٢ ساعة بدل ٦، فالقراءات بتقل للنص على نفس الشاشة. */
+const RV_TTL = 12 * 3600 * 1000;
 function rvCacheGet(workId) {
   try { const o = JSON.parse(localStorage.getItem("cz_rvc_" + workId) || "null"); if (!o || !o.at || Date.now() - o.at > RV_TTL) return null; return o.v } catch (e) { return null }
 }
@@ -498,7 +501,8 @@ async function saveReview(rid, payload) {
 }
 /* RULE (١٤ ديسمبر): حصة قراءات Firestore خلصت (429) لأن كل فتحة صفحة عمل كانت بتقرا
    المراجعات. بقى فيه كاش على الجهاز: نتيجة الفحص ٦ ساعات، وقايمة المراجعات لكل عمل ٦ ساعات. */
-const CZ_PUB_TTL = 6 * 3600 * 1000, CZ_PUB_FALSE_TTL = 30 * 60 * 1000;
+/* b476: فحص «المراجعات المشتركة شغالة؟» قراءة واحدة بس، ونتيجته الإيجابية بتفضل ٢٤ ساعة. */
+const CZ_PUB_TTL = 24 * 3600 * 1000, CZ_PUB_FALSE_TTL = 30 * 60 * 1000;
 function pubCacheGet() {
   try {
     const o = JSON.parse(localStorage.getItem("cz_pub_v1") || "null");
@@ -523,7 +527,7 @@ async function probePublicREST() {
   return S.pub;
 }
 /* كاش مراجعات كل عمل — ٦ ساعات، وبيمنع قراءة جديدة مع كل فتحة صفحة */
-const CZ_RV_TTL = 6 * 3600 * 1000;
+const CZ_RV_TTL = 12 * 3600 * 1000;
 window.czRvCache = {
   get: function (id) {
     try {
@@ -752,7 +756,8 @@ function itemPayload(id) {
    كان بيوصل بنا لحد فايربيز اليومي. الكتابة بتحدّث مفتاح واحد بس (`lib.<id>`) بـupdateMask
    فمش بنكتب المستند كله كل مرة. */
 /* RULE (١٥ ديسمبر): «مجتمع» و«الإشعارات» كانوا بيقروا نفس الفيد مرتين في الجلسة. كاش ٦٠ ثانية. */
-const POSTS_TTL = 60 * 1000;
+/* b476: فيد «مجتمع»/«الإشعارات» كان بيُقرا كل دقيقة (٢٠ مستند لكل مرة). بقى ١٠ دقايق. */
+const POSTS_TTL = 10 * 60 * 1000;
 let POSTS_C = { at: 0, n: 0, j: null };
 window.czPosts = async function (n, opt) {
   const want = Math.max(n || 20, 20);
