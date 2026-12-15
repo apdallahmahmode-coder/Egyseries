@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b561';
+var BUILD='2026-12-15b562';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2561,7 +2561,10 @@ function czPop(){
     if(/^#\/a\//.test(h)){ proute(); return }
     /* RULE (١٥ ديسمبر): كان بياخد slice(5) و«#/u/» طولها ٤، فأول حرف من الـuid كان بيتقص
        واللينك المباشر بيروح لبروفايل غلط (404). بناخد الـcapture نفسه. */
-    if((m=h.match(/^#\/u\/(.+)$/))){ try{ if(window.czSocial&&window.czSocial.paintUser) window.czSocial.paintUser(decodeURIComponent(m[1])) }catch(e){} return }
+    /* RULE (١٥ ديسمبر): paintUser بتملا #userView بس ومابتفتحش الشاشة، فاللينك المباشر كان
+       بيقرا البروفايل ويحطه في شاشة مخفية والزائر يفضل على الرئيسية. لازم go('user') الأول.
+       (go('user') مش بيعمل pushNav — 'user' في قايمة الراوتر اللي بيكتب الهاش بنفسه.) */
+    if((m=h.match(/^#\/u\/(.+)$/))){ try{ if(window.czSocial&&window.czSocial.paintUser){ var _uu=decodeURIComponent(m[1]); try{ go('user') }catch(e){} window.czSocial.paintUser(_uu) } }catch(e){} return }
   }catch(e){}
   NAVLOCK=true;
   try{
@@ -7807,7 +7810,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-72"></script>
+<script type="module" src="social.js?v=2026-12-15-73"></script>
 <script type="module" src="community.js?v=2026-12-15-7"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
