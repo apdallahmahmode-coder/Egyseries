@@ -755,7 +755,8 @@ function renderDel() {
   let h = '<div class="delz"><div class="dzh">امسح بياناتي</div><p class="ln">هيمسح نهائيًا: مراجعاتك، والصور اللي رفعتها، وبلاغاتك، وإعجاباتك، واسمك وصورتك ومفضلتك من السيرفر، وحسابك نفسه (البريد). مفيش رجوع بعد التأكيد.</p>';
   if (S.delAsk) {
     /* b479: نقول للمستخدم قبل ما يدوس إن الحساب نفسه (البريد) ممكن يحتاج دورة تانية */
-    h += '<div class="ln" style="margin-top:6px">لو الحساب نفسه (البريد) مقدرش يتمسح في نفس المرة، هنقولك على طول وإيه اللي فاضل.</div>';
+    h += '<div class="ln" style="margin-top:6px">هنسألك كلمة السر عشان نمسح الحساب نهائيًا (مش بنقدر نمسح حساب من غير ما نتأكد إنه بتاعك).</div>';
+    h += '<label for="czDelPass">كلمة السر</label><input id="czDelPass" type="password" dir="ltr" autocomplete="current-password" placeholder="كلمة سر حسابك">';
     h += '<div class="drow"><button class="dbtn go" id="czDelGo">أيوة، امسح كل حاجة</button><button class="dbtn no" id="czDelNo">لا، خلاص</button></div>';
   } else {
     h += '<button class="dbtn" id="czDelAsk">امسح بياناتي</button>';
@@ -1054,7 +1055,31 @@ function renderAcct() {
 async function deleteMyData() {
   const uid = S.user && S.user.uid;
   if (!uid || S.busy) return;
-  S.busy = true; S.err = ""; S.msg = "";
+  /* RULE (b486): فايربيز بيرفض حذف الحساب لو الجلسة مش «حديثة». بنطلب كلمة السر وبنعمل
+     reauthenticate قبل أي مسح، فلو الباسورد غلط مفيش أي حاجة بتتمسح. */
+  const passEl = $("#czDelPass");
+  const pass = passEl ? String(passEl.value || "") : "";
+  S.err = ""; S.msg = "";
+  if (!pass) { S.err = "اكتب كلمة السر الأول عشان نمسح الحساب نهائيًا."; renderDel(); return }
+  S.busy = true;
+  let reauth = "skip";
+  try {
+    const au = await fb();
+    const cur = S.au && S.au.currentUser;
+    if (cur && cur.email && au.EmailAuthProvider && au.reauthenticateWithCredential) {
+      const cred = au.EmailAuthProvider.credential(cur.email, pass);
+      await au.reauthenticateWithCredential(cur, cred);
+      reauth = "ok";
+    }
+  } catch (e) {
+    S.busy = false;
+    const c = String((e && e.code) || "");
+    S.err = /wrong-password|invalid-credential|invalid-login/i.test(c)
+      ? "كلمة السر مش صح — مكتبناش حاجة ولا مسحنا حاجة."
+      : "مقدرناش نتأكد من كلمة السر دلوقتي — جرّب تاني.";
+    renderDel(); return;
+  }
+  S.busy = true;
   const btn = $("#czDelGo");
   if (btn) { btn.disabled = true; btn.textContent = "بنمسح…"; }
   /* RULE (١٥ ديسمبر b481، من مراجعة عبدالله: «امسح بياناتي مش بيمسح والبيانات بترجع»):
