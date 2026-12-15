@@ -647,6 +647,11 @@ async function onUser(u) {
      السيرفر فاضي والمحلي بتاع حساب تاني؟ مفيش رفع، والافتراضي إنه يبدأ فاضي. */
   const _own = libOwner(), _mine = (_own === S.user.uid), _srvLib = !!(d && d.lib && typeof d.lib === "object" && Object.keys(d.lib).length);
   S.libOther = false;
+  /* b481: حساب اتمسح قبل كده ممنوع يستقبل نسخة محلية تانية — دي كانت بترجّع البيانات */
+  if (wasWiped(u.uid) && !_srvLib) {
+    libWipeLocal(); libSetOwner(u.uid); profReset();
+    try { if (window.czListsReset) window.czListsReset() } catch (e) {}
+  }
   if (_srvLib) {
     if (!_mine) libWipeLocal();
     libSetOwner(S.user.uid);
@@ -1050,70 +1055,66 @@ async function deleteMyData() {
   S.busy = true; S.err = ""; S.msg = "";
   const btn = $("#czDelGo");
   if (btn) { btn.disabled = true; btn.textContent = "بنمسح…"; }
+  /* RULE (١٥ ديسمبر b481، من مراجعة عبدالله: «امسح بياناتي مش بيمسح والبيانات بترجع»):
+     المسح بقى على مراحل، وكل مرحلة فشلها مايوقفش الباقي (كان أي 429 في المراجعات بيوقف
+     كل حاجة من غير رسالة). ومهما حصل: بنمسح نسخة الجهاز وبنعمل خروج، عشان مفيش دورة
+     دخول تانية ترجّع البيانات. */
+  let softFail = false;
+  const step = async (fn) => { try { await fn() } catch (e) { softFail = true } };
   try {
     const { collection, query, where, limit, getDocs, deleteDoc, doc } = await fb();
-    /* 1) المراجعات المنشورة، على دفعات */
-    for (let i = 0; i < 40; i++) {
+    /* 1) المراجعات المنشورة — دفعة واحدة كفاية */
+    await step(async () => {
       const snap = await getDocs(query(collection(S.db, "reviews"), where("uid", "==", uid), limit(50)));
-      if (!snap.size) break;
-      const refs = [];
-      snap.forEach(d => refs.push(d.ref));
+      const refs = []; snap.forEach(d => refs.push(d.ref));
       for (const r of refs) await deleteDoc(r);
-      if (snap.size < 50) break;
-    }
+    });
     /* 2) التقييمات وقائمة المشاهدة الخاصة */
-    try {
+    await step(async () => {
       const its = await getDocs(collection(S.db, "users", uid, "items"));
-      const refs = [];
-      its.forEach(d => refs.push(d.ref));
+      const refs = []; its.forEach(d => refs.push(d.ref));
       for (const r of refs) await deleteDoc(r);
-    } catch (e) {}
-    /* 3) الصور اللي رفعها للأعمال، والبلاغات، والإعجابات بالمراجعات */
+    });
+    /* 3) الصور والبلاغات والإعجابات */
     const delWhere = async (q) => {
-      for (let i = 0; i < 12; i++) {
-        const snap = await getDocs(q);
-        if (!snap.size) break;
-        for (const d of snap.docs) await deleteDoc(d.ref);
-        if (snap.size < 50) break;
-      }
+      const snap = await getDocs(q);
+      const refs = []; snap.forEach(d => refs.push(d.ref));
+      for (const r of refs) await deleteDoc(r);
     };
-    try {
-      const { query, where } = await fb();
-      await delWhere(query(collection(S.db, "queue"), where("uid", "==", uid), limit(50)));
-    } catch (e) {}
-    try {
-      const { query, where } = await fb();
-      await delWhere(query(collection(S.db, "reports"), where("uid", "==", uid), limit(50)));
-    } catch (e) {}
-    try {
-      const { query, where } = await fb();
-      await delWhere(query(collection(S.db, "rlikes"), where("uid", "==", uid), limit(50)));
-    } catch (e) {}
+    const { query: q2, where: w2, limit: l2 } = await fb();
+    await step(async () => { await delWhere(q2(collection(S.db, "queue"), w2("uid", "==", uid), l2(50))) });
+    await step(async () => { await delWhere(q2(collection(S.db, "reports"), w2("uid", "==", uid), l2(50))) });
+    await step(async () => { await delWhere(q2(collection(S.db, "rlikes"), w2("uid", "==", uid), l2(50))) });
+    /* 4) ملفه العام — ده المستند اللي فيه المكتبة والاسم والمفضلة */
+    await step(async () => { await deleteDoc(doc(S.db, "users", uid)) });
+  } catch (e) { softFail = true }
 
-    /* 4) الملف العام: الاسم والصورة والمفضلة */
-    await deleteDoc(doc(S.db, "users", uid));
-  } catch (e) {
-    S.busy = false; S.delAsk = false;
-    S.err = "مقدرناش نمسح كل حاجة، جرّب تاني بعد شوية.";
-    renderAcct();
-    return;
-  }
-  /* نمنع أي حفظ مؤجل أو إصلاح تلقائي إنه يرجّع الملف بعد المسح */
+  /* 5) نسخة الجهاز — تتشال مهما كانت نتيجة السيرفر */
+  try { libWipeLocal() } catch (e) {}
+  try { libSetOwner("") } catch (e) {}
+  try { profReset() } catch (e) {}
+  try { if (window.czListsReset) window.czListsReset() } catch (e) {}
+  try { localStorage.removeItem("cz_user_v1") } catch (e) {}
+  try { localStorage.setItem(WIPED, uid) } catch (e) {}
   S.gone = true;
   clearTimeout(saveT); clearTimeout(revT);
-  try { localStorage.setItem(WIPED, uid); } catch (e) {}
+
+  /* 6) الحساب نفسه + خروج إجباري */
   let loginGone = false;
   try {
     const au = await fb();
-    if (S.au && S.au.currentUser) { await au.deleteUser(S.au.currentUser); loginGone = true; }
-  } catch (e) {}
-  if (!loginGone) { try { const au = await fb(); await au.signOut(S.au); } catch (e) {} }
+    if (au.currentUser) { await au.deleteUser(au.currentUser); loginGone = true }
+  } catch (e) { loginGone = false }
+  try { const au = await fb(); await au.signOut(au) } catch (e) {}
+  S.user = null; S.auth = "out"; S.nick = "";
   S.busy = false; S.delAsk = false;
-  S.err = "";
   S.msg = loginGone
-    ? "اتمسح حسابك وكل بياناتك. لو عايز ترجع، اعمل حساب جديد."
-    : "اتمسحت مراجعاتك واسمك وصورتك ومفضلتك من السيرفر. الحساب نفسه (البريد) لسه موجود: سجّل دخول تاني واضغط «امسح بياناتي» تاني عشان يتمسح.";
-  renderAcct();
+    ? "اتمسح حسابك وكل بياناتك: من السيرفر ومن الجهاز. مفيش حاجة هترجع لو دخلت تاني."
+    : "اتمسحت بياناتك من السيرفر ومن الجهاز، والحساب نفسه (البريد) لسه موجود على فايربيز ومش بيتشال من المتصفح — لازم يتشال من لوحة فايربيز.";
+  if (softFail) S.err = "بعض العناصر (زي المراجعات أو الصور) ممكن تكون لسه على السيرفر — جرّب تمسح تاني لو ظهرت.";
+  renderAcct(); profRender();
+  try { if (typeof window.libRender === "function") window.libRender() } catch (e) {}
+  try { czFavRender() } catch (e) {}
 }
 
 function wasWiped(uid) {
