@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b449';
+var BUILD='2026-12-15b450';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6241,7 +6241,16 @@ function nwOpen(id,title){
   setTimeout(function(){
     var inp=document.getElementById('gq');
     if(inp){ inp.value=title; try{ inp.dispatchEvent(new Event('input',{bubbles:true})) }catch(e){} }
-    setTimeout(function(){ nwNoHit(title) },1800);
+    /* RULE (١٥ ديسمبر): على كاش بارد البحث بيخلص بعد الرسالة، وrun() بيعيد كتابة #gres
+       فبيمسح الرسالة. بقى بنعيد المحاولة لحد ما تثبت (أو تظهر نتايج). */
+    var tries=0;
+    var tick=function(){
+      tries++;
+      var host=document.getElementById('gres');
+      if(host && !host.querySelector('.grow') && !document.getElementById('nwMiss')) nwNoHit(title);
+      if(tries<14 && !document.getElementById('nwMiss')) setTimeout(tick,600);
+    };
+    setTimeout(tick,700);
   },250);
 }
 function nwNoHit(title){
