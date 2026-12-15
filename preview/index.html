@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b583';
+var BUILD='2026-12-15b584';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6462,6 +6462,12 @@ function nowBuild(){
      لآخر يوم منشور. now.json بيفضل مسؤول عن صور البوسترات وعن مجموعة المنصات بس. */
   try{ if(typeof boLoad==='function') boLoad().then(function(){ nowPaint() }).catch(function(){}) }catch(e){}
 }
+/* RULE (١٥ ديسمبر، بطلب عبدالله: الشاشة تحت ثانيتين): «يعرض الآن» مالوش أي علاقة بالكتالوج
+   (films.json ٣٫٤ ميجا وseries.json ٢٫٨ ميجا). قبل كده nowBuild كان بيتنادى جوّه سلسلة الإقلاع
+   بعد ما الكتالوجين يخلصوا، فالرف كان بيستنى ~٦ ميجا مش محتاجها أصلًا. بقى بيبدأ فورًا
+   بالتوازي مع تحميل الكتالوج (now.json + boxoffice.json صغيرين)، والكتالوج لما يوصل بيرسم
+   باقي الصفحة زي الأول. مفيش حاجة بتتشال من الشاشة — الرف نفسه هو الرف. */
+try{ nowBuild() }catch(e){}
 function nowCard(x){
   var art=x.u?('<img src="'+esc(x.u)+'" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:12px;display:block">'):ph(x.t,x.pl);
   var cine=(x.pl||'')==='السينما';
