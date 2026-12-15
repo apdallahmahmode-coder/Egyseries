@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b498';
+var BUILD='2026-12-15b499';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -8521,6 +8521,9 @@ document.addEventListener('click',function(e){
       [h.w,h.p].forEach(function(r){ if(!r) return; if(t[id]!=null) r.t=t[id]; if(d[id]!=null) r.d=d[id] });
     });
     if(window.WHY){ Object.keys(w).forEach(function(k){ window.WHY[k]=w[k] }) }
+    /* b499: المطربين — الاسم والنبذة على نفس السجلات اللي الصفحة والقوايم بتقرا منها */
+    var sg=OV.singers||{};
+    try{ if(window.SD&&SD.singers&&SD.singers.length){ SD.singers.forEach(function(r){ var o=sg[r.id]; if(!o) return; if(o.n) r.name=o.n; if(o.b!=null) r.b=o.b }) } }catch(e){}
   }
 
   /* نقطة الصور الواحدة: أي رابط بوستر في الـoverride بيحل محل p/<id>.webp في كل مكان */
@@ -8552,8 +8555,19 @@ document.addEventListener('click',function(e){
     else if(u) s+='<div class="uid">لسه مفيش مالك — أول حفظ هيملك المستند بالـuid: '+E(u)+'</div>';
     return s;
   }
+  var MODE='works';
+  function tabs(){
+    return '<div class="row"><button type="button" data-adm-tab="works" class="'+(MODE==='works'?'go':'')+'">الأعمال</button>'
+      +'<button type="button" data-adm-tab="singers" class="'+(MODE==='singers'?'go':'')+'">المطربين</button></div>';
+  }
+  function bindTabs(){
+    [].forEach.call(box().querySelectorAll('[data-adm-tab]'),function(x){
+      x.onclick=function(){ var m=x.getAttribute('data-adm-tab'); if(m==='singers') listS(''); else list('') };
+    });
+  }
   function list(q){
-    var h='<div>'+header()+'</div>';
+    MODE='works';
+    var h='<div>'+header()+'</div>'+tabs();
     h+='<div><span class="lb">ابحث عن عمل</span><input id="czAdmQ" type="search" placeholder="اسم الفيلم أو المسلسل" value="'+E(q||'')+'"></div>';
     var all=[]; try{ var ix=window.windex?window.windex():{}; Object.keys(ix).forEach(function(id){ var e=ix[id]; if(e&&e.w&&e.w.i===id) all.push(e.w) }) }catch(e){}
     var nq=(window.pnorm?window.pnorm(q||''):String(q||'').trim());
@@ -8564,7 +8578,7 @@ document.addEventListener('click',function(e){
     });
     if(!all.length) h+='<div class="note">مفيش نتايج.</div>';
     h+='</div>';
-    box().innerHTML=h;
+    box().innerHTML=h; bindTabs();
     var inp=document.getElementById('czAdmQ');
     if(inp){ inp.oninput=function(){ list(this.value) }; inp.focus() }
     [].forEach.call(box().querySelectorAll('[data-adm-pick]'),function(el){
@@ -8636,6 +8650,62 @@ document.addEventListener('click',function(e){
       .catch(function(e){ msg('مقدرناش: '+((e&&(e.status===403)?'403 من القاعدة (rules)':(e&&e.status)||'خطأ'))) });
   }
 
+  /* ---------------- المطربين ---------------- */
+  function spic(id){ try{ return window.spicSrc?window.spicSrc(id):'' }catch(e){ return '' } }
+  function listS(q){
+    MODE='singers';
+    var h='<div>'+header()+'</div>'+tabs();
+    h+='<div><span class="lb">ابحث عن مطرب</span><input id="czAdmQ" type="search" placeholder="اسم المطرب أو الباند" value="'+E(q||'')+'"></div>';
+    var all=[]; try{ all=(window.SD&&SD.singers)||[] }catch(e){}
+    var nq=(window.pnorm?window.pnorm(q||''):String(q||'').trim());
+    if(nq) all=all.filter(function(x){ return (window.pnorm?window.pnorm(x.name||''):(x.name||'')).indexOf(nq)>=0 });
+    h+='<div class="res">';
+    all.slice(0,30).forEach(function(x){
+      h+='<div class="r" data-adm-spick="'+E(x.id)+'"><img src="'+E(spic(x.id))+'" alt="" loading="lazy"><div class="t">'+E(x.name||x.id)+'</div></div>';
+    });
+    if(!all.length) h+='<div class="note">'+(nq?'مفيش نتايج.':'بيتحمّل… جرّب تكتب حرف من الاسم.')+'</div>';
+    h+='</div>';
+    box().innerHTML=h; bindTabs();
+    var inp=document.getElementById('czAdmQ');
+    if(inp){ inp.oninput=function(){ listS(this.value) }; inp.focus() }
+    [].forEach.call(box().querySelectorAll('[data-adm-spick]'),function(el){ el.onclick=function(){ editS(el.getAttribute('data-adm-spick')) } });
+  }
+  function editS(id){
+    var x=null; try{ ((window.SD&&SD.singers)||[]).forEach(function(y){ if(y.id===id) x=y }) }catch(e){}
+    if(!x){ listS(''); return }
+    var o=(OV&&OV.singers&&OV.singers[id])||{};
+    var curN=(o.n!=null)?o.n:(x.name||''), curB=(o.b!=null)?o.b:(x.b||'');
+    var h='<div class="row"><button id="czAdmBack" type="button">‹ رجوع للبحث</button></div>'+tabs();
+    h+='<div class="cur"><img src="'+E(spic(id))+'" alt=""><div><div class="t">'+E(x.name||id)+'</div><div class="uid">'+E(id)+'</div></div></div>';
+    h+='<div><span class="lb">الاسم</span><input id="czAdmSN" type="text" value="'+E(curN)+'"></div>';
+    h+='<div><span class="lb">النبذة</span><textarea id="czAdmSB">'+E(curB)+'</textarea></div>';
+    h+='<div class="row"><button class="go" id="czAdmSaveS" type="button">حفظ</button></div><div id="czAdmMsg"></div>';
+    box().innerHTML=h; bindTabs();
+    document.getElementById('czAdmBack').onclick=function(){ listS('') };
+    document.getElementById('czAdmSaveS').onclick=function(){ saveS(id) };
+    box().scrollTop=0;
+  }
+  function saveS(id){
+    var u=uid();
+    if(OV&&OV.ownerUid&&OV.ownerUid!==u){ msg('الحفظ مرفوض: المستند مملوك لحساب تاني ('+OV.ownerUid+').'); return }
+    var n=document.getElementById('czAdmSN'), b=document.getElementById('czAdmSB');
+    var next={ v:Date.now(), ownerUid:(OV&&OV.ownerUid)||u,
+      titles:Object.assign({},(OV&&OV.titles)||{}), descs:Object.assign({},(OV&&OV.descs)||{}),
+      why:Object.assign({},(OV&&OV.why)||{}), singers:Object.assign({},(OV&&OV.singers)||{}) };
+    var cur=Object.assign({},next.singers[id]||{});
+    var nv=(n?n.value:'').trim(), bv=(b?b.value:'');
+    if(nv) cur.n=nv; else delete cur.n;
+    if(bv&&bv.trim()) cur.b=bv; else delete cur.b;
+    if(Object.keys(cur).length) next.singers[id]=cur; else delete next.singers[id];
+    var a=api(); if(!a||!a.fsSave){ msg('مفيش اتصال بالقاعدة.'); return }
+    msg('بيتحفظ…',true);
+    a.fsSave(BID,next).then(function(){ OV=next; cachePut(OV); applyText(); msg('اتحفظ. هيظهر لكل الناس من أول فتحة جديدة.',true); try{ api().toast('اتحفظ') }catch(e){} })
+      .catch(function(e){ var st=(e&&e.status)||'';
+        if(st===403) msg('الحفظ اترفض من القاعدة (403). الـrules لسه مابتسمحش بالكتابة على overrides/main — لازم يتضاف الـrule من الكونسول.');
+        else if(st===429) msg('الحصة مشدودة دلوقتي (٤٢٩) — جرّب تاني بعد شوية.');
+        else msg('مقدرناش نحفظ: '+((e&&(e.message||e.status))||'خطأ')) });
+  }
+
   document.addEventListener('DOMContentLoaded',function(){
     var x=document.getElementById('czAdmX'); if(x) x.onclick=close;
   });
@@ -8675,6 +8745,8 @@ document.addEventListener('click',function(e){
     ovLoad().then(function(){ applyText() });
     setTimeout(function(){ applyText() },1500);
     setTimeout(function(){ applyText() },4000);
+    /* b499: songs.json (المطربين) بيتحمّل متأخر — نعيد التطبيق لحد ما يوصل */
+    var n=0, iv=setInterval(function(){ applyText(); if(++n>8) clearInterval(iv) },2000);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
