@@ -185,18 +185,7 @@
   }
 
   const ADMIN_UID = "mJXpoeeRRBeNkTW6Q3DX4Npfl833";
-  /* b546 (محلي): اسم صاحب البوست بيفتح البروفايل العام. نفس مسار اسم صاحب المراجعة
-   (openUser -> #/u/{uid})، ومفيش أي صلاحية جديدة: البروفايل بيقرا profiles/{uid} بس. */
-document.addEventListener("click", function (e) {
-  const n = e.target && e.target.closest && e.target.closest("[data-cmuid]");
-  if (!n) return;
-  const uid2 = n.getAttribute("data-cmuid");
-  if (!uid2) return;
-  e.preventDefault();
-  try { if (window.czSocial && window.czSocial.openUser) window.czSocial.openUser(uid2); } catch (err) {}
-});
-
-function canDel(p) { const u = me(); return !!(u && (u.uid === p.uid || u.uid === ADMIN_UID)); }
+  function canDel(p) { const u = me(); return !!(u && (u.uid === p.uid || u.uid === ADMIN_UID)); }
   function postCard(p) {
     const imgs = Array.isArray(p.imgs) ? p.imgs : [];
     let ig = "";
