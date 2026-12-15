@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b523';
+var BUILD='2026-12-15b524';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -933,6 +933,8 @@ body.fx #fgch{display:none!important}
 .mylrow b{color:#e8b64a;font:800 15px Alm,serif}
 .ibmyl{font:700 12px Alm,serif;padding:0 12px;min-width:auto}
 .wqa .b2,.wqa .b3{padding:10px 14px;font-size:12.5px}
+button[data-qact="watched"][aria-disabled="true"]{opacity:.65;cursor:wait}
+button[data-qact="watched"][data-watch-gate="error"]{cursor:not-allowed}
 .wqa .on{background:rgba(232,182,74,.18);border-color:rgba(232,182,74,.6);color:#f6e3b4}
 /* RULE (مراجعة): ورقة التقييم/المراجعة — كحلي وذهبي زي هوية التطبيق، وبتفتح من فوق الأزرار.
    الغلاف لازم position:fixed وإلا الورقة بتروح آخر الصفحة ومش بتظهر خالص. */
@@ -5441,12 +5443,31 @@ function castlinks(cast){ var parts=String(cast||'').split(/[،,]/); var out=[];
     out.push('<a class="cp" data-wgo-p="'+esc(nm)+'">'+esc(nm)+'</a>') }
   return out.join('، ') }
 /* proute بيتم نداؤه من czPop لما الهاش يبقى #/a/ */
+function czWatchedGate(){
+  var M=window.czSocial;
+  if(M && M.watchedGate) return M.watchedGate();
+  try{ return localStorage.getItem('cz_acct_on')==='1'?'loading':'' }catch(e){ return '' }
+}
+function paintWatched(b,r){
+  var gate=czWatchedGate(), label=gate==='error'?'تعذّر التحميل':gate?'بنحمّل…':null;
+  if(!b.dataset.watchLabel) b.dataset.watchLabel=b.innerHTML;
+  var text=b.closest('.wqa,.anqa');
+  var title=gate==='error'?'مقدرناش نحمّل مكتبتك. جرّب تاني من حسابي.':gate?'بنحمّل مكتبتك. جرّب بعد ما التحميل يخلص.':r.h?'شاهدته — اتسجّل في مشاهَداتك. دوس تاني عشان تشيله.':'شاهدته: علّم إنك شفت العمل ده';
+  b.title=title;
+  b.setAttribute('aria-label',gate?title:'شاهدته');
+  b.classList.toggle('on',!gate&&!!r.h);
+  if(gate){ b.setAttribute('aria-disabled','true'); b.dataset.watchGate=gate; }
+  else { b.removeAttribute('aria-disabled'); delete b.dataset.watchGate; }
+  if(gate==='loading') b.setAttribute('aria-busy','true'); else b.removeAttribute('aria-busy');
+  var html=(text&&label)?label:b.dataset.watchLabel;
+  if(b.innerHTML!==html) b.innerHTML=html;
+}
+window.czPaintWatched=function(){document.querySelectorAll('[data-qact="watched"][data-id]').forEach(function(b){paintWatched(b,UST[wlid(b.getAttribute('data-id'))]||{})})};
 function paintBtn(b){
   var id=b.getAttribute('data-id'); if(!id) return; var r=rec(id), k=b.getAttribute('data-qact');
   if(k==='rate'){ b.classList.toggle('on',!!r.r); var _rn=r.r?rvNum(r.r):''; b.innerHTML=(b.classList.contains('b3star')?('★'+(r.r?' <i>'+_rn+'</i>':'')+' قيّم'):('★'+(r.r?'<i>'+_rn+'</i>':'')));
     b.title='تقييمك من ٥ نجوم — دوس على نص النجمة تحدد المستوى، أو اسحب على الصف' }
-  else if(k==='watched'){ b.classList.toggle('on',!!r.h);
-    b.title=r.h?'شاهدته — الرقم ده معناه إنه اتسجّل في مشاهَداتك. دوس تاني عشان تشيله':'شاهدته: علّم إنك شفت العمل ده' }
+  else if(k==='watched') paintWatched(b,r);
   else if(k==='love'){ b.classList.toggle('on',!!r.l);
     if(!b.querySelector('svg')) b.innerHTML=r.l?'♥ مفضّل':'♡ المفضلة';
     b.title=r.l?'مفضّل عندك — دوس تاني عشان تشيله':'المفضلة: ضيفه لمفضّلاتك' }
@@ -5465,7 +5486,12 @@ document.addEventListener('click',function(e){
   if(b.offsetParent===null) return;
   var id=b.getAttribute('data-id'); if(!id) return;
   e.preventDefault(); e.stopPropagation();
-  var k=b.getAttribute('data-qact'), r=rec(id);
+  var k=b.getAttribute('data-qact');
+  if(k==='watched'){
+    var gate=czWatchedGate();
+    if(gate){ paintWatched(b,UST[wlid(id)]||{}); toast(b.title); return; }
+  }
+  var r=rec(id);
   if(k==='rate'){
     /* RULE (مراجعة): التقييم من مكان واحد — الزرار بيفتح منتقي نص النجمة،
        ومش بيعمل زيادة محلية تانية كانت بتخلي الهيدر والمنتقي يختلفوا. */
@@ -7731,7 +7757,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-68"></script>
+<script type="module" src="social.js?v=2026-12-15-69"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */

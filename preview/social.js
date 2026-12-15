@@ -49,7 +49,12 @@ function libWipeLocal() {
   try { if (typeof window.libRender === "function") window.libRender() } catch (e) {}
   try { if (typeof czFavRender === "function") czFavRender() } catch (e) {}
 }
-function libMayPush() { return !!(S.user && !S.libIncomplete && libOwner() === S.user.uid) }
+function libMayPush() { return !!(S.user && S.libLoaded && !S.libIncomplete && libOwner() === S.user.uid) }
+function watchedGate() {
+  if (S.user) return S.libIncomplete ? 'error' : libMayPush() ? '' : 'loading';
+  if (acctFlag() || S.auth === 'pending' || S.busy) return S.auth === 'error' ? 'error' : 'loading';
+  return '';
+}
 /* RULE (b477): البروفايل (الاسم/الصورة/المفضلة) كان ليه نفس عيب المكتبة — مفيش مالك، فمفضلة
    حساب تترفع على الحساب اللي بعده. بقى ليه مالك زي المكتبة، وبنفس المنع. */
 const PROWN = "cz_prof_owner";
@@ -564,6 +569,7 @@ window.czRvCache = {
 async function onUser(u) {
   S.user = u || null;
   S.libLoaded = false;
+  S.libPullComplete = null;
   if (!u) {
     /* فشل استرجاع الجلسة مش زي تسجيل خروج: لو العلامة موجودة والمستخدم ماطلبش خروج،
        بنقول «تعذر تحميل حسابك» مع إعادة محاولة — عمرها ما تقول «سجّل دخولك». */
@@ -584,6 +590,8 @@ async function onUser(u) {
     return;
   }
   S.auth = "in"; S.authTries = 0;
+  S.libIncomplete = false;
+  try { if (window.czPaintWatched) window.czPaintWatched() } catch (e) {}
   try { localStorage.setItem(LSK_ON, "1"); } catch (e) {}
   /* RULE (مراجعة): شريط «مكتبتك على الجهاز بس» كان بيفضل ظاهر بعد تسجيل الدخول — بيتشال هنا */
   try { const _sb = document.getElementById("czSignBar"); if (_sb) _sb.remove(); } catch (e) {}
@@ -610,6 +618,7 @@ async function onUser(u) {
        فوق السيرفر — يعني المستخدم يفقد مكتبته من مجرد فتح التطبيق والكوتة مشدودة.
        دلوقتي: مفيش أي كتابة ولا مسح، والحالة بتتعلّم libIncomplete والشاشة تقول
        «مقدرناش نحمّل مكتبتك». */
+    if (S.user !== u) return;
     if (!dOK) {
       S.libIncomplete = true; S.libLoaded = false;
       renderAcct(); profRender();
@@ -694,7 +703,13 @@ async function onUser(u) {
     }
     /* b477/b491: لو السحب لسه مقطوع (توكن متبقي) ممنوع نكتبه على السيرفر أو نعتبره المكتبة
        الكاملة. لو اكتمل (nextPageToken خلص) يبقى مكتبة كاملة عادي. */
-    if (map && S.libPullComplete === false) {
+    if (S.user !== u) return;
+    if (!map) {
+      S.libIncomplete = true; S.libLoaded = false;
+      renderAcct(); profRender();
+      return;
+    }
+    if (S.libPullComplete === false) {
       S.libIncomplete = true;
       try { window.czApplyRemote(map) } catch (e) {}
       S.libLoaded = true;
@@ -790,6 +805,8 @@ let SYNCSTATE = "idle";
 let ITEMD = {};
 function syncLabel() {
   if (!S.user) return "مكتبتك على الجهاز بس";
+  if (S.libIncomplete) return "تعذّر تحميل المكتبة";
+  if (!S.libLoaded) return "بنحمّل مكتبتك…";
   if (SYNCSTATE === "error") return "تعذّرت المزامنة، محفوظة على الجهاز";
   if (SYNCSTATE === "pending") return "بيزامن…";
   /* RULE (مراجعة): داخل بحساب؟ مفيش «على الجهاز بس» — ده كان بيظهر جنب «محفوظة في حسابك» */
@@ -887,11 +904,13 @@ window.czApplyLibMap = applyLibMap;
 window.czCloudPush = function (id) {
   if (!S.user || !S.db) { syncState("local"); return; }
   if (!libMayPush()) { syncState("local"); return; }
+  const uid = S.user.uid;
   syncState("pending");
   clearTimeout(ITEMD[id]);
   ITEMD[id] = setTimeout(async function () {
     delete ITEMD[id];
-    try { await window.czCloudPushNow(id); syncState("synced"); }
+    if (!S.user || S.user.uid !== uid) return;
+    try { if (await window.czCloudPushNow(id)) syncState("synced"); }
     catch (e) { syncState("error"); }
   }, 1200);
 };
@@ -968,6 +987,7 @@ function acctRetry() {
 }
 
 function renderAcct() {
+  try { if (window.czPaintWatched) window.czPaintWatched() } catch (e) {}
   try { renderDel(); } catch (e) {}
   try { czFavMount(); } catch (e) {}
   const host = $("#czAcct");
@@ -2905,6 +2925,7 @@ window.czSocial = {
   fsDecFields: fsDecFields, fsReq: fsReq,
   libOwner: libOwner, libSetOwner: libSetOwner, libHasData: libHasData, libWipeLocal: libWipeLocal,
   profOwner: profOwner, profSetOwner: profSetOwner, profMayPush: profMayPush,
+  watchedGate,
   libReady: () => !!S.libLoaded,
   authState: () => S.auth
 };
