@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b535';
+var BUILD='2026-12-15b536';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -8317,8 +8317,20 @@ schBuild();
         var cur={}; try{ cur=JSON.parse(localStorage.getItem('egy_my')||'{}')||{} }catch(e){ cur={} }
         var r=Object.assign({},cur.r||{},j.r||{}), ww=Object.assign({},cur.w||{},j.w||{});
         localStorage.setItem('egy_my',JSON.stringify({r:r,w:ww}));
-        msg.textContent='تم، بنحدّث مكتبتك…';
-        setTimeout(function(){ location.reload() },600);
+        /* RULE (b536): الاستعادة كانت بتكتب egy_my وخلاص، والدمج (czOldMerge) مقفول بعد أول فتح
+           بـcz_oldmerge_done — فالعناصر المستعادة كانت تظهر بعد الريفريش وتختفي بعد خروج ودخول.
+           هنا بنفك القفل، بنمسح بصمة الدمج للعناصر دي، وبنعيد الدمج في نفس الجلسة قبل الريفريش. */
+        try{ localStorage.removeItem('cz_oldmerge_done') }catch(e){}
+        try{ var WM=JSON.parse(localStorage.getItem('cz_mig2')||'{}')||{}; var _k;
+          for(_k in r){ if(r.hasOwnProperty(_k)) delete WM[_k] }
+          for(_k in ww){ if(ww.hasOwnProperty(_k)) delete WM[_k] }
+          localStorage.setItem('cz_mig2',JSON.stringify(WM)) }catch(e){}
+        var got=0; try{ got=czOldMerge()||0 }catch(e){ got=0 }
+        try{ if(window.czSocial&&window.czSocial.libSetOwner&&!window.czSocial.libOwner()) window.czSocial.libSetOwner('local') }catch(e){}
+        try{ var _p; for(_p in (j.r||{})){ if(window.czCloudPush) window.czCloudPush(_p) }
+          for(_p in (j.w||{})){ if(window.czCloudPush) window.czCloudPush(_p) } }catch(e){}
+        msg.textContent='تم، اتسجل '+got+' عمل في مكتبتك'+(window.czSocial&&window.czSocial.user&&window.czSocial.user()?' وعلى حسابك':' على الجهاز')+'…';
+        setTimeout(function(){ location.reload() },1100);
       }catch(e){ msg.textContent='تعذر الحفظ على الجهاز' }
     };
   }
