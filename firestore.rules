@@ -1,0 +1,79 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function isOwner() { return signedIn() && uid() == 'mJXpoeeRRBeNkTW6Q3DX4Npfl833'; }
+    function onlyChanged(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+    function profileOk() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['nick', 'av', 'photo', 'favs', 't'])
+        && d.nick is string && d.nick.size() > 0 && d.nick.size() <= 30
+        && d.av is int && d.av >= 0 && d.av <= 5
+        && (!('photo' in d) || (d.photo is string && d.photo.size() <= 40000))
+        && d.favs is map && d.favs.keys().hasOnly(['film', 'series', 'song'])
+        && (!('film' in d.favs) || (d.favs.film is string && d.favs.film.size() <= 17000))
+        && (!('series' in d.favs) || (d.favs.series is string && d.favs.series.size() <= 17000))
+        && (!('song' in d.favs) || (d.favs.song is string && d.favs.song.size() <= 17000))
+        && 't' in d;
+    }
+    match /profiles/{userId} {
+      allow read: if true;
+      allow create, update: if signedIn() && uid() == userId && profileOk();
+    }
+    match /users/{userId} {
+      allow read: if signedIn() && uid() == userId;
+      allow create, update, delete: if signedIn() && uid() == userId;
+      match /items/{itemId} {
+        allow read, write: if signedIn() && uid() == userId;
+      }
+    }
+    match /reviews/{rid} {
+      allow read: if true;
+      allow create, update: if signedIn() && request.resource.data.uid == uid();
+      allow delete: if signedIn() && (resource.data.uid == uid() || isOwner());
+    }
+    match /reports/{rid} {
+      allow create: if signedIn();
+      allow read: if isOwner();
+      allow delete: if signedIn() && (isOwner() || resource.data.uid == uid());
+    }
+    match /rlikes/{lid} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.uid == uid();
+      allow delete: if signedIn() && resource.data.uid == uid();
+    }
+    match /posts/{pid} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.uid == uid();
+      allow update: if signedIn() && onlyChanged(['lk','cm']);
+      allow delete: if signedIn() && (resource.data.uid == uid() || isOwner());
+      match /comments/{cid} {
+        allow read: if true;
+        allow create: if signedIn() && request.resource.data.uid == uid();
+        allow delete: if signedIn() && (resource.data.uid == uid() || isOwner());
+      }
+    }
+    match /postLikes/{lid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == uid();
+      allow delete: if signedIn() && resource.data.uid == uid();
+    }
+    match /works/{workId}/photos/{photoId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+    match /queue/{qid} {
+      allow create: if signedIn() && request.resource.data.uid == uid() && request.resource.data.st == 'wait';
+      allow get:    if signedIn() && (isOwner() || resource.data.uid == uid());
+      allow list:   if isOwner();
+      allow update: if isOwner();
+      allow delete: if signedIn() && (isOwner() || (resource.data.uid == uid() && resource.data.st == 'wait'));
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
