@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b499';
+var BUILD='2026-12-15b500';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -8451,7 +8451,8 @@ document.addEventListener('click',function(e){
 </script>
 <style>
 /* ===== b497: لوحة التحرير (نصوص فقط — مفيش رفع صور) ===== */
-#czAdm{position:fixed;inset:0;z-index:80;background:#161a24;color:#fff;display:none;flex-direction:column}
+/* b500: اللوحة كانت تحت طبقات التطبيق (z-index 420–99999) فكانت بتترسم ورا شاشة التحميل. بقت 99990 — فوق كل الشاشات، وتحت التوست. */
+#czAdm{position:fixed;inset:0;z-index:99990;background:#161a24;color:#fff;display:none;flex-direction:column}
 #czAdm.on{display:flex}
 #czAdm .ah{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #2a3345;background:#1b2130;position:sticky;top:0}
 #czAdm .ah b{font:800 15px Alm,sans-serif;flex:1;min-width:0}
