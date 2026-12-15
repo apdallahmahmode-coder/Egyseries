@@ -262,7 +262,7 @@
       const M = soc();
       if (!M || !M.fsReq) throw new Error("no-rest");
       C.limit = reset ? P_LIMIT : Math.min(300, (C.limit || P_LIMIT) + P_LIMIT);
-      const j = await M.fsReq("/posts?pageSize=" + C.limit, { auth: false });
+      const j = (window.czPosts ? await window.czPosts(C.limit, { auth: false }) : await M.fsReq("/posts?pageSize=" + C.limit, { auth: false }));
       const got = ((j && j.documents) || []).map(decDoc);
       got.sort((a, b) => (b.ts || 0) - (a.ts || 0));
       C.list = got;

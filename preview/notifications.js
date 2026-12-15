@@ -41,7 +41,7 @@
   async function myPosts() {
     const s = soc();
     if (!s || !s.fsReq) return [];
-    const j = await s.fsReq("/posts?pageSize=100", { auth: false });
+    const j = (window.czPosts ? await window.czPosts(100, { auth: false }) : await s.fsReq("/posts?pageSize=100", { auth: false }));
     const u = me();
     return ((j && j.documents) || []).map(decDoc).filter(p => p && p.uid === u.uid);
   }

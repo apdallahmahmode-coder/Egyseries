@@ -386,8 +386,13 @@ async function fsTok() {
   if (!S.user) return null;
   try { return await S.user.getIdToken(); } catch (e) { return null }
 }
+/* RULE (١٥ ديسمبر): لما فايربيز ترجّع 429/حد طلبات، كل محاولة بعدها بتزيد الاستهلاك وبتطوّل
+   المشكلة. بنوقف أي طلب ٦٠ ثانية بعد أول 429 وبنرجّع خطأ فوري من غير شبكة. */
+let FS_COOL = 0;
+window.czFsCool = function () { return Math.max(0, Math.round((FS_COOL - Date.now()) / 1000)) };
 async function fsReq(path, opt) {
   opt = opt || {};
+  if (FS_COOL && Date.now() < FS_COOL) { const e = new Error("RESOURCE_EXHAUSTED"); e.status = 429; throw e }
   const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
   const timer = ctl ? setTimeout(() => ctl.abort(), opt.timeout || FS_T) : 0;
   const headers = { "Content-Type": "application/json" };
@@ -405,7 +410,11 @@ async function fsReq(path, opt) {
       signal: ctl ? ctl.signal : undefined
     });
     const j = await r.json().catch(() => null);
-    if (!r.ok) { const e = new Error((j && j.error && j.error.status) || ("http-" + r.status)); e.status = r.status; e.body = j; throw e }
+    if (!r.ok) {
+      const st = (j && j.error && j.error.status) || "";
+      if (r.status === 429 || /RESOURCE_EXHAUSTED/i.test(String(st))) FS_COOL = Date.now() + 60000;
+      const e = new Error(st || ("http-" + r.status)); e.status = r.status; e.body = j; throw e
+    }
     return j;
   } finally { if (timer) clearTimeout(timer) }
 }
@@ -541,8 +550,10 @@ async function onUser(u) {
     profSaveLocal();
     if (missing && !wasWiped(u.uid)) saveProfile({});
   } catch (e) {}
-  /* the signed-in library lives in users/{uid}/items: pull it in so another device shows it */
-  if (window.czApplyRemote) {
+  /* RULE (١٥ ديسمبر): المكتبة بقت جوه مستند المستخدم (`lib`) اللي بنقراه أصلًا للبروفايل —
+     يعني **صفر قراءة إضافية**. السحب القديم (٣٠٠ مستند) بقى مرة واحدة بس لو `lib` مش موجود. */
+  try { if (d && d.lib && typeof d.lib === "object") { applyLibMap(d.lib); try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {} try { if (typeof window.libRender === "function") window.libRender() } catch (e) {} try { czFavRender() } catch (e) {} } } catch (e) {}
+  if (window.czApplyRemote && !(d && d.lib && typeof d.lib === "object")) {
     let map = null;
     /* RULE (مراجعة): قراءة المكتبة من السيرفر بقت على REST كمان (الـSDK كان بيفشل في الصامت
        فالعدّادات كانت بتفضل صفر على أي جهاز تاني). لو REST فشل بنرجع للـSDK. */
@@ -564,6 +575,13 @@ async function onUser(u) {
     }
     if (map) {
       try { window.czApplyRemote(map); } catch (e) {}
+      /* هجرة لمرة واحدة: بعد السحب القديم بنكتب المكتبة كلها في المستند، فالفتحات الجاية
+         بتقرا مستند واحد بس. */
+      try {
+        const all = {};
+        for (const id in map) { const it = map[id] || {}; const ts = (typeof it.ts === "number") ? it.ts : (it.u || 0); all[id] = Object.assign({}, itemPayload(id), { ts: ts, u: (typeof it.u === "number") ? it.u : ts }) }
+        if (Object.keys(all).length) await fsSave("users/" + encodeURIComponent(u.uid), { lib: all });
+      } catch (e) {}
       try { await pushNewer(map); } catch (e) {}
       /* RULE (مراجعة): زرار «★ قيّم» والعدّادات ورف المفضلة لازم يعيدوا الرسم بعد ما
          المكتبة توصل من السيرفر — الرف كان بيرسم وهو فاضي وبيفضل فاضي والعدّاد بيعدّ. */
@@ -659,22 +677,68 @@ function itemPayload(id) {
     ts: stamp, u: Date.now()
   };
 }
+/* RULE (١٥ ديسمبر): المكتبة بقت في **مستند واحد** (`users/{uid}.lib`) بدل مستند لكل عمل.
+   السبب: سحب المكتبة كان `items?pageSize=300` = حتى ٣٠١ قراءة في كل فتحة تطبيق، وده لوحده
+   كان بيوصل بنا لحد فايربيز اليومي. الكتابة بتحدّث مفتاح واحد بس (`lib.<id>`) بـupdateMask
+   فمش بنكتب المستند كله كل مرة. */
+/* RULE (١٥ ديسمبر): «مجتمع» و«الإشعارات» كانوا بيقروا نفس الفيد مرتين في الجلسة. كاش ٦٠ ثانية. */
+const POSTS_TTL = 60 * 1000;
+let POSTS_C = { at: 0, n: 0, j: null };
+window.czPosts = async function (n, opt) {
+  const want = Math.max(n || 20, 20);
+  if (POSTS_C.j && Date.now() - POSTS_C.at < POSTS_TTL && POSTS_C.n >= want) return POSTS_C.j;
+  const j = await fsReq("/posts?pageSize=" + want, opt || { auth: false });
+  POSTS_C = { at: Date.now(), n: want, j: j };
+  return j;
+};
+
 window.czCloudPushNow = async function (id) {
   if (!S.user) { syncState("local"); return false; }
   const payload = itemPayload(id);
-  /* RULE (مراجعة): مزامنة المكتبة بقت على REST — نفس مسار المراجعات اللي بيثبت إنه شغال.
-     الـSDK كان بيقول «Could not reach Cloud Firestore backend» والكتابة كانت بتضيع،
-     فأي مستخدم يمسح بيانات المتصفح كان يفقد مكتبته كلها. */
   try {
-    await fsSave("users/" + encodeURIComponent(S.user.uid) + "/items/" + encodeURIComponent(String(id)), payload);
+    await fsPatchLib(String(id), payload);
     return true;
   } catch (e) {
     if (!S.db) throw e;
     const { doc, setDoc } = await fb();
-    await setDoc(doc(S.db, "users", S.user.uid, "items", String(id)), payload, { merge: true });
+    await setDoc(doc(S.db, "users", S.user.uid), { lib: { [String(id)]: payload } }, { merge: true });
     return true;
   }
 };
+async function fsPatchLib(id, payload) {
+  const body = { fields: fsFields({ lib: { [id]: payload } }) };
+  const mask = "?updateMask.fieldPaths=" + encodeURIComponent("lib." + id);
+  return fsReq("/users/" + encodeURIComponent(S.user.uid) + mask, { method: "PATCH", auth: true, body });
+}
+/* دمج مكتبة السيرفر في المكتبة المحلية — الأحدث يكسب لكل عمل */
+function applyLibMap(map) {
+  const U = window.UST || {};
+  let n = 0;
+  for (const id in map) {
+    if (!Object.prototype.hasOwnProperty.call(map, id)) continue;
+    const it = map[id] || {};
+    const u = (typeof it.u === "number") ? it.u : 0;
+    const c = U[id] || {};
+    const cts = (typeof c.ts === "number") ? c.ts : 0;
+    if (cts > u) continue;
+    const rr = it.r || null;
+    const rd = (rr && typeof rr.d === "number") ? rr.d : u;
+    const cr = (typeof c.r === "number") ? c.r : 0, crts = (typeof c.rts === "number") ? c.rts : 0;
+    let nr = cr, nrts = crts;
+    if (rr && typeof rr.s === "number" && rd > crts) { nr = rr.s; nrts = rd }
+    const nx = { r: nr, l: !!(it.l || c.l), w: !!(it.w || c.w), h: !!(it.h || c.h), ts: Math.max(cts, u) };
+    if (nrts) nx.rts = nrts;
+    if (rr && rr.t) { nx.rv = rr.t; nx.t = rr.t }
+    if (typeof it.p === "number" && it.p) nx.p = it.p;
+    if (typeof it.ls === "number" && it.ls) nx.ls = it.ls;
+    if (typeof it.c === "number" && it.c) nx.c = it.c;
+    if (!nx.r && !nx.l && !nx.w && !nx.h && !nx.ls && !nx.c) continue;
+    U[id] = nx; n++;
+  }
+  try { if (n) localStorage.setItem("cz_user_v1", JSON.stringify(U)) } catch (e) {}
+  return n;
+}
+window.czApplyLibMap = applyLibMap;
 window.czCloudPush = function (id) {
   if (!S.user || !S.db) { syncState("local"); return; }
   syncState("pending");
@@ -2587,6 +2651,7 @@ else boot();
 window.czSocial = {
   fb, probePublic, likeState, likeToggle, paintReviews, hash36, toast, goAccount, paintUser,
   listReviews, saveReview, fsReq, fsRunQuery, fsSave, fsDel,
+  czPosts: window.czPosts, czApplyLibMap: window.czApplyLibMap,
   state: S,
   user: () => S.user,
   nick: () => S.nick
