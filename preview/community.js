@@ -215,7 +215,9 @@
       if (vis.length) h += vis.map(postCard).join("");
       else h += '<div class="czempty">لسه مفيش بوستات — كن أول واحد ينشر.</div>';
     } catch (e) {}
-    if (!C.list.length && C.err) h += '<div class="czempty" style="padding-top:0">مش قادرين نجيب البوستات دلوقتي، جرّب تاني بعد شوية.</div>';
+    /* RULE (١٥ ديسمبر): حالة الفشل كانت نص من غير أي زرار، والقسم يفضل «بيتحمّل…» أو فاضي
+       من غير مخرج. دلوقتي رسالة صريحة + زرار «جرّب تاني». */
+    if (!C.list.length && C.err) h += '<div class="czempty" style="padding-top:0">تعذر تحميل المجتمع دلوقتي — جرّب تاني.<div style="margin-top:10px"><button class="ib" id="czCommRetry">جرّب تاني</button></div></div>';
     if (C.more) h += '<div class="czmore"><button id="czMore">حمّل المزيد</button></div>';
     C.host.innerHTML = h;
     bindComposer();
@@ -244,6 +246,14 @@
   async function loadFeed(reset) {
     if (C.busy) return;
     C.busy = true;
+    /* RULE (١٥ ديسمبر): حرس زمني — لو القراءة (REST ثم SDK) علّقت، بنطلع حالة فشل واضحة
+       بدل «بيتحمّل…» للأبد. */
+    clearTimeout(C.wd);
+    C.wd = setTimeout(function () {
+      if (!C.busy) return;
+      C.busy = false; C.err = true;
+      try { renderFeed() } catch (e) {}
+    }, 12000);
     /* حالة تحميل واضحة بدل شاشة فاضية */
     try { if (C.host && !C.host.innerHTML.trim()) C.host.innerHTML = '<div class="czempty">بيتحمّل…</div>'; } catch (e) {}
     let done = false;
@@ -281,6 +291,7 @@
       }
     }
     C.busy = false;
+    clearTimeout(C.wd);
     renderFeed();
   }
 
@@ -459,6 +470,14 @@
 
   function boot() {
     inject();
+    /* RULE (١٥ ديسمبر): البانل كان بيفضل فوق الصفحة لما الـhash يتغيّر (تنقل أو زرار رجوع)،
+       فيغطي البوتوم-ناف ويخفي الصفحة اللي تحته. أي تنقل بيقفله — زي بانل الإشعارات. */
+    window.addEventListener("hashchange", function () {
+      try {
+        var b = document.getElementById("czComm");
+        if (b && b.classList.contains("on") && location.hash !== "#/community") close();
+      } catch (e) {}
+    });
     document.addEventListener("click", e => {
       const t = e.target;
       if (t.closest && t.closest('.nv[data-tab="community"]')) { e.preventDefault(); e.stopPropagation(); open(); return; }
@@ -472,6 +491,7 @@
       if (t.closest && t.closest("[data-cmrep]")) { report("post", t.closest("[data-cmrep]").getAttribute("data-cmrep")); return; }
       if (t.closest && t.closest("[data-cmcrep]")) { report("comment", t.closest("[data-cmcrep]").getAttribute("data-cmcrep")); return; }
       if (t.closest && t.closest("#czMore")) { loadFeed(false); return; }
+      if (t.closest && t.closest("#czCommRetry")) { C.err = false; C.list = []; try { C.host.innerHTML = '<div class="czempty">بيتحمّل…</div>' } catch (e) {} loadFeed(true); return; }
       if (t.closest && t.closest("#czCmtSend")) { sendComment(); return; }
       if (t.id === "czCmtIn" && e.key === "Enter") { sendComment(); return; }
     }, true);
