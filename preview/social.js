@@ -1883,7 +1883,8 @@ async function publishReview(host, workId, kind, pend) {
   const btn = $("#czRevPub", host);
   if (btn) btn.disabled = true;
   try {
-    const rid = (S.user.uid + "_" + workId).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 160) + "-" + hash36(workId);
+    const _cid = (function(){ try { const h = window.wfind ? window.wfind(workId) : null; const w = h && (h.w || h); return (w && w.i) ? String(w.i) : String(workId) } catch (e) { return String(workId) } })();
+    const rid = (S.user.uid + "_" + _cid).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 160) + "-" + hash36(_cid);
     /* RULE: الكتابة بـREST (PATCH) — الـSDK مش مستخدم في المسار المشترك */
     const nm = S.nick || "مستخدم";
     await saveReview(rid, { uid: S.user.uid, workId: workId, kind: kind, name: nm, s: stars, t: t, ts: Date.now() });

@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b491';
+var BUILD='2026-12-15b492';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4794,7 +4794,7 @@ function czRvSend(btn){
     if(M.user&&M.user()){
       /* RULE (مراجعة): مفيش رفض صامت — لو مفيش اسم بننشر باسم «مستخدم» ونقول للمستخدم يظبطه من حسابي */
       var U=M.user(), r=rec(id)||{}, stars=Math.round(+r.r||0);
-      var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
+      var rid=czRid(U.uid,id);
       /* RULE: موافقة قواعد المجتمع قبل أي كتابة محتوى — نفس مسار social.js */
       if(window.czAskTerms && window.czTermsOk && !window.czTermsOk()){ window.czAskTerms(function(){ czRvSend(btn) }); return }
       btn.disabled=true;
@@ -4944,7 +4944,20 @@ function wrate(id){
 }
 /* RULE (قرار ٦ ديسمبر): التقييم بنص نجمة — بنعدّ ٠.٥ كتقييم صحيح ونحسب المتوسط بالنص.
    الأرقام بقت في دالة واحدة عشان نقدر نحدّثها فورًا بعد الحفظ قبل ما السيرفر يرد. */
+/* RULE (b492، من مراجعة عبدالله): نفس العمل ممكن يظهر بمعرّفين (n189 «يعرض الآن» وf2088989
+   الكتالوج)، فكان ممكن يتعمل للمستخدم مستندين (تقييم تحت واحد ومراجعة تحت التاني).
+   بنوحّد المعرّف قبل بناء rid — من غير أي لمس لبيانات قديمة. */
+function canonWid(id){ try{ var h=window.wfind?wfind(id):null; var w=h&&(h.w||h); return (w&&w.i)?String(w.i):String(id||'') }catch(e){ return String(id||'') } }
+function czRid(uid,id){ var c=canonWid(id); return (String(uid)+'_'+c).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+window.czSocial.hash36(c) }
 function czRatNums(list){
+  /* b492: لو المستخدم عنده أكتر من مستند لنفس العمل، بيتحسب **مرة واحدة** — الأحدث بيفوز.
+     (مفيش مسح ولا دمج لأي بيانات، ده حساب العرض بس.) */
+  var _byU={}, _uniq=[];
+  (list||[]).forEach(function(r){ var u=String(r.uid||''); if(!u){ _uniq.push(r); return }
+    var prev=_byU[u]; if(!prev){ _byU[u]=r; _uniq.push(r); return }
+    if((+r.ts||0)>(+prev.ts||0)){ var ix=_uniq.indexOf(prev); if(ix>=0) _uniq[ix]=r; _byU[u]=r }
+  });
+  list=_uniq;
   var rated=(list||[]).filter(function(r){ return (+r.s)>0 });
   var cnt=rated.length, sum=0, dist={1:0,2:0,3:0,4:0,5:0};
   rated.forEach(function(r){ var v=+r.s; if(!(v>0&&v<=5)) return; sum+=v; dist[Math.ceil(v)]++ });
@@ -4975,7 +4988,7 @@ function czRatBump(id, newStars){
 async function czRevDelete(id){
   var M=window.czSocial; if(!M) return;
   var U=M.user(); if(!U){ M.toast('سجّل دخولك الأول'); return }
-  var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
+  var rid=czRid(U.uid,id);
   try{
     await M.fsDel('reviews/'+encodeURIComponent(rid));
     try{ if(M.rvCacheDrop) M.rvCacheDrop(id) }catch(_e){}
@@ -5171,7 +5184,7 @@ function czQSheet(id,mode){
     if(!U2){ try{ M2.toast('سجّل دخولك الأول عشان يتحفظ اللي هتكتبه'); M2.goAccount() }catch(e){} msg.textContent='محتاج تسجّل دخولك الأول'; return }
     M=M2; U=U2;
     var kind='film'; try{ var h0=document.getElementById('czRevWork'); if(h0&&h0.getAttribute('data-kind')) kind=h0.getAttribute('data-kind') }catch(e){}
-    var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
+    var rid=czRid(U.uid,id);
     msg.textContent='بيتحفظ…';
     var go=document.getElementById('czQGo'); if(go) go.disabled=true;
     try{
@@ -5229,7 +5242,7 @@ async function czRatePick(id,stars,force){
     var host=document.getElementById('czRevWork');
     var kind=(host&&host.getAttribute('data-kind'))||'film';
     var U=M.user();
-    var rid=(U.uid+'_'+id).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,160)+'-'+M.hash36(id);
+    var rid=czRid(U.uid,id);
     /* RULE (مراجعة): التقييم بالنجوم مش محتاج اسم — الاسم بيتطلب للمراجعة المكتوبة بس.
        قبل كده كان بيرفض الحفظ ويرجّع الزائر لحسابي، فالتقييم كان بيضيع. */
     var nm=(M.nick&&M.nick())||'مستخدم';
@@ -7600,7 +7613,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-64"></script>
+<script type="module" src="social.js?v=2026-12-15-65"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
