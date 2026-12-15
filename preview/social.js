@@ -8,7 +8,7 @@
    only appends to what the app already renders.
    ========================================================================== */
 
-import { publicPayload, readPublicProfile, profileView, validateContract } from "./profile-public.js?v=2026-12-15-3";
+import { publicPayload, readPublicProfile, profileView, validateContract, writePublicProfile } from "./profile-public.js?v=2026-12-15-4";
 
 const CFG = {
   apiKey: "AIzaSyAH-9A-j0xQQP6LeYy6ZA1gB17ButGbfa4",
@@ -362,18 +362,26 @@ function profilePayload() {
    لما صاحب الحساب يحفظ بروفايله أو يفتح بروفايله بنفسه، والباقي بيفضل زي ما هو. */
 async function pubProfileSync() {
   if (!S.user || !S.db || S.gone) return false;
-  const body = publicPayload({ nick: PROF.nick, av: PROF.av, photo: PROF.photo, favs: PROF.favs });
-  const bad = validateContract(Object.assign({ t: true }, body));
-  if (bad.length) { try { console.warn("pub profile payload rejected:", bad.join(",")) } catch (e) {} return false }
   try {
-    /* القواعد بتشترط t == request.time، فالكتابة بالـSDK بـserverTimestamp.
-       أي فشل هنا مابيأثرش على حفظ البروفايل الخاص (المسارين منفصلين). */
-    const { doc, setDoc, serverTimestamp } = await fb();
-    await setDoc(doc(S.db, "profiles", S.user.uid), Object.assign({}, body, { t: serverTimestamp() }));
-    return true;
+    const sdk = await fb();
+    const res = await writePublicProfile({
+      setDoc: sdk.setDoc, doc: sdk.doc, db: S.db, serverTimestamp: sdk.serverTimestamp
+    }, S.user.uid, { nick: PROF.nick, av: PROF.av, photo: PROF.photo, favs: PROF.favs });
+    return !!res.ok;
   } catch (e) { return false }
 }
+/* إنشاء كسول: لو مفيش مستند عام بنعمله من الحقول المنشورة أصلًا، ولو موجود مابنتلمسش.
+   بتتنادى أول دخول (من غير ما المستخدم يعمل أي حاجة) وبعد حفظ البروفايل وبفتح البروفايل نفسه. */
+async function pubProfileEnsure() {
+  if (!S.user || !S.db || S.gone) return false;
+  try {
+    const j = await readPublicProfile(function (path) { return fsReq(path, { timeout: FS_T }) }, S.user.uid);
+    if (j) return false;
+  } catch (e) {}
+  return pubProfileSync();
+}
 window.czPubProfileSync = pubProfileSync;
+window.czPubProfileEnsure = pubProfileEnsure;
 
 /* account write: debounced, merge so nothing else in the document is lost */
 function saveProfile(extra) {
@@ -597,6 +605,8 @@ window.czRvCache = {
 
 async function onUser(u) {
   S.user = u || null;
+  /* أول دخول: نضمن إن المستند العام موجود من غير أي تدخل من المستخدم. */
+  if (u) { setTimeout(function () { try { pubProfileEnsure() } catch (e) {} }, 4000) }
   S.libLoaded = false;
   S.libPullComplete = null;
   if (!u) {

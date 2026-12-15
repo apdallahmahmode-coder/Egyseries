@@ -103,3 +103,16 @@ export function validateContract(payload) {
   if (!payload || !("t" in payload)) errs.push("t");
   return errs;
 }
+
+/* الكتابة الفعلية للمستند العام: نفس الدالة اللي التطبيق بيستخدمها.
+   بتاخد أدوات الـSDK كوسائط عشان تتختبر على محاكي بقواعد حقيقية. */
+export async function writePublicProfile(sdk, uid, prof) {
+  if (!uid) return { ok: false, why: "no-uid" };
+  const body = publicPayload(prof);
+  const bad = validateContract(Object.assign({ t: true }, body));
+  if (bad.length) return { ok: false, why: "contract:" + bad.join(",") };
+  try {
+    await sdk.setDoc(sdk.doc(sdk.db, "profiles", uid), Object.assign({}, body, { t: sdk.serverTimestamp() }));
+    return { ok: true, body };
+  } catch (e) { return { ok: false, why: e && (e.code || e.message) } }
+}
