@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b533';
+var BUILD='2026-12-15b534';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -946,6 +946,10 @@ button[data-qact="watched"][data-watch-gate="error"]{cursor:not-allowed}
 #czQSheet .qshx{background:none;border:1px solid #3a4358;color:#c9cfdb;border-radius:10px;width:30px;height:30px;font:700 13px Alm,serif;cursor:pointer}
 #czQSheet .qshn{font:600 11.5px Alm,serif;color:#e8b64a;line-height:1.7;margin-bottom:6px}
 #czQSheet .qsts{display:flex;gap:6px;justify-content:flex-end;margin:6px 0 2px}
+#czQSheet .qsts{flex-wrap:wrap}
+#czQSheet .qhalf{flex:0 0 100%;display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+#czQSheet .qhalf .hq{min-width:44px;height:40px;font:800 12px Alm,sans-serif;color:#e8c274;background:rgba(232,194,116,.10);border:1px solid rgba(232,194,116,.35);border-radius:9px}
+#czQSheet .qhalf .hq.on{background:var(--ac);color:#0d1018;border-color:var(--ac)}
 #czQSheet .qst{background:none;border:0;font-size:31px;line-height:1;color:#4a5468;cursor:pointer;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 #czQSheet .qst.on{color:#e8b64a}
 /* b489: مفيش أنصاف نجوم — النجمة بتساوي رقمها بالظبط */
@@ -1506,7 +1510,7 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
   <div class="ctrls">
     <div class="czfl"><span>العرض</span><div class="seg2" id="fview"><button data-v="grid" class="on">شبكة</button><button data-v="row">صف</button></div><div class="seg2" id="fsize" style="margin-inline-start:8px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div>
     <div class="czfl" id="fsrtw"><span>الترتيب</span><div id="fsrt"><button data-sort="new" class="on">الأحدث</button><button data-sort="old">الأقدم</button><button data-sort="short">الأقصر</button><button data-sort="long">الأطول</button><button disabled data-sort="rate" title="بعد إطلاق التطبيق">الأعلى تقييمًا</button></div></div>
-  <div class="czfl" id="ftypew"><span>النوع</span><div class="fline"><div class="seg2" id="fseg"><button data-m="all" class="on">الكل</button><button data-m="film">أفلام</button><button data-m="series">مسلسلات</button><button data-m="tv">سهرات وأفلام تلفزيونية</button><button data-m="toon">كرتون</button><button data-m="plays">مسرحيات</button></div>
+  <div class="czfl" id="ftypew"><span>النوع</span><div class="fline"><div class="seg2" id="fseg"><button data-m="all" class="on">الكل</button><button data-m="film">أفلام</button><button data-m="series">مسلسلات</button><button data-m="tv">سهرات وأفلام تلفزيونية</button><button data-m="toon">كرتون</button></div>
   <div class="chip2" id="fxchip">أجنبي</div></div></div>
     <div id="fmore" class="fmore" hidden>
   <div class="chip2" id="fctychip" style="display:none"></div>
@@ -2913,12 +2917,13 @@ function fapply(){
   try{ fgroups() }catch(e){}
   if(window.FX&&FX.open){ fxgrid(1); return }   if(fmode==='toon'&&!PMAP&&!PLK){ PLK=1; try{ pmap(function(){ if(fmode==='toon'){ try{ fapply() }catch(e){} } }) }catch(e){} } 
   var base;
-  if(fmode==='plays'){ if(!PLAY){ playLoad(function(){ try{ fapply() }catch(e){} }); return } base=playItems() }
+  if(fmode==='plays'){ fmode='all' }  /* قسم المسرحيات متشال من الواجهة */
+  if(false){ base=[] }
   else if(fmode==='toon'){ base=cartItems() }
   else {
     base=(fmode==='all'||fmode==='sahra'||fmode==='tv')?((FD.film||[]).concat(FD.series||[])):(FD[fmode]||[]);
     if(fmode==='tv') base=base.filter(function(x){ return !!x.ty }); else if(fmode==='film'||fmode==='series') base=base.filter(function(x){ return !x.ty });
-    if(fmode==='all') base=base.concat(cartItems()).concat(playItems());
+    if(fmode==='all') base=base.concat(cartItems());
   }
   if(fcty||fgen) base=base.filter(function(x){ return !x.ct && !x.pl });
   /* RULE (١٥ ديسمبر، من جولة عبدالله): البحث باسم ممثل في «أعمال» كان بيرجّع صفر — الفلتر
@@ -5214,7 +5219,12 @@ function czQSheet(id,mode){
   try{ cur=+(window._czMine||{})[id]||+rec(id).r||0 }catch(e){ cur=0 }
   try{ rv=String(rec(id).rv||rec(id).t||'') }catch(e){}
   var ov=document.createElement('div'); ov.id='czQSheet';
+  /* RULE (١٥ ديسمبر ١١:٢٤، طلب عبدالله): نص النجمة رجع كاختيار واضح — صف نجوم كاملة
+     (١..٥) وصف تحته خانات نص صريحة (٠٫٥ · ١٫٥ · ٢٫٥ · ٣٫٥ · ٤٫٥) بعرض لمس ٤٤px،
+     فالقيمة بتيجي من العنصر نفسه مش من مكان الضغطة بالبكسل (اللي كان بيسجّل غلط في b489). */
   var stars=''; for(var i=1;i<=5;i++) stars+='<button type="button" class="qst" data-qs="'+i+'" aria-label="'+i+' نجمة">★</button>';
+  stars+='</div><div class="qhalf" id="czQHalf">';
+  for(var j=1;j<=5;j++){ var hv=(j-0.5); stars+='<button type="button" class="qst hq" data-qs="'+hv+'" aria-label="'+rvNum(String(hv))+' نجمة">'+rvNum(String(hv))+'</button>' }
   ov.innerHTML='<div class="qsh"><div class="qshh"><b>'+(mode==='rv'?'اكتب مراجعتك':'قيّم العمل')+'</b><button type="button" class="qshx" id="czQClose" aria-label="إغلاق">✕</button></div>'
     +(U?'':'<div class="qshn">محتاج تسجّل دخولك الأول عشان يتحفظ اللي هتكتبه.</div>')
     +'<div class="qsts" id="czQStars" data-v="'+cur+'">'+stars+'</div>'
@@ -5235,8 +5245,8 @@ function czQSheet(id,mode){
      فدوسة على مركز النجمة ١ كانت تسجّل ٠٫٥، والنجمة ٣ تسجّل ٢٫٥، والنجمة ٤ تسجّل ٤.
      دلوقتي كل نجمة عنصر واحد، والقيمة = رقمها بالظبط (١..٥)، والمساحة ٤٤×٤٤ على الأقل للمس.
      ده بيستبدل قاعدة «نص النجمة» القديمة — الواجهة كلها نجوم كاملة. */
-  function paint(v){ v=Math.round(+v||0); box.setAttribute('data-v',String(v));
-    bs.forEach(function(b){ var i=+b.getAttribute('data-qs'); b.classList.toggle('on', v>=i); b.classList.remove('half') });
+  function paint(v){ v=Math.max(0,Math.min(5,Math.round((+v||0)*2)/2)); box.setAttribute('data-v',String(v));
+    bs.forEach(function(b){ var i=+b.getAttribute('data-qs'); var whole=(i%1===0); b.classList.toggle('on', whole? v>=i : Math.abs(v-i)<0.001) });
     valEl.textContent = v? ('اخترت '+rvNum(String(v))+' من ٥') : 'لسه مختارتش نجوم' }
   bs.forEach(function(b){ b.onclick=function(){ paint(+b.getAttribute('data-qs')) } });
   paint(cur);
@@ -5747,7 +5757,7 @@ function pdraw(key){
   /* RULE: the theatre group is hidden until the catalogue actually carries plays.
      An empty «مسرح 0» block on every artist page reads as a broken section, so it is
      left out entirely rather than shown with a zero. */
-  if(th.length) h+='<div class="agrp"><div class="agh"><h2>مسرح</h2><span class="agc">'+th.length+'</span></div>'+arows(th)+'</div>';   cw.sort(function(a,b){ var ay=parseInt(a.y,10)||0, by2=parseInt(b.y,10)||0; return by2-ay || String(a.t).localeCompare(String(b.t),'ar') });   if(cw.length) h+='<div class="agrp"><div class="agh"><h2>خلف الكاميرا</h2><span class="agc">'+cw.length+'</span></div>'+arows(cw)+'</div>';
+  /* RULE (١٥ ديسمبر، طلب عبدالله): قسم المسرحيات اتشال من الواجهة — السجلات والتقييمات باقية، بس مش بتتعرض. */   cw.sort(function(a,b){ var ay=parseInt(a.y,10)||0, by2=parseInt(b.y,10)||0; return by2-ay || String(a.t).localeCompare(String(b.t),'ar') });   if(cw.length) h+='<div class="agrp"><div class="agh"><h2>خلف الكاميرا</h2><span class="agc">'+cw.length+'</span></div>'+arows(cw)+'</div>';
   /* RULE (١٥ ديسمبر، من جولة عبدالله): صفحة «الفنان» كانت أعمال بس — صفحة «المطرب»
      فيها الأغاني. بقى هنا قسم «أغاني وألبومات» من سجل المطرب، والصف بيفتح الألبوم. */
   if(sg&&sg.albums&&sg.albums.length){
