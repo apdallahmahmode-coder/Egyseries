@@ -666,12 +666,22 @@ async function onUser(u) {
     /* RULE (مراجعة): قراءة المكتبة من السيرفر بقت على REST كمان (الـSDK كان بيفشل في الصامت
        فالعدّادات كانت بتفضل صفر على أي جهاز تاني). لو REST فشل بنرجع للـSDK. */
     try {
-      const j = await fsReq("/users/" + encodeURIComponent(u.uid) + "/items?pageSize=300", { auth: true });
+      /* RULE (b491، من مراجعة عبدالله): القراءة كانت بتاخد **أول ٣٠٠ مستند بس** وبتتجاهل
+         nextPageToken — فمستخدم عنده ٥٠٠ عنصر كان يشوف جزء مكتبته. بقت تكمّل على صفحات
+         لحد ما تخلص (بحد أقصى ٢٠ صفحة = ٦٠٠٠ عنصر أمان)، والنتيجة بتحمل علامة «كاملة». */
       map = {};
-      ((j && j.documents) || []).forEach(d => {
-        const id = String(d.name || "").split("/").pop();
-        if (id) map[id] = fsDecFields(d.fields || {});
-      });
+      let token = null, pages = 0, complete = false;
+      do {
+        const j = await fsReq("/users/" + encodeURIComponent(u.uid) + "/items?pageSize=300" + (token ? ("&pageToken=" + encodeURIComponent(token)) : ""), { auth: true });
+        ((j && j.documents) || []).forEach(d => {
+          const id = String(d.name || "").split("/").pop();
+          if (id) map[id] = fsDecFields(d.fields || {});
+        });
+        token = (j && j.nextPageToken) || null;
+        pages++;
+      } while (token && pages < 20);
+      complete = !token;
+      S.libPullComplete = complete;
     } catch (e) { map = null; }
     if (!map) {
       try {
@@ -681,9 +691,9 @@ async function onUser(u) {
         its.forEach(x => { map[x.id] = x.data() || {}; });
       } catch (e) { map = null; }
     }
-    /* b477: سحب الـitems محدود بـ٣٠٠ — لو رجع بالحد بالظبط يبقى ممكن يكون مقطوع،
-       فممنوع نكتبه على السيرفر أو نعتبره المكتبة الكاملة. */
-    if (map && Object.keys(map).length >= 300) {
+    /* b477/b491: لو السحب لسه مقطوع (توكن متبقي) ممنوع نكتبه على السيرفر أو نعتبره المكتبة
+       الكاملة. لو اكتمل (nextPageToken خلص) يبقى مكتبة كاملة عادي. */
+    if (map && S.libPullComplete === false) {
       S.libIncomplete = true;
       try { window.czApplyRemote(map) } catch (e) {}
       S.libLoaded = true;
