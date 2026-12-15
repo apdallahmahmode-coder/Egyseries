@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b606';
+var BUILD='2026-12-15b607';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1677,6 +1677,11 @@ body[data-view="gsearch"] .wrap.home{display:none}
    @media(min-width:900px) ماكانتش بتطبق تحت ٩٠٠px فالنص المطبوع في البوستر كان بيبان شبح. */
 /* RULE (مراجعة): الباك دروب كان بيتعمّى لدرجة إنه يبان فاضي — تخفيف التعتيم + طبقة لون من هوية التطبيق */
 img.wbg,.wbg img{filter:blur(24px) brightness(.95) saturate(1.1);transform:scale(1.18)}
+/* RULE (١٥ ديسمبر): على الموبايل الخلفية كانت بتطلع مساحة فاضية — قصّ من أعلى البوستر (سما/فراغ)
+   + blur ٢٤px بيمسح التفاصيل، فتبان لون سادة. القصّ بقى من نص الصورة والـblur أخف. */
+@media(max-width:899px){
+  .whero .wbg img{filter:blur(14px) brightness(.85) saturate(1.15);transform:scale(1.12);object-position:center 30%}
+}
 .whero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(135deg,rgba(232,182,74,.16),rgba(232,182,74,0) 58%)}
 </style>
 <div class="wrap view singers">
