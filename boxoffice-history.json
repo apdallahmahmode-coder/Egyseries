@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T16:11:20+02:00",
+ "updated_at": "2026-12-15T16:11:15+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -1130,6 +1130,72 @@
      "total": 4656238,
      "st": "Now Playing",
      "fetched": "2026-12-14T16:11:20+02:00"
+    }
+   ]
+  },
+  {
+   "d": "2026-12-14",
+   "captured_at": "2026-12-15T16:11:15+02:00",
+   "source": "cinema-track.com",
+   "status": "captured_not_published",
+   "total": 2832100,
+   "tickets": 20508,
+   "films": 5,
+   "rows": [
+    {
+     "d": "2026-12-14",
+     "f": "hadoota",
+     "rev": 1944704,
+     "tix": 13428,
+     "cin": 73,
+     "vs": -34.6,
+     "total": 209979299,
+     "st": "Now Playing",
+     "fetched": "2026-12-15T16:11:15+02:00"
+    },
+    {
+     "d": "2026-12-14",
+     "f": "leila-bazet-khalis",
+     "rev": 473162,
+     "tix": 3801,
+     "cin": 62,
+     "vs": -27.1,
+     "total": 18841014,
+     "st": "Now Playing",
+     "fetched": "2026-12-15T16:11:15+02:00"
+    },
+    {
+     "d": "2026-12-14",
+     "f": "wala-kan-ala-el-bal",
+     "rev": 198711,
+     "tix": 1666,
+     "cin": 42,
+     "vs": -23.4,
+     "total": 47961949,
+     "st": "Now Playing",
+     "fetched": "2026-12-15T16:11:15+02:00"
+    },
+    {
+     "d": "2026-12-14",
+     "f": "matloub-aaeleyan",
+     "rev": 155561,
+     "tix": 1126,
+     "cin": 43,
+     "vs": -5.3,
+     "total": 82676444,
+     "st": "Now Playing",
+     "fetched": "2026-12-15T16:11:15+02:00"
+    },
+    {
+     "d": "2026-12-14",
+     "f": "crybto",
+     "rev": 59962,
+     "tix": 487,
+     "cin": 15,
+     "vs": -34.8,
+     "total": 4716200,
+     "st": "Now Playing",
+     "fetched": "2026-12-15T16:11:15+02:00"
     }
    ]
   }
