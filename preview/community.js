@@ -184,7 +184,7 @@
       + '<div class="err" id="czCmpErr"></div></div>';
   }
 
-  const ADMIN_UID = "JB340C9sQ2XMJk3Hte4keuJuCLc2";
+  const ADMIN_UID = "mJXpoeeRRBeNkTW6Q3DX4Npfl833";
   function canDel(p) { const u = me(); return !!(u && (u.uid === p.uid || u.uid === ADMIN_UID)); }
   function postCard(p) {
     const imgs = Array.isArray(p.imgs) ? p.imgs : [];

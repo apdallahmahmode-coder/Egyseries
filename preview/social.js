@@ -1938,7 +1938,7 @@ function refreshReviews() {
 }
 
 /* ------------------------------------------------------------------ صور */
-const ADMIN = "JB340C9sQ2XMJk3Hte4keuJuCLc2";
+const ADMIN = "mJXpoeeRRBeNkTW6Q3DX4Npfl833";
 /* قسم «صور» مقفول مؤقتًا: قواعد Firestore لسه مش منشورة، فالقسم كان بيطلع فاضي وكل رفع بيفشل.
    بيتفتح لما القواعد تتنشر (GAL_ON = true) — مفيش أي حاجة تانية محتاجة تغيير. */
 const GAL_ON = true;
