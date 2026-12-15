@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b527';
+var BUILD='2026-12-15b528';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7409,7 +7409,7 @@ function arWorks(a,cb){
 document.addEventListener('click',function(e){var q=e.target.closest&&e.target.closest('.qt[data-bm]'); if(!q) return; var m=q.getAttribute('data-bm'); setTimeout(function(){ var b=document.querySelector('#bseg button[data-b="'+m+'"]'); if(b) b.click() },60) });
 </script>
 
-<script src="list-store.js?v=1"></script>
+<script src="list-store.js?v=2"></script>
 <script>
 /* ---------- قوائم وترشيحات: lists.json ---------- */
 var LISTS=null, LQUE=null, LCUR=null, ELISTS=null;
@@ -7424,14 +7424,15 @@ function mylText(){
   if(p==='pending')return 'القوايم محفوظة على الجهاز. بنزامن مع حسابك…';
   if(p==='local-only')return 'مزامنة القوايم غير متاحة. أي نسخة على الجهاز لسه محفوظة.';
   if(p==='conflict')return 'في اختلاف بين نسخة الجهاز ونسخة الحساب. ما استبدلناش أي نسخة.';
-  if(p==='synced')return 'قوايمك متزامنة مع الحساب.';
+  if(p==='synced')return 'القوايم الظاهرة متزامنة مع الحساب.';
   return p==='local'?'قوايمك محفوظة على الجهاز بس.':'';
 }
-function mylStatusHTML(){ return '<p class="mylsync" role="status"><span data-mylstatus>'+esc(mylText())+'</span><button class="btn2" type="button" data-mylretry hidden>حاول تاني</button></p>' }
+function mylStatusHTML(){ return '<p class="mylsync" role="status"><span data-mylstatus>'+esc(mylText())+'</span><button class="btn2" type="button" data-mylretry hidden>حاول تاني</button><button class="btn2" type="button" data-mylreveal hidden>إظهار المخفية على الجهاز</button></p>' }
 function mylPaintStatus(){
   document.querySelectorAll('[data-mylstatus]').forEach(function(x){x.textContent=mylText()});
   var retry=MYSTORE&&MYSTORE.owner()&&['local-only','conflict'].includes(MYSTORE.phase());
   document.querySelectorAll('[data-mylretry]').forEach(function(x){ x.hidden=!retry });
+  document.querySelectorAll('[data-mylreveal]').forEach(function(x){ x.hidden=!MYSTORE.hiddenCount() });
 }
 function mylIdentity(owner){
   owner=owner||null;
@@ -7452,7 +7453,7 @@ function mylCreate(name,desc){
   var n=String(name||'').trim().slice(0,60); if(!n||!mylCanEdit()) return null;
   if(desc===undefined||desc===null){var el=document.getElementById('mylDesc')||document.getElementById('mylDesc2');desc=el?el.value:''}
   var L={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),t:n,d:String(desc||'').trim().slice(0,200),items:[],ts:Date.now()};
-  MYL.unshift(L); mylPush(L); return L;
+  MYSTORE.add(L); return L;
 }
 function mylToggle(id,workId){
   var L=mylGet(id); if(!L||!mylCanEdit())return null;
@@ -7577,7 +7578,7 @@ function listsIndex(){
          '<div class="lcv"><div class="lcol c'+mpv.length+'">'+mpv.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">'}).join('')+'</div><span class="lcnt">'+mn+' عمل</span></div>'+
          '<div class="lt2" dir="auto">'+esc(ML.t)+'</div><div class="lc3">قائمتي · '+mn+' عمل</div>'+
          (ML.d?'<div class="ld2">'+esc(ML.d)+'</div>':'')+
-         '<button class="myldel" data-myldel="'+esc(ML.id)+'" aria-label="امسح القائمة" title="امسح القائمة">×</button></div>';
+         '<button class="myldel" data-myldel="'+esc(ML.id)+'" aria-label="اخفِ القائمة على الجهاز" title="اخفِ القائمة على الجهاز">×</button></div>';
     }
     var ed=(ELISTS||[]);
     for(var i=0;i<ed.length;i++){ var L=ed[i], n=(L.items||[]).length;
@@ -7656,12 +7657,13 @@ function mylPicker(workId){
 /* أي زرار «＋ قائمة» في أي صفحة، وأي «×» على قائمة المستخدم */
 document.addEventListener('click',function(e){
   var t=e.target; if(!t||!t.closest) return;
+  var reveal=t.closest('[data-mylreveal]'); if(reveal){e.preventDefault();if(MYSTORE.reveal())listsIndex();return;}
   var retry=t.closest('[data-mylretry]'); if(retry){ e.preventDefault(); var M=window.czSocial; if(M&&M.user())mylPull(M.user().uid); return; }
   var b=t.closest('[data-myl]'); if(b){ e.preventDefault(); mylPicker(b.getAttribute('data-myl')); return }
   var ad=t.closest('[data-myladd]'); if(ad){ e.preventDefault(); mylAddSheet(ad.getAttribute('data-myladd')); return }
   var d=t.closest('[data-myldel]');
   if(d){ e.preventDefault(); var id=d.getAttribute('data-myldel'), L=mylGet(id);
-    if(L&&window.confirm('تمسح قائمة «'+L.t+'»؟ الأعمال نفسها مش هتتأثر.')){
+    if(L&&window.confirm('تخفي «'+L.t+'» على الجهاز ده بس؟ القايمة مش هتتمسح من الحساب، وتقدر ترجع تظهرها هنا.')){
       var _t=L.t;
       if(!mylDel(id))return;
       /* b479: بعد المسح ممنوع تفضل صفحة القائمة الممسوحة معروضة */
@@ -7669,7 +7671,7 @@ document.addEventListener('click',function(e){
       try{ history.replaceState(null,'','#/lists') }catch(_e){}
       try{ go('lists') }catch(_e){}
       listsIndex();
-      try{ window.czSocial&&window.czSocial.toast('اتشالت «'+_t+'» من قوايم الجهاز') }catch(_e){}
+      try{ window.czSocial&&window.czSocial.toast('«'+_t+'» اتخفت على الجهاز ده بس') }catch(_e){}
     }
     return;
   }
@@ -7691,7 +7693,7 @@ function listOpen(id){
     /* b475: صفحة القائمة بقى فيها مدخل واضح للإضافة وحذف القائمة (لقوايم المستخدم بس) */
     if(L.mine) h+=mylStatusHTML()+'<div class="row" style="display:flex;gap:8px;margin:0 0 12px">'
       +'<button class="btn2" data-myladd="'+esc(L.id)+'" style="flex:1">＋ أضف عمل</button>'
-      +'<button class="btn2" data-myldel="'+esc(L.id)+'" style="flex:0 0 auto">امسح القائمة</button></div>';
+      +'<button class="btn2" data-myldel="'+esc(L.id)+'" style="flex:0 0 auto">اخفِ على الجهاز</button></div>';
     if(L.d) h+='<p style="font-size:12.5px;line-height:1.95;color:var(--mut);margin:0 0 12px">'+esc(L.d)+'</p>';
     h+='<div class="lrows">';
     for(var j=0;j<items.length;j++){ var it=items[j], u=lpic(it), inlib=!!(it.i&&u!==undefined&&window.wfind&&wfind(it.i)), has=!!((it.cs&&it.cs.length)||(it.mu&&it.mu.length)||(it.cc&&it.cc.length));

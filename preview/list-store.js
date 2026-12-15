@@ -31,7 +31,9 @@ function load(storage,owner){
 function create(storage,changed){
   var owner=null,state=blank(),epoch=0,phase='hidden',adapter=null,remote=dict(),timer=null,inflight=null,warning=false;
   function persist(){if(!owner)return false;try{storage.setItem(key(owner),JSON.stringify(state));return true}catch(e){return false}}
-  function notify(){if(changed)changed(state.lists,phase,warning)}
+  function visible(){return state.lists.filter(function(l){return !state.hidden[l.id]})}
+  function hiddenCount(){return Object.keys(state.hidden).length}
+  function notify(){if(changed)changed(visible(),phase,warning)}
   function fresh(e){return epoch===e&&owner&&owner!=='local'&&adapter&&adapter.current(owner)}
   function open(next){
     next=next||null;if(owner===next)return;
@@ -48,11 +50,21 @@ function create(storage,changed){
     } else if(owner!=='local') notify();
     return true;
   }
+  function add(l){
+    if(!owner||!l||!validId(l.id))return false;
+    state.lists.unshift(l);var ok=update(l);notify();return ok;
+  }
   function hide(id){
-    if(!owner||!validId(id))return false;
-    var i=state.lists.findIndex(function(l){return l.id===id});if(i<0)return false;
-    state.lists.splice(i,1);delete state.pending[id];if(owner!=='local') state.hidden[id]=true;
-    var ok=persist();if(!ok){warning=true;notify();}return ok;
+    if(!owner||!validId(id)||!state.lists.some(function(l){return l.id===id}))return false;
+    state.hidden[id]=true;
+    var ok=persist();if(!ok){delete state.hidden[id];warning=true;}
+    notify();return ok;
+  }
+  function reveal(){
+    if(!owner||!hiddenCount())return false;
+    var old=state.hidden;state.hidden=dict();
+    var ok=persist();if(!ok){state.hidden=old;warning=true;}
+    notify();return ok;
   }
   function forget(uid){
     if(!uid||uid==='local')return;
@@ -79,7 +91,6 @@ function create(storage,changed){
       remote=rows;
       var byId=dict();state.lists.forEach(function(l){byId[l.id]=l});
       Object.keys(rows).forEach(function(id){
-        if(state.hidden[id])return;
         var srv=rows[id], own=byId[id];
         if(state.pending[id]&&own&&!same(own,srv))return;
         if(!own)state.lists.push({id:id,t:srv.t,d:srv.d,items:srv.items,ts:srv.ts});
@@ -100,7 +111,7 @@ function create(storage,changed){
         var did=false;
         for(var id of Object.keys(state.pending)){
           var p=state.pending[id],l=state.lists.find(function(x){return x.id===id}),srv=remote[id];
-          if(!l||!p)continue;
+          if(!l||!p||state.hidden[id])continue;
           if((srv&&(!p.base||!srv.version||p.base!==srv.version))||(!srv&&p.base)){conflict=true;continue;}
           var sent=Object.assign(listValue(l),{ts:+l.ts||0});
           phase='pending';notify();did=true;
@@ -117,13 +128,13 @@ function create(storage,changed){
         if(!did)break;
       }
       if(fresh(e)){
-        var unseen=state.lists.some(function(l){return !remote[l.id]});
+        var unseen=visible().some(function(l){return !remote[l.id]});
         phase=(conflict||unseen)?'conflict':'synced';notify();
       }
     }catch(ex){if(fresh(e)){phase='local-only';notify();}}
     finally{if(inflight===op)inflight=null;}
   }
-  return {open:open,owner:function(){return owner},lists:function(){return state.lists},phase:function(){return phase},warning:function(){return warning},update:update,hide:hide,forget:forget,pull:pull};
+  return {open:open,owner:function(){return owner},lists:visible,hiddenCount:hiddenCount,add:add,reveal:reveal,phase:function(){return phase},warning:function(){return warning},update:update,hide:hide,forget:forget,pull:pull};
 }
 root.CzListStore={create:create,key:key,prefix:PREFIX};
 })(typeof module==='object'&&module.exports?module.exports:window);
