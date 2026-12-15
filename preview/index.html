@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b558';
+var BUILD='2026-12-15b559';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6729,7 +6729,11 @@ function anwork(id,keep){
     if(!f){ host.innerHTML='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>العمل</h1></div><div class="wempty">مش لاقيين العمل ده.</div>'; return }
     var isS=f.k==='series',ar=f.ar||anAr(id)||'',h='';
     h+='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
-    h+='<div class="wph anwph"><div class="wpcol"><div class="wpost">'+(f.po?'<img src="anime/'+esc(f.po)+'" alt="">':ancover([f.id,f.t,f.y,f.k,0,['JP'],0,ar]))+'</div></div>'+
+    /* RULE (١٥ ديسمبر): صفحة عمل الأنمي كانت بتعرض بديل ملوّن حتى لو البوستر متسجّل في الفهرس
+       (نفس عيب صفحة العمل الأجنبي). الأولوية: po من الشارد، وبعده بوستر الفهرس لو الخانة ٦ = ١. */
+    var frow=anIdxRow(f.id)||anIdxRow(id);
+    var fpu2=(f.po?('anime/'+esc(f.po)):((frow&&frow[6]===1)?anpurl(f.id):''));
+    h+='<div class="wph anwph"><div class="wpcol"><div class="wpost">'+(fpu2?'<img src="'+fpu2+'" alt="">':ancover([f.id,f.t,f.y,f.k,0,['JP'],0,ar]))+'</div></div>'+
       '<div class="whead">'+(ar?'<h1 dir="auto">'+esc(ar)+'</h1><div class="analt" dir="ltr">'+esc(f.t)+'</div>':'<h1 dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>')+
       '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أنمي':'فيلم أنمي')+'</span>'+(f.y?'<span class="wy">'+esc(String(yl(f.y)))+'</span>':'')+(isS&&f.eps?'<span class="wy">'+esc(String(f.eps))+' حلقة</span>':'')+'</div></div></div>';
     h+='<div class="anqa"><button data-qact="watched" data-id="'+esc(f.id)+'">✓ شاهدته</button><button class="b3star" data-qact="rate" data-id="'+esc(f.id)+'">★ قيّم</button><button data-qact="list" data-id="'+esc(f.id)+'">＋ قائمتي</button></div>';
