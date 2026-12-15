@@ -1225,7 +1225,9 @@ function pcropClose() {
   d.classList.remove("on"); setTimeout(function () { d.remove(); }, 180);
 }
 function pcropOut(st) {
-  var tries = [[320, 0.82], [320, 0.6], [240, 0.55], [200, 0.5]];
+  /* RULE (١٥ ديسمبر): لو المساحة على الجهاز ضيقة، بننزل لحد ١٦٠px بدل ما الحفظ يفشل
+     والصورة تضيع بعد الريفريش. الصورة الصغيرة أحسن من صورة مش محفوظة. */
+  var tries = [[320, 0.82], [320, 0.6], [240, 0.55], [200, 0.5], [180, 0.45], [160, 0.4]];
   for (var i = 0; i < tries.length; i++) {
     var px = tries[i][0], q = tries[i][1];
     var cv = document.createElement("canvas"); cv.width = px; cv.height = px;
@@ -1316,9 +1318,14 @@ function pcropShow(img) {
     var out = pcropOut(stt);
     if (!out) { toast("الصورة كبيرة أوي، جرّب صورة تانية"); return; }
     PROF.photo = out;
-    if (!profSaveLocal()) { toast("مساحة التخزين على الجهاز ممتلئة، بس هتتحفظ في حسابك"); }
+    var _local = profSaveLocal();
+    /* RULE (١٥ ديسمبر): الرسالة كانت بتوعد بالحفظ في الحساب حتى لما الكتابة السحابية فاشلة
+       (كوتا/شبكة)، فالمستخدم يفتح بعد كده مفيش صورة. دلوقتي بنقول الحقيقة حسب اللي اتأكد. */
+    if (!_local) { toast("مساحة التخزين على الجهاز ممتلئة — الصورة ظاهرة دلوقتي بس مش مضمونة بعد الريفريش"); }
+    else if (!S.user) { toast("الصورة اتحفظت على الجهاز. سجّل دخولك عشان تفضل معاك على أي جهاز"); }
+    else { toast("الصورة اتحفظت"); }
     saveProfile({ photo: out });
-    profRender(); pcropClose(); toast("الصورة اتحدثت");
+    profRender(); pcropClose();
   });
   d.tabIndex = -1;
   d.addEventListener("keydown", function (e) { if (e.key === "Escape") pcropClose(); });
