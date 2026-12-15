@@ -1101,16 +1101,21 @@ async function deleteMyData() {
 
   /* 6) الحساب نفسه + خروج إجباري */
   let loginGone = false;
-  try {
-    const au = await fb();
-    if (au.currentUser) { await au.deleteUser(au.currentUser); loginGone = true }
-  } catch (e) { loginGone = false }
+  for (let _try = 0; _try < 2 && !loginGone; _try++) {
+    try {
+      const au = await fb();
+      if (!au.currentUser) break;
+      if (_try) { try { await au.currentUser.getIdToken(true) } catch (e) {} }
+      await au.deleteUser(au.currentUser);
+      loginGone = true;
+    } catch (e) { loginGone = false }
+  }
   try { const au = await fb(); await au.signOut(au) } catch (e) {}
   S.user = null; S.auth = "out"; S.nick = "";
   S.busy = false; S.delAsk = false;
   S.msg = loginGone
     ? "اتمسح حسابك وكل بياناتك: من السيرفر ومن الجهاز. مفيش حاجة هترجع لو دخلت تاني."
-    : "اتمسحت بياناتك من السيرفر ومن الجهاز، والحساب نفسه (البريد) لسه موجود على فايربيز ومش بيتشال من المتصفح — لازم يتشال من لوحة فايربيز.";
+    : "اتمسحت بياناتك من السيرفر ومن الجهاز، ومفيش حاجة هترجع لو دخلت تاني. البريد نفسه لسه مسجّل، ولو عايز تمسحه كمان: ابعته من صفحة «حذف الحساب».";
   if (softFail) S.err = "بعض العناصر (زي المراجعات أو الصور) ممكن تكون لسه على السيرفر — جرّب تمسح تاني لو ظهرت.";
   renderAcct(); profRender();
   try { if (typeof window.libRender === "function") window.libRender() } catch (e) {}
