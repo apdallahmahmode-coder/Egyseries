@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b520';
+var BUILD='2026-12-15b521';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6580,7 +6580,10 @@ function anitems(){
 /* RULE (١٥ ديسمبر): بوسترات الأنمي المرسومة (أرشيف ١–٢٥) بتتحفظ على جذر cz-assets
    باسم <id>.webp — كان المسار anime/posters/<id>.jpg بس. بنجرّب الاثنين بالترتيب:
    cz-assets أولًا (الملفات الجديدة)، ولو مش موجود الرجوع للمسار القديم. */
-function anpurl(id){ return 'https://apdallahmahmode-coder.github.io/cz-assets/'+esc(id)+'.webp' }
+/* RULE (١٥ ديسمبر): بوستر أنمي اتبدّل بنسخة نضيفة بنفس الاسم — الرابط الثابت بيفضل يخدم
+   النسخة القديمة من الكاش، فالأيديهات المستبدلة بتاخد ?v= عشان المتصفح يجيب الجديدة. */
+var ANPVER={'an7791':'2'};
+function anpurl(id){ return 'https://apdallahmahmode-coder.github.io/cz-assets/'+esc(id)+'.webp'+(ANPVER[id]?('?v='+ANPVER[id]):'') }
 function anpost(x,lazy){
   if(!x||x[6]!==1) return '';
   var u=anpurl(x[0]);
