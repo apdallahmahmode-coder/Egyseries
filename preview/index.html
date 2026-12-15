@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b534';
+var BUILD='2026-12-15b535';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5235,7 +5235,7 @@ function czQSheet(id,mode){
     +(cur?'<button type="button" class="qshclr" id="czQClear">امسح تقييمي</button>':'')
     +'</div><div class="qshm" id="czQMsg"></div></div>';
   document.body.appendChild(ov);
-  var box=document.getElementById('czQStars'), bs=[].slice.call(box.querySelectorAll('[data-qs]'));
+  var box=document.getElementById('czQStars'), bs=[].slice.call(document.querySelectorAll('#czQSheet [data-qs]'));
   var valEl=document.getElementById('czQVal'), msg=document.getElementById('czQMsg');
   /* RULE (١٥ ديسمبر): الخانة كانت بتتعبّى بالمراجعة القديمة، فأي كتابة جديدة كانت بتتلزق
      * بعد القديم («من السحابةمراجعة على b423: …»). الخانة بقت فاضية، والقديمة بتتعرض فوقها
