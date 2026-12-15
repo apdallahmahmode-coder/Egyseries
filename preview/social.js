@@ -1121,7 +1121,9 @@ function favSlot(k, id, ro) {
     const w = wf && wf.w, x = res.x || {};
     nm = x.t || (w && w.t) || "";
     const u = (w && (w.u || w.v)) || res.img || null;
-    im = u ? '<img src="' + ea(u) + '" alt="" onerror="this.remove()">' : (window.ph ? window.ph(nm) : "");
+    /* RULE (١٥ ديسمبر): البلاطة الاحتياطية كانت بترسم العنوان كامل جوه البلاطة وتحته كمان.
+       بنخلي جواها أول حرف بس، والاسم الكامل مرة واحدة تحت. */
+    im = u ? '<img src="' + ea(u) + '" alt="" onerror="this.remove()">' : (window.ph ? window.ph(String(nm || "?").trim().charAt(0), "", "") : "");
     open = ro ? "" : 'data-fopen="work" data-fid="' + ea(id) + '"';
   }
   return '<div class="fvcol"><div class="' + cls + '" ' + open + '>' +

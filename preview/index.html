@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b429';
+var BUILD='2026-12-14b430';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4447,9 +4447,17 @@ function libRender(){
        فالأرقام تطلع أكبر من عدد الكروت اللي المستخدم شايفها. */
     for(var _pi=0;_pi<_pool.length;_pi++){ var rr=_pool[_pi].r||{};
       if(rr.r){cR++; rSum+=rr.r}
-      if(rr.l)cL++;
       if(rr.h)cH++;
       if(rr.w)cW++;
+    }
+    /* «المفضلة» لازم يساوي عدد الكروت في التابات التلاتة (أفلام + مسلسلات + أغاني)،
+       والكروت بتشمل أي سجل ليه نوع معروف حتى لو مش في الكتالوج — بنعدّ بنفس القاعدة. */
+    for(var _lk in UST){ if(!UST.hasOwnProperty(_lk)) continue;
+      var _lr=UST[_lk]||{}; if(!_lr.l) continue;
+      var _known=false;
+      try{ _known = !!(window.libResolve&&libResolve(_lk)) }catch(e){}
+      if(!_known && /^(Q\d+|cz_song_)/.test(String(_lk))) _known=true;
+      if(_known) cL++;
     }
     var tile=function(n,lab){ return '<div style="flex:1 1 0;min-width:0;background:#283042;border:1px solid #3a4358;border-radius:14px;padding:12px 6px;text-align:center">'
       +'<div style="font-size:20px;font-weight:800;color:#e8b64a;line-height:1.15">'+n+'</div>'
@@ -4890,7 +4898,7 @@ async function czRatPaint(id){
     var ok=false; try{ ok=await M.probePublic() }catch(e){ ok=false }
     if(!ok){
       /* ممنوع كلام مضلّل: لو الرد 429 يبقى الخدمة مشغولة مش «لسه متفعّلتش» */
-      body.innerHTML='<div class="rvempty">المراجعات مش متاحة دلوقتي، جرّب تاني بعدين. <button class="ib" id="czRvRetry">جرّب تاني</button></div>';
+      body.innerHTML='<div class="rvempty">تعذر تحميل المراجعات دلوقتي — جرّب تاني. <button class="ib" id="czRvRetry">جرّب تاني</button></div>';
       var _rb0=document.getElementById('czRvRetry'); if(_rb0) _rb0.onclick=function(){ try{ czRatPaint(id) }catch(_e){} };
       return;
     }
@@ -4905,7 +4913,7 @@ async function czRatPaint(id){
         _rows.forEach(function(o){ if(!list.some(function(x){ return x._id===o._id })) list.push(o) });
       }
       if(C) C.set(id,list.slice());
-    }catch(e){ body.innerHTML='<div class="rvempty">المراجعات مش متاحة دلوقتي، جرّب تاني بعدين. <button class="ib" id="czRvRetry">جرّب تاني</button></div>'; var _rb=document.getElementById('czRvRetry'); if(_rb) _rb.onclick=function(){ try{ czRatPaint(id) }catch(_e){} }; return }
+    }catch(e){ body.innerHTML='<div class="rvempty">تعذر تحميل المراجعات دلوقتي — جرّب تاني. <button class="ib" id="czRvRetry">جرّب تاني</button></div>'; var _rb=document.getElementById('czRvRetry'); if(_rb) _rb.onclick=function(){ try{ czRatPaint(id) }catch(_e){} }; return }
   }
   var cur0=document.getElementById('czRat'); if(!cur0||cur0.getAttribute('data-rid')!==id) return;
   try{ window._czRatCache=window._czRatCache||{}; window._czRatCache[id]=list.slice() }catch(e){}
@@ -5127,7 +5135,7 @@ function wdraw(hit){
   var gg=((window.GD||{})[w.i]||[]);
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
   if(p) h+='<div class="wparent" data-wgo="'+esc(w.i)+'">← '+esc(w.t)+'</div>';
-  var QAR='<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(w.i)+'">＋ قائمتي</button><button class="b3" data-qact="love" data-id="'+esc(w.i)+'" aria-label="المفضلة">♡ المفضلة</button><button class="b3" data-qact="watched" data-id="'+esc(w.i)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(w.i)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-qact="review" data-id="'+esc(w.i)+'" aria-label="مراجعة">✎ مراجعة</button><button class="b3" data-share="'+esc(w.i)+'" aria-label="شارك">⤴ شارك</button></div>';
+  var QAR='<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(w.i)+'">＋ قائمتي</button><button class="b3" data-qact="love" data-id="'+esc(w.i)+'" aria-label="المفضلة">♡ المفضلة</button><button class="b3" data-qact="watched" data-id="'+esc(w.i)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(w.i)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-qact="review" data-id="'+esc(w.i)+'" aria-label="مراجعة">✎ مراجعة</button><button class="b3" data-share="'+esc(w.i)+'" aria-label="شارك">⤴ شارك</button><button class="b3" data-myl="'+esc(w.i)+'" aria-label="ضيف لقائمة">＋ قائمة</button></div>';
   if(src) h+='<div class="whero"><div class="wbg"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
   var _ctp=!!(src&&w.ty!=='sahra'&&isContainP(w.i));
   h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost'+(_ctp?' ctp':'')+((w.k==='series'&&isRealP(w.i))?' pseal':'')+'">'+(src?(_ctp?'<img class="wbg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"><img class="wimg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="">':'<img loading="lazy" decoding="async" src="'+esc(src)+'" alt="">'):ph(t,y,kind))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1 data-nt="1">'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+wrtspan(w,node)+'</div>'+QAR+'</div></div>';
@@ -5149,8 +5157,7 @@ function wdraw(hit){
      the shelf from its own page */
   var wfav=rec(w.i);
   h+='<div class="wsec"><h2>المفضلة</h2><div style="display:flex;gap:8px"><button class="ib'+(wfav.l?' on':'')+'" data-like="'+esc(w.i)+'" aria-label="ضيف للمفضلة">'+HEART+'</button>'
-    +'<button class="ib'+(wfav.w?' on':'')+'" data-later="'+esc(w.i)+'" aria-label="قائمتي">'+BOOK+'</button>'
-    +'<button class="ib ibmyl" data-myl="'+esc(w.i)+'" aria-label="ضيف لقائمة" title="ضيف لقائمة من قوائمك">＋ قائمة</button></div></div>';
+    +'<button class="ib'+(wfav.w?' on':'')+'" data-later="'+esc(w.i)+'" aria-label="قائمتي">'+BOOK+'</button></div></div>';
   host.innerHTML=h; try{ paintAllQA() }catch(e){} try{ ctypaint(); apaint(); fpaint() }catch(e){}
   try{ czRatLazy(w.i) }catch(e){}
   try{ crewPaint(w.i) }catch(e){}
@@ -7092,6 +7099,9 @@ function mylSave(){ try{ localStorage.setItem(MYLK,JSON.stringify(MYL)) }catch(e
 function mylGet(id){ for(var i=0;i<MYL.length;i++){ if(MYL[i].id===id) return MYL[i] } return null }
 function mylCreate(name,desc){
   var n=String(name||'').trim().slice(0,60); if(!n) return null;
+  /* RULE (١٥ ديسمبر): الوصف كان بيترمي لو الدالة اتنادت من غير الوسيط التاني — بنقراه من
+     الفورم نفسه كمان، فمفيش مسار بيفقد الوصف. */
+  if(desc===undefined||desc===null){ var _d=document.getElementById('mylDesc')||document.getElementById('mylDesc2'); desc=_d?_d.value:'' }
   var dsc=String(desc||'').trim().slice(0,200);
   var L={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:n,d:dsc,items:[],ts:Date.now()};
   MYL.unshift(L); mylSave(); mylPush(L); return L;
@@ -7131,7 +7141,12 @@ function listsLoad(cb){
     .catch(function(){ ELISTS=[] })
     .then(function(){ build(); var q=LQUE; LQUE=null; (q||[]).forEach(function(f){ f&&f() }) });
 }
-function lposter(id){ try{ var h=window.wfind?wfind(id):null; return (h&&h.w&&h.w.u)||null }catch(e){ return null } }
+function lposter(id){
+  /* RULE (١٥ ديسمبر): العمل الأجنبي في القايمة كان بيطلع بحرف بدل البوستر — البوستر موجود
+     عندنا تحت foreign/posters/<Qid>.webp، فبنرجّعه هنا و lpic بيمرّره على AZ(). */
+  if(/^Q\d+$/.test(String(id))) return 'foreign/posters/'+id+'.webp';
+  try{ var h=window.wfind?wfind(id):null; return (h&&h.w&&h.w.u)||null }catch(e){ return null }
+}
 function lpic(it){ if(!it) return null; var p=it.p; if(typeof p==='string'&&p){ if(/^https?:/i.test(p)) return AZ(p); if(/^(p|a|alb|foreign)\//.test(p)) return AZ(p); return p } return lposter(it.i) }
 function listsIndex(){
   var host=document.getElementById('lgrid'); if(!host) return;
@@ -7191,7 +7206,7 @@ function mylPicker(workId){
     for(var i=0;i<MYL.length;i++){ var L=MYL[i], on=L.items.indexOf(workId)>=0;
       h+='<div class="mylrow" data-myltoggle="'+esc(L.id)+'"><span dir="auto">'+esc(L.t)+'</span><b class="'+(on?'on':'')+'">'+(on?'✓':'＋')+'</b></div>';
     }
-    h+='<div style="display:flex;gap:8px;margin-top:12px"><input id="mylName2" maxlength="60" placeholder="اسم قائمة جديدة" autocomplete="off" style="flex:1;min-width:0;background:#0f141d;border:1px solid #2b3346;border-radius:10px;padding:10px;color:#e9eef7;font:600 13px Alm,serif"><button id="mylGo2" type="button" style="background:#e8b64a;color:#1b1f2a;border:0;border-radius:10px;padding:10px 14px;font:800 13px Alm,serif;cursor:pointer">اعمل</button></div>'
+    h+='<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><input id="mylName2" maxlength="60" placeholder="اسم قائمة جديدة" autocomplete="off" style="width:100%;background:#0f141d;border:1px solid #2b3346;border-radius:10px;padding:10px;color:#e9eef7;font:600 13px Alm,serif"><div style="display:flex;gap:8px"><input id="mylDesc2" maxlength="200" placeholder="وصف (اختياري)" autocomplete="off" style="flex:1;min-width:0;background:#0f141d;border:1px solid #2b3346;border-radius:10px;padding:10px;color:#e9eef7;font:600 13px Alm,serif"><button id="mylGo2" type="button" style="background:#e8b64a;color:#1b1f2a;border:0;border-radius:10px;padding:10px 14px;font:800 13px Alm,serif;cursor:pointer">اعمل</button></div></div>'
       +'<button id="mylClose" type="button" style="margin-top:10px;width:100%;background:none;border:1px solid #3a4358;color:#c9cfdb;border-radius:10px;padding:10px;font:700 13px Alm,serif;cursor:pointer">خلصت</button></div>';
     ov.innerHTML=h;
     ov.querySelectorAll('[data-myltoggle]').forEach(function(r){
@@ -7205,7 +7220,8 @@ function mylPicker(workId){
     var cl=document.getElementById('mylClose'); if(cl) cl.onclick=function(){ ov.remove(); try{ listsIndex() }catch(e){} };
     var g2=document.getElementById('mylGo2');
     if(g2) g2.onclick=function(){
-      var i2=document.getElementById('mylName2'), L=mylCreate(i2?i2.value:'');
+      var i2=document.getElementById('mylName2'), d2=document.getElementById('mylDesc2');
+      var L=mylCreate(i2?i2.value:'', d2?d2.value:'');
       if(!L){ if(i2) i2.focus(); return }
       mylToggle(L.id, workId); draw();
       try{ window.czSocial&&window.czSocial.toast('اتعملت «'+L.t+'» واتضاف ليها العمل') }catch(e){}
@@ -7281,7 +7297,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-14-34"></script>
+<script type="module" src="social.js?v=2026-12-14-35"></script>
 <script type="module" src="community.js?v=2026-12-14-4"></script>
 <script type="module" src="notifications.js?v=2026-12-14-3"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
