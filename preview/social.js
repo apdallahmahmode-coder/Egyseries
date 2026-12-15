@@ -571,6 +571,7 @@ async function onUser(u) {
   S.libLoaded = false;
   S.libPullComplete = null;
   if (!u) {
+    try { if (window.czListsIdentity) window.czListsIdentity(acctFlag()&&!S.signingOut&&!S.gone?null:"local") } catch (e) {}
     /* فشل استرجاع الجلسة مش زي تسجيل خروج: لو العلامة موجودة والمستخدم ماطلبش خروج،
        بنقول «تعذر تحميل حسابك» مع إعادة محاولة — عمرها ما تقول «سجّل دخولك». */
     if (acctFlag() && !S.signingOut && !S.gone && !(S.authTries > 0)) {
@@ -596,6 +597,10 @@ async function onUser(u) {
   /* RULE (مراجعة): شريط «مكتبتك على الجهاز بس» كان بيفضل ظاهر بعد تسجيل الدخول — بيتشال هنا */
   try { const _sb = document.getElementById("czSignBar"); if (_sb) _sb.remove(); } catch (e) {}
   S.gone = false; S.delAsk = false;
+  try {
+    if (wasWiped(u.uid)) { if (window.czListsIdentity) window.czListsIdentity(null); }
+    else if (window.czListsPull) window.czListsPull(u.uid);
+  } catch (e) {}
   /* RULE (١٥ ديسمبر b472، من قراءة الكونسول): `d` كان معرّف بـlet **جوه** الـtry، والسطور اللي
      بعد الـtry (applyLibMap و czApplyRemote) بتقراه — فكان بيرمي ReferenceError: d is not defined
      والـcatch بيلقطه، يعني مكتبة الحساب عمرها ما كانت بتتطبّق على الجهاز، وكل اللي بعد السطر ده
@@ -659,7 +664,6 @@ async function onUser(u) {
   /* b481: حساب اتمسح قبل كده ممنوع يستقبل نسخة محلية تانية — دي كانت بترجّع البيانات */
   if (wasWiped(u.uid) && !_srvLib) {
     libWipeLocal(); libSetOwner(u.uid); profReset();
-    try { if (window.czListsReset) window.czListsReset() } catch (e) {}
   }
   if (_srvLib) {
     if (!_mine) libWipeLocal();
@@ -739,8 +743,6 @@ async function onUser(u) {
      وعدّادات صفر وهو داخل بالفعل. الحالة بقت صريحة: لحد ما مكتبته تتحل، الشاشة بتقول
      «بنجيب بياناتك» مش صفر — والقراءة لو فشلت بتتحول لحالة خطأ مع إعادة محاولة. */
   S.libLoaded = true;
-  /* b475: قوائم المستخدم تتنزّل من users/<uid>/lists بعد ما الحساب يتحل */
-  try { if (window.czListsPull) window.czListsPull(u.uid) } catch (e) {}
   try { if (typeof window.libRender === "function") window.libRender(); } catch (e) {}
   renderAcct();
   profRender();
@@ -973,7 +975,7 @@ function acctSignOut() {
   /* b474: المكتبة المحلية تتشال عند الخروج (محفوظة على السيرفر تحت صاحبها) والملك يرجع فاضي،
      فاللي يدخل بعد كده مايشوفهاش. */
   try { libWipeLocal(); libSetOwner(""); S.libOther = false } catch (e) {}
-  try { if (window.czListsReset) window.czListsReset() } catch (e) {}
+  try { if (window.czListsIdentity) window.czListsIdentity("local") } catch (e) {}
   S.libIncomplete = false;
   S.user = null; S.nick = ""; S.auth = "out"; S.authTries = 0;
   try { if (S.au) fb().then(function (au) { return au.signOut(S.au) }).catch(function () {}) } catch (e) {}
@@ -1157,7 +1159,7 @@ async function deleteMyData() {
   try { libWipeLocal() } catch (e) {}
   try { libSetOwner("") } catch (e) {}
   try { profReset() } catch (e) {}
-  try { if (window.czListsReset) window.czListsReset() } catch (e) {}
+  try { if (window.czListsForget) window.czListsForget(uid) } catch (e) {}
   try { localStorage.removeItem("cz_user_v1") } catch (e) {}
   try { localStorage.setItem(WIPED, uid) } catch (e) {}
   S.gone = true;
@@ -2922,7 +2924,7 @@ window.czSocial = {
   acctFlag: acctFlag,
   signOut: acctSignOut,
   rvCacheDrop: rvCacheDrop,
-  fsDecFields: fsDecFields, fsReq: fsReq,
+  fsDecFields: fsDecFields, fsFields: fsFields, fsReq: fsReq,
   libOwner: libOwner, libSetOwner: libSetOwner, libHasData: libHasData, libWipeLocal: libWipeLocal,
   profOwner: profOwner, profSetOwner: profSetOwner, profMayPush: profMayPush,
   watchedGate,

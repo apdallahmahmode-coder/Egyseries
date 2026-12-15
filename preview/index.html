@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b526';
+var BUILD='2026-12-15b527';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -600,6 +600,7 @@ body[data-view="person"] .wrap.home{display:none}
 .ncd{font:400 11px Alm,sans-serif;color:#a49c90;margin-top:3px} #cnow .ncd{display:none}
 .qa{display:flex;gap:5px;margin-top:6px}
 .qa button{width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#cfc7b8;font-size:12px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.mylsync{grid-column:1/-1;color:#b3b9c6;font-size:12px;margin:0 0 8px;line-height:1.6}.mylsync:empty{display:none}.mylsync button{margin-inline-start:8px}.mylsync button[hidden]{display:none}
 .qa button.on{background:linear-gradient(180deg,#e8c274,#c69b45);border-color:transparent;color:#1a1408}
 .qa button i{font-style:normal;font-size:9px;margin-inline-start:1px}
 .fc .qa{justify-content:center;margin-top:auto;padding-top:5px}
@@ -7408,62 +7409,85 @@ function arWorks(a,cb){
 document.addEventListener('click',function(e){var q=e.target.closest&&e.target.closest('.qt[data-bm]'); if(!q) return; var m=q.getAttribute('data-bm'); setTimeout(function(){ var b=document.querySelector('#bseg button[data-b="'+m+'"]'); if(b) b.click() },60) });
 </script>
 
+<script src="list-store.js?v=1"></script>
 <script>
 /* ---------- قوائم وترشيحات: lists.json ---------- */
 var LISTS=null, LQUE=null, LCUR=null, ELISTS=null;
 
-/* ---------------- قوائم المستخدم ----------------
-   RULE (١٥ ديسمبر): المستخدم كان ملقاش أي طريقة يعمل قائمة بنفسه — صفحة «قوائم وترشيحات»
-   كانت بتعرض قوائم المحرر بس. دلوقتي فيه «قائمة جديدة» + إضافة أي عمل لأي قائمة من صفحته،
-   والقائمة بتتحفظ على الجهاز أول (cz_mylists_v1) وبتتبعت لنسخة الحساب على السيرفر. */
-var MYLK='cz_mylists_v1', MYL=[];
-try{ MYL=JSON.parse(localStorage.getItem(MYLK)||'[]')||[] }catch(e){ MYL=[] }
-function mylSave(){ try{ localStorage.setItem(MYLK,JSON.stringify(MYL)) }catch(e){} }
+/* The current view is tied to exactly one local owner. A pending login has no view. */
+var MYL=[], MYSTORE=window.CzListStore.create(localStorage,function(rows){ MYL=rows; mylPaintStatus() });
+function mylText(){
+  if(MYSTORE.warning())return 'ماقدرناش نحفظ التغيير على الجهاز. متقفلش الصفحة قبل ما تحاول تاني.';
+  var p=MYSTORE.phase();
+  if(p==='hidden')return 'بنستنى تأكيد الحساب قبل ما نعرض القوايم.';
+  if(p==='loading')return 'بنحمّل قوايم حسابك…';
+  if(p==='pending')return 'القوايم محفوظة على الجهاز. بنزامن مع حسابك…';
+  if(p==='local-only')return 'مزامنة القوايم غير متاحة. أي نسخة على الجهاز لسه محفوظة.';
+  if(p==='conflict')return 'في اختلاف بين نسخة الجهاز ونسخة الحساب. ما استبدلناش أي نسخة.';
+  if(p==='synced')return 'قوايمك متزامنة مع الحساب.';
+  return p==='local'?'قوايمك محفوظة على الجهاز بس.':'';
+}
+function mylStatusHTML(){ return '<p class="mylsync" role="status"><span data-mylstatus>'+esc(mylText())+'</span><button class="btn2" type="button" data-mylretry hidden>حاول تاني</button></p>' }
+function mylPaintStatus(){
+  document.querySelectorAll('[data-mylstatus]').forEach(function(x){x.textContent=mylText()});
+  var retry=MYSTORE&&MYSTORE.owner()&&['local-only','conflict'].includes(MYSTORE.phase());
+  document.querySelectorAll('[data-mylretry]').forEach(function(x){ x.hidden=!retry });
+}
+function mylIdentity(owner){
+  owner=owner||null;
+  if(MYSTORE.owner()!==owner){
+    var prev=LCUR&&LCUR.mine;
+    MYL=[]; MYSTORE.open(owner);
+    ['mylAdd','mylPick','czUndo'].forEach(function(id){var el=document.getElementById(id);if(el)el.remove()});
+    if(prev){ LCUR=null; var h=document.getElementById('listOne'); if(h)h.textContent=''; go('lists') }
+  }
+  try{ listsIndex() }catch(e){}
+}
+function mylCanEdit(){
+  if(MYSTORE.owner())return true;
+  toast('استنى لما الحساب يجهز.');return false;
+}
 function mylGet(id){ for(var i=0;i<MYL.length;i++){ if(MYL[i].id===id) return MYL[i] } return null }
 function mylCreate(name,desc){
-  var n=String(name||'').trim().slice(0,60); if(!n) return null;
-  /* RULE (١٥ ديسمبر): الوصف كان بيترمي لو الدالة اتنادت من غير الوسيط التاني — بنقراه من
-     الفورم نفسه كمان، فمفيش مسار بيفقد الوصف. */
-  if(desc===undefined||desc===null){ var _d=document.getElementById('mylDesc')||document.getElementById('mylDesc2'); desc=_d?_d.value:'' }
-  var dsc=String(desc||'').trim().slice(0,200);
-  var L={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:n,d:dsc,items:[],ts:Date.now()};
-  MYL.unshift(L); mylSave(); mylPush(L); return L;
+  var n=String(name||'').trim().slice(0,60); if(!n||!mylCanEdit()) return null;
+  if(desc===undefined||desc===null){var el=document.getElementById('mylDesc')||document.getElementById('mylDesc2');desc=el?el.value:''}
+  var L={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),t:n,d:String(desc||'').trim().slice(0,200),items:[],ts:Date.now()};
+  MYL.unshift(L); mylPush(L); return L;
 }
 function mylToggle(id,workId){
-  var L=mylGet(id); if(!L) return false;
-  var i=L.items.indexOf(workId), on=false;
-  if(i>=0) L.items.splice(i,1); else { L.items.push(workId); on=true }
-  L.ts=Date.now(); mylSave(); mylPush(L); return on;
+  var L=mylGet(id); if(!L||!mylCanEdit())return null;
+  var i=L.items.indexOf(workId), on=i<0;
+  if(on)L.items.push(workId);else L.items.splice(i,1);
+  L.ts=Date.now();mylPush(L);return on;
 }
-function mylDel(id){ MYL=MYL.filter(function(x){ return x.id!==id }); mylSave(); }
-/* RULE (١٥ ديسمبر b475، من مراجعة عبدالله): القوائم كانت بتترفع للسيرفر ومبتنزلش تاني،
-   فورقة «＋ قائمة» كانت بتقول «لسه مفيش قوائم» حتى لو المستخدم عنده ١٦ قائمة.
-   دلوقتي ليها مالك زي المكتبة (cz_lists_owner) وبتتنزّل من users/<uid>/lists عند الدخول. */
-var LOWN='cz_lists_owner';
-function lOwner(){ try{ return localStorage.getItem(LOWN)||'' }catch(e){ return '' } }
-function lSetOwner(v){ try{ if(v) localStorage.setItem(LOWN,String(v)); else localStorage.removeItem(LOWN) }catch(e){} }
-function mylReset(){ MYL=[]; try{ mylSave() }catch(e){} lSetOwner(''); try{ listsIndex() }catch(e){} }
+function mylDel(id){return MYSTORE.hide(id)}
+function mylPush(L){return MYSTORE.update(L)}
 function mylPull(uid){
-  if(!uid) return;
-  if(lOwner() && lOwner()!==uid && lOwner()!=='local'){ MYL=[]; mylSave(); }
-  lSetOwner(uid);
   var M=window.czSocial;
-  if(!M||!M.fsReq){ try{ listsIndex() }catch(e){} return }
-  M.fsReq('users/'+encodeURIComponent(uid)+'/lists?pageSize=100',{auth:true}).then(function(j){
-    var docs=(j&&j.documents)||[];
-    var byId={}; (MYL||[]).forEach(function(L){ byId[L.id]=L });
-    docs.forEach(function(d){
-      var id=String(d.name||'').split('/').pop(); if(!id) return;
-      var f=(d.fields&&M.fsDecFields)?M.fsDecFields(d.fields):null; if(!f) return;
-      var srv={id:id,t:String(f.t||''),d:String(f.d||''),items:(f.items&&f.items.length)?f.items.slice():[],ts:+f.ts||0};
-      var loc=byId[id];
-      if(!loc){ MYL.push(srv); return }
-      if((srv.ts||0)>(loc.ts||0)){ loc.t=srv.t; loc.d=srv.d; loc.items=srv.items; loc.ts=srv.ts }
-    });
-    mylSave(); try{ listsIndex() }catch(e){}
-  }).catch(function(){ try{ listsIndex() }catch(e){} });
+  if(!uid||!M||!M.user||M.user()?.uid!==uid||!M.fsReq||!M.fsFields)return;
+  mylIdentity(uid);
+  var path='/users/'+encodeURIComponent(uid)+'/lists';
+  return MYSTORE.pull(uid,{
+    current:function(owner){return !!(M.user()&&M.user().uid===owner)},
+    decode:M.fsDecFields,
+    read:function(owner,token){return M.fsReq(path+'?pageSize=100'+(token?'&pageToken='+encodeURIComponent(token):''),{auth:true})},
+    write:function(owner,id,data,base){
+      var mask=['t','d','items','ts'].map(function(k){return 'updateMask.fieldPaths='+k}).join('&');
+      var pre=base?'currentDocument.updateTime='+encodeURIComponent(base):'currentDocument.exists=false';
+      return M.fsReq(path+'/'+encodeURIComponent(id)+'?'+mask+'&'+pre,{auth:true, method:'PATCH', body:{fields:M.fsFields(data)}});
+    }
+  }).then(function(){
+    if(MYSTORE.owner()!==uid)return;
+    listsIndex();
+    if(LCUR&&LCUR.mine&&mylGet(LCUR.id))listOpen(LCUR.id);
+  });
 }
-window.czListsPull=mylPull; window.czListsReset=mylReset;
+window.czListsPull=mylPull;
+window.czListsIdentity=mylIdentity;
+window.czListsForget=function(uid){ MYSTORE.forget(uid); mylIdentity(null) };
+window.czListsExportKey=function(){var owner=MYSTORE.owner();return owner?window.CzListStore.key(owner):null};
+var mylBootOwner='local';try{if(localStorage.getItem('cz_acct_on')==='1')mylBootOwner=null}catch(e){}
+MYSTORE.open(mylBootOwner);
 /* ورقة «أضف عمل» جوه صفحة القائمة — بحث في الكتالوج وضغط يضيف أو يشيل */
 function mylAddSheet(listId){
   var L=mylGet(listId); if(!L) return;
@@ -7510,16 +7534,6 @@ function mylAddSheet(listId){
   document.body.appendChild(ov); draw('');
   try{ if(!(window.FD&&FD.film)){ fload('all',function(){ try{ draw('') }catch(e){} }) } }catch(e){}
 }
-/* القوائم على الجهاز هي المصدر الأول؛ النسخة السحابية بتمشي في نفس مسار المكتبة (REST) */
-function mylPush(L){
-  try{
-    var M=window.czSocial; if(!M||!M.user||!M.user()||!M.fsSave) return;
-    /* b475: نفس قاعدة المكتبة — مفيش رفع على حساب مش مالك القوائم المحلية */
-    var _o=lOwner(); if(_o && _o!=='local' && _o!==M.user().uid) return;
-    if(!_o || _o==='local') lSetOwner(M.user().uid);
-    M.fsSave('users/'+encodeURIComponent(M.user().uid)+'/lists/'+encodeURIComponent(L.id),{t:L.t,items:L.items,ts:L.ts});
-  }catch(e){}
-}
 function mylAsList(L){
   return {id:L.id, t:L.t, d:L.d||'قائمتي', mine:1, items:(L.items||[]).map(function(id){
     /* RULE (١٥ ديسمبر): الأعمال الأجنبية (Q-ids) والأغاني كانت بتظهر في القايمة بالمعرّف
@@ -7554,7 +7568,7 @@ function lpic(it){ if(!it) return null; var p=it.p; if(typeof p==='string'&&p){ 
 function listsIndex(){
   var host=document.getElementById('lgrid'); if(!host) return;
   listsLoad(function(){
-    var h='<div class="lc2 mylnew" id="mylNew"><div class="lcv mylplus"><span>＋</span></div><div class="lt2">قائمة جديدة</div><div class="lc3">اعمل قايمة باسمك وضيف فيها أعمال</div></div>';
+    var h=mylStatusHTML()+'<div class="lc2 mylnew" id="mylNew"><div class="lcv mylplus"><span>＋</span></div><div class="lt2">قائمة جديدة</div><div class="lc3">اعمل قايمة باسمك وضيف فيها أعمال</div></div>';
     var mine=0;
     for(var m0=0;m0<(MYL||[]).length;m0++){ var ML=MYL[m0], mn=(ML.items||[]).length, mpv=[];
       for(var k0=0;k0<ML.items.length&&mpv.length<4;k0++){ var u1=lposter(ML.items[k0]); if(u1) mpv.push(u1) }
@@ -7576,13 +7590,13 @@ function listsIndex(){
          '<div class="ld2">'+esc(L.d||'')+'</div></div>';
     }
     if(!ed.length&&!mine) h+='<div class="wempty">القوائم بتتجهز، ارجع كمان شوية.</div>';
-    host.innerHTML=h;
+    host.innerHTML=h; mylPaintStatus();
     var m=document.getElementById('lmeta'); if(m) m.textContent=(ed.length+mine)+' قائمة · '+(ed.reduce(function(a,x){return a+((x.items||[]).length)},0)+(MYL||[]).reduce(function(a,x){return a+(x.items||[]).length},0))+' عمل';
   });
 }
 /* اسم القائمة الجديدة — فورم جوه الخانة نفسها، مش prompt() */
 function mylNewForm(){
-  var el=document.getElementById('mylNew'); if(!el) return;
+  var el=document.getElementById('mylNew'); if(!el||!mylCanEdit()) return;
   el.innerHTML='<div class="mylform"><input id="mylName" type="text" maxlength="60" placeholder="اسم القائمة" autocomplete="off" enterkeyhint="done">'
     +'<input id="mylDesc" type="text" maxlength="200" placeholder="وصف (اختياري) — يعني إيه القايمة دي" autocomplete="off">'
     +'<div class="mylbtns"><button id="mylGo" type="button">أنشئ</button><button id="mylNo" type="button">إلغاء</button></div></div>';
@@ -7601,19 +7615,20 @@ function mylNewForm(){
 }
 /* ورقة «ضيف لقائمة» من صفحة العمل */
 function mylPicker(workId){
+  if(!mylCanEdit())return;
   var old=document.getElementById('mylPick'); if(old) old.remove();
   var ov=document.createElement('div'); ov.id='mylPick';
   ov.style.cssText='position:fixed;inset:0;z-index:430;background:rgba(8,10,16,.86);display:flex;align-items:flex-end;justify-content:center';
   function draw(){
     var h='<div style="background:#161b26;border:1px solid #2b3346;border-radius:16px 16px 0 0;width:100%;max-width:520px;padding:14px 14px 18px;color:#e9eef7;font-family:Alm,serif;max-height:74vh;overflow:auto">'
-      +'<div style="font:800 15px AlmX,serif;margin-bottom:10px">ضيف لقائمة</div>';
-    if(!MYL.length) h+='<div style="font-size:13px;color:#9aa3b5;margin:0 0 10px">لسه مفيش قوائم — اعمل واحدة من تحت.</div>';
+      +'<div style="font:800 15px AlmX,serif;margin-bottom:10px">ضيف لقائمة</div>'+mylStatusHTML();
+    if(!MYL.length && MYSTORE.phase()!=='local-only' && MYSTORE.phase()!=='loading') h+='<div style="font-size:13px;color:#9aa3b5;margin:0 0 10px">لسه مفيش قوائم — اعمل واحدة من تحت.</div>';
     for(var i=0;i<MYL.length;i++){ var L=MYL[i], on=L.items.indexOf(workId)>=0;
       h+='<div class="mylrow" data-myltoggle="'+esc(L.id)+'"><span dir="auto">'+esc(L.t)+'</span><b class="'+(on?'on':'')+'">'+(on?'✓':'＋')+'</b></div>';
     }
     h+='<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><input id="mylName2" maxlength="60" placeholder="اسم قائمة جديدة" autocomplete="off" style="width:100%;background:#0f141d;border:1px solid #2b3346;border-radius:10px;padding:10px;color:#e9eef7;font:600 13px Alm,serif"><div style="display:flex;gap:8px"><input id="mylDesc2" maxlength="200" placeholder="وصف (اختياري)" autocomplete="off" style="flex:1;min-width:0;background:#0f141d;border:1px solid #2b3346;border-radius:10px;padding:10px;color:#e9eef7;font:600 13px Alm,serif"><button id="mylGo2" type="button" style="background:#e8b64a;color:#1b1f2a;border:0;border-radius:10px;padding:10px 14px;font:800 13px Alm,serif;cursor:pointer">اعمل</button></div></div>'
       +'<button id="mylClose" type="button" style="margin-top:10px;width:100%;background:none;border:1px solid #3a4358;color:#c9cfdb;border-radius:10px;padding:10px;font:700 13px Alm,serif;cursor:pointer">خلصت</button></div>';
-    ov.innerHTML=h;
+    ov.innerHTML=h; mylPaintStatus();
     ov.querySelectorAll('[data-myltoggle]').forEach(function(r){
       r.onclick=function(){
         var id=r.getAttribute('data-myltoggle'), on=mylToggle(id,workId);
@@ -7641,19 +7656,20 @@ function mylPicker(workId){
 /* أي زرار «＋ قائمة» في أي صفحة، وأي «×» على قائمة المستخدم */
 document.addEventListener('click',function(e){
   var t=e.target; if(!t||!t.closest) return;
+  var retry=t.closest('[data-mylretry]'); if(retry){ e.preventDefault(); var M=window.czSocial; if(M&&M.user())mylPull(M.user().uid); return; }
   var b=t.closest('[data-myl]'); if(b){ e.preventDefault(); mylPicker(b.getAttribute('data-myl')); return }
   var ad=t.closest('[data-myladd]'); if(ad){ e.preventDefault(); mylAddSheet(ad.getAttribute('data-myladd')); return }
   var d=t.closest('[data-myldel]');
   if(d){ e.preventDefault(); var id=d.getAttribute('data-myldel'), L=mylGet(id);
     if(L&&window.confirm('تمسح قائمة «'+L.t+'»؟ الأعمال نفسها مش هتتأثر.')){
       var _t=L.t;
-      mylDel(id);
+      if(!mylDel(id))return;
       /* b479: بعد المسح ممنوع تفضل صفحة القائمة الممسوحة معروضة */
       try{ if(String((LCUR&&LCUR.id)||'')===String(id)){ LCUR=null } }catch(_e){}
       try{ history.replaceState(null,'','#/lists') }catch(_e){}
       try{ go('lists') }catch(_e){}
       listsIndex();
-      try{ window.czSocial&&window.czSocial.toast('اتمسحت القائمة «'+_t+'»') }catch(_e){}
+      try{ window.czSocial&&window.czSocial.toast('اتشالت «'+_t+'» من قوايم الجهاز') }catch(_e){}
     }
     return;
   }
@@ -7673,7 +7689,7 @@ function listOpen(id){
     if(u0) h+='<div class="lband"><img src="'+esc(u0)+'" alt="" loading="lazy"></div>';
     h+='<div class="ahd"><h1 dir="auto">'+esc(L.t)+'</h1><div class="adate">'+items.length+' عمل</div></div>';
     /* b475: صفحة القائمة بقى فيها مدخل واضح للإضافة وحذف القائمة (لقوايم المستخدم بس) */
-    if(L.mine) h+='<div class="row" style="display:flex;gap:8px;margin:0 0 12px">'
+    if(L.mine) h+=mylStatusHTML()+'<div class="row" style="display:flex;gap:8px;margin:0 0 12px">'
       +'<button class="btn2" data-myladd="'+esc(L.id)+'" style="flex:1">＋ أضف عمل</button>'
       +'<button class="btn2" data-myldel="'+esc(L.id)+'" style="flex:0 0 auto">امسح القائمة</button></div>';
     if(L.d) h+='<p style="font-size:12.5px;line-height:1.95;color:var(--mut);margin:0 0 12px">'+esc(L.d)+'</p>';
@@ -7689,7 +7705,7 @@ function listOpen(id){
          '</div>';
     }
     h+='</div>';
-    host.innerHTML=h;
+    host.innerHTML=h; mylPaintStatus();
     var lbk=host.querySelector('[data-back]'); if(lbk) lbk.addEventListener('click',function(){ back() });
     host.querySelectorAll('[data-lrow]').forEach(function(el){
       el.addEventListener('click',function(){ var it=items[+el.getAttribute('data-lrow')];
@@ -7724,12 +7740,14 @@ function lrowDel(listId, workId){
 }
 function lUndo(listId, snap){
   var old=document.getElementById('czUndo'); if(old) old.remove();
+  var owner=MYSTORE.owner();
   var d=document.createElement('div'); d.id='czUndo'; d.className='czundo';
   d.innerHTML='<span>اتشال من القائمة</span><button type="button">تراجع</button>';
   var t=setTimeout(function(){ try{ d.remove() }catch(e){} },5000);
   d.querySelector('button').onclick=function(){
     clearTimeout(t);
-    var L=mylGet(listId); if(L){ L.items=snap.slice(); L.ts=Date.now(); mylSave(); mylPush(L) }
+    if(MYSTORE.owner()!==owner){d.remove();return;}
+    var L=mylGet(listId); if(L){ L.items=snap.slice(); L.ts=Date.now(); mylPush(L) }
     try{ d.remove() }catch(e){}
     try{ listOpen(listId) }catch(e){}
     try{ listsIndex() }catch(e){}
@@ -7757,7 +7775,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-69"></script>
+<script type="module" src="social.js?v=2026-12-15-70"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
@@ -7810,7 +7828,7 @@ document.addEventListener('click',function(e){
   function el(i){return document.getElementById(i)}
   function collect(){
     var out={};
-    try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(!k) continue; if(PREF.indexOf(k)>=0||/^cz_|^egy_/.test(k)) out[k]=localStorage.getItem(k) } }catch(e){}
+    try{ var listKey=window.czListsExportKey&&window.czListsExportKey(); for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(!k) continue; if(k==='cz_mylists_v1'||k==='cz_lists_owner'||(k.indexOf('cz_mylists_v2_')===0&&k!==listKey))continue; if(PREF.indexOf(k)>=0||/^cz_|^egy_/.test(k)) out[k]=localStorage.getItem(k) } }catch(e){}
     return out;
   }
   function mergeVal(cur,inc){
@@ -7854,6 +7872,8 @@ document.addEventListener('click',function(e){
           if(!d||typeof d!=='object') throw new Error('shape');
           var n=0;
           for(var k in d){ if(!Object.prototype.hasOwnProperty.call(d,k)) continue; if(typeof d[k]!=='string') continue;
+            if(k.indexOf('cz_mylists_v2_')===0 && k!==(window.czListsExportKey&&window.czListsExportKey()))continue;
+            if((k==='cz_mylists_v1'||k==='cz_lists_owner')&&d.cz_lists_owner!==MYSTORE.owner())continue;
             var cur=null; try{ cur=localStorage.getItem(k) }catch(e){}
             try{ localStorage.setItem(k, mergeVal(cur,d[k])); n++ }catch(e){}
           }
