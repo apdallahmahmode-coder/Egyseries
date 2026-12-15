@@ -366,9 +366,7 @@ function profilePayload() {
    بياخد بس الحقول المنشورة أصلًا النهاردة (اسم/صورة/مفضلة) عن طريق `publicPayload`،
    فمفيش أي احتمال يتحط `lib` أو `watched` في مستند عام. مفيش ترحيل جماعي: المستند بيتعمل
    لما صاحب الحساب يحفظ بروفايله أو يفتح بروفايله بنفسه، والباقي بيفضل زي ما هو. */
-const PUBLOG = (window.__pubLog = window.__pubLog || []);
 async function pubProfileSync() {
-  PUBLOG.push("sync:start user=" + !!(S.user) + " db=" + !!(S.db) + " gone=" + !!(S.gone) + " ready=" + !!(S.profReady));
   if (!S.user || !S.db || S.gone) return false;
   /* ممنوع نكتب قبل ما البروفايل يتحمّل: الكتابة بقيم فاضية بتعمل «عضو» فوق اسم المستخدم */
   if (!S.profReady && !S.profSaving) return false;
@@ -377,10 +375,9 @@ async function pubProfileSync() {
     const res = await writePublicProfile({
       setDoc: sdk.setDoc, doc: sdk.doc, db: S.db, serverTimestamp: sdk.serverTimestamp
     }, S.user.uid, { nick: PROF.nick, av: PROF.av, photo: PROF.photo, favs: PROF.favs });
-    PUBLOG.push("sync:res ok=" + !!res.ok + " why=" + (res.why || ""));
     if (!res.ok) { try { console.warn("pubProfileSync rejected:", res.why) } catch (x) {} }
     return !!res.ok;
-  } catch (e) { PUBLOG.push("sync:threw " + (e && (e.code || e.message))); try { console.warn("pubProfileSync threw:", e && (e.code || e.message)) } catch (x) {} return false }
+  } catch (e) { try { console.warn("pubProfileSync threw:", e && (e.code || e.message)) } catch (x) {} return false }
 }
 /* إنشاء كسول: لو مفيش مستند عام بنعمله من الحقول المنشورة أصلًا، ولو موجود مابنتلمسش.
    بتتنادى أول دخول (من غير ما المستخدم يعمل أي حاجة) وبعد حفظ البروفايل وبفتح البروفايل نفسه. */
@@ -393,8 +390,7 @@ async function pubProfileEnsure() {
   try {
     const j = await readPublicProfile(function (path) { return fsReq(path, { timeout: FS_T }) }, uid);
     d = (j && j.fields) ? (fsDecFields(j.fields) || {}) : null;
-    PUBLOG.push("ensure:uid=" + uid.slice(0, 6) + " exists=" + !!d);
-  } catch (e) { PUBLOG.push("ensure:readthrew " + (e && (e.code || e.message))); return false }
+  } catch (e) { return false }
   if (!d) return pubProfileSync();
   /* المستند موجود: بنقارنه بالحقول المنشورة محليًا. لو مختلف (اسم قديم أو مفضلة قديمة)
      بنحدّثه؛ لو مطابق مابنلمسوش. المقارنة بعد تحميل البروفايل، مش قبله. */
@@ -405,7 +401,6 @@ async function pubProfileEnsure() {
       && ((typeof d.av === "number" ? d.av : 0) === want.av)
       && String(d.photo || "") === String(want.photo || "")
       && FAVKINDS.every(k => String(df[k] || "") === String(wf[k] || ""));
-    PUBLOG.push("ensure:same=" + same);
     if (same) return false;
   } catch (e) {}
   return pubProfileSync();
