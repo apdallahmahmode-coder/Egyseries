@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b446';
+var BUILD='2026-12-15b447';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4520,9 +4520,11 @@ function libRender(){
     var tile=function(n,lab){ return '<div style="flex:1 1 0;min-width:0;background:#283042;border:1px solid #3a4358;border-radius:14px;padding:12px 6px;text-align:center">'
       +'<div style="font-size:20px;font-weight:800;color:#e8b64a;line-height:1.15">'+n+'</div>'
       +'<div style="font-size:11px;color:#b3b9c6;margin-top:5px;white-space:nowrap">'+lab+'</div></div>' };
-    if(_acs==='pending'&&!ids.length){
-      /* لا صفر ولا «سجّل دخولك» وانت مسجّل — بنقول بنجيب بياناتك */
-      st.innerHTML='<div style="background:#283042;border:1px solid #3a4358;border-radius:14px;padding:14px;margin:12px 0 8px;text-align:center;font:700 12.5px Alm,sans-serif;color:#cfd6e4">بنجيب بياناتك من حسابك…</div>';
+    if((_acs==='pending'||_acs==='error')&&!ids.length){
+      /* لا صفر ولا «سجّل دخولك» وانت مسجّل — بنقول بنجيب بياناتك، ولو القراءة فشلت بنقول كده
+         بدل ما نكتب أصفارًا مش مؤكدة (الشكوى كانت: عدّادات كلها صفر وحسابه موجود). */
+      st.innerHTML='<div style="background:#283042;border:1px solid #3a4358;border-radius:14px;padding:14px;margin:12px 0 8px;text-align:center;font:700 12.5px Alm,sans-serif;color:#cfd6e4">'
+        +(_acs==='error'?'مش قادرين نجيب بياناتك دلوقتي — جرّب «إعادة المحاولة» في حسابي':'بنجيب بياناتك من حسابك…')+'</div>';
     } else {
       st.innerHTML='<div style="display:flex;gap:8px;margin:12px 0 8px">'+tile(cW,'قائمتي')+tile(cH,'شاهدته')+tile(cR,'تقييماتي')+tile(cL,'المفضلة')+'</div>';
       /* RULE: بلوك واحد بس لإحصائيات المتابعة — اللي تحت ده هو الوحيد (مفيش شرايط مكررة). */
