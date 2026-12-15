@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b544';
+var BUILD='2026-12-15b545';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -8942,4 +8942,96 @@ document.addEventListener('click',function(e){
 })();
 </script>
 
+
+<!-- b545: صندوق البلاغات الخاص بالمشرف (قراءة فقط) -->
+<style>
+#czReps{position:fixed;inset:0;z-index:99991;background:#161a24;color:#fff;display:none;flex-direction:column}
+#czReps.on{display:flex}
+#czReps .rh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #2a3345;background:#1b2130;position:sticky;top:0}
+#czReps .rh b{font:800 15px Alm,sans-serif;flex:1}
+#czReps .rh button{font:700 12.5px Alm,sans-serif;border-radius:10px;padding:9px 14px;border:1px solid #38425a;background:#232c3d;color:#e8e2d6}
+#czReps .rb{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}
+#czReps .rn{font:600 11.5px Alm,sans-serif;color:#a49c90;line-height:1.7}
+#czReps .rr{border:1px solid #2a3345;border-radius:12px;background:#1b2130;padding:10px 12px}
+#czReps .rt{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+#czReps .rt .ty{font:800 11px Alm,sans-serif;color:#e8b64a;background:rgba(232,182,74,.12);border:1px solid rgba(232,182,74,.35);border-radius:999px;padding:3px 9px}
+#czReps .rt .ti{font:800 13px Alm,sans-serif;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#czReps .rt .tm{font:600 10.5px Alm,sans-serif;color:#8b93a5}
+#czReps .rx{font:400 12.5px/1.8 Alm,sans-serif;color:#dde3ee;white-space:pre-wrap;word-break:break-word}
+#czReps .ry{font:600 11px Alm,sans-serif;color:#8b93a5;margin-top:6px}
+#czReps a.ti{color:#f2f5fa;text-decoration:none}
+</style>
+<div id="czReps" aria-hidden="true">
+  <div class="rh"><b>البلاغات</b><button id="czRepsX" type="button">إغلاق</button></div>
+  <div class="rb" id="czRepsBd"></div>
+</div>
+<script>
+/* RULE (b545): صندوق بلاغات خاص بالمشرف المعيّن — قراءة فقط.
+   - مفيش أي كتابة: لا حذف ولا تغيير حالة (ده محتاج صلاحية زيادة، ومالوش لازمة دلوقتي).
+   - غير المشرف مابيشوفش الواجهة ولا بيتعمل أي قراءة أصلًا (البوابة قبل أي طلب).
+   - الراوت التجريبي #/reports-demo بيرسم بلاغات وهمية محلية بس، ومابيلمسش قاعدة الإنتاج.
+   - مفيش عرض لـuid صاحب البلاغ ولا أي معرّف شخصي؛ اللي يظهر: النوع، اسم العمل، السنة، النص، الوقت. */
+(function(){
+  var ADMIN='mJXpoeeRRBeNkTW6Q3DX4Npfl833';
+  function uid(){ try{ var u=window.czSocial&&window.czSocial.user&&window.czSocial.user(); return (u&&u.uid)||'' }catch(e){ return '' } }
+  function isAdm(){ return uid()===ADMIN }
+  function el(i){ return document.getElementById(i) }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] }) }
+  function when(ts){ if(!ts) return ''; var d=Math.floor((Date.now()-ts)/60000);
+    if(d<1) return 'دلوقتي'; if(d<60) return 'قبل '+d+' دقيقة';
+    var h=Math.floor(d/60); if(h<24) return 'قبل '+h+' ساعة';
+    var dd=Math.floor(h/24); return 'قبل '+dd+' يوم' }
+  var DEMO=[
+    {type:'سنة',workId:'',title:'عمل تجريبي أ',year:'١٩٩٩',text:'بلاغ تجريبي للاختبار فقط — مش بيانات حقيقية.',at:Date.now()-3600000},
+    {type:'رابط',workId:'',title:'عمل تجريبي ب',year:'٢٠٠١',text:'بلاغ تجريبي تاني — رابط وهمي مش موجود.',at:Date.now()-86400000},
+    {type:'بوستر',workId:'',title:'عمل تجريبي ج',year:'',text:'بلاغ تجريبي تالت لاختبار الشكل بس.',at:Date.now()-259200000}
+  ];
+  function close(){ var o=el('czReps'); if(o){ o.classList.remove('on'); o.setAttribute('aria-hidden','true') } }
+  function open(list,note){
+    var o=el('czReps'), b=el('czRepsBd'); if(!o||!b) return;
+    var h='';
+    if(note) h+='<div class="rn">'+esc(note)+'</div>';
+    if(!list.length && !note) h+='<div class="rn">مفيش بلاغات جديدة دلوقتي.</div>';
+    list.forEach(function(r){
+      var t=r.title? (r.workId? '<a class="ti" href="#/w/'+esc(r.workId)+'">'+esc(r.title)+'</a>' : '<span class="ti">'+esc(r.title)+'</span>') : '<span class="ti">(من غير اسم عمل)</span>';
+      h+='<div class="rr"><div class="rt"><span class="ty">'+esc(r.type||'تاني')+'</span>'+t+'<span class="tm">'+esc(when(r.at))+'</span></div>'
+        +'<div class="rx">'+esc(r.text||'')+'</div>'
+        +(r.year?'<div class="ry">السنة في البلاغ: '+esc(r.year)+'</div>':'')+'</div>';
+    });
+    b.innerHTML=h; o.classList.add('on'); o.setAttribute('aria-hidden','false');
+  }
+  function load(){
+    var a=window.czSocial; if(!a||!a.fsReq) return Promise.reject(new Error('no-api'));
+    return a.fsReq('/reports?pageSize=40').then(function(j){
+      var docs=(j&&j.documents)||[];
+      return docs.map(function(d){
+        var f=(a.fsDecFields? a.fsDecFields(d.fields||{}) : {}) || {};
+        return {type:f.type||'تاني', workId:f.workId||'', title:f.title||'', year:f.year||'', text:f.text||'',
+                status:f.status||'', at:d.createTime?Date.parse(d.createTime):0}
+      }).filter(function(r){ return r.status!=='deleted' }).sort(function(x,y){ return (y.at||0)-(x.at||0) });
+    });
+  }
+  function openLive(){ open([], 'بيتحمّل…'); load().then(function(l){ open(l) }).catch(function(){ open([], 'مش قادر أقرأ البلاغات دلوقتي. جرّب تاني بعد شوية.') }) }
+  function mountBtn(){
+    var host=el('czAcct'); if(!host||!isAdm()||host.querySelector('#czRepsGo')) return;
+    var b=document.createElement('button'); b.id='czRepsGo'; b.type='button'; b.className='btn2'; b.textContent='البلاغات';
+    b.onclick=openLive; host.appendChild(b);
+  }
+  function route(){
+    var h=(location.hash||'').replace(/^#\/?/,'').toLowerCase();
+    if(h==='reports'){ if(!isAdm()) return true; openLive(); return true }
+    if(h==='reports-demo'){ open(DEMO,'ده عرض تجريبي ببلاغات وهمية محلية — مفيش أي قراءة من قاعدة الإنتاج.'); return true }
+    return false
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var x=el('czRepsX'); if(x) x.onclick=close;
+    try{ var host=el('czAcct'); if(host) new MutationObserver(mountBtn).observe(host,{childList:true}) }catch(e){}
+    try{ new MutationObserver(function(){ if(document.body.getAttribute('data-view')==='account') mountBtn() }).observe(document.body,{attributes:true,attributeFilter:['data-view']}) }catch(e){}
+    mountBtn(); setTimeout(mountBtn,1500); setTimeout(mountBtn,4000);
+    route();
+  });
+  window.addEventListener('hashchange',function(){ route() });
+  window.addEventListener('keydown',function(e){ if(e.key==='Escape') close() });
+})();
+</script>
 </body></html>
