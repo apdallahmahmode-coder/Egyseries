@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b464';
+var BUILD='2026-12-15b465';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1387,6 +1387,10 @@ body.an #anseg{display:flex}body.an #angch{display:flex;gap:6px;overflow-x:auto;
 .anb{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#232b3b;border:1px solid rgba(58,67,88,.9);box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .anb img{width:100%;height:100%;object-fit:cover;display:block}
 .ant{font-size:13px;margin-top:6px;font-weight:700;line-height:1.35}
+/* RULE (١٥ ديسمبر، من مراجعة b464): العنوان الطويل كان بيمدّ الكارت ٤ سطور والصفوف مش مستوية.
+   سطرين بس + قصّ، وارتفاع ثابت عشان كل الكروت في الصف تبقى بنفس الطول. */
+.fc.anc .ant{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.7em}
+.fc.anc .ant2{min-height:1.4em}
 .ant2{font-size:11px;color:var(--mut);direction:ltr;text-align:right;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ang{font-size:11px;color:var(--mut);margin-top:2px}
 .antc{width:100%;height:100%;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;color:#f0e2b6;font-family:Georgia,serif}
@@ -6451,6 +6455,10 @@ function ancover(x){
   return '<div class="antc" style="background:linear-gradient(160deg,hsl('+h+',40%,26%),hsl('+((h+38)%360)+',48%,13%))">'+
     '<b dir="auto">'+esc(t)+'</b>'+(o?'<span dir="ltr">'+esc(o)+'</span>':'')+'<em>'+esc(String(y))+'</em><i></i></div>';
 }
+/* RULE (١٥ ديسمبر): الخانة ٨ في فهرس الأنمي هي العنوان العربي. الشارد (f/<n>.json) مش دايماً
+   فيه ar، فبنرجع للفهرس بدل ما نعرض الإنجليزي في واجهة عربية. */
+function anIdxRow(id){ try{ var a=(AN.idx&&AN.idx.films)||[]; for(var i=0;i<a.length;i++){ if(a[i][0]===id) return a[i] } }catch(e){} return null }
+function anAr(id){ var r=anIdxRow(id); return (r&&r[7])||'' }
 function ancard(x){
   var ar=x[7]||'',t=x[1]||'';
   return '<div class="fc anc" data-anf="'+esc(x[0])+'"><div class="anb">'+(anpost(x,1)||ancover(x))+'</div>'+
@@ -6521,7 +6529,7 @@ function anwork(id,keep){
   go('work'); window.scrollTo(0,0);
   anshard('f',id,function(f){
     if(!f){ host.innerHTML='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>العمل</h1></div><div class="wempty">مش لاقيين العمل ده.</div>'; return }
-    var isS=f.k==='series',ar=f.ar||'',h='';
+    var isS=f.k==='series',ar=f.ar||anAr(id)||'',h='';
     h+='<div class="archhd"><div class="backb" data-anback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
     h+='<div class="wph anwph"><div class="wpcol"><div class="wpost">'+(f.po?'<img src="anime/'+esc(f.po)+'" alt="">':ancover([f.id,f.t,f.y,f.k,0,['JP'],0,ar]))+'</div></div>'+
       '<div class="whead">'+(ar?'<h1 dir="auto">'+esc(ar)+'</h1><div class="analt" dir="ltr">'+esc(f.t)+'</div>':'<h1 dir="ltr" style="text-align:right">'+esc(f.t)+'</h1>')+
@@ -6560,7 +6568,7 @@ function anperson(id){
     var fl=p.fl||[],rows='';
     for(var i=0;i<fl.length;i++){
       var r=fl[i],roles=String(r[3]||'').split('').map(function(c){ return ANRN[c]||'' }).filter(Boolean).join('، ');
-      rows+='<div class="arow" data-anf="'+esc(r[0])+'"><span class="at2" dir="ltr">'+esc(r[1])+'</span><span class="ay">'+esc(String(r[2]||''))+'</span><span class="fxr">'+esc(roles)+(r[4]==='film'?' · فيلم':'')+'</span></div>';
+      rows+='<div class="arow" data-anf="'+esc(r[0])+'"><span class="at2" dir="auto">'+esc(anAr(r[0])||r[1])+'</span><span class="ay">'+esc(String(r[2]||''))+'</span><span class="fxr">'+esc(roles)+(r[4]==='film'?' · فيلم':'')+'</span></div>';
     }
     if(rows) h+='<div class="agrp"><div class="agh"><h2>الأعمال</h2><span class="agc">'+fl.length+'</span></div>'+rows+'</div>';
     else h+='<div class="agrp"><div class="wempty">مفيش أعمال مسجّلة للفنان ده.</div></div>';
