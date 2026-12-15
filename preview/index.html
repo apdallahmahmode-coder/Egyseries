@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-14b440';
+var BUILD='2026-12-14b441';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -904,6 +904,10 @@ body.fx #fgch{display:none!important}
 .mylbtns button{flex:1;border-radius:10px;padding:9px;font:800 12.5px Alm,serif;cursor:pointer}
 .mylbtns button#mylGo{background:#e8b64a;color:#1b1f2a;border:0}
 .mylbtns button#mylNo{background:none;border:1px solid #3a4358;color:#c9cfdb}
+.skl,.skl2{display:inline-block;background:linear-gradient(90deg,#232b3a 25%,#2e3849 37%,#232b3a 63%);background-size:400% 100%;animation:czsk 1.4s ease infinite;border-radius:6px}
+.skl{width:120px;height:12px;vertical-align:middle}
+.skl2{width:34px;height:34px;border-radius:8px}
+@keyframes czsk{0%{background-position:100% 0}100%{background-position:0 0}}
 .qshold{font:600 11.5px Alm,serif;color:#c9cfdb;background:rgba(232,182,74,.08);border:1px solid rgba(232,182,74,.25);border-radius:10px;padding:8px 10px;margin-bottom:8px;line-height:1.7}
 .mylrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 4px;border-bottom:1px solid #232b3a;font:600 13.5px Alm,serif;cursor:pointer}
 .mylrow b{color:#e8b64a;font:800 15px Alm,serif}
@@ -7127,6 +7131,9 @@ function mylAsList(L){
     var t='', y='';
     try{ var f=window.wfind?wfind(id):null, w=f&&(f.w||f); if(w){ t=w.t||''; y=w.y||'' } }catch(e){}
     if(!t){ try{ var r=window.libResolve?libResolve(id):null; if(r&&r.x){ t=r.x.t||''; y=r.x.y||'' } else if(r&&r.t){ t=r.t } }catch(e){} }
+    /* RULE (١٥ ديسمبر): لو العمل الأجنبي لسه مش محلول (الفهرس لسه ماجاش) منكتبش الـid ولا
+       «؟» — بنسيب مكان الاسم skeleton لحد ما يجي. */
+    if(!t && /^Q\d+$/.test(String(id))) return {i:id,t:'',y:'',sk:1};
     if(!t) t=String(id);
     return {i:id,t:t,y:y};
   })};
@@ -7261,8 +7268,8 @@ function listOpen(id){
     for(var j=0;j<items.length;j++){ var it=items[j], u=lpic(it), inlib=!!(it.i&&u!==undefined&&window.wfind&&wfind(it.i)), has=!!((it.cs&&it.cs.length)||(it.mu&&it.mu.length)||(it.cc&&it.cc.length));
       h+='<div class="lrow" data-lrow="'+j+'">'+
          '<div class="lrk" dir="ltr">'+(it.r||(j+1))+'</div>'+
-         '<div class="lrp">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">':'<div class="np3">'+esc(String(it.t||'?').charAt(0))+'</div>')+'</div>'+
-         '<div class="lrt"><b dir="auto">'+esc(it.t||'')+'</b><span>'+esc([it.y||'',(function(){ try{ var w=it.i?wfind(it.i):null; if(!w) return ''; var ww=w.w||w; var ep=(ww.ty||ww.k==='series')?(parseInt(ww.e,10)||epl(ww.d)||0):0; return ep?ep+' حلقة':'' }catch(e){ return '' } })(),it.dir||''].filter(Boolean).join(' · '))+'</span>'+((inlib||has||(function(){ try{ var rr=window.libResolve?libResolve(it.i):null; return !!(rr&&(rr.k==='foreign'||rr.k==='song'||rr.k==='old')) }catch(e){ return false } })())?'':'<i>مش في المكتبة</i>')+'</div>'+
+         '<div class="lrp">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">':(it.sk?'<div class="np3 skl2"></div>':'<div class="np3">'+esc(String(it.t||'?').charAt(0))+'</div>'))+'</div>'+
+         '<div class="lrt">'+(it.sk?'<b class="skl" aria-label="بيتحمّل"></b>':'<b dir="auto">'+esc(it.t||'')+'</b>')+'<span>'+esc([it.y||'',(function(){ try{ var w=it.i?wfind(it.i):null; if(!w) return ''; var ww=w.w||w; var ep=(ww.ty||ww.k==='series')?(parseInt(ww.e,10)||epl(ww.d)||0):0; return ep?ep+' حلقة':'' }catch(e){ return '' } })(),it.dir||''].filter(Boolean).join(' · '))+'</span>'+((inlib||has||it.sk||(function(){ try{ var rr=window.libResolve?libResolve(it.i):null; return !!(rr&&(rr.k==='foreign'||rr.k==='song'||rr.k==='old')) }catch(e){ return false } })())?'':'<i>مش في المكتبة</i>')+'</div>'+
          '<div class="lrc">‹</div></div>';
     }
     h+='</div>';
