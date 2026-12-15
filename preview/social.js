@@ -563,13 +563,13 @@ async function onUser(u) {
   if (!u) {
     /* فشل استرجاع الجلسة مش زي تسجيل خروج: لو العلامة موجودة والمستخدم ماطلبش خروج،
        بنقول «تعذر تحميل حسابك» مع إعادة محاولة — عمرها ما تقول «سجّل دخولك». */
-    if (acctFlag() && !S.signingOut && !(S.authTries > 0)) {
+    if (acctFlag() && !S.signingOut && !S.gone && !(S.authTries > 0)) {
       S.auth = "error"; renderAcct(); profRender(); return;
     }
     /* RULE (١٥ ديسمبر): العلامة ما تتشالش هنا. قبل كده، بعد محاولة إعادة واحدة، أي رد فاضي
        من فايربيز كان بيمسح العلامة فصفحة «حسابي» ترجع تقول «سجّل دخولك» لمستخدم **داخل
        بالفعل** — وده بالظبط الشكوى. العلامة بتتشال بس لما المستخدم يدوس خروج بنفسه. */
-    if (acctFlag() && !S.signingOut) { S.auth = "error"; renderAcct(); profRender(); return }
+    if (acctFlag() && !S.signingOut && !S.gone) { S.auth = "error"; renderAcct(); profRender(); return }
     S.auth = "out";
     S.nick = "";
     try { localStorage.removeItem(LSK_ON); } catch (e) {}
@@ -745,6 +745,8 @@ function renderDel() {
   if (!S.user) { host.innerHTML = ""; return; }
   let h = '<div class="delz"><div class="dzh">امسح بياناتي</div><p class="ln">هيمسح نهائيًا: مراجعاتك، والصور اللي رفعتها، وبلاغاتك، وإعجاباتك، واسمك وصورتك ومفضلتك من السيرفر، وحسابك نفسه (البريد). مفيش رجوع بعد التأكيد.</p>';
   if (S.delAsk) {
+    /* b479: نقول للمستخدم قبل ما يدوس إن الحساب نفسه (البريد) ممكن يحتاج دورة تانية */
+    h += '<div class="ln" style="margin-top:6px">لو الحساب نفسه (البريد) مقدرش يتمسح في نفس المرة، هنقولك على طول وإيه اللي فاضل.</div>';
     h += '<div class="drow"><button class="dbtn go" id="czDelGo">أيوة، امسح كل حاجة</button><button class="dbtn no" id="czDelNo">لا، خلاص</button></div>';
   } else {
     h += '<button class="dbtn" id="czDel">امسح بياناتي</button>';
@@ -952,13 +954,14 @@ function renderAcct() {
   /* العلامة موجودة والقراءة لسه ماخلصتش أو فشلت → مفيش فورم تسجيل دخول */
   if (!u && acctFlag() && S.auth !== "out") {
     h += '<div class="ah">حسابك</div>';
-  if (S.libIncomplete) h += '<div class="err" id="czErr" role="alert">مقدرناش نحمّل مكتبتك من حسابك — مفيش أي حاجة اتكتبت على حسابك ولا اتمسحت من جهازك. جرّب تاني.</div>';
     if (S.auth === "pending") {
       h += '<div class="syn">جاري تحميل حسابك…</div>';
     } else {
       h += '<div class="syn">تعذر تحميل حسابك.</div>'
          + '<div class="row"><button class="btn2" id="czAcctRetry">إعادة المحاولة</button>'
          + '<button class="btn2" id="czAcctOutErr">تسجيل الخروج</button></div>';
+      if (S.msg) h += '<div class="ok" role="status">' + ea(S.msg) + '</div>';
+      if (S.err) h += '<div class="err" role="alert">' + ea(S.err) + '</div>';
     }
     h += '</div>';
     host.innerHTML = h;
@@ -992,6 +995,8 @@ function renderAcct() {
     return;
   }
   h += '<div class="ah">حسابك</div>';
+  /* b479: الرسالة كانت متحطة بالغلط في فرع الخطأ مش هنا، فماكانتش تظهر للمستخدم الداخل */
+  if (S.libIncomplete) h += '<div class="err" id="czErr" role="alert">مقدرناش نحمّل مكتبتك من حسابك — مفيش أي حاجة اتكتبت على حسابك ولا اتمسحت من جهازك. جرّب تاني.</div>';
   h += '<div class="who">مسجّل الدخول: <b dir="ltr">' + ea(S.nick || u.email || "") + '</b></div>';
   h += '<div class="syn" id="czSync">' + syncLabel() + '</div>';
   h += '<label>الاسم اللي هيظهر مع مراجعاتك</label>';

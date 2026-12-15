@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b478';
+var BUILD='2026-12-15b479';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4427,7 +4427,7 @@ function czAcctState(){
     var on=false; try{ on=(localStorage.getItem('cz_acct_on')==='1') }catch(e){}
     var C=window.czSocial; if(!C) return on?'pending':'none';
     var st=C.state||{};
-    if(st.libIncomplete) return 'error';
+    if(st.libIncomplete && st.user) return 'error';
     if(st.auth==='error') return 'error';
     if(st.auth==='out') return 'out';
     if(!on&&!st.user) return 'out';
@@ -7522,7 +7522,16 @@ document.addEventListener('click',function(e){
   var ad=t.closest('[data-myladd]'); if(ad){ e.preventDefault(); mylAddSheet(ad.getAttribute('data-myladd')); return }
   var d=t.closest('[data-myldel]');
   if(d){ e.preventDefault(); var id=d.getAttribute('data-myldel'), L=mylGet(id);
-    if(L&&window.confirm('تمسح قائمة «'+L.t+'»؟ الأعمال نفسها مش هتتأثر.')){ mylDel(id); listsIndex() }
+    if(L&&window.confirm('تمسح قائمة «'+L.t+'»؟ الأعمال نفسها مش هتتأثر.')){
+      var _t=L.t;
+      mylDel(id);
+      /* b479: بعد المسح ممنوع تفضل صفحة القائمة الممسوحة معروضة */
+      try{ if(String((LCUR&&LCUR.id)||'')===String(id)){ LCUR=null } }catch(_e){}
+      try{ history.replaceState(null,'','#/lists') }catch(_e){}
+      try{ go('lists') }catch(_e){}
+      listsIndex();
+      try{ window.czSocial&&window.czSocial.toast('اتمسحت القائمة «'+_t+'»') }catch(_e){}
+    }
     return;
   }
   if(t.closest('#mylNew')){ e.preventDefault(); mylNewForm(); return }
@@ -7587,7 +7596,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-51"></script>
+<script type="module" src="social.js?v=2026-12-15-52"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
