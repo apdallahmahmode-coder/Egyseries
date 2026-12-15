@@ -12,7 +12,7 @@
   window.czLangChoice=function(){ return saved()||'auto' };
   window.czSetLang=function(v){ try{ if(v==='auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY,v) }catch(e){} location.reload() };
   root.setAttribute('lang',LANG); root.setAttribute('dir',LANG==='en'?'ltr':'rtl');
-  var pk=document.createElement('style');pk.textContent='.czlang{margin:14px 0}.czlang-t{font:700 13px Alm,sans-serif;color:var(--mut);margin-bottom:8px}.czlang-b{display:flex;gap:8px;flex-wrap:wrap}.czlang-b button{flex:1;min-width:84px;background:rgba(255,255,255,.05);border:1px solid var(--bd,#2c2e38);color:var(--tx,#fff);border-radius:12px;padding:11px 8px;font:700 13px Alm,sans-serif;cursor:pointer}.czlang-b button.on{background:var(--ac,#ff8f80);color:#0f1015;border-color:transparent}';(document.head||root).appendChild(pk);
+  var pk=document.createElement('style');pk.textContent='.czlang{margin:14px 0}.czlang-t{font:700 13px Alm,sans-serif;color:var(--mut);margin-bottom:8px}.czlang-b{display:flex;gap:8px;flex-wrap:wrap}.czlang-b button{flex:1;min-width:84px;background:rgba(255,255,255,.05);border:1px solid var(--bd,#3a4358);color:var(--tx,#fff);border-radius:12px;padding:11px 8px;font:700 13px Alm,sans-serif;cursor:pointer}.czlang-b button.on{background:var(--ac,#e8c274);color:#12161f;border-color:transparent}';(document.head||root).appendChild(pk);
   if(LANG!=='en'){ window.czT=function(s){ return s }; initPicker(); return }
   root.classList.add('cz-en');
   var st=document.createElement('style');
