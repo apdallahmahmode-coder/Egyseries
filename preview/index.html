@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b508';
+var BUILD='2026-12-15b509';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2277,12 +2277,24 @@ function czRestoreFull(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 }catch(e){} })();
 /* --- cold routes: a direct link must render on a fresh load --- */
+/* RULE (١٥ ديسمبر): بعض ملفات sgd بتحمل فهارس تراكات أكبر من عدد أغاني الملف (خلل في مولّد
+   الحزم)، فالألبوم كان بيرسم صفوف فاضية «تراك ١، تراك ٢». أي فهرس بره النطاق بيتشال، وأي
+   تراك مكرر جوه نفس الألبوم بيتشال — الصفوف الباقية هي الأغاني الحقيقية بس. */
+function czAlbTracks(ss,idx){
+  var out=[],seen={};
+  (idx||[]).forEach(function(i){
+    if(!(i>=0&&i<ss.length)) return;
+    var r=ss[i]; if(!r||!r[0]||seen[i]) return;
+    seen[i]=1; out.push([ r[1]||'', r[2]||0, i, r[0] ]);
+  });
+  return out;
+}
 function czSingRec(e){
   if(!e||!e.s) return null;
   var s=e.s, ALC=e.alc||{}, VARRE=/arabic hits|hits of the|various|va\s*-|متنوع|منوعات/i;
   var ss=(s.s||[]).map(function(r){ return [r[0], r[1], r[3], r[2]||'', r[5]||0, r[6]||null] });
   var al=[];
-  (s.al||[]).forEach(function(a){ al.push({id:a[0],title:a[1],year:a[4],type:a[3],various:((ALC[a[0]]||0)>1||VARRE.test(a[1]||'')),tracks:(a[5]||[]).map(function(i){ return [ (ss[i]&&ss[i][1])||'', (ss[i]&&ss[i][2])||0, i, (ss[i]&&ss[i][0])||'' ] })}) });
+  (s.al||[]).forEach(function(a){ al.push({id:a[0],title:a[1],year:a[4],type:a[3],various:((ALC[a[0]]||0)>1||VARRE.test(a[1]||'')),tracks:czAlbTracks(ss,a[5])}) });
   var nm=sDisp(s.a), en=sEnOf(s.e,s.a);
   return {id:s.i,name:nm,en:en,year:s.y,initial:initialOf(nm,en),n:ss.length,albums:al,s:ss,pic:!!((window.__PICS&&window.__PICS[s.i])||s.p),
           b:s.b||'',dy:s.dy||'',co:s.co||'',coe:s.coe||'',ge:s.ge||'',era:s.era||'',fx:s.fx?1:0,wk:s.wk||[],ix:(typeof s.ix==='number'?s.ix:0)};
@@ -4286,9 +4298,7 @@ function sdLoad(cb){
     SD={singers:j.singers.map(function(s){
       var ss=(s.s||[]).map(function(r){ return [r[0], r[1], r[3], r[2]||'', r[5]||0, r[6]||null] });
       var al=[];
-      (s.al||[]).forEach(function(a){ al.push({id:a[0],title:a[1],year:a[4],type:a[3],various:(ALC[a[0]]>1||VARRE.test(a[1]||'')),tracks:(a[5]||[]).map(function(i){
-        return [ (ss[i]&&ss[i][1])||'', (ss[i]&&ss[i][2])||0, i, (ss[i]&&ss[i][0])||'' ]
-      })}) });
+      (s.al||[]).forEach(function(a){ al.push({id:a[0],title:a[1],year:a[4],type:a[3],various:(ALC[a[0]]>1||VARRE.test(a[1]||'')),tracks:czAlbTracks(ss,a[5])}) });
       var nm=sDisp(s.a), en=sEnOf(s.e,s.a);
       return {id:s.i,name:nm,en:en,year:s.y,initial:initialOf(nm,en),n:ss.length,albums:al,s:ss,pic:!!(window.__PICS[s.i]||s.p),
               b:s.b||'',dy:s.dy||'',co:s.co||'',coe:s.coe||'',ge:s.ge||'',era:s.era||'',fx:s.fx?1:0,wk:s.wk||[],ix:(typeof s.ix==='number'?s.ix:0)}
@@ -4325,10 +4335,7 @@ function sxMerge(j){
     var base=s.s.length;
     (g.s||[]).forEach(function(r){ s.s.push([r[0], r[1], r[3], r[2]||'', r[5]||0, r[6]||null]) });
     (g.al||[]).forEach(function(a){
-      s.albums.push({id:a[0],title:a[1],year:a[4],various:(ALC[a[0]]>1||VARRE.test(a[1]||'')),tracks:(a[5]||[]).map(function(i){
-        var row=s.s[base+i];
-        return [ (row&&row[1])||'', (row&&row[2])||0, base+i, (row&&row[0])||'' ]
-      })});
+      s.albums.push({id:a[0],title:a[1],year:a[4],various:(ALC[a[0]]>1||VARRE.test(a[1]||'')),tracks:czAlbTracks(s.s,(a[5]||[]).map(function(i){ return base+i }))});
     });
     s.n=s.s.length; s._sx=1;
   });
