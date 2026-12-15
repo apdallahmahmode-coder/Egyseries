@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b563';
+var BUILD='2026-12-15b564';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -8104,7 +8104,11 @@ document.addEventListener('click',function(e){
         /* RULE (١٥ ديسمبر، من جولة عبدالله): البحث العام ماكانش بيشمّل الأجنبي خالص —
            «Band of Brothers» كان بيرجّع «مفيش نتائج» مع إن ١٦٬٤٧٧ عمل أجنبي في الكتالوج.
            الفهرس بيتحمّل مرة واحدة، والبحث بيطابق العنوان الأصلي بالحروف اللاتينية. */
-        if((T==='all'||T==='work')&&window.FX&&FX.idx) R.fx=fxSearch(q,toks);
+        if((T==='all'||T==='work')&&window.FX&&FX.idx){
+          /* فلتر السنة بيتطبّق على الأجنبي كمان، وإلا اختيار سنة كان بيسيب نتايج من سنين تانية. */
+          R.fx=fxSearch(q,toks);
+          if(yn!==null) R.fx=R.fx.filter(function(z){ return parseInt(z[2],10)===yn });
+        }
       }
       if((T==='all'||T==='work')&&qq&&!(window.FX&&FX.idx)){ try{ fxload(function(){ if(G.open) run() }) }catch(e){} }
     }
@@ -8157,7 +8161,9 @@ document.addEventListener('click',function(e){
     box.innerHTML=h||'<div class="gempty">مفيش أعمال مربوطة بالمخرج ده في الكتالوج.</div>';
   }
   document.addEventListener('click',function(e){
-    var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gsing],[data-gsong],[data-gtrk],[data-galbum],[data-galb],[data-gcrew],[data-gmore]'):null;
+    /* RULE (١٥ ديسمبر): `data-gfx` (نتايج الأجنبي) كانت ناقصة من قايمة الـclosest، فالفرع اللي
+       بينادي fxwork كان مستحيل يشتغل — الصف بيتعرض والدوسة مابتعملش حاجة. */
+    var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gfx],[data-gsing],[data-gsong],[data-gtrk],[data-galbum],[data-galb],[data-gcrew],[data-gmore]'):null;
     if(!t) return;
     if(t.hasAttribute('data-gfx')){ var _fxid=t.getAttribute('data-gfx'); try{ if(window.fxwork) fxwork(_fxid) }catch(errF){} return }
     if(t.hasAttribute('data-gwork')){ try{ wopen(t.getAttribute('data-gwork')) }catch(err){} return }
