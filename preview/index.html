@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b489';
+var BUILD='2026-12-15b490';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -7380,6 +7380,9 @@ function mylAddSheet(listId){
         var id=r.getAttribute('data-myladdrow');
         var on=mylToggle(listId,id);
         try{ window.czSocial&&window.czSocial.toast(on?'اتضاف للقائمة':'اتشال من القائمة') }catch(e){}
+        /* b490: نفس العيب — العداد يتحدّث لحظة الإضافة */
+        try{ listsIndex() }catch(e){}
+        try{ var _h=document.getElementById('listOne'); if(_h&&_h.offsetParent) listOpen(listId) }catch(e){}
         draw(q2?q2.value:'');
       };
     });
@@ -7497,6 +7500,9 @@ function mylPicker(workId){
         var id=r.getAttribute('data-myltoggle'), on=mylToggle(id,workId);
         var L=mylGet(id);
         try{ window.czSocial&&window.czSocial.toast(on?('اتضاف لقائمة «'+(L?L.t:'')+'»'):'اتشال من القائمة') }catch(e){}
+        /* b490: عدّاد الصفحة ورا الشيت كان بيفضل «٠ عمل» لحد ما الشيت يتقفل */
+        try{ listsIndex() }catch(e){}
+        try{ if(LCUR&&String(LCUR.id)===String(id)) listOpen(id) }catch(e){}
         draw();
       };
     });
@@ -7594,7 +7600,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-15-62"></script>
+<script type="module" src="social.js?v=2026-12-15-63"></script>
 <script type="module" src="community.js?v=2026-12-14-6"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
