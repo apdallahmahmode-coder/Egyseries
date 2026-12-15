@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b586';
+var BUILD='2026-12-15b587';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1450,7 +1450,7 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
   </div>
   <div class="stage">
     <div class="hero">
-      <img id="hkimg" src="../pth/big/n40.webp" data-o="https://apdallahmahmode-coder.github.io/Egyseries/p/n40.webp" alt="" onerror="if(!this.getAttribute('data-fb')){this.setAttribute('data-fb','1');this.src=this.getAttribute('data-o')}else{this.onerror=null;this.classList.add('dead')}">
+      <img id="hkimg" fetchpriority="high" src="../pth/big/n40.webp" data-o="https://apdallahmahmode-coder.github.io/Egyseries/p/n40.webp" alt="" onerror="if(!this.getAttribute('data-fb')){this.setAttribute('data-fb','1');this.src=this.getAttribute('data-o')}else{this.onerror=null;this.classList.add('dead')}">
       <div class="sc"></div>
       <div class="in">
         <div class="tb an">
@@ -3055,7 +3055,7 @@ function nbuild(){
     var x=items[i].w, gt=gtext(x.i);
     var ic='<div class="npi"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div>';
     h+='<div class="nwc" data-fid="'+esc(x.i)+'"><div class="nwf">'+
-       (x.u?'<img src="'+x.u+'" alt="" loading="lazy" decoding="async">':ic)+
+       (x.u?'<img src="'+x.u+'" alt="" loading="lazy" decoding="async" fetchpriority="low">':ic)+
        '</div>'+(x.u?'':'<div class="nwt">'+esc(x.t||'')+'</div>')+'<div class="nwg">'+esc(gt||'')+'</div>'+ftLine(x.i,'rev',x.y)+'</div>';
   }
   host.innerHTML=h; host.style.display='flex'; rh.style.display='flex';
@@ -3394,7 +3394,7 @@ var SD=null;
 function pic(x,cls,big){
 /* RULE: __PICS[id] قيمة نصية = مسار الصورة (art/xxx.webp)، والقيمة 1 = الطريقة القديمة sg/<id>.webp */
 function spicSrc(id){ var P=window.__PICS||{}; var v=P[id]; return (typeof v==='string'&&v)?v:('sg/'+id+'.webp') }
-  if(x.pic) return '<div class="'+cls+'"><img src="'+spicSrc(x.id)+'" alt="" loading="lazy"></div>';
+  if(x.pic) return '<div class="'+cls+'"><img src="'+spicSrc(x.id)+'" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>';
   var _nm=String(x.name||''), _fs=_nm.length<=8?30:(_nm.length<=16?24:20); return '<div class="'+cls+' ph" style="--h:'+anhue(x.id||_nm)+'"><span class="l" style="font-size:'+_fs+'px">'+esc(x.initial)+'</span></div>';
 }
 var LATIN_INITIALS={'Tul8te':'T','Uzu':'U','Dizzy DROS':'D','Siilawy':'S','Ahmed Figo':'F','Massari':'M','Bosaina':'B','Zeyne':'Z'};
@@ -6476,7 +6476,7 @@ function czTileBg(){
 try{ if(document.readyState==='complete') setTimeout(czTileBg,60); else window.addEventListener('load',function(){ setTimeout(czTileBg,60) }) }catch(e){}
 try{ setTimeout(czTileBg,1800) }catch(e){}
 function nowCard(x){
-  var art=x.u?('<img src="'+esc(x.u)+'" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:12px;display:block">'):ph(x.t,x.pl);
+  var art=x.u?('<img src="'+esc(x.u)+'" alt="" loading="lazy" decoding="async" fetchpriority="low" style="width:100%;height:100%;object-fit:cover;border-radius:12px;display:block">'):ph(x.t,x.pl);
   var cine=(x.pl||'')==='السينما';
   var plat=(x.pl||'').split('·')[0].trim()||'منصة';
   var bad=cine?'دور العرض':plat;
