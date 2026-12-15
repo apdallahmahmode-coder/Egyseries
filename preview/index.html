@@ -8,7 +8,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-15b465';
+var BUILD='2026-12-15b466';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6461,8 +6461,11 @@ function anIdxRow(id){ try{ var a=(AN.idx&&AN.idx.films)||[]; for(var i=0;i<a.le
 function anAr(id){ var r=anIdxRow(id); return (r&&r[7])||'' }
 function ancard(x){
   var ar=x[7]||'',t=x[1]||'';
+  /* RULE (١٥ ديسمبر): الكارت لازم يبقى بنفس الارتفاع مع أو من غير سطر إنجليزي — عشان كده
+     سطر .ant2 بيتولد دايمًا (فاضي لو مفيش عنوان تاني) وبياخد نفس المساحة. */
   return '<div class="fc anc" data-anf="'+esc(x[0])+'"><div class="anb">'+(anpost(x,1)||ancover(x))+'</div>'+
-    (ar?'<div class="ant" dir="auto">'+esc(ar)+'</div><div class="ant2" dir="ltr">'+esc(t)+'</div>':'<div class="ant" dir="ltr" style="unicode-bidi:isolate">'+esc(t)+'</div>')+
+    (ar?'<div class="ant" dir="auto">'+esc(ar)+'</div><div class="ant2" dir="ltr">'+esc(t)+'</div>'
+       :'<div class="ant" dir="ltr" style="unicode-bidi:isolate">'+esc(t)+'</div><div class="ant2" dir="ltr">&nbsp;</div>')+
     '<div class="y">'+esc(String(yl(x[2])||''))+(x[3]==='film'?' · فيلم':'')+'</div>'+(angtext(x[0])?'<div class="ang">'+esc(angtext(x[0]))+'</div>':'')+'</div>';
 }
 function angrid(reset){
