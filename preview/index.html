@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b652';
+var BUILD='2026-12-16b653';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1613,6 +1613,7 @@ body[data-view="gsearch"] .wrap.home{display:none}
 .gtx{display:flex;flex-direction:column;gap:3px;min-width:0}
 .gtx b{font:800 13.5px Alm,sans-serif;color:#e9edf6;line-height:1.45}
 .gtx i{font:700 11.5px Alm,sans-serif;color:var(--mut);font-style:normal}
+#czLocalToast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0d1018;color:#fff;border:1px solid #e8c274;border-radius:12px;padding:10px 16px;font:700 12.5px Alm,sans-serif;z-index:200;display:none;max-width:86vw;text-align:center}
 #czSignBar{position:fixed;left:12px;right:12px;bottom:78px;z-index:60;display:flex;align-items:center;gap:10px;background:#1b2130;border:1px solid rgba(232,194,116,.38);border-radius:14px;padding:10px 12px;box-shadow:0 10px 26px rgba(0,0,0,.35);font:700 12.5px Alm,sans-serif;color:#e9edf6}
 #czSignBar span{flex:1;line-height:1.6}
 #czSignBar button{flex:none;font:800 12px Alm,sans-serif;border-radius:10px;padding:7px 11px;cursor:pointer}
@@ -2229,7 +2230,19 @@ czOldMerge();
 /* fill the singers tile counts after the page is interactive, never before */
 /* RULE (مراجعة): كان فيه نداءات toast() من غير تعريف في نطاق الصفحة، فبتعمل ReferenceError
    وتاكل رسايل الفشل قبل ما تظهر. الغلاف ده بيوصلها لتنبيهات social.js. */
-function toast(m){ try{ if(window.czSocial&&window.czSocial.toast) window.czSocial.toast(m) }catch(e){} }
+/* RULE (b653، رجريشن b652): في مرحلة الـskeleton موديول social.js لسه ما اتحمّلش، فالتوست
+   كان بيضيع في صمت والضغطة المحفوظة مفيهاش أي رد فعل. بقى فيه توست محلي مستقل عن الموديول. */
+function czToastLocal(m){
+  try{
+    var t=document.getElementById('czLocalToast');
+    if(!t){ t=document.createElement('div'); t.id='czLocalToast'; document.body.appendChild(t) }
+    t.textContent=m;
+    try{ var bar=document.getElementById('czSignBar'); var bh=(bar&&bar.getBoundingClientRect().height>0)?Math.round(bar.getBoundingClientRect().height):0;
+      t.style.bottom = bh?(78+bh+8)+'px':''; }catch(_e){}
+    t.style.display='block'; clearTimeout(t._t); t._t=setTimeout(function(){ t.style.display='none' },2600);
+  }catch(e){}
+}
+function toast(m){ try{ if(window.czSocial&&window.czSocial.toast){ window.czSocial.toast(m); return } }catch(e){} czToastLocal(m) }
 function rec(id){ id=wlid(id); return UST[id]||(UST[id]={}) }
 function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); /* b474: أول تغيير من غير حساب بيعلّم المكتبة إنها "local" */ try{ if(window.czSocial&&window.czSocial.libSetOwner&&!window.czSocial.libOwner()) window.czSocial.libSetOwner('local') }catch(e){} /* RULE (١٥ ديسمبر): للتقييم ختم خاص بيه — الدمج مع السيرفر بيقارن بيه هو */ if(k==='r') r.rts=r.ts; try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} /* RULE (مراجعة): أي تغيير في ♥ بيعيد بناء مرآة favs في مستند المستخدم — مصدر واحد + مزامنة */ if(k==='l'){ try{ if(window.czFavMirror) window.czFavMirror() }catch(_e){} } }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
