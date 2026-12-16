@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b649';
+var BUILD='2026-12-16b650';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5588,7 +5588,8 @@ function czWatchedGate(){
 var CZQ=[], CZQT=0, CZQW=0;
 function czGateBusy(){ try{ return !!czWatchedGate() }catch(e){ return false } }
 function czQueueAdd(k,id){ if(!id) return; for(var i=0;i<CZQ.length;i++){ if(CZQ[i].k===k&&CZQ[i].id===id) return } CZQ.push({k:k,id:id}) }
-function czQueueToast(){ if(CZQT) return; CZQT=1; toast('هيتسجل أول ما مكتبتك تحمّل'); setTimeout(function(){ CZQT=0 },9000) }
+var CZQLIBMSG='اتحفظت — هتتنفذ لوحدها';
+function czQueueToast(){ if(CZQT) return; CZQT=1; toast(CZQLIBMSG); setTimeout(function(){ CZQT=0 },9000) }
 function czRunAct(k,id){
   var r=rec(id);
   if(k==='watched') setRec(id,'h',!r.h);
@@ -5609,10 +5610,10 @@ function czGateWatch(){ if(CZQW) return; CZQW=setInterval(function(){
   for(var i=0;i<q.length;i++){ try{ czRunAct(q[i].k,q[i].id) }catch(e){} }
   try{ paintAllQA() }catch(e){}
   try{ if(document.getElementById('czStats')||document.getElementById('ameta')) libRender() }catch(e){}
-  if(q.length){ try{ toast('اتسجّل بعد ما مكتبتك حمّلت') }catch(e){} }
+
 },700) }
 function paintWatched(b,r){
-  var gate=czWatchedGate(), label=gate==='error'?'تعذّر التحميل':gate?'بنحمّل…':null;
+  var gate=czWatchedGate(), label=gate==='error'?'تعذّر التحميل':gate?'…':null;
   if(!b.dataset.watchLabel) b.dataset.watchLabel=b.innerHTML;
   var text=b.closest('.wqa,.anqa');
   var title=gate==='error'?'مقدرناش نحمّل مكتبتك. جرّب تاني من حسابي.':gate?'بنحمّل مكتبتك. جرّب بعد ما التحميل يخلص.':r.h?'شاهدته — اتسجّل في مشاهَداتك. دوس تاني عشان تشيله.':'شاهدته: علّم إنك شفت العمل ده';
