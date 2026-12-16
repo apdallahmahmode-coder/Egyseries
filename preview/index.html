@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b646';
+var BUILD='2026-12-16b647';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5643,6 +5643,7 @@ function paintBtn(b){
        بيضغط ومفيش أي تغيير ظاهر فيفتكر إن الزرار مش شغال. دلوقتي النص بيتغيّر كمان. */
     if(/قائمتي/.test(b.textContent||'')) b.textContent=r.w?'✓ في قائمتي':'＋ قائمتي';
     b.title=r.w?'في قائمتي — دوس تاني عشان تشيله':'أضف إلى قائمتي: بيتحفظ في قائمتك للمشاهدة بعدين' }
+  if(_g&&k!=='watched') b.title='بنحمّل مكتبتك. جرّب بعد ما التحميل يخلص.';
 }
 function paintAllQA(){ document.querySelectorAll('[data-qact]').forEach(paintBtn); if(czGateBusy()) czGateWatch() }
 document.addEventListener('click',function(e){
