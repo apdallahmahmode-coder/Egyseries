@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b638';
+var BUILD='2026-12-16b639';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -3223,7 +3223,15 @@ function pArea(u){ if(!PD||!u) return -1; var m=/([^\/?#]+)\.(?:jpe?g|png|webp)/
 function pqs(a){ a=a||[]; var y=[], n=[]; for(var i=0;i<a.length;i++){ (pHasPoster(a[i])?y:n).push(a[i]) }
   y.sort(function(x,z){ return pArea(z.u)-pArea(x.u) }); return y.concat(n) }
 var FXPREVIEWPOST={Q7847400:'img/Q7847400-drawn-v1.webp',Q47703:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q47703-v2.webp',Q104123:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q104123-v2.webp',Q25188:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q25188-v2.webp',Q42198:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q42198-v2.webp',Q83495:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q83495-v2.webp',Q163872:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q163872-v2.webp',Q128518:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q128518-v2.webp',Q220910:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q220910-v2.webp'};
-function fxPosterURL(id){return FXPREVIEWPOST[id]||AZ('foreign/posters/'+id+'.webp')}
+/* RULE (١٦ ديسمبر): بوستر أجنبي اتبدّل بنسخة نضيفة بنفس المسار — الرابط الثابت بيفضل يخدم
+   النسخة القديمة من الكاش، فالأيديهات المستبدلة بتاخد ?v= من ملف جانب (foreign/poster_ver.json)
+   بدل ما نكتب الخريطة في الكود. نفس نمط ANPVER في الأنمي. */
+var FXPVER={},FXPVERL=0;
+function fxPosterURL(id){ if(FXPREVIEWPOST[id]) return FXPREVIEWPOST[id]; var u=AZ('foreign/posters/'+id+'.webp'); var v=FXPVER[id]; return v?(u+'?v='+v):u }
+function fxpverLoad(){ if(FXPVERL) return; FXPVERL=1;
+  fetch(AZ('foreign/poster_ver.json?v='+BUILD)).then(function(r){ return r.ok?r.json():null })
+    .then(function(j){ if(j&&typeof j==='object'){ for(var k in j){ if(!j.hasOwnProperty(k)||k.charAt(0)==='_') continue; FXPVER[k]=j[k] } } })
+    .catch(function(){}).then(function(){ try{ if(typeof FX!=='undefined'&&FX.open) fxgrid(1) }catch(e){} }) }
 function fxHasPoster(x){ return !!(x&&x[6]===1) }
 function pSplitDom(host,sel){ if(!host) return; var c=[].slice.call(host.querySelectorAll(sel)); if(c.length<2) return;
   var y=c.filter(function(e){ return !!e.querySelector('img') }), n=c.filter(function(e){ return !e.querySelector('img') });
@@ -6222,6 +6230,7 @@ function fxcard(x){
 
 function fxgrid(reset){
   var host=document.getElementById('fgrid'); if(!host) return;
+  try{ fxpverLoad() }catch(e){}
   if(reset!==0) FX.page=0;
   if(!FX.idx){
     host.innerHTML='<div class="wempty" style="grid-column:1/-1">بيانات الأفلام الأجنبية مش محمّلة.</div>';
@@ -6292,6 +6301,7 @@ function fxmoney(n){
 
 function fxwork(id,keep){
   var host=document.getElementById('workView'); if(!host) return;
+  try{ fxpverLoad() }catch(e){}
   if(!keep){ FX.back={v:document.body.getAttribute('data-view')||'films'}; FX.pstack=null }
   FX.cur=id;
   host.innerHTML='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div><div class="wempty">بيتحمّل…</div>';
