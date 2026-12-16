@@ -103,6 +103,13 @@ function toast(m) {
   let t = document.getElementById("favtoast");
   if (!t) { t = document.createElement("div"); t.id = "favtoast"; document.body.appendChild(t); }
   t.textContent = m;
+  /* RULE (b648، ملاحظة عبدالله): التوست كان بيطلع فوق شريط «مكتبتك محفوظة على الجهاز بس»
+     ويغطّي كلامه. بنرفعه فوق الشريط طول ما الشريط ظاهر، وبيرجع لمكانه لما الشريط يختفي. */
+  try {
+    const bar = document.getElementById("czSignBar");
+    const bh = (bar && bar.offsetParent !== null) ? Math.round(bar.getBoundingClientRect().height) : 0;
+    t.style.bottom = bh ? (78 + bh + 8) + "px" : "";
+  } catch (e) {}
   t.style.display = "block";
   clearTimeout(t._t);
   t._t = setTimeout(() => { t.style.display = "none"; }, 2600);
