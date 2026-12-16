@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T16:11:25+02:00",
+ "updated_at": "2026-12-16T16:12:30+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -1138,7 +1138,7 @@
    "d": "2026-12-14",
    "captured_at": "2026-12-15T16:11:15+02:00",
    "source": "cinema-track.com",
-   "status": "captured_not_published",
+   "status": "published",
    "total": 2832100,
    "tickets": 20508,
    "films": 5,
@@ -1198,7 +1198,8 @@
      "st": "Now Playing",
      "fetched": "2026-12-15T16:11:15+02:00"
     }
-   ]
+   ],
+   "corroboration": "Masr Times 791192 (2026-12-15 14:34): all five daily takes exact, day 2,832,100 / 20,508 exact, cumulatives Hadoota 209,979,299 / Wala 47,961,949 / Matloub 82,676,444 exact. Al Masry Al Youm 4439130 (15 Dec 20:23): Leila 473.1k, 3,801 tickets, 62 cinemas, cumulative 18,841,000, credited to distributor Mahmoud El Dafrawy. Rejected: mobtada 1678991 and elbadil 882209 (Hadoota 1,993,677, 13,681 tickets, cumulative 214m) - the Film Yard series; mobtada has switched datasets. Crybto cumulative was tracker-only."
   },
   {
    "d": "2026-12-15",
