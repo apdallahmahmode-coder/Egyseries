@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b628';
+var BUILD='2026-12-16b629';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1456,8 +1456,8 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
      فبنبدأ تحميلهم من أول البودي بدل ما نستنى آخر الملف حيث الدالة معرّفة. */
   window.__preF={};
   try{ fetch('now.json').then(function(r){ return r.ok?r.json():null }).then(function(j){ window.__preF.now=j||[] }).catch(function(){}) }catch(e){}
-  /* RULE (١٦ ديسمبر): ملف boxoffice.json مابقاش موجود — مفيش مصدر إيرادات يومي حقيقي (اللي عندنا
-     إجماليات تراكمية بس في film_totals.json، من غير تذاكر/سينمات/يومية)، فمش بنعمل طلب بيفشل. */
+  /* RULE (١٦ ديسمبر، تصحيح): boxoffice.json موجود على جذر الموقع وبياناته متحققة من مصدرين منشورين.
+     التحميل بيحصل من boLoad عبر ../boxoffice.json — مفيش ٤٠٤ ومفيش أرقام مخترعة. */
   window.__preF.bo=null;
   function hold(el){ try{ var s=el.getAttribute&&el.getAttribute('src'); if(!s) return; if(/^data:/.test(s)) return; el.setAttribute('data-hold',s); el.removeAttribute('src') }catch(e){} }
   try{
@@ -7127,10 +7127,6 @@ function boDate(s){
 }
 var BOAT=0,BOFAIL=false,BOP=null;
 function boLoad(force){
-  /* RULE (١٦ ديسمبر): وقفنا طلب boxoffice.json — الملف مش موجود، وبناؤه من film_totals.json
-     معناه نخترع أرقام يومية/تذاكر/سينمات مش عندنا. الأقسام بتعرض حالتها الفاضية بدل ٤٠٤ في كل فتحة. */
-  if(!BO){ try{ var c0=JSON.parse(localStorage.getItem('egy_bo')||'null'); if(c0&&c0.rows) BO=c0 }catch(e){} }
-  return Promise.resolve(BO);
   if(BOP) return BOP;
   if(BO&&!force&&BOAT) return Promise.resolve(BO);
   if(!BO){ try{ var c=JSON.parse(localStorage.getItem('egy_bo')||'null'); if(c&&c.rows) BO=c }catch(e){} }
@@ -7146,7 +7142,7 @@ function boLoad(force){
   };
   BOP=boFetch('../boxoffice.json'+q)
     .then(function(r){ if(!r.ok) throw 0; return r.json() })
-    .catch(function(){ return boFetch('https://raw.githubusercontent.com/apdallahmahmode-coder/egyseries/main/boxoffice.json'+q).then(function(r){ if(!r.ok) throw 0; return r.json() }) })
+    .catch(function(){ return boFetch('https://apdallahmahmode-coder.github.io/Egyseries/boxoffice.json'+q).then(function(r){ if(!r.ok) throw 0; return r.json() }) })
     .then(function(j){ if(!j||!j.rows) throw 0; BO=j; BOFAIL=false; BOAT=Date.now(); try{ localStorage.setItem('egy_bo',JSON.stringify(j)) }catch(e){} return j })
     .catch(function(){ BOFAIL=true; return BO })
     .then(function(r){ BOP=null; return r });
