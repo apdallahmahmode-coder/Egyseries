@@ -17,8 +17,10 @@ sys.path.insert(0, '/tmp')
 from parse_tg import parse as parse_elc
 
 # anchors: (open-epg channel, title fragment, official Cairo hour)
-ANCHORS = [('EgyptianTV.eg', 'Altaasiea', 21.0),
-           ('EgyptianTV.eg', 'Sabah El Khair Ya Masr', 7.0)]
+# المرساة: «الستات مابيعرفوش يكدبوا» على CBC الساعة ١٥:٠٠ القاهرة.
+# المصدر المستقل: خريطة برامج الفضائيات المصرية (egypodcast.com/249362، ٢٠٢٦-١٢-١٤) بتقول «cbc الساعة 3».
+# القناة الأولى (EgyptianTV.eg) اتشالت من المراسي لأنها بقت بترجع صفر برامج في ملف الـEPG من ٢٠٢٦-١٢-١٦.
+ANCHORS = [('CBC.eg', "Women Don't Know How to Lie", 15.0)]
 
 CHANNELS = {
     'EgyptianTV.eg': 'القناة الأولى', 'MasperoZaman.eg': 'ماسبيرو زمان',
@@ -159,14 +161,14 @@ def to_cairo(st):
     return (st + OFFSET).replace(tzinfo=CAI)
 
 # safety check after applying
-def check_anchor(frag, target):
-    hits = [to_cairo(st) for (c, st, en, t) in progs if c == 'EgyptianTV.eg' and frag.lower() in t.lower()]
+def check_anchor(frag, target, ch='CBC.eg'):
+    hits = [to_cairo(st) for (c, st, en, t) in progs if c == ch and frag.lower() in t.lower()]
     if not hits: return 'missing'
     d = abs((hits[0].hour + hits[0].minute / 60.0) - target)
     return 'ok' if d < 0.5 else 'MISMATCH %.1fh' % d
-chk1, chk2 = check_anchor('Altaasiea', 21.0), check_anchor('Sabah El Khair Ya Masr', 7.0)
-if chk1 != 'ok' or chk2 != 'ok':
-    sys.exit('SAFETY ABORT: post-check failed: %s / %s' % (chk1, chk2))
+chk1 = check_anchor("Women Don't Know How to Lie", 15.0, 'CBC.eg')
+if chk1 != 'ok':
+    sys.exit('SAFETY ABORT: post-check failed: %s' % chk1)
 
 # ---------- build ----------
 drop = collections.Counter()
@@ -234,7 +236,7 @@ def stats(name, s):
     return chs
 
 print('XMLTV offset used: +%.1f h' % (OFFSET.total_seconds() / 3600))
-print('safety: نشرة التاسعة=%s، صباح الخير يا مصر=%s' % (chk1, chk2))
+print('safety: مرساة CBC «الستات مابيعرفوش يكدبوا»=%s' % chk1)
 print('dropped:', dict(drop))
 chs = stats('combined', combined)
 stats('xmltv-only', xmlonly)

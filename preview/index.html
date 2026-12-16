@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b627';
+var BUILD='2026-12-16b628';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1518,7 +1518,7 @@ body[data-view="work"] .wph.anwph{margin-top:2px}
   
   <div class="rh an3" id="rhnew" style="display:none"><h2>يعرض الآن</h2><span class="allb" style="opacity:.6;font-size:11px">سينما ومنصات</span></div>
   <div class="nwr" id="newrail" style="display:none"></div>
-  <div class="rh an3" id="rhsch" style="display:none"><h2>على القنوات</h2><div class="czfl" style="width:auto"><div class="seg2" id="cview"><button data-v="row" class="on">صف</button><button data-v="grid">شبكة</button></div><div class="seg2" id="csize" style="margin-inline-start:6px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div></div>
+  <div class="rh an3" id="rhsch" style="display:none"><h2>على القنوات</h2><span id="schold" style="display:none;font-size:11px;opacity:.6;margin-inline-start:8px"></span><div class="czfl" style="width:auto"><div class="seg2" id="cview"><button data-v="row" class="on">صف</button><button data-v="grid">شبكة</button></div><div class="seg2" id="csize" style="margin-inline-start:6px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div></div>
   <div class="schrail" id="schrail" style="display:none"></div>
 
   <div class="nwr" id="fxrail" style="display:none"></div>
@@ -8483,7 +8483,7 @@ document.addEventListener('click',function(e){
 </script>
 
 <script>
-var SCH=null,SCHL=0;
+var SCH=null,SCHL=0,OLDDAY='';
 function schBuild(){
   var host=document.getElementById('schrail'); if(!host) return;
   if(SCHL) return; SCHL=1;
@@ -8504,12 +8504,16 @@ function schPaint(){
   var ks=[];
   var t0=new Date(), y0=t0.getFullYear(), m0=t0.getMonth()+1, d0=t0.getDate();
   var today=y0+'-'+(m0<10?'0':'')+m0+'-'+(d0<10?'0':'')+d0;
+  OLDDAY='';
   if(SCH&&SCH.days){
     var up=Date.parse(SCH.updated||'')||0;
     var all=Object.keys(SCH.days).sort();
     for(var q=0;q<all.length;q++){ if(all[q]>=today) ks.push(all[q]) }
-    /* اخفي القسم بس لو مبقى فيه ولا يوم جاي، أو الملف أقدم من ٣٠ ساعة */
-    if(!ks.length || (up && (Date.now()-up) > 30*3600*1000)){ SCH=null; ks=[] }
+    /* RULE (١٦ ديسمبر، بطلب عبدالله): القسم مايختفيش لمجرد إن مفيش يوم جاي — بيعرض آخر يوم معروف
+       بتاريخه الحقيقي مكتوب في الهيدر، ومفيش أي تلاعب في الـupdated. الاختفاء بس لو الملف نفسه
+       مش موجود/مقروء أو أقدم من ٧ أيام. */
+    if(!ks.length && all.length){ OLDDAY=all[all.length-1]; ks=[OLDDAY] }
+    if(!ks.length || (up && (Date.now()-up) > 7*24*3600*1000)){ SCH=null; ks=[]; OLDDAY='' }
   }
   var map={}, order=[];
   for(var i=0;i<ks.length;i++){
@@ -8524,7 +8528,7 @@ function schPaint(){
         /* RULE (مراجعة): المواعيد اللي عدّت بتفضل معروضة ومعلّمة «فات» بدل ما تختفي،
            واللي جاي بيتعلّم — البيانات بتيجي من builder المواعيد بحقول past وnext.
            ونفس الميعاد بيتكرر في أكتر من يوم، فبناخد أقرب يوم لسه مجاش هو اللي يمثّل الشيب. */
-        var _np=!_t.past, _o2=map[id].ts[_t.start];
+        var _np=!(_t.past || (OLDDAY && _day===OLDDAY && schMillis(_day,_t.start) < Date.now())), _o2=map[id].ts[_t.start];
         if(!_o2){ map[id].ts[_t.start]={p:!_np,d:_day} }
         else if(_o2.p&&_np){ _o2.p=false; _o2.d=_day }
       }
@@ -8535,7 +8539,7 @@ function schPaint(){
   order=order.filter(function(id){
     var ts=map[id].ts, k;
     for(k in ts){ if(ts.hasOwnProperty(k) && !ts[k].p) return true }
-    return false;
+    return !!OLDDAY;
   });
   function first(id){ var s=Object.keys(map[id].ts).sort(); return s.length?s[0]:'99:99' }
   /* الترتيب بالميعاد الجاي الأول، ولو مفيش جاي نرجع لأول ميعاد */
@@ -8561,6 +8565,8 @@ function schPaint(){
   host.innerHTML=order.length?h:'';
   if(rh) rh.style.display=order.length?'':'none';
   host.style.display=order.length?'':'none';
+  try{ var _sn=document.getElementById('schold');
+    if(_sn){ if(OLDDAY){ _sn.textContent='بيانات '+schDay(OLDDAY); _sn.style.display='' } else { _sn.textContent=''; _sn.style.display='none' } } }catch(e){}
 }
 /* RULE (١٥ ديسمبر): التذكير بيتسجّل في التطبيق بس عبر window.CzReminder؛ في المتصفح مفيش زرار أصلًا. */
 function schMillis(day,hm){ var dp=String(day||'').split('-'), tp=String(hm||'').split(':'); if(dp.length<3||tp.length<2) return 0; var t=new Date(+dp[0],(+dp[1])-1,+dp[2],+tp[0],+tp[1],0,0).getTime(); return isNaN(t)?0:t }
