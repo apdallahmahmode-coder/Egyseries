@@ -176,6 +176,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--max-seconds", type=int, default=95)
+    ap.add_argument("--search", type=int, default=0, help="عدد المطربين اللي نجرّب لهم بحث ويكيبيديا في التشغيل ده")
     args = ap.parse_args()
     deadline = time.time() + args.max_seconds
 
@@ -250,6 +251,59 @@ def main():
                 if sid not in result:
                     result[sid] = c
                     why[sid] = "en: " + hit["title"]
+
+    # round 4: بحث ويكيبيديا (الاسم + «مغني») للمطربين اللي لسه من غير جنسية — المصريين الأول
+    if args.search:
+        open_ids = [s for s in singers if s["i"] not in result and not s.get("fx")]
+        open_ids.sort(key=lambda s: -len(s.get("s") or []))
+        open_ids = open_ids[:args.search]
+        cand_titles = []
+        ck_path = os.path.join(CACHE, "_search.json")
+        sc = {}
+        if os.path.exists(ck_path):
+            try:
+                sc = json.load(open(ck_path, encoding="utf-8"))
+            except Exception:
+                sc = {}
+        for s in open_ids:
+            if time.time() > deadline:
+                print("deadline in search round", file=sys.stderr)
+                break
+            nm = (s.get("a") or "").strip()
+            if not nm:
+                continue
+            if nm in sc:
+                cand_titles.extend(sc[nm])
+                continue
+            d = api({"action": "query", "format": "json", "list": "search",
+                     "srsearch": nm + " مغني", "srlimit": 3})
+            titles = [r["title"] for r in ((d.get("query") or {}).get("search") or [])]
+            # قاعدة صارمة: نقبل بس عنوان مقاله بالظبط هو اسم المطرب (مع أو بدون قوس توضيحي).
+            # أي عنوان تاني = شخص تاني بنفس الاسم الأول، ومينفعش ننسب له جنسية.
+            def _bare(t):
+                return re.sub(r"\s*\([^)]*\)\s*$", "", t).strip()
+            titles = [t for t in titles if norm(_bare(t)) == norm(nm)]
+            sc[nm] = titles
+            json.dump(sc, open(ck_path, "w", encoding="utf-8"), ensure_ascii=False)
+            cand_titles.extend(titles)
+        cand_titles = list(dict.fromkeys(cand_titles))
+        if cand_titles:
+            r4 = fetch_batch(cand_titles, deadline)
+            for s in open_ids:
+                nm = (s.get("a") or "").strip()
+                if s["i"] in result:
+                    continue
+                for t in sc.get(nm, []):
+                    if norm(re.sub(r"\s*\([^)]*\)\s*$", "", t).strip()) != norm(nm):
+                        continue
+                    hit = r4.get(t)
+                    if not hit or not hit["text"] or hit["dis"]:
+                        continue
+                    c, w = pick_country(hit["text"])
+                    if c:
+                        result[s["i"]] = c
+                        why[s["i"]] = "search: " + hit["title"]
+                        break
 
     from collections import Counter
     cnt = Counter(result.values())
