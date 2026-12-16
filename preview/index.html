@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b656';
+var BUILD='2026-12-16b657';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5490,7 +5490,7 @@ function wdraw(hit){
   var QAR='<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(w.i)+'">＋ قائمتي</button><button class="b3" data-qact="love" data-id="'+esc(w.i)+'" aria-label="المفضلة">♡ المفضلة</button><button class="b3" data-qact="watched" data-id="'+esc(w.i)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(w.i)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-qact="review" data-id="'+esc(w.i)+'" aria-label="مراجعة">✎ مراجعة</button><button class="b3" data-share="'+esc(w.i)+'" aria-label="شارك">⤴ شارك</button><button class="b3" data-myl="'+esc(w.i)+'" aria-label="ضيف لقائمة">＋ قائمة</button></div>';
   if(src) h+='<div class="whero"><div class="wbg"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
   var _ctp=!!(src&&w.ty!=='sahra'&&isContainP(w.i));
-  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost'+(_ctp?' ctp':'')+((w.k==='series'&&isRealP(w.i))?' pseal':'')+'">'+(src?(_ctp?'<img class="wbg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"><img class="wimg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="">':'<img loading="lazy" decoding="async" src="'+esc(src)+'" alt="">'):ph(t,y,kind))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1 data-nt="1">'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+wrtspan(w,node)+'</div>'+QAR+'</div></div>';
+  h+='<div class="wph'+(w.ty==='sahra'?' wland':'')+'"><div class="wpcol"><div class="wpost'+(_ctp?' ctp':'')+((w.k==='series'&&isRealP(w.i))?' pseal':'')+'">'+(src?(_ctp?'<img class="wbg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="" aria-hidden="true"><img class="wimg" loading="lazy" decoding="async" src="'+esc(src)+'" alt="">':'<img loading="lazy" decoding="async" src="'+esc(src)+'" alt="">'):ph(t,y,kind))+'</div>'+(node.yt?'<a class="wyt" href="'+esc(node.yt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>شاهد على يوتيوب</span></a>':'')+'</div><div class="whead"><h1 data-nt="1">'+esc(t)+'</h1><div class="wmeta"><span class="wpill">'+esc(kind)+'</span>'+(y?'<span>'+esc(String(y))+'</span>':'')+(eps?'<span>'+eps+' حلقة</span>':'')+wrtspan(w,node)+'</div></div></div>'+QAR;
   h+='<div class="wgrid"><div class="wcol1">';
   h+=wtabbar();
   h+=wpanel('cast', cast? wcastE(cast) : wnote('مفيش بيانات بطولة مسجّلة للعمل ده.'));
@@ -6419,13 +6419,13 @@ function fxwork(id,keep){
     /* RULE (١٥ ديسمبر): صفحة العمل الأجنبي من غير بوستر مالهاش بانر (whero)، وقاعدة
        .wph اللي بتسحب الكتلة لفوق ٨٤px كانت بتخلي العنوان يغطّي شريط «تفاصيل العمل»
        وزرار الرجوع. بنستخدم نفس كلاس صفحة الأنمي اللي بيشيل السحب ده. */
+    var FQAR='<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(id)+'">＋ قائمتي</button><button class="b3" data-qact="love" data-id="'+esc(id)+'" aria-label="المفضلة">♡ المفضلة</button><button class="b3" data-qact="watched" data-id="'+esc(id)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(id)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-qact="review" data-id="'+esc(id)+'" aria-label="مراجعة">✎ مراجعة</button><button class="b3" data-share="'+esc(id)+'" aria-label="شارك">⤴ شارك</button><button class="b3" data-myl="'+esc(id)+'" aria-label="ضيف لقائمة">＋ قائمة</button></div>';
     h+='<div class="wph'+(fpu?'':' anwph')+'">'+(fpu?'<div class="wpcol"><div class="wpost'+((isS&&fpu)?' pseal':'')+'"><img src="'+esc(fpu)+'" alt=""></div></div>':'')+'<div class="whead"><h1 data-nt="1"'+(f.ta?' style="text-align:right"':' dir="ltr" style="text-align:right"')+'>'+fti+'</h1>'+fori+
        '<div class="wmeta"><span class="wk">'+(isS?'مسلسل أجنبي':'فيلم أجنبي')+'</span>'+(f.y?'<span class="wy">'+esc(yl(f.y))+'</span>':'')+'</div>'
        /* RULE (١٥ ديسمبر): صفحة العمل الأجنبي كانت من غير أي أزرار إجراء (تقييم، مفضلة،
           قائمتي، شاهدته، مراجعة، قائمة) — كانت نسخة مصغّرة من صفحة العمل المصري.
           دلوقتي نفس صف الإجراءات بالظبط، وبيرسم بنفس paintAllQA. */
-       +'<div class="wqa"><button class="b2" data-qact="list" data-id="'+esc(id)+'">＋ قائمتي</button><button class="b3" data-qact="love" data-id="'+esc(id)+'" aria-label="المفضلة">♡ المفضلة</button><button class="b3" data-qact="watched" data-id="'+esc(id)+'">✓ شاهدته</button><button class="b3 b3star" data-qact="rate" data-id="'+esc(id)+'" aria-label="قيّم">★ قيّم</button><button class="b3" data-qact="review" data-id="'+esc(id)+'" aria-label="مراجعة">✎ مراجعة</button><button class="b3" data-share="'+esc(id)+'" aria-label="شارك">⤴ شارك</button><button class="b3" data-myl="'+esc(id)+'" aria-label="ضيف لقائمة">＋ قائمة</button></div>'
-       +'</div></div>';
+       +'</div></div>'+FQAR;
     h+='<div class="wgrid"><div class="wcol1">';
     h+=wtabbar();
     h+=wpanel('cast', (f.cast&&f.cast.length)? wcastF(f.cast) : wnote('مفيش بيانات بطولة مسجّلة للعمل ده.'));
