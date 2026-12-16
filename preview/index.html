@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b644';
+var BUILD='2026-12-16b645';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6323,7 +6323,7 @@ function fxwork(id,keep){
     /* RULE: بوستر الأجنبي من po في الشارد، ولو فاضي والمعرّف في poster_ids نستخدم posters/<id>.webp. المسار عبر AZ() لأنه تحت preview/ بيرجع 404. */
     if(!f.po && !window.FXPST){ try{ fxposterLoad(function(){ try{ fxwork(id,true) }catch(e){} }); return }catch(e){} }
     var fpo=(f.po&&String(f.po))||((window.FXPST&&FXPST[id])?('posters/'+id+'.webp'):'');
-    var fpu=FXPREVIEWPOST[id]||(fpo?AZ('foreign/'+fpo):'');
+    var fpu=FXPREVIEWPOST[id]||(fpo?(AZ('foreign/'+fpo)+(FXPVER[id]?('?v='+FXPVER[id]):'')):'');
     if(fpu) h+='<div class="whero"><div class="wbg"><img src="'+esc(fpu)+'" alt="" aria-hidden="true"></div><div class="wbgface"><img src="'+esc(fpu)+'" alt="" aria-hidden="true"></div><div class="wbgfade"></div></div>';
     /* الاسم العربي لو موجود (f.ta) هو العنوان، والاسم الأصلي بيتكتب تحته */
     var fti=f.ta?esc(f.ta):esc(f.t), fori=f.ta?'<div class="wen" dir="ltr" style="unicode-bidi:isolate">'+esc(f.t)+'</div>':'';
