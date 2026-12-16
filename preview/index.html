@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b651';
+var BUILD='2026-12-16b652';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5585,7 +5585,7 @@ function czWatchedGate(){
 /* RULE (b646، بلوكر إطلاق من المراجعة الشاملة): قبل ما مكتبة الجهاز توصل synced، الضغطة
    على أزرار المكتبة كانت بتضيع بصمت. دلوقتي بتتحفظ في طابور وتتنفذ أول ما المكتبة تجهز،
    والزر بيبان مش جاهز (aria-disabled + علامة انتظار)، وتطلع رسالة قصيرة مرة واحدة. */
-var CZQ=[], CZQT=0, CZQW=0;
+var CZQ=[], CZQT=0, CZQW=0, CZLASTG=null;
 function czGateBusy(){ try{ return !!czWatchedGate() }catch(e){ return false } }
 function czQueueAdd(k,id){ if(!id) return; for(var i=0;i<CZQ.length;i++){ if(CZQ[i].k===k&&CZQ[i].id===id) return } CZQ.push({k:k,id:id}) }
 var CZQLIBMSG='اتحفظت — هتتنفذ لوحدها';
@@ -5603,15 +5603,22 @@ function czRunAct(k,id){
   else if(k==='rate'){ try{ czQSheet(id,'rate') }catch(e){} }
   else if(k==='review'){ try{ czQSheet(id,'rv') }catch(e){} }
 }
-function czGateWatch(){ if(CZQW) return; CZQW=setInterval(function(){
-  if(czGateBusy()) return;
-  clearInterval(CZQW); CZQW=0;
+function czFlushQ(){
   var q=CZQ.slice(); CZQ=[];
   for(var i=0;i<q.length;i++){ try{ czRunAct(q[i].k,q[i].id) }catch(e){} }
   try{ paintAllQA() }catch(e){}
   try{ if(document.getElementById('czStats')||document.getElementById('ameta')) libRender() }catch(e){}
-
-},700) }
+}
+/* RULE (b652): المراقب لازم يعيش من أول تحميل — البوابة كانت بتتفتح بعد أول رسم،
+   فالأزرار كانت تفضل مرسومة «شغالة» ومحدش يعيد رسمها. بنعيد الرسم بس لما حالة
+   البوابة تتغيّر (مفيش رفرفة)، والمراقب بيتقفل لوحده بعد ٤٥ ثانية. */
+function czGateWatch(){ if(CZQW) return; CZLASTG=czGateBusy();
+  CZQW=setInterval(function(){
+    var g=czGateBusy();
+    if(g!==CZLASTG){ CZLASTG=g; try{ paintAllQA() }catch(e){} }
+    if(!g && CZQ.length){ try{ czFlushQ() }catch(e){} }
+  },500);
+  setTimeout(function(){ try{ clearInterval(CZQW) }catch(e){} CZQW=0 },45000) }
 function paintWatched(b,r){
   var gate=czWatchedGate(), label=gate==='error'?'تعذّر التحميل':gate?'…':null;
   if(!b.dataset.watchLabel) b.dataset.watchLabel=b.innerHTML;
@@ -5630,9 +5637,17 @@ window.czPaintWatched=function(){document.querySelectorAll('[data-qact="watched"
 function paintBtn(b){
   var id=b.getAttribute('data-id'); if(!id) return; var r=rec(id), k=b.getAttribute('data-qact');
   var _g=czGateBusy();
-  if(_g&&k!=='watched'){ b.setAttribute('aria-disabled','true'); b.setAttribute('aria-busy','true');
-    b.title='بنحمّل مكتبتك. جرّب بعد ما التحميل يخلص.' }
-  else if(k!=='watched'){ b.removeAttribute('aria-disabled'); b.removeAttribute('aria-busy') }
+  if(k!=='watched'){
+    if(_g){
+      if(!b.dataset.qTxt) b.dataset.qTxt=b.innerHTML;
+      b.setAttribute('aria-disabled','true'); b.setAttribute('aria-busy','true');
+      b.title='بنحمّل مكتبتك. جرّب بعد ما التحميل يخلص.';
+      if(b.innerHTML!=='…') b.innerHTML='…';
+      return;
+    }
+    b.removeAttribute('aria-disabled'); b.removeAttribute('aria-busy');
+    if(b.dataset.qTxt){ b.innerHTML=b.dataset.qTxt; delete b.dataset.qTxt }
+  }
   if(k==='rate'){ b.classList.toggle('on',!!r.r); var _rn=r.r?rvNum(r.r):''; b.innerHTML=(b.classList.contains('b3star')?('★'+(r.r?' <i>'+_rn+'</i>':'')+' قيّم'):('★'+(r.r?'<i>'+_rn+'</i>':'')));
     b.title='تقييمك من ٥ نجوم — دوس على نص النجمة تحدد المستوى، أو اسحب على الصف' }
   else if(k==='watched') paintWatched(b,r);
@@ -5644,7 +5659,6 @@ function paintBtn(b){
        بيضغط ومفيش أي تغيير ظاهر فيفتكر إن الزرار مش شغال. دلوقتي النص بيتغيّر كمان. */
     if(/قائمتي/.test(b.textContent||'')) b.textContent=r.w?'✓ في قائمتي':'＋ قائمتي';
     b.title=r.w?'في قائمتي — دوس تاني عشان تشيله':'أضف إلى قائمتي: بيتحفظ في قائمتك للمشاهدة بعدين' }
-  if(_g&&k!=='watched') b.title='بنحمّل مكتبتك. جرّب بعد ما التحميل يخلص.';
 }
 function paintAllQA(){ document.querySelectorAll('[data-qact]').forEach(paintBtn); if(czGateBusy()) czGateWatch() }
 document.addEventListener('click',function(e){
@@ -5686,8 +5700,8 @@ document.addEventListener('click',function(e){
   var hw=document.querySelector('.hero [data-wl]');
   if(hw){ var hid=hw.getAttribute('data-wl'); if(hid) hw.textContent=rec(hid).w?'✓ في قائمتي':'＋ قائمتي' }
 },true);
-window.addEventListener('load',paintAllQA);
-setTimeout(paintAllQA,400);
+window.addEventListener('load',function(){ paintAllQA(); try{ czGateWatch() }catch(e){} });
+setTimeout(function(){ paintAllQA(); try{ czGateWatch() }catch(e){} },400);
 document.addEventListener('click',function(e){
   var s=e.target.closest&&e.target.closest('.scard');
   if(s){ var fid=s.getAttribute('data-fid');
