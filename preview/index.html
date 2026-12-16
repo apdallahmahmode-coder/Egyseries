@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b625';
+var BUILD='2026-12-16b626';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1707,7 +1707,7 @@ img.wbg,.wbg img{filter:blur(24px) brightness(.95) saturate(1.1);transform:scale
   </div>
   <div class="srch2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="sq" type="search" placeholder="ابحث عن مطرب" autocomplete="off"></div>
   <div class="ctrls"><div class="seg2" id="mseg"><button data-m="singers" class="on">مطربون</button><button data-m="songs">أغاني</button></div><div style="flex:1"></div><div class="czfl" style="width:100%"><span>العرض</span><div class="seg2" id="sview"><button data-v="grid" class="on">شبكة</button><button data-v="row">صف</button></div><div class="seg2" id="ssize" style="margin-inline-start:8px"><button data-z="big" class="on">كبير</button><button data-z="small">صغير</button></div></div></div>
-  <div class="ctrls" id="sfsegrow"><div class="seg2" id="sfseg"><button data-f="all" class="on">الكل</button><button data-f="eg">مصري</button><button data-f="fc">أجنبي كلاسيكي</button><button data-f="fm">أجنبي حديث</button></div></div>
+  <div class="ctrls" id="sfsegrow"><div class="seg2" id="sfseg"><button data-f="all" class="on">الكل</button><button data-f="eg">مصري</button><button data-f="ar">عربي</button><button data-f="fc">أجنبي كلاسيكي</button><button data-f="fm">أجنبي حديث</button></div></div>
   <div class="sgrid" id="sgrid"></div>
   <div class="songl" id="sglist" style="display:none"></div>
 </div>
@@ -3469,7 +3469,10 @@ function srender(){
   if(!SD){ sdLoad(srender); return }
   var q=norm(document.getElementById('sq').value), g=document.getElementById('sgrid'), out=[];
   var arr=SD.singers.filter(function(x){ return !q || norm(x.name).indexOf(q)>=0 || norm(x.en).indexOf(q)>=0 });
-  if(SFGROUP==='eg') arr=arr.filter(function(x){ return !x.fx });
+  /* RULE (عبدالله): «مصري» = المتأكد إنه مصري من مصدر (singer_country.json) بس. «عربي» = كل اللي مش أجنبي،
+     بما فيهم اللي جنسيته لسه مش متأكدة — فمحدش بيختفي من الفلتر ومحدش بيتقال عليه غلط. */
+  if(SFGROUP==='eg'){ if(!SC) scLoad(function(){ srender() }); arr=arr.filter(function(x){ return !x.fx && SC && SC[x.id]==='EG' }) }
+  else if(SFGROUP==='ar') arr=arr.filter(function(x){ return !x.fx });
   else if(SFGROUP==='fc') arr=arr.filter(function(x){ return !!x.fx && x.era!=='modern' });
   else if(SFGROUP==='fm') arr=arr.filter(function(x){ return !!x.fx && x.era==='modern' });
   /* RULE: المصريين بترتيب عدد الأغاني زي الأول، والأجانب بترتيب ثابت من المانيفست (ix) ومش
@@ -4362,6 +4365,16 @@ function sdUnionV10(){
   if(document.getElementById('smeta')) document.getElementById('smeta').textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة'; var _mm=document.getElementById('musmeta'); if(_mm) _mm.textContent=SD.singers.length+' مطرب · '+SD.singers.filter(function(x){return x.pic}).length+' صورة';
   try{ srender() }catch(e){}
   return add.length;
+}
+var SC=null,SCP=null;
+function scLoad(cb){
+  if(SC){ if(cb){ try{cb()}catch(e){} } return }
+  if(!SCP){
+    SCP=fetch('singer_country.json?v='+BUILD).then(function(r){ return r.ok?r.json():null })
+      .then(function(j){ SC=(j&&j.c)||{}; return SC })
+      .catch(function(){ SC={}; return SC });
+  }
+  if(cb) SCP.then(function(){ try{cb()}catch(e){} });
 }
 function sdLoad(cb){
   if(SD){ if(cb){ try{ cb() }catch(e){} } return }
