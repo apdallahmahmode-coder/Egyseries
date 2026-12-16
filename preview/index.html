@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b655';
+var BUILD='2026-12-16b656';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -915,8 +915,8 @@ body.fx #fgch{display:none!important}
 @media(min-width:1440px){#fgrid{grid-template-columns:repeat(6,1fr)} #fgrid.gplc{grid-template-columns:repeat(6,1fr)}}
 /* RULE (١٥ ديسمبر): صف الإجراءات. السكرول الأفقي كان بيخفي التقييم والمراجعة — ممنوع.
    بقى جريد ٤ أعمدة على صفين، وكل زرار أيقونة + ليبل صغير تحته، وكلهم ظاهرين على ٣٩٠px. */
-.wqa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px;overflow:visible}
-.wqa .b2,.wqa .b3{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 4px;font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wqa{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px;overflow:visible}
+.wqa .b2,.wqa .b3{flex:0 0 auto;width:auto;max-width:100%;display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 12px;font-size:11.5px;line-height:1.25;white-space:nowrap;overflow:visible;text-overflow:clip;min-width:0}
 @media(max-width:360px){.wqa .b2,.wqa .b3{font-size:10px;padding:7px 2px}}
 /* قوائم المستخدم: خانة «قائمة جديدة» + بطاقة قائمة + ورقة «ضيف لقائمة» */
 .mylnew{cursor:pointer}
@@ -937,7 +937,8 @@ body.fx #fgch{display:none!important}
 .mylrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 4px;border-bottom:1px solid #232b3a;font:600 13.5px Alm,serif;cursor:pointer}
 .mylrow b{color:#e8b64a;font:800 15px Alm,serif}
 .ibmyl{font:700 12px Alm,serif;padding:0 12px;min-width:auto}
-.wqa .b2,.wqa .b3{padding:10px 14px;font-size:12.5px}
+.wqa .b2,.wqa .b3{padding:10px 12px;font-size:12.5px}
+@media(max-width:360px){.wqa .b2,.wqa .b3{padding:9px 9px;font-size:11.5px}}
 button[data-qact="watched"][aria-disabled="true"]{opacity:.65;cursor:wait}
 [data-qact][aria-disabled="true"]{opacity:.55;cursor:wait}
 [data-qact][aria-busy="true"]::after{content:"";display:inline-block;width:7px;height:7px;margin-inline-start:5px;border-radius:50%;background:currentColor;opacity:.7;animation:czqblink 1s infinite}
@@ -1437,7 +1438,8 @@ body.an #anseg{display:flex}body.an #angch{display:flex;gap:6px;overflow-x:auto;
 .antc em{font-size:11px;font-style:normal;color:#d8c27a;margin-top:7px;letter-spacing:2px}
 .antc i{width:34px;height:2px;background:#c8a45e;margin-top:10px;display:block}
 .anqa{display:flex;gap:8px;margin:12px 0 4px}
-.anqa button{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--tx);border-radius:11px;padding:9px;font:700 12px Alm,sans-serif;cursor:pointer}
+.anqa{flex-wrap:wrap}
+.anqa button{flex:0 0 auto;width:auto;max-width:100%;white-space:nowrap;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--tx);border-radius:11px;padding:9px 12px;font:700 12px Alm,sans-serif;cursor:pointer}
 .anqa button.on{border-color:var(--ac);color:var(--ac)}
 .analt{font-size:12px;color:var(--mut);direction:ltr;text-align:right;margin:-4px 0 10px}
 .wpost .antc{min-height:260px}
