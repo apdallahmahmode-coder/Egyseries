@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b629';
+var BUILD='2026-12-16b630';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -3222,7 +3222,7 @@ function pdLoad(cb){ if(PD){cb&&cb();return} if(cb) PDL.push(cb); if(PDL.length>
 function pArea(u){ if(!PD||!u) return -1; var m=/([^\/?#]+)\.(?:jpe?g|png|webp)/i.exec(String(u)); if(!m) return -1; var d=PD[m[1]]; return d?(d[0]*d[1]):-1 }
 function pqs(a){ a=a||[]; var y=[], n=[]; for(var i=0;i<a.length;i++){ (pHasPoster(a[i])?y:n).push(a[i]) }
   y.sort(function(x,z){ return pArea(z.u)-pArea(x.u) }); return y.concat(n) }
-var FXPREVIEWPOST={Q7847400:'img/Q7847400-drawn-v1.webp'};
+var FXPREVIEWPOST={Q7847400:'img/Q7847400-drawn-v1.webp',Q47703:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q47703-v2.webp',Q104123:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q104123-v2.webp',Q25188:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q25188-v2.webp',Q42198:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q42198-v2.webp',Q83495:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q83495-v2.webp',Q163872:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q163872-v2.webp',Q128518:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q128518-v2.webp',Q220910:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q220910-v2.webp'};
 function fxPosterURL(id){return FXPREVIEWPOST[id]||AZ('foreign/posters/'+id+'.webp')}
 function fxHasPoster(x){ return !!(x&&x[6]===1) }
 function pSplitDom(host,sel){ if(!host) return; var c=[].slice.call(host.querySelectorAll(sel)); if(c.length<2) return;
