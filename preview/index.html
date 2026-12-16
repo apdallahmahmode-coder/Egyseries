@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b653';
+var BUILD='2026-12-16b654';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -944,6 +944,7 @@ button[data-qact="watched"][aria-disabled="true"]{opacity:.65;cursor:wait}
 @keyframes czqblink{0%,100%{opacity:.15}50%{opacity:.85}}
 button[data-qact="watched"][data-watch-gate="error"]{cursor:not-allowed}
 .wqa .on{background:rgba(232,182,74,.18);border-color:rgba(232,182,74,.6);color:#f6e3b4}
+.wqa [data-watch-gate="error"]{grid-column:span 2;overflow:visible;text-overflow:clip;font-size:11px}
 /* RULE (مراجعة): ورقة التقييم/المراجعة — كحلي وذهبي زي هوية التطبيق، وبتفتح من فوق الأزرار.
    الغلاف لازم position:fixed وإلا الورقة بتروح آخر الصفحة ومش بتظهر خالص. */
 #czQSheet{position:fixed;inset:0;z-index:420;background:rgba(8,10,16,.72);display:flex;align-items:flex-end;justify-content:center;padding:0}
@@ -5599,7 +5600,22 @@ function czWatchedGate(){
    على أزرار المكتبة كانت بتضيع بصمت. دلوقتي بتتحفظ في طابور وتتنفذ أول ما المكتبة تجهز،
    والزر بيبان مش جاهز (aria-disabled + علامة انتظار)، وتطلع رسالة قصيرة مرة واحدة. */
 var CZQ=[], CZQT=0, CZQW=0, CZLASTG=null;
-function czGateBusy(){ try{ return !!czWatchedGate() }catch(e){ return false } }
+/* RULE (b654، رجريشن b653): الشكل والضغطة كانوا بيقروا شرطين مختلفين، فكانت فيه لحظة الزر
+   فيها «شغال» والهاندلر رافض. بقى مسار واحد: libGateState() ترجّع ready / waiting / failed،
+   والأزرار الخمسة شكلهم وهاندلرهم بيقروا منها هي بس. */
+function libGateState(){
+  var g=''; try{ g=czWatchedGate()||'' }catch(e){ g='' }
+  if(g==='error') return 'failed';
+  if(g) return 'waiting';
+  try{
+    if(window.MYSTORE&&MYSTORE.phase){ var p=MYSTORE.phase();
+      if(p==='loading'||p==='pending') return 'waiting';
+      if(p==='conflict') return 'failed';
+    }
+  }catch(e){}
+  return 'ready';
+}
+function czGateBusy(){ try{ return libGateState()!=='ready' }catch(e){ return false } }
 function czQueueAdd(k,id){ if(!id) return; for(var i=0;i<CZQ.length;i++){ if(CZQ[i].k===k&&CZQ[i].id===id) return } CZQ.push({k:k,id:id}) }
 var CZQLIBMSG='اتحفظت — هتتنفذ لوحدها';
 function czQueueToast(){ if(CZQT) return; CZQT=1; toast(CZQLIBMSG); setTimeout(function(){ CZQT=0 },9000) }
@@ -5633,7 +5649,8 @@ function czGateWatch(){ if(CZQW) return; CZLASTG=czGateBusy();
   },500);
   setTimeout(function(){ try{ clearInterval(CZQW) }catch(e){} CZQW=0 },45000) }
 function paintWatched(b,r){
-  var gate=czWatchedGate(), label=gate==='error'?'تعذّر التحميل':gate?'…':null;
+  var _st=libGateState(), gate=(_st==='ready')?'':(_st==='failed'?'error':'loading');
+  var label=gate==='error'?'تعذّر التحميل':gate?'…':null;
   if(!b.dataset.watchLabel) b.dataset.watchLabel=b.innerHTML;
   var text=b.closest('.wqa,.anqa');
   var title=gate==='error'?'مقدرناش نحمّل مكتبتك. جرّب تاني من حسابي.':gate?'بنحمّل مكتبتك. جرّب بعد ما التحميل يخلص.':r.h?'شاهدته — اتسجّل في مشاهَداتك. دوس تاني عشان تشيله.':'شاهدته: علّم إنك شفت العمل ده';
@@ -5683,8 +5700,10 @@ document.addEventListener('click',function(e){
   var id=b.getAttribute('data-id'); if(!id) return;
   e.preventDefault(); e.stopPropagation();
   var k=b.getAttribute('data-qact');
-  /* RULE (b646): لو المكتبة لسه مش جاهزة، الضغطة بتتحفظ في الطابور بدل ما تضيع */
-  if(czGateBusy()){
+  /* RULE (b654): نفس الحالة اللي بترسم الزر هي اللي بتحرس الضغطة */
+  var _gs=libGateState();
+  if(_gs==='failed'){ try{ toast('تعذّر التحميل — جرّب تحديث الصفحة') }catch(_e){} return }
+  if(_gs==='waiting'){
     czQueueAdd(k,id); try{ paintAllQA() }catch(_e){} czQueueToast(); czGateWatch(); return;
   }
   var r=rec(id);
