@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b643';
+var BUILD='2026-12-16b644';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -3231,7 +3231,7 @@ function fxPosterURL(id){ if(FXPREVIEWPOST[id]) return FXPREVIEWPOST[id]; var u=
 function fxpverLoad(){ if(FXPVERL) return; FXPVERL=1;
   fetch(AZ('foreign/poster_ver.json?v='+BUILD)).then(function(r){ return r.ok?r.json():null })
     .then(function(j){ if(j&&typeof j==='object'){ for(var k in j){ if(!j.hasOwnProperty(k)||k.charAt(0)==='_') continue; FXPVER[k]=j[k] } } })
-    .catch(function(){}).then(function(){ try{ if(typeof FX!=='undefined'&&FX.open) fxgrid(1) }catch(e){} }) }
+    .catch(function(){}).then(function(){ try{ if(typeof FX!=='undefined'){ if(FX.open) fxgrid(1); else if(FX.cur&&document.body.getAttribute('data-view')==='work') fxwork(FX.cur,true) } }catch(e){} }) }
 function fxHasPoster(x){ return !!(x&&x[6]===1) }
 function pSplitDom(host,sel){ if(!host) return; var c=[].slice.call(host.querySelectorAll(sel)); if(c.length<2) return;
   var y=c.filter(function(e){ return !!e.querySelector('img') }), n=c.filter(function(e){ return !e.querySelector('img') });
