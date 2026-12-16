@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-16b654';
+var BUILD='2026-12-16b655';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -944,7 +944,7 @@ button[data-qact="watched"][aria-disabled="true"]{opacity:.65;cursor:wait}
 @keyframes czqblink{0%,100%{opacity:.15}50%{opacity:.85}}
 button[data-qact="watched"][data-watch-gate="error"]{cursor:not-allowed}
 .wqa .on{background:rgba(232,182,74,.18);border-color:rgba(232,182,74,.6);color:#f6e3b4}
-.wqa [data-watch-gate="error"]{grid-column:span 2;overflow:visible;text-overflow:clip;font-size:11px}
+.wqa [data-watch-gate="error"],.wqa [data-gate="failed"]{color:#f3a9a9;border-color:rgba(240,120,120,.45)}
 /* RULE (مراجعة): ورقة التقييم/المراجعة — كحلي وذهبي زي هوية التطبيق، وبتفتح من فوق الأزرار.
    الغلاف لازم position:fixed وإلا الورقة بتروح آخر الصفحة ومش بتظهر خالص. */
 #czQSheet{position:fixed;inset:0;z-index:420;background:rgba(8,10,16,.72);display:flex;align-items:flex-end;justify-content:center;padding:0}
@@ -5650,7 +5650,7 @@ function czGateWatch(){ if(CZQW) return; CZLASTG=czGateBusy();
   setTimeout(function(){ try{ clearInterval(CZQW) }catch(e){} CZQW=0 },45000) }
 function paintWatched(b,r){
   var _st=libGateState(), gate=(_st==='ready')?'':(_st==='failed'?'error':'loading');
-  var label=gate==='error'?'تعذّر التحميل':gate?'…':null;
+  var label=gate==='error'?'تعذّر':gate?'…':null;
   if(!b.dataset.watchLabel) b.dataset.watchLabel=b.innerHTML;
   var text=b.closest('.wqa,.anqa');
   var title=gate==='error'?'مقدرناش نحمّل مكتبتك. جرّب تاني من حسابي.':gate?'بنحمّل مكتبتك. جرّب بعد ما التحميل يخلص.':r.h?'شاهدته — اتسجّل في مشاهَداتك. دوس تاني عشان تشيله.':'شاهدته: علّم إنك شفت العمل ده';
@@ -5669,9 +5669,12 @@ function paintBtn(b){
   var _g=czGateBusy();
   if(k!=='watched'){
     if(_g){
+      var _st2=libGateState();
       if(!b.dataset.qTxt) b.dataset.qTxt=b.innerHTML;
       b.setAttribute('aria-disabled','true'); b.setAttribute('aria-busy','true');
-      b.title='بنحمّل مكتبتك. جرّب بعد ما التحميل يخلص.';
+      if(_st2==='failed'){ b.setAttribute('data-gate','failed'); b.title='تعذّر التحميل — جرّب تحديث الصفحة';
+        if(b.innerHTML!=='تعذّر') b.innerHTML='تعذّر'; return }
+      b.removeAttribute('data-gate'); b.title='بنحمّل مكتبتك. جرّب بعد ما التحميل يخلص.';
       if(b.innerHTML!=='…') b.innerHTML='…';
       return;
     }
@@ -8101,7 +8104,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-16-80"></script>
+<script type="module" src="social.js?v=2026-12-16-81"></script>
 <script type="module" src="community.js?v=2026-12-15-7"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */

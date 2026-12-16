@@ -3104,3 +3104,8 @@ window.czSocial = {
   libReady: () => !!S.libLoaded,
   authState: () => S.auth
 };
+/* RULE (b655، قرار عبدالله ١٧ ديسمبر): تسريع التعافي — كان الـSDK بيتحمّل عند الطلب (٢٫١٧ ثانية)
+   وفحص المراجعات العامة بيبدأ بعد كده. الاتنين بقوا يبدأوا مع تحميل التطبيق. مفيش تغيير في
+   منطق المزامنة ولا في الطابور ولا في الحالة — بس بداية أبكر. */
+try { fb().catch(function () {}) } catch (e) {}
+try { setTimeout(function () { probePublicREST().catch(function () {}) }, 0) } catch (e) {}
