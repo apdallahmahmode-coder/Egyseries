@@ -107,7 +107,7 @@ function toast(m) {
      ويغطّي كلامه. بنرفعه فوق الشريط طول ما الشريط ظاهر، وبيرجع لمكانه لما الشريط يختفي. */
   try {
     const bar = document.getElementById("czSignBar");
-    const bh = (bar && bar.offsetParent !== null) ? Math.round(bar.getBoundingClientRect().height) : 0;
+    const bh = (bar && bar.getBoundingClientRect().height > 0) ? Math.round(bar.getBoundingClientRect().height) : 0;
     t.style.bottom = bh ? (78 + bh + 8) + "px" : "";
   } catch (e) {}
   t.style.display = "block";
