@@ -938,7 +938,7 @@ function frender(){
   for(var i=fshown;i<end;i++){
     var x=flist[i], c=document.createElement('div'); c.className='fc'+(x.ty==='sahra'?' land':''); c.setAttribute('data-k',i);
     var isC=(x.ty!=='sahra')&&isContainP(x.i); /* بوستر بعيد عن ٢:٣: الصورة كاملة على خلفية مبلّطة منها */
-    var _tb=turl(x.i),_tsrc=_tb?_tb+'_320.webp':x.u,_tset=_tb?(_tb+'_200.webp 200w,'+_tb+'_320.webp 320w'):'';var b='<div class="fb'+(isC?' ctfb':'')+((x.k==='series'&&isRealP(x.i))?' pseal':'')+'">'+(x.u?(isC?'<img class="fbbg" src="'+x.u+'" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fbim" data-src="'+_tsrc+'" data-fb="'+x.u+'" data-srcset="'+_tset+'" sizes="114px" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">':'<img data-src="'+_tsrc+'" data-fb="'+x.u+'" data-srcset="'+_tset+'" sizes="114px" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">'):ph(x.t,yl(x.y),kindOf(x)))+'</div>';
+    var _tb=turl(x.i),_tsrc=_tb?_tb+'_400.webp':x.u,_tset=_tb?(_tb+'_200.webp 200w,'+_tb+'_400.webp 400w'):'';var b='<div class="fb'+(isC?' ctfb':'')+((x.k==='series'&&isRealP(x.i))?' pseal':'')+'">'+(x.u?(isC?'<img class="fbbg" src="'+x.u+'" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fbim" data-src="'+_tsrc+'" data-fb="'+x.u+'" data-srcset="'+_tset+'" sizes="187px" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">':'<img data-src="'+_tsrc+'" data-fb="'+x.u+'" data-srcset="'+_tset+'" sizes="187px" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">'):ph(x.t,yl(x.y),kindOf(x)))+'</div>';
     if(x.u) b+='<div class="t">'+esc(x.t)+'</div>';
     var rr=0; try{ rr=(rec(x.i)||{}).r||0 }catch(e){}
     var _ep=(x.ty||x.k==='series')?(parseInt(x.e,10)||epl(x.d)||0):0;
@@ -2423,9 +2423,9 @@ function sxNeed(x){
    im.dataset.th='1';
    var u=im.getAttribute('src')||''; var b=tb(u); if(!b) return;
    im.dataset.fb=u;
-   im.setAttribute('srcset',b+'_200.webp 200w,'+b+'_320.webp 320w');
-   im.setAttribute('sizes','114px');
-   im.setAttribute('src',b+'_320.webp');
+   im.setAttribute('srcset',b+'_200.webp 200w,'+b+'_400.webp 400w');
+   im.setAttribute('sizes',Math.round(w)+'px');
+   im.setAttribute('src',b+'_400.webp');
    im.addEventListener('error',function(){ if(this.dataset.fb){ var f=this.dataset.fb; this.dataset.fb=''; this.removeAttribute('srcset'); this.setAttribute('src',f) } },{once:true});
  }catch(e){}}
  function sc(r){try{ if(!r||!r.querySelectorAll) return; var a=r.querySelectorAll('img'); for(var i=0;i<a.length;i++) ap(a[i]) }catch(e){}}
