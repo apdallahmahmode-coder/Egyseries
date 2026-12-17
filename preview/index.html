@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b758';
+var BUILD='2026-12-17b759';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5178,6 +5178,13 @@ function rvCard(rv,lk){
   var ch=String(nm).trim().charAt(0)||'؟';
   var on=lk&&lk.on, n=(lk&&lk.n)||0;
   var _mine=false; try{ _mine=!!(window.czSocial&&window.czSocial.state&&window.czSocial.state.user&&String(window.czSocial.state.user.uid)===String(rv.uid)) }catch(e){}
+  /* RULE (b759): مراجعة المستخدم نفسه كانت بتطلع عليها «بلاغ» و«حظر» لما rv.uid مايكونش موجود.
+     معرّف المستند نفسه مشتق من uid + العمل، فبنقارن بيه كمان كطريق تاني أكيد. */
+  if(!_mine && rv._id){ try{
+    var _u2=window.czSocial&&window.czSocial.state&&window.czSocial.state.user;
+    var _w2=(window.WCUR&&String(window.WCUR))||((location.hash||'').match(/^#\/w\/(.+)$/)||[])[1];
+    if(_u2&&_u2.uid&&_w2&&String(rv._id)===String(czRid(_u2.uid,_w2))) _mine=true;
+  }catch(e){} }
   var _acts='<button class="czrlk rvlk'+(on?' on':'')+'" data-rid="'+esc(rv._id||'')+'" data-on="'+(on?'1':'0')+'">♥ <span class="lkn">'+rvNum(n)+'</span></button>';
   if(!_mine){ _acts+='<button class="czrrep" data-rrep="'+esc(rv._id||'')+'" data-ruid="'+esc(uid)+'">بلاغ</button>'
     +'<button class="czrrep" data-rblk="'+esc(uid)+'" data-rnm="'+esc(nm)+'">حظر</button>' }
