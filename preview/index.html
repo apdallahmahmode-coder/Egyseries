@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b721';
+var BUILD='2026-12-17b722';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2892,6 +2892,9 @@ function fpersist(){
     set('g', fgen || '');
     set('du', fdur || '');
     set('so', (FSORT && FSORT!=='new') ? FSORT : '');
+    /* RULE (١٧ ديسمبر، طلب عبدالله): لينك يفتح سنة بعينها. الفلتر بالنص (fq) مكانش بيتحفظ
+       في اللينك، فالسنة كانت بتضيع عند المشاركة. لو خانة البحث فيها سنة ٤ أرقام بنحفظها كـy. */
+    try{ var _qy=String((document.getElementById('fq')||{}).value||'').trim(); set('y', /^\d{4}$/.test(_qy)?_qy:'') }catch(e){}
     set('s', (window.FX && FX.sort && FX.sort!=='new') ? FX.sort : '');
     if(window.FX && FX.open) q.set('fx','1'); else q.delete('fx');
     var qs = q.toString();
@@ -2906,6 +2909,9 @@ function frestore(){
     var q = new URLSearchParams(location.search);
     if(!q.toString()) return;
     var m = q.get('m'), d = q.get('d'), g = q.get('g'), du = q.get('du'), so = q.get('s'), fx = q.get('fx'), so2 = q.get('so');
+    /* y: سنة واحدة بعينها — بتتحط في خانة البحث فتشتغل بنفس فلتر السنة الموجود */
+    var yv=q.get('y');
+    if(yv && /^\d{4}$/.test(yv)){ var fi=document.getElementById('fq'); if(fi) fi.value=yv; fq=norm(yv) }
     if(so2){ FSORT = so2; document.querySelectorAll('#fsrt button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-sort')===so2) }) }
     if(du){ fdur = du; document.querySelectorAll('#fdur button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-du')||'')===du) }) }
     if(d){ fdec = +d; document.querySelectorAll('#fdch button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-d')===String(d)) }) }
@@ -3439,7 +3445,7 @@ document.getElementById('fsrt').addEventListener('click', function(e){ var b=e.t
 document.getElementById('fdch').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); fdec=+b.getAttribute('data-d'); fapply() });
 document.getElementById('fgch').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; fgen=b.getAttribute('data-g')||''; gapply(); fapply() });
 
-document.getElementById('fq').addEventListener('input',function(){ fq=norm(this.value); fapply(); try{ var st=navState(); st.v='films'; st.q=this.value; history.replaceState(st,'',location.hash) }catch(e){} });
+document.getElementById('fq').addEventListener('input',function(){ fq=norm(this.value); try{ fpersist() }catch(e){}; fapply(); try{ var st=navState(); st.v='films'; st.q=this.value; history.replaceState(st,'',location.hash) }catch(e){} });
 (function(){ var b=document.getElementById('flmorebtn'); if(b) b.addEventListener('click',function(){ try{ frender() }catch(e){} }); })();
 window.addEventListener('scroll',function(){ if(document.body.getAttribute('data-view')!=='films')return; kick(); /* الأجنبي ليه قايمته وترقيمه؛ من غير السطر ده السكرول كان بيزوّد أعمال مصرية جوه شبكة الأجنبي */ if(window.FX&&FX.open) return; if(fshown>=flist.length)return; if(window.innerHeight+window.scrollY>document.body.offsetHeight-900) frender() },{passive:true});
 fload('film',function(){ var __czBoot=function(){ fcounts(); fapply(); fload('series',function(){ try{ fcounts(); gbuild(); try{ nowBuild(); }catch(e){} try{ heroPick(); }catch(e){} try{ clasBuild(); clsRailBuild(); }catch(e){} try{ if(window.rdPaint) rdPaint() }catch(e){} try{ ftLoad(function(){ if(document.body.getAttribute('data-view')==='films') fapply(); try{ nbuild() }catch(e){} }) }catch(e){} var __rw=false; try{ if(typeof wroute==='function') __rw=wroute() }catch(e){} if(!__rw){ var __rp=false; try{ if(typeof proute==='function') __rp=proute() }catch(e){} if(__rw||__rp){ window.__czRouted=1 } if(!__rp){ try{ var hm=location.hash.match(/^#\/([a-z]+)\/?$/); if(hm && hm[1]!=='home' && document.querySelector('.view.'+hm[1])) go(hm[1]); }catch(e){} } } else { window.__czRouted=1 } try{ if(window.czColdRoute) czColdRoute() }catch(e){} }catch(e){ try{ console.warn('cz boot',e&&e.message) }catch(_){} } }) }; if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ try{ __czBoot() }catch(e){} },0) }) } else { try{ __czBoot() }catch(e){} } });
