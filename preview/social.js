@@ -651,6 +651,8 @@ window.czRvCache = {
 };
 
 async function onUser(u) {
+  /* RULE (b746): terms consent is per account - any user change or sign-out resets it */
+  try { if (((u && u.uid) || "") !== ((S.user && S.user.uid) || "")) { S.termsAt = 0; S.termsVer = ""; S.termsUid = "" } } catch (e) {}
   if (S.user && u && S.user.uid !== u.uid) { S.pubEnsuredUid = ""; S.profReady = false; }
   if (!u) { S.pubEnsuredUid = ""; S.profReady = false; }
   S.user = u || null;
@@ -752,7 +754,7 @@ async function onUser(u) {
     try {
       const bl = Array.isArray(d.blocked) ? d.blocked.filter(x => typeof x === "string") : [];
       if (bl.length) { const cur = blkGet(); bl.forEach(u2 => { if (!cur[u2]) cur[u2] = { n: "", t: Date.now() }; }); try { localStorage.setItem(BLKKEY, JSON.stringify(cur)); } catch (e) {} }
-      if (d.termsAt) S.termsAt = +d.termsAt || 0;
+      if (d.termsAt) { S.termsAt = +d.termsAt || 0; S.termsUid = (S.user && S.user.uid) || ""; }
       if (d.termsVer) S.termsVer = String(d.termsVer);
     } catch (e) {}
     profSaveLocal();
@@ -1089,6 +1091,7 @@ function acctSignOut() {
   try { if (window.czListsIdentity) window.czListsIdentity("local") } catch (e) {}
   S.libIncomplete = false;
   S.user = null; S.nick = ""; S.pubEnsuredUid = ""; S.profReady = false; S.auth = "out"; S.authTries = 0;
+  S.termsAt = 0; S.termsVer = ""; S.termsUid = "";
   try { if (S.au) fb().then(function (au) { return au.signOut(S.au) }).catch(function () {}) } catch (e) {}
   setTimeout(function () { S.signingOut = false }, 1200);
   renderAcct(); profRender();
@@ -2022,14 +2025,23 @@ async function paintReviews(host, workId, kind) {
    جوجل بتطلب موافقة تتاخد وتتسجل قبل ما المستخدم ينشر UGC، مش لينك في الفوتر.
    بنسجّلها محليًا وفي مستند الحساب (termsAt + termsVer) عشان متتطلبش تاني على أي جهاز. */
 const RULESVER = "2026-12-14";
-function termsLocal() { try { const o = JSON.parse(localStorage.getItem("cz_terms_v1") || "{}"); return !!(o && o.ver === RULESVER && o.at); } catch (e) { return false; } }
+/* RULE (١٧ ديسمبر b746, QA: terms consent leaked between accounts on the same device).
+   Consent is now per account: the storage key carries the uid, and S.termsAt/S.termsVer reset on any user change or sign-out. */
+function termsKey(uid) { return "cz_terms_v1" + (uid ? ":" + uid : "") }
+function termsLocal(uid) { try { const o = JSON.parse(localStorage.getItem(termsKey(uid || ((S.user && S.user.uid) || ""))) || "{}"); return !!(o && o.ver === RULESVER && o.at); } catch (e) { return false; } }
 function termsSave() {
   const at = Date.now();
-  try { localStorage.setItem("cz_terms_v1", JSON.stringify({ ver: RULESVER, at: at })); } catch (e) {}
-  S.termsAt = at; S.termsVer = RULESVER;
+  const uid = (S.user && S.user.uid) || "";
+  try { localStorage.setItem(termsKey(uid), JSON.stringify({ ver: RULESVER, at: at })); } catch (e) {}
+  S.termsAt = at; S.termsVer = RULESVER; S.termsUid = uid;
   try { saveProfile({ termsAt: at, termsVer: RULESVER }); } catch (e) {}
 }
-window.czTermsOk = function () { return termsLocal() || (S.termsVer === RULESVER && !!S.termsAt); };
+window.czTermsOk = function () {
+  const uid = (S.user && S.user.uid) || "";
+  if (!uid) return false;
+  if (termsLocal(uid)) return true;
+  return !!(S.termsVer === RULESVER && S.termsAt && S.termsUid === uid);
+};
 window.czAskTerms = function (cb) {
   if (window.czTermsOk()) { cb && cb(); return; }
   try { const old = document.getElementById("czTerms"); if (old) old.remove(); } catch (e) {}
