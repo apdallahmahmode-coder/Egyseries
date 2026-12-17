@@ -1271,7 +1271,8 @@ async function deleteMyData() {
      كل حاجة من غير رسالة). ومهما حصل: بنمسح نسخة الجهاز وبنعمل خروج، عشان مفيش دورة
      دخول تانية ترجّع البيانات. */
   let softFail = false;
-  const step = async (fn) => { try { await fn() } catch (e) { softFail = true } };
+  const failed = [];
+  const step = async (fn, name) => { try { await fn() } catch (e) { softFail = true; if (name) failed.push(name) } };
   try {
     const { collection, query, where, limit, getDocs, deleteDoc, doc } = await fb();
     /* 1) المراجعات المنشورة — دفعة واحدة كفاية */
@@ -1279,13 +1280,13 @@ async function deleteMyData() {
       const snap = await getDocs(query(collection(S.db, "reviews"), where("uid", "==", uid), limit(50)));
       const refs = []; snap.forEach(d => refs.push(d.ref));
       for (const r of refs) await deleteDoc(r);
-    });
+    }, "المراجعات");
     /* 2) التقييمات وقائمة المشاهدة الخاصة */
     await step(async () => {
       const its = await getDocs(collection(S.db, "users", uid, "items"));
       const refs = []; its.forEach(d => refs.push(d.ref));
       for (const r of refs) await deleteDoc(r);
-    });
+    }, "التقييمات والمكتبة");
     /* 3) الصور والبلاغات والإعجابات */
     const delWhere = async (q) => {
       const snap = await getDocs(q);
@@ -1293,11 +1294,11 @@ async function deleteMyData() {
       for (const r of refs) await deleteDoc(r);
     };
     const { query: q2, where: w2, limit: l2 } = await fb();
-    await step(async () => { await delWhere(q2(collection(S.db, "queue"), w2("uid", "==", uid), l2(50))) });
-    await step(async () => { await delWhere(q2(collection(S.db, "reports"), w2("uid", "==", uid), l2(50))) });
-    await step(async () => { await delWhere(q2(collection(S.db, "rlikes"), w2("uid", "==", uid), l2(50))) });
+    await step(async () => { await delWhere(q2(collection(S.db, "queue"), w2("uid", "==", uid), l2(50))) }, "الصور");
+    await step(async () => { await delWhere(q2(collection(S.db, "reports"), w2("uid", "==", uid), l2(50))) }, "البلاغات");
+    await step(async () => { await delWhere(q2(collection(S.db, "rlikes"), w2("uid", "==", uid), l2(50))) }, "الإعجابات");
     /* 4) ملفه العام — ده المستند اللي فيه المكتبة والاسم والمفضلة */
-    await step(async () => { await deleteDoc(doc(S.db, "users", uid)) });
+    await step(async () => { await deleteDoc(doc(S.db, "users", uid)) }, "الملف الشخصي");
   } catch (e) { softFail = true }
 
   /* 5) نسخة الجهاز — تتشال مهما كانت نتيجة السيرفر */
@@ -1332,9 +1333,13 @@ async function deleteMyData() {
   S.msg = loginGone
     ? "اتمسح حسابك وكل بياناتك: من السيرفر ومن الجهاز. مفيش حاجة هترجع لو دخلت تاني."
     : "اتمسحت بياناتك من السيرفر ومن الجهاز، ومفيش حاجة هترجع لو دخلت تاني. البريد نفسه لسه مسجّل، ولو عايز تمسحه كمان: ابعته من صفحة «حذف الحساب».";
+  /* b697: المسح الجزئي ليه رسالته الخاصة — «اتمسح حاجة وفضل حاجة» أخطر من «ماحصلش حاجة»،
+     فلازم المستخدم يعرف بالظبط إيه اللي فشل. */
   if (softFail) {
-    S.err = "بعض العناصر (زي المراجعات أو الصور) ممكن تكون لسه على السيرفر — جرّب تمسح تاني لو ظهرت.";
-    try { toast("المسح خلص، بس بعض العناصر ممكن تكون لسه على السيرفر.") } catch (x) {}
+    const names = failed.length ? failed.join(" · ") : "بعض العناصر";
+    S.err = "المسح حصل بشكل جزئي: اللي فشل على السيرفر — " + names
+      + ". اللي اتمسح خلاص مبيرجعش، واللي فشل لسه موجود. جرّب «امسح بياناتي» تاني بعد شوية عشان يتمسح الباقي.";
+    try { toast("مسح جزئي: " + (failed.length ? failed.join(" · ") : "بعض العناصر") + " لسه على السيرفر.") } catch (x) {}
   }
   S.delErr = "";
   renderAcct(); profRender();
