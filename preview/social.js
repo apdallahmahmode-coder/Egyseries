@@ -3112,6 +3112,8 @@ window.czSocial = {
   listReviews, saveReview, fsReq, fsRunQuery, fsSave, fsDel,
   czPosts: window.czPosts, czApplyLibMap: window.czApplyLibMap,
   state: S,
+  renderAcct: () => renderAcct(),
+  renderDel: () => renderDel(),
   user: () => S.user,
   nick: () => S.nick,
   acctFlag: acctFlag,
