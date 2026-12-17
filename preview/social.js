@@ -2035,7 +2035,11 @@ window.czAskTerms = function (cb) {
   try { const old = document.getElementById("czTerms"); if (old) old.remove(); } catch (e) {}
   const ov = document.createElement("div");
   ov.id = "czTerms";
-  ov.style.cssText = "position:fixed;inset:0;z-index:400;background:rgba(8,10,16,.86);display:flex;align-items:center;justify-content:center;padding:18px";
+  /* RULE (١٧ ديسمبر b738، من بلاغ عبدالله: «انشر المراجعة» مش بيحفظ ومفيش رسالة):
+   ديالوج قواعد المجتمع كان z-index 400 وورقة التقييم #czQSheet فوقه بـ420، فزرار
+   «موافق، كمّل» كان مستخبي ورا الورقة — مفيش موافقة، فالكولباك ما بيشتغلش والنشر
+   بيقف في صمت. الديالوج بقى 450: فوق الورقة (420) وفوق طبقات 430/440، وتحت التوست. */
+  ov.style.cssText = "position:fixed;inset:0;z-index:450;background:rgba(8,10,16,.86);display:flex;align-items:center;justify-content:center;padding:18px";
   ov.innerHTML = '<div style="background:#161b26;border:1px solid #2b3346;border-radius:16px;max-width:420px;width:100%;padding:18px 16px;color:#e9eef7;font-family:Alm,serif;line-height:1.85">'
     + '<div style="font:800 16px AlmX,serif;margin-bottom:8px">قبل ما تنشر — قواعد المجتمع</div>'
     + '<div style="font-size:13px;color:#c9cfdb">ممنوع: الإساءة أو التنمّر أو التحريض، المحتوى الجنسي، انتحال الشخصية، نشر بيانات حد من غير إذنه، والسبام. المحتوى المخالف بيتشال، والحساب اللي بيكرر ممكن يتوقف.</div>'
