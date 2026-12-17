@@ -753,7 +753,10 @@ async function onUser(u) {
     /* الحجب والموافقة على القواعد من الحساب — بيكتبوا محلي بدون ما يبعتوا للسيرفر تاني */
     try {
       const bl = Array.isArray(d.blocked) ? d.blocked.filter(x => typeof x === "string") : [];
-      if (bl.length) { const cur = blkGet(); bl.forEach(u2 => { if (!cur[u2]) cur[u2] = { n: "", t: Date.now() }; }); try { localStorage.setItem(BLKKEY, JSON.stringify(cur)); } catch (e) {} }
+      /* RULE (b760): القايمة المحلية للـuid الحالي بتتطابق مع مستند حسابه — مفيش وراثة من حساب تاني */
+      const fresh = {};
+      bl.forEach(u2 => { fresh[u2] = { n: "", t: Date.now() }; });
+      try { localStorage.setItem(blkKey(), JSON.stringify(fresh)); } catch (e) {}
       if (d.termsAt) { S.termsAt = +d.termsAt || 0; S.termsUid = (S.user && S.user.uid) || ""; }
       if (d.termsVer) S.termsVer = String(d.termsVer);
     } catch (e) {}
@@ -1092,6 +1095,7 @@ function acctSignOut() {
   S.libIncomplete = false;
   S.user = null; S.nick = ""; S.pubEnsuredUid = ""; S.profReady = false; S.auth = "out"; S.authTries = 0;
   S.termsAt = 0; S.termsVer = ""; S.termsUid = "";
+  try { localStorage.removeItem(blkKey()); } catch (e) {}
   try { if (S.au) fb().then(function (au) { return au.signOut(S.au) }).catch(function () {}) } catch (e) {}
   setTimeout(function () { S.signingOut = false }, 1200);
   renderAcct(); profRender();
@@ -1907,10 +1911,14 @@ async function likeToggle(btn) {
 /* ---------- حجب المستخدمين + بلاغ عن المراجعات (متطلب جوجل بلاي للـUGC) ----------
    الحجب بيتخزن على الجهاز فورًا (بيشتغل من غير نت ومن غير تسجيل دخول)، وبيتزامن مع
    مستند المستخدم لو كان مسجّل. أي محتوى لصاحب uid محجوب بيتشال من العرض. */
+/* RULE (١٧ ديسمبر b760، بلاغ QA: الحظر كان مفتاح واحد لكل الحسابات على الجهاز، فحساب J
+   كان بيورث محظورين حساب H. القايمة بقت لكل حساب بمفتاح فيه الـuid، وبتتحمّل من مستند
+   الحساب عند الدخول وبتتشال عند الخروج — نفس نمط cz_terms_v1. */
 const BLKKEY = "cz_block_v1";
-function blkGet() { try { return JSON.parse(localStorage.getItem(BLKKEY) || "{}") || {}; } catch (e) { return {}; } }
+function blkKey() { return BLKKEY + ":" + ((S.user && S.user.uid) || "guest") }
+function blkGet() { try { return JSON.parse(localStorage.getItem(blkKey()) || "{}") || {}; } catch (e) { return {}; } }
 function blkSave(o) {
-  try { localStorage.setItem(BLKKEY, JSON.stringify(o)); } catch (e) {}
+  try { localStorage.setItem(blkKey(), JSON.stringify(o)); } catch (e) {}
   /* الحجب بيتخزن في مستند الحساب كمان عشان يمشي مع المستخدم على أي جهاز */
   try { if (S.user) saveProfile({ blocked: Object.keys(o).slice(0, 500) }); } catch (e) {}
   try { if (window.czComm && window.czComm.refresh) window.czComm.refresh(); } catch (e) {}
