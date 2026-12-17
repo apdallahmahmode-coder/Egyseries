@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b661';
+var BUILD='2026-12-17b662';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -1065,6 +1065,7 @@ button[data-qact="watched"][data-watch-gate="error"]{cursor:not-allowed}
 .tnx{cursor:pointer;min-width:0;display:flex;flex-direction:column;text-align:right}
 .tnx .tnxb{position:relative;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#161a23;border:1px solid rgba(232,182,74,.18)}
 .tnx .tnxb img{width:100%;height:100%;object-fit:cover;display:block}
+.tnx .tnxr::after{content:'#' attr(data-r)}
 .tnx .tnxr{position:absolute;top:6px;inset-inline-start:6px;background:rgba(18,20,26,.82);border:1px solid rgba(232,182,74,.55);color:var(--ac);border-radius:999px;padding:2px 7px;font:700 10px Alm,sans-serif;line-height:1.5;direction:ltr}
 .tnx .tnxt{font:700 11.5px Alm,sans-serif;margin-top:6px;line-height:1.3;color:#fff;overflow:hidden;white-space:normal;word-break:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:30px;max-height:30px}
 .tnx .tnxa{font:600 10.5px Alm,sans-serif;color:var(--mut);margin-top:2px;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35;min-height:28px;max-height:28px;overflow-wrap:anywhere}
@@ -3341,7 +3342,7 @@ function trnPaint(){
      وكل كارت لازم يكون معاه صورة كوفر حقيقية واسم أغنية واسم مطرب. */
   for(var i=0;i<a.length;i++){ var x=a[i];
     if(!x||!x.cv||!x.t) continue;
-    h+='<div class="tnx" data-trn="'+i+'"><div class="tnxb"><img src="'+esc(x.cv)+'" alt="" loading="lazy" decoding="async"><span class="tnxr">#'+esc(String(x.r||(i+1)))+'</span></div><div class="tnxt">'+esc(x.ta||x.t)+'</div><div class="tnxa">'+esc(x.aa||x.a||'')+'</div></div>';
+    h+='<div class="tnx" data-trn="'+i+'"><div class="tnxb"><img src="'+esc(x.cv)+'" alt="" loading="lazy" decoding="async"><span class="tnxr" data-r="'+esc(String(x.r||(i+1)))+'" aria-label="#'+esc(String(x.r||(i+1)))+'"></span></div><div class="tnxt">'+esc(x.ta||x.t)+'</div><div class="tnxa">'+esc(x.aa||x.a||'')+'</div></div>';
   }
   host.innerHTML=h;
   if(box) box.style.display=h?'':'none';
