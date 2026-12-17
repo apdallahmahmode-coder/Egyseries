@@ -6,7 +6,7 @@
   if(!('serviceWorker' in navigator)) return;
   window.addEventListener('load',function(){
     try{
-      navigator.serviceWorker.register(window.CZSW||'sw-2026-12-17-2315.js',{scope:'./',updateViaCache:'none'}).then(function(reg){
+      navigator.serviceWorker.register(window.CZSW||'sw-2026-12-17-2317.js',{scope:'./',updateViaCache:'none'}).then(function(reg){
         try{ reg.update() }catch(e){}
       }).catch(function(){});
     }catch(e){}

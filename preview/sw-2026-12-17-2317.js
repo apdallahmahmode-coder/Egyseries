@@ -12,7 +12,7 @@
    ٤) الصور اللي بتفشل أوفلاين بترجع فشل عادي، والتطبيق بيرسم كارت العنوان
       المصمم بدالها (أحسن من صورة مكسورة).
    ------------------------------------------------------------------ */
-var VER='cz2-202612172313';
+var VER='cz2-202612172317';
 var SHELL='cz2-shell-'+VER, ASSET='cz2-asset-'+VER;
 var SHELL_FILES=['./','./index.html','./offline.html','./manifest.json',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',
@@ -84,25 +84,13 @@ self.addEventListener('fetch',function(e){
       /* RULE (قرار عبدالله): الكاش بيتعرض فورًا، والتحديث بينزل في الخلفية لو الكاش عمره
          أكبر من ١٠ دقايق. ولو النسخة الجديدة مختلفة فعلاً (ETag) بنقول للصفحة، عشان لينك
          عميق (مطرب/عمل/فنان) يتفتح من الهاش بدل ما يقعد على الرئيسية بنسخة قديمة. */
-      if(m){
-        var when=0; try{ when=Date.parse(m.headers.get('date')||'')||0 }catch(x){}
-        if(!when || (Date.now()-when)>30*1000){
-          e.waitUntil((async function(){
-            try{
-              var r=await fetch(req,{cache:'no-cache'});
-              if(r&&r.ok){
-                var oe=(m.headers.get('etag')||''), ne=(r.headers.get('etag')||'');
-                await c.put('./index.html',r.clone());
-                if(oe&&ne&&oe!==ne){
-                  var cs=await self.clients.matchAll({type:'window'});
-                  for(var i=0;i<cs.length;i++){ try{ cs[i].postMessage({t:'czShellNew'}) }catch(x2){} }
-                }
-              }
-            }catch(err){}
-          })());
-        }
-        return m;
-      }
+      /* RULE: الشبكة الأول بمهلة قصيرة، والكاش بديل فوري لو النت بطيء.
+         السبب: الكاش-الأول كان بيسيب المستخدم على بيلد قديم بعد كل نشر. */
+      try{
+        var rr=await Promise.race([fetch(req,{cache:'no-cache'}),new Promise(function(_,rej){setTimeout(function(){rej(new Error('t'))},1500)})]);
+        if(rr&&rr.ok){ try{ await c.put('./index.html',rr.clone()) }catch(x){} return rr }
+      }catch(err){}
+
       try{
         var r=await fetch(req);
         if(r&&r.ok){ var c2=await caches.open(SHELL); c2.put('./index.html',r.clone()) }
