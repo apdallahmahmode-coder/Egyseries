@@ -45,7 +45,7 @@ function schPaint(){
         +((window.CzReminder&&nx.at)?'<button type="button" class="tpbtn" data-rem="'+esc(id)+'|'+esc(nx.day)+'|'+esc(hm)+'">ذكّرني</button>':'')+'</span>';
     }
     h+='<div class="ccard" data-sch="'+esc(id)+'"><div class="cb">'
-      +(w.poster?'<img src="'+esc(w.poster)+'" alt="" loading="lazy" decoding="async">':'')
+      +(w.poster?(function(){var _pid=String(w.poster).split('/').pop().replace(/\.[a-z0-9]+(\?.*)?$/i,'');var _td=/^an\d/.test(_pid)?'a':(/^Q\d/.test(_pid)?'f':'p');var _tb='https://apdallahmahmode-coder.github.io/cz-assets3/t/'+_td+'/'+_pid;var _tset=_pid?(_tb+'_200.webp 200w,'+_tb+'_240.webp 240w,'+_tb+'_400.webp 400w'):'';return '<img src="'+(_pid?_tb+'_240.webp':esc(w.poster))+'" data-fb="'+esc(w.poster)+'" data-srcset="'+_tset+'" sizes="160px" alt="" loading="lazy" decoding="async" onerror="if(!this.getAttribute(\'data-fbfb\')){this.setAttribute(\'data-fbfb\',\'1\');this.src=this.getAttribute(\'data-fb\')}">'})():'')
       +'</div><div class="ct">'+esc(w.title)+'</div><div class="schch">'+esc(w.channel)+'</div><div class="tps">'+ps+'</div></div>';
   }
   h+='</div>';
