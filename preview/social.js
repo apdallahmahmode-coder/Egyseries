@@ -270,6 +270,9 @@ body[data-view="user"] .wrap.home{display:none}
 .delz .dzh{font-family:AlmX,serif;font-weight:800;font-size:13.5px;color:#ff8a80;margin-bottom:6px}
 .delz p.ln{font-size:11px;color:var(--mut);line-height:1.9;margin:0 0 10px}
 .delz p.ln a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(200,164,94,.35)}
+/* b695: رسالة فشل كلمة السر جوه كارت المسح — كانت بتورّث لون النص العادي (أبيض) لأن
+   قاعدة .acct .err مش بتنطبق هنا، فالغلط ماكانش باين كخطأ. */
+.delz .err{color:#ff8a80;font-size:11.5px;font-weight:700;margin-top:8px;line-height:1.8;background:rgba(255,138,128,.08);border:1px solid rgba(255,138,128,.4);border-radius:10px;padding:7px 9px}
 .acct p.czpp{font-size:11px;color:var(--mut);line-height:1.9;margin:0 0 10px}
 .acct p.czpp a{color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(200,164,94,.35)}
 .delz .dbtn{font-family:Alm,serif;font-size:12.5px;font-weight:700;color:#ff8a80;background:rgba(255,138,128,.08);border:1px solid rgba(255,138,128,.45);border-radius:11px;padding:9px 14px;cursor:pointer}
