@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b756';
+var BUILD='2026-12-17b757';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2516,7 +2516,7 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
         setTimeout(function(){
           try{
             fetch('./index.html?czv='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text() }).then(function(t){
-              var m=t.match(/var BUILD='2026-12-17b756']+)'/); if(!m||!b||m[1]===b) return;
+              var m=t.match(/var BUILD='([^']+)'/); if(!m||!b||m[1]===b) return;
               var el=chipEl();
               el.textContent='نسخة جديدة — دوس للتحديث';
               el.style.pointerEvents='auto'; el.style.cursor='pointer'; el.style.color='#e8c274'; el.style.borderColor='rgba(232,194,116,.6)';
@@ -2562,7 +2562,7 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
       };
       try{
         fetch('index.html?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text() }).then(function(t){
-          var m=String(t).match(/var BUILD='2026-12-17b756']+)'/);
+          var m=String(t).match(/var BUILD='([^']+)'/);
           if(m&&window.BUILD&&m[1]===window.BUILD){ window.__czUpdChk=0; return }
           _draw();
         }).catch(function(){ _draw() });
