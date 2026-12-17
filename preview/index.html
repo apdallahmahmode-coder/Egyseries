@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b749';
+var BUILD='2026-12-17b750';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5384,8 +5384,11 @@ async function czRatPaint(id){
   lh.innerHTML=out;
   lh.querySelectorAll('.czrlk[data-rid]').forEach(function(b){ b.onclick=function(){ try{ M.likeToggle(b) }catch(e){} } });
   /* RULE (b748): توصيل بلاغ/حظر على كارت المراجعة الحقيقي */
-  lh.querySelectorAll('.czrrep[data-rrep]').forEach(function(b){ b.onclick=function(){ try{ if(M.reportReview) M.reportReview(b.getAttribute('data-rrep'), b.getAttribute('data-ruid'), id) }catch(e){} } });
-  lh.querySelectorAll('.czrrep[data-rblk]').forEach(function(b){ b.onclick=function(){
+  /* RULE (b750): الكارت نفسه بيفتح بروفايل صاحب المراجعة، فالضغطة كانت بتروح للبروفايل —
+     بنوقف الانتشار عشان بلاغ/حظر يشتغلوا في مكانهم. */
+  lh.querySelectorAll('.czrrep[data-rrep]').forEach(function(b){ b.onclick=function(ev){ try{ ev.stopPropagation(); ev.preventDefault() }catch(e){} try{ if(M.reportReview) M.reportReview(b.getAttribute('data-rrep'), b.getAttribute('data-ruid'), id) }catch(e){} } });
+  lh.querySelectorAll('.czrrep[data-rblk]').forEach(function(b){ b.onclick=function(ev){
+    try{ ev.stopPropagation(); ev.preventDefault() }catch(e){}
     var u=b.getAttribute('data-rblk');
     try{ if(window.czBlock(u, b.getAttribute('data-rnm'))){ lh.querySelectorAll('.rvc[data-uid="'+u+'"]').forEach(function(n2){ n2.remove() }) } }catch(e){}
   } });
@@ -8190,7 +8193,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-17-92"></script>
+<script type="module" src="social.js?v=2026-12-17-93"></script>
 <script type="module" src="community.js?v=2026-12-15-7"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
