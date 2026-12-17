@@ -1,0 +1,41 @@
+/* كل حاجة بتحمّل بترقيم إصدار: أي نشر جديد بيجبر المتصفح يجيب الملفات الجديدة،
+   فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
+/* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
+   التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
+var BUILD='2026-12-17b803';
+window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
+window.fetch=function(u,o){try{
+  if(typeof u==='string'){
+    var q=u.indexOf('?');
+    if(/\.json($|\?)/.test(u)&&u.indexOf('v=')<0&&u.indexOf('t=')<0){ u+=q<0?'?v='+window.CZV:'&v='+window.CZV }
+  }
+}catch(e){}
+return f.call(this,u,o)}})();
+/* RULE (مراجعة b269): كل دالة بتتنادى من كولباك تحميل لازم تكون معرّفة في أول بلوك،
+   لأن تعريف الدوال مش بيترفع بين بلوكات <script> المختلفة، والكولباك ممكن يسبق البلوك اللي بعده. */
+window.czLatT=function(t){ var v=String(t||'');
+  var ar=(v.match(/[\u0600-\u06FF]/g)||[]).length, la=(v.match(/[A-Za-z]/g)||[]).length;
+  if(la>ar){ v=v.replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660) });
+    v=v.replace(/\b(Vol|No|Pt|Part|Chapter)\.(?=\S)/gi,'$1. ') }
+  return v };
+/* RULE (مراجعة): خريطة الـalbum ids القديمة → الجديدة، ملف صغير بيتحمّل مرة واحدة */
+window.CZALBMAP=null;
+try{ fetch('album_id_map.json?v='+window.CZV).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j) window.CZALBMAP=j }).catch(function(){}) }catch(e){}
+/* RULE (مراجعة): هيرو الرئيسية بيفضل في الـDOM وهو مخفي على الصفحات التانية، فكان بيسيب
+   h1#hkt بعنوان عمل تاني في شجرة الوصول. بنخفيه دلاليًا على غير الرئيسية. */
+/* b495: أزرار هيرو الرئيسية (#hkb1..#hkb4) كانت بتفضل في الصفحة وهي مخفية وقت ما انت على
+   صفحة عمل — قارئ الشاشة والكيبورد ممكن يوصلوا لزرار «قيّم» بتاع الرئيسية وانت في عمل تاني.
+   بقت inert + aria-hidden + tabindex=-1 بره الرئيسية، وترجع طبيعية على الرئيسية. */
+window.czHeroA11y=function(v){ try{ var ns=[],h=document.getElementById('hkt'),w=document.querySelector('.tb.an'); if(h) ns.push(h); if(w&&w!==h) ns.push(w); for(var i=0;i<ns.length;i++){ var n=ns[i]; if(v==='home'){ n.removeAttribute('aria-hidden'); n.removeAttribute('inert') } else { n.setAttribute('aria-hidden','true'); n.setAttribute('inert','') } }
+  var hb=['hkb1','hkb2','hkb3','hkb4'];
+  for(var j=0;j<hb.length;j++){ var b=document.getElementById(hb[j]); if(!b) continue;
+    if(v==='home'){ b.removeAttribute('aria-hidden'); b.removeAttribute('inert'); b.removeAttribute('tabindex') }
+    else { b.setAttribute('aria-hidden','true'); b.setAttribute('inert',''); b.setAttribute('tabindex','-1') } }
+ }catch(e){} };
+window.czBootRoute=function(){ if(window.__czBootDone) return; window.__czBootDone=1;
+  var d=false; try{ if(typeof wroute==='function') d=wroute() }catch(e){}
+  if(!d){ try{ if(typeof proute==='function') d=proute() }catch(e){} }
+  if(!d && window.czColdRoute){ try{ czColdRoute() }catch(e){} } };
+document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ try{
+  if(!window.__czRouted && location.hash && location.hash.length>2 && location.hash!=='#/home') window.czBootRoute();
+}catch(e){} }, 500) });

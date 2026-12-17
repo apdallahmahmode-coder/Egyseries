@@ -1,0 +1,1 @@
+try{ if(!history.state){ var bv=document.body.getAttribute('data-view')||'home'; history.replaceState({v:bv,d:0},'',location.hash||'#/'+bv) } }catch(e){}
