@@ -1,48 +1,34 @@
 {
- "updated": "2026-12-15T11:23:20+02:00",
- "src": "user-image-2026-12-15",
- "note": "المواعيد دي من صورة عبدالله (الشبكة)، مش تحديث مصدر رسمي — الستة كاملة",
+ "updated": "2026-12-17T10:50:20+02:00",
  "days": {
-  "2026-12-15": [
+  "2026-12-17": [
    {
-    "work_key": "n145",
-    "title": "وجه القمر",
+    "work_key": "n137",
+    "title": "الثعلب",
     "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n145.webp",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n137.webp",
     "times": [
-     {
-      "start": "00:00",
-      "end": "01:00"
-     },
-     {
-      "start": "07:00",
-      "end": "08:00"
-     },
-     {
-      "start": "15:00",
-      "end": "16:00"
-     }
-    ]
-   },
-   {
-    "work_key": "n129",
-    "title": "الحفار",
-    "channel": "نايل دراما",
-    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n129.webp",
-    "times": [
-     {
-      "start": "02:00",
-      "end": "03:00"
-     },
      {
       "start": "09:00",
-      "end": "10:00"
-     },
-     {
-      "start": "18:00",
-      "end": "19:00"
+      "end": "10:00",
+      "past": true
      }
-    ]
+    ],
+    "next": null
+   },
+   {
+    "work_key": "s2021986",
+    "title": "الليل والقمر",
+    "channel": "ماسبيرو زمان",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s2021986.webp",
+    "times": [
+     {
+      "start": "09:00",
+      "end": "10:00",
+      "past": true
+     }
+    ],
+    "next": null
    },
    {
     "work_key": "s1654800",
@@ -51,34 +37,32 @@
     "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1654800.webp",
     "times": [
      {
-      "start": "03:00",
-      "end": "04:00"
+      "start": "10:00",
+      "end": "11:00",
+      "past": true
      },
      {
-      "start": "10:00",
-      "end": "11:00"
+      "start": "11:00",
+      "end": "12:00",
+      "past": false
      },
      {
       "start": "19:00",
-      "end": "20:00"
-     }
-    ]
-   },
-   {
-    "work_key": "s1235226",
-    "title": "أولاد آدم",
-    "channel": "ماسبيرو زمان",
-    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1235226.webp",
-    "times": [
-     {
-      "start": "09:00",
-      "end": "10:00"
+      "end": "20:00",
+      "past": false
      },
      {
-      "start": "23:00",
-      "end": "00:00"
+      "start": "20:00",
+      "end": "21:00",
+      "past": false
+     },
+     {
+      "start": "21:00",
+      "end": "22:00",
+      "past": false
      }
-    ]
+    ],
+    "next": "11:00"
    },
    {
     "work_key": "n16",
@@ -88,13 +72,16 @@
     "times": [
      {
       "start": "10:30",
-      "end": "11:30"
+      "end": "11:30",
+      "past": true
      },
      {
       "start": "18:30",
-      "end": "19:30"
+      "end": "19:30",
+      "past": false
      }
-    ]
+    ],
+    "next": "18:30"
    },
    {
     "work_key": "n163",
@@ -104,13 +91,313 @@
     "times": [
      {
       "start": "12:00",
-      "end": "13:00"
+      "end": "13:00",
+      "past": false
      },
      {
       "start": "17:00",
-      "end": "18:00"
+      "end": "18:00",
+      "past": false
      }
-    ]
+    ],
+    "next": "12:00"
+   },
+   {
+    "work_key": "s1011388",
+    "title": "رابعة تعود",
+    "channel": "ماسبيرو زمان",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1011388.webp",
+    "times": [
+     {
+      "start": "13:00",
+      "end": "14:00",
+      "past": false
+     },
+     {
+      "start": "17:15",
+      "end": "18:15",
+      "past": false
+     }
+    ],
+    "next": "13:00"
+   },
+   {
+    "work_key": "n145",
+    "title": "وجه القمر",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n145.webp",
+    "times": [
+     {
+      "start": "15:00",
+      "end": "16:00",
+      "past": false
+     }
+    ],
+    "next": "15:00"
+   }
+  ],
+  "2026-12-18": [
+   {
+    "work_key": "n145",
+    "title": "وجه القمر",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n145.webp",
+    "times": [
+     {
+      "start": "01:00",
+      "end": "02:00",
+      "past": false
+     },
+     {
+      "start": "10:00",
+      "end": "11:00",
+      "past": false
+     },
+     {
+      "start": "17:00",
+      "end": "18:00",
+      "past": false
+     }
+    ],
+    "next": "15:00"
+   },
+   {
+    "work_key": "n163",
+    "title": "علي الزيبق",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n163.webp",
+    "times": [
+     {
+      "start": "03:00",
+      "end": "04:00",
+      "past": false
+     },
+     {
+      "start": "22:00",
+      "end": "23:00",
+      "past": false
+     }
+    ],
+    "next": "12:00"
+   },
+   {
+    "work_key": "s1011388",
+    "title": "رابعة تعود",
+    "channel": "ماسبيرو زمان",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1011388.webp",
+    "times": [
+     {
+      "start": "03:15",
+      "end": "04:00",
+      "past": false
+     },
+     {
+      "start": "12:00",
+      "end": "13:00",
+      "past": false
+     },
+     {
+      "start": "23:00",
+      "end": "00:00",
+      "past": false
+     }
+    ],
+    "next": "13:00"
+   },
+   {
+    "work_key": "n16",
+    "title": "خيال الظل",
+    "channel": "ماسبيرو زمان",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n16.webp",
+    "times": [
+     {
+      "start": "04:30",
+      "end": "05:00",
+      "past": false
+     },
+     {
+      "start": "20:30",
+      "end": "21:00",
+      "past": false
+     }
+    ],
+    "next": "18:30"
+   },
+   {
+    "work_key": "s1654800",
+    "title": "الرجل الآخر",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1654800.webp",
+    "times": [
+     {
+      "start": "05:00",
+      "end": "06:00",
+      "past": false
+     },
+     {
+      "start": "06:00",
+      "end": "06:30",
+      "past": false
+     },
+     {
+      "start": "13:00",
+      "end": "14:00",
+      "past": false
+     },
+     {
+      "start": "14:00",
+      "end": "15:00",
+      "past": false
+     },
+     {
+      "start": "20:00",
+      "end": "21:00",
+      "past": false
+     },
+     {
+      "start": "21:00",
+      "end": "22:00",
+      "past": false
+     }
+    ],
+    "next": "11:00"
+   }
+  ],
+  "2026-12-19": [
+   {
+    "work_key": "n145",
+    "title": "وجه القمر",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n145.webp",
+    "times": [
+     {
+      "start": "00:00",
+      "end": "01:00",
+      "past": false
+     },
+     {
+      "start": "07:00",
+      "end": "08:00",
+      "past": false
+     },
+     {
+      "start": "15:00",
+      "end": "16:00",
+      "past": false
+     }
+    ],
+    "next": "15:00"
+   },
+   {
+    "work_key": "s1011388",
+    "title": "رابعة تعود",
+    "channel": "ماسبيرو زمان",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1011388.webp",
+    "times": [
+     {
+      "start": "02:00",
+      "end": "02:30",
+      "past": false
+     },
+     {
+      "start": "12:00",
+      "end": "13:00",
+      "past": false
+     },
+     {
+      "start": "13:00",
+      "end": "13:30",
+      "past": false
+     },
+     {
+      "start": "17:15",
+      "end": "18:15",
+      "past": false
+     }
+    ],
+    "next": "13:00"
+   },
+   {
+    "work_key": "s1654800",
+    "title": "الرجل الآخر",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/s1654800.webp",
+    "times": [
+     {
+      "start": "03:00",
+      "end": "04:00",
+      "past": false
+     },
+     {
+      "start": "04:00",
+      "end": "05:00",
+      "past": false
+     },
+     {
+      "start": "10:00",
+      "end": "11:00",
+      "past": false
+     },
+     {
+      "start": "11:00",
+      "end": "12:00",
+      "past": false
+     },
+     {
+      "start": "19:00",
+      "end": "20:00",
+      "past": false
+     },
+     {
+      "start": "20:00",
+      "end": "21:00",
+      "past": false
+     }
+    ],
+    "next": "11:00"
+   },
+   {
+    "work_key": "n16",
+    "title": "خيال الظل",
+    "channel": "ماسبيرو زمان",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n16.webp",
+    "times": [
+     {
+      "start": "04:30",
+      "end": "05:00",
+      "past": false
+     },
+     {
+      "start": "10:30",
+      "end": "11:30",
+      "past": false
+     },
+     {
+      "start": "18:30",
+      "end": "19:30",
+      "past": false
+     }
+    ],
+    "next": "18:30"
+   },
+   {
+    "work_key": "n163",
+    "title": "علي الزيبق",
+    "channel": "نايل دراما",
+    "poster": "https://apdallahmahmode-coder.github.io/cz-assets/p/n163.webp",
+    "times": [
+     {
+      "start": "12:00",
+      "end": "13:00",
+      "past": false
+     },
+     {
+      "start": "17:00",
+      "end": "18:00",
+      "past": false
+     }
+    ],
+    "next": "12:00"
    }
   ]
  }

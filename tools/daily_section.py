@@ -13,14 +13,16 @@ from zoneinfo import ZoneInfo
 
 CAI = ZoneInfo('Africa/Cairo')
 WORK = '/tmp'
-KEEP = ['s1235226', 'n145', 's1654800', 'n129', 'n16', 'n163']
+KEEP = ['s1235226', 'n145', 's1654800', 'n129', 'n16', 'n163', 's1011388']
 DAYS = 3
 BASE = 'https://apdallahmahmode-coder.github.io/cz-assets/p/'
 import os as _os
 _HERE = _os.path.dirname(_os.path.abspath(__file__))
-# الملف المنشور schedule_section.json محفوظ كمرجع (مواعيد صورة عبدالله) — المولّد اليومي بيكتب
-# ملف منفصل عشان مايبدّلوش ولا يشيل الستة.
-OUT = _os.path.join(_os.path.dirname(_HERE), 'preview', 'schedule_section_daily.json')
+# b710: التطبيق بيقرا preview/schedule_section.json (index.html: fetch('schedule_section.json')),
+# فالمولّد اليومي بقى يكتب فيه هو نفسه. المرجع بتاع صورة عبدالله اتحفظ في
+# preview/schedule_section_reference.json (نسخة منفصلة) وبيدخل في carry_forward كقالب للصفوف.
+OUT = _os.path.join(_os.path.dirname(_HERE), 'preview', 'schedule_section.json')
+REF = _os.path.join(_os.path.dirname(_HERE), 'preview', 'schedule_section_reference.json')
 
 # مواعيد مؤكدة يدويًا (مش من المصادر)
 MANUAL = [{'work_key': 'n163', 'title': 'علي الزيبق', 'channel': 'نايل دراما',
@@ -61,14 +63,25 @@ def build():
 def section(today, nowhm):
     x = json.load(open('/tmp/schedule_xmltv_only.json'))
     c = json.load(open('/tmp/schedule.json'))
+    # b710: مش الستة المحفوظين بس — أي عمل في الكتالوج ليه ميعاد على القنوات بيتاخد،
+    # والستة المحفوظين ليهم الأولوية. (طلب: عدد الصفوف >= 9 من مصدر القنوات كامل)
+    cat = set()
+    for f in ('series.json', 'films.json'):
+        try:
+            for w in json.load(open('/tmp/' + f, encoding='utf-8')):
+                if isinstance(w, dict) and w.get('i'):
+                    cat.add(w['i'])
+        except Exception:
+            pass
+    cat |= set(KEEP)
     pool = collections.defaultdict(list)
     for d, rows in x['days'].items():
         for r in rows:
-            if r['work_key'] in KEEP:
+            if r['work_key'] in cat:
                 pool[(d, r['channel'])].append(r)
     for d, rows in c['days'].items():
         for r in rows:
-            if r['work_key'] in KEEP and r['src'] == 'elcinema':
+            if r['work_key'] in cat and r['src'] == 'elcinema':
                 pool[(d, r['channel'])].append(r)
     final = {}
     for k, rs in pool.items():
@@ -97,7 +110,8 @@ def section(today, nowhm):
                 row.append({'work_key': wk, 'title': w['title'], 'channel': w['channel'],
                             'poster': BASE + wk + '.webp',
                             'times': sorted(w['slots'][d], key=lambda s: s['start'])})
-        row.sort(key=lambda e: e['times'][0]['start'])
+        row.sort(key=lambda e: (0 if e['work_key'] in KEEP else 1, e['times'][0]['start']))
+        row = row[:12]
         out['days'][d] = row
     return out
 
@@ -106,7 +120,7 @@ def carry_forward(out):
     """المواعيد اللي عدّت بتختفي من صفحات المصدر، فبنحتفظ بيها من الملف السابق
     (لنفس اليوم) عشان تفضل ظاهرة ومعلّمة «فات»."""
     prevs = []
-    for cand in (OUT + '.prev.json', OUT):
+    for cand in (OUT + '.prev.json', OUT, REF):
         try:
             prevs.append(json.load(open(cand, encoding='utf-8')))
         except Exception:
