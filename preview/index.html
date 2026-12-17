@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b762';
+var BUILD='2026-12-17b763';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -6851,10 +6851,22 @@ try{ document.addEventListener('click',function(e){
   var left=all.length-next;
   if(left>0) b.textContent='المزيد ('+left+')'; else b.parentNode.removeChild(b);
 },true) }catch(e){}
+/* b763 (بطلب عبدالله): رف «في دور العرض» يعرض اللي في سينمات مصر بس.
+   now.json بيجي فيه عناوين أجنبية (قادم/عالمي) مش من دور العرض المصري، وكانت بتظهر في الرف.
+   علامة المصري: معرّف من كتالوجنا المصري (f…/n…) أو بوستر من مجلد البوسترات المصري
+   أو اسم موجود في أفلام شباك التذاكر. */
+function isEgCinema(x){
+  if(!x) return false;
+  if(/^[fn]\d+$/i.test(String(x.id||''))) return true;
+  if(/\/cz-assets\/p\//.test(String(x.u||''))) return true;
+  var t=nowKey(x.t); if(!t) return false;
+  try{ var F=(typeof BO!=='undefined'&&BO&&BO.films)||{}; for(var k in F){ if(nowKey(F[k].ar||F[k].en||k)===t) return true } }catch(e){}
+  return false;
+}
 function nowPaint(){
   var host=document.getElementById('newrail'), rh=document.getElementById('rhnew'); if(!host) return;
   var a=NOW||[], cine=[], plat=[];
-  for(var i=0;i<a.length;i++){ ((a[i].pl||'')==='السينما'?cine:plat).push(a[i]) }
+  for(var i=0;i<a.length;i++){ if((a[i].pl||'')==='السينما'){ if(isEgCinema(a[i])) cine.push(a[i]) } else plat.push(a[i]) }
   /* RULE (مراجعة): قسم «في دور العرض» كان بيتبني من شباك التذاكر بس (٥ أفلام)، فبقية الأفلام
      اللي بتعرض فعلًا ماكانتش بتظهر. بقى الأساس قايمة المصادر الحيّة في now.json،
      وشباك التذاكر بيضيف أي فيلم عنده إيراد ومش موجود في القايمة (مش بيحلّ محلها). */
@@ -7439,6 +7451,16 @@ function paintNowTotals(){
     var e=k?byName[k]:null;
     if(!e) return;
     hit++; c.insertAdjacentHTML('beforeend',boTotLine(e));
+  });
+  /* b763 (بطلب عبدالله): مفيش كارت بأرقام «—». أي كارت من غير رقم حقيقي بيتشال من العرض
+     خالص — كارت فاضي أسوأ من كارت مش موجود. */
+  [].slice.call(host.querySelectorAll('.ncw')).forEach(function(c){
+    [].slice.call(c.querySelectorAll('.bocc')).forEach(function(row){
+      var b=row.querySelector('b'); if(b&&/^\s*—\s*$/.test(b.textContent||'')){ if(row.parentNode) row.parentNode.removeChild(row) }
+    });
+    var nums=c.querySelectorAll('.bocc b'), ok=false;
+    for(var i2=0;i2<nums.length;i2++){ if(/\d/.test(nums[i2].textContent||'')) ok=true }
+    if(!ok){ c.style.display='none' }
   });
   window.__nowTot={hit:hit,tot:tot};
   if(tot===0||hit===0){ _again() } else { paintNowTotals._t=0 }
