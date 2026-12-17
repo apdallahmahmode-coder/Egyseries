@@ -2739,8 +2739,12 @@ function czFavMount() {
   const el = $("#czFavHost"); if (!el) return;
   /* b558: لو الدخول واقع في الخطأ، الرفوف اللي على الجهاز مش بيانات الحساب — منعرضهاش
      كأنها حقيقية. بنقول الحقيقة وبنرجّع طريق إعادة المحاولة. */
+  /* RULE (١٧ ديسمبر، مراجعة عبدالله: «وقت التحميل مفيش أي كلام عن مش قادرين نتحقق»):
+     التحذير بيتقرر من حالة الحساب المحسومة (czAcctState)، مش من S.auth الخام — عشان
+     ما يطلعش وقت ما الجلسة لسه بترجع. pending = تحميل، مفيش تحذير. */
   try {
-    if (!S.user && acctFlag() && S.auth === "error" && !S.signingOut && !S.gone) {
+    let _st = "none"; try { if (typeof window.czAcctState === "function") _st = window.czAcctState() } catch (e) {}
+    if (_st === "error" && !S.user && !S.signingOut && !S.gone) {
       el.innerHTML = '<div class="czrq">مفضلة الجهاز مش ظاهرة دلوقتي لأننا مش قادرين نتحقق من حسابك. جرّب «إعادة المحاولة» فوق.</div>';
       return;
     }

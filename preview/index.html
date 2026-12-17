@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b716';
+var BUILD='2026-12-17b717';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -8126,7 +8126,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-17-86"></script>
+<script type="module" src="social.js?v=2026-12-17-87"></script>
 <script type="module" src="community.js?v=2026-12-15-7"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
@@ -8162,8 +8162,12 @@ document.addEventListener('click',function(e){
     el('czSignX').onclick=function(){ d.remove() };
     try{ localStorage.setItem(K,'1') }catch(e){}
   }
+  /* RULE (١٧ ديسمبر، مراجعة عبدالله): وقت التحميل مفيش «سجّل الدخول» — الجلسة لسه بترجع
+     فـsignedIn() لسه false، والشريط كان بيطلع لحد للمسجّلين. بنستنى الحالة تتحسم الأول. */
+  function pending(){ try{ return typeof czAcctState==='function' && czAcctState()==='pending' }catch(e){ return false } }
   function tick(n){
     if(signedIn()){ var b=el('czSignBar'); if(b) b.remove(); return }
+    if(pending() && n<20){ setTimeout(function(){ tick(n+1) },2500); return }
     if(!el('czSignBar') && !localStorage.getItem(K) && hasData()){ build(); return }
     if(n<6) setTimeout(function(){ tick(n+1) },2500);
   }
