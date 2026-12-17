@@ -654,6 +654,7 @@ async function onUser(u) {
   /* RULE (b746): terms consent is per account - any user change or sign-out resets it */
   try { if (((u && u.uid) || "") !== ((S.user && S.user.uid) || "")) { S.termsAt = 0; S.termsVer = ""; S.termsUid = "" } } catch (e) {}
   if (S.user && u && S.user.uid !== u.uid) { S.pubEnsuredUid = ""; S.profReady = false; }
+  try { if (u && u.uid) { blkFetch(); } else { BLKSET = new Set(); } } catch (e) {}
   if (!u) { S.pubEnsuredUid = ""; S.profReady = false; }
   S.user = u || null;
   S.libLoaded = false;
@@ -1915,17 +1916,62 @@ function blkSave(o) {
   try { if (S.user) saveProfile({ blocked: Object.keys(o).slice(0, 500) }); } catch (e) {}
   try { if (window.czComm && window.czComm.refresh) window.czComm.refresh(); } catch (e) {}
 }
-function blkHas(uid) { return !!(uid && blkGet()[uid]); }
+/* RULE (١٧ ديسمبر b754): الحظر ثنائي الاتجاه. القايمة المحلية (cz_block_v1) بتحجب اللي أنا
+   حاظره، ومجموعة BLKSET بتيجي من collection blocks على السيرفر وبتحجب كمان اللي حاظرني —
+   فالطرفين مايشوفوش بعض. */
+let BLKSET = new Set();
+window.czBlockSet = function () { return BLKSET; };
+async function blkQuery(field, value) {
+  const sq = {
+    structuredQuery: {
+      from: [{ collectionId: "blocks" }],
+      where: { fieldFilter: { field: { fieldPath: field }, op: "EQUAL", value: { stringValue: String(value) } } },
+      select: { fields: [{ fieldPath: "blockerUid" }, { fieldPath: "blockedUid" }] },
+      limit: 500
+    }
+  };
+  const res = await fsReq(":runQuery", { method: "POST", body: sq });
+  return (res || []).filter(r => r && r.document).map(r => {
+    const f = r.document.fields || {};
+    return { blockerUid: (f.blockerUid && f.blockerUid.stringValue) || "", blockedUid: (f.blockedUid && f.blockedUid.stringValue) || "" };
+  });
+}
+async function blkFetch() {
+  BLKSET = new Set();
+  if (!S.user || !S.user.uid) return BLKSET;
+  const me = String(S.user.uid);
+  try { (await blkQuery("blockerUid", me)).forEach(r => { if (r.blockedUid && r.blockedUid !== me) BLKSET.add(r.blockedUid) }); } catch (e) {}
+  try { (await blkQuery("blockedUid", me)).forEach(r => { if (r.blockerUid && r.blockerUid !== me) BLKSET.add(r.blockerUid) }); } catch (e) {}
+  try { if (window.czComm && window.czComm.refresh) window.czComm.refresh(); } catch (e) {}
+  return BLKSET;
+}
+window.czBlocksRefresh = blkFetch;
+function blkHas(uid) { return !!(uid && (blkGet()[uid] || BLKSET.has(String(uid)))); }
 window.czBlocked = blkHas;
 window.czBlockList = blkGet;
 window.czBlock = function (uid, nm) {
   if (!uid) return false;
   if (S.user && uid === S.user.uid) { toast("مش ممكن تحجب نفسك"); return false }
   const o = blkGet(); o[uid] = { n: String(nm || ""), t: Date.now() }; blkSave(o);
-  toast("اتحجب — مش هتشوف محتواه تاني");
+  BLKSET.add(String(uid));
+  /* السيرفر: مستند {blocker}_{blocked} — ده اللي بيخلّي الحظر متماثل */
+  try {
+    if (S.user && S.user.uid) {
+      fsSave("blocks/" + encodeURIComponent(String(S.user.uid) + "_" + String(uid)),
+        { blockerUid: String(S.user.uid), blockedUid: String(uid), createdAt: Date.now() }).catch(function () {});
+    }
+  } catch (e) {}
+  toast("اتحجب — مش هتشوف محتواه تاني، وهو كمان مش هيشوفك");
   return true;
 };
-window.czUnblock = function (uid) { const o = blkGet(); delete o[uid]; blkSave(o); toast("اتفكّ الحجب") };
+window.czUnblock = function (uid) {
+  const o = blkGet(); delete o[uid]; blkSave(o);
+  BLKSET.delete(String(uid));
+  try {
+    if (S.user && S.user.uid) fsDel("blocks/" + encodeURIComponent(String(S.user.uid) + "_" + String(uid))).catch(function () {});
+  } catch (e) {}
+  toast("اتفكّ الحجب");
+};
 
 async function reportReview(rid, targetUid, workId) {
   if (!S.user) { toast("سجّل دخولك الأول"); return }
@@ -2424,6 +2470,8 @@ async function modAct(path, ok) {
 /* --------------------------------------------------------- profile pages */
 function openUser(uid) {
   if (!uid) return;
+  /* RULE (b754): محظور في أي اتجاه = البروفايل مايفتحش */
+  try { if (blkHas(uid)) { toast("البروفايل ده مش متاح"); return } } catch (e) {}
   const host = $("#userView");
   if (!host) return;
   const v = document.body.getAttribute("data-view");
