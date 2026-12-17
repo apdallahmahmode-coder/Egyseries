@@ -1927,11 +1927,11 @@ window.czBlock = function (uid, nm) {
 };
 window.czUnblock = function (uid) { const o = blkGet(); delete o[uid]; blkSave(o); toast("اتفكّ الحجب") };
 
-async function reportReview(rid, targetUid) {
+async function reportReview(rid, targetUid, workId) {
   if (!S.user) { toast("سجّل دخولك الأول"); return }
   if (!rid) { toast("مش قادر أبعت دلوقتي، جرّب تاني بعد شوية."); return }
   try {
-    await window.czReport({ type: "مراجعة", reviewId: rid, targetUid: targetUid || "", title: "بلاغ عن مراجعة", text: "بلاغ عن مراجعة " + rid });
+    await window.czReport({ type: "مراجعة", workId: String(workId || ""), reviewId: rid, targetUid: targetUid || "", title: "بلاغ عن مراجعة", text: "بلاغ عن مراجعة " + rid });
     toast("تم الإرسال، شكرًا. البلاغ بيتراجع.");
   } catch (e) { toast("مش قادر يبعت دلوقتي، جرّب تاني بعد شوية."); }
 }
