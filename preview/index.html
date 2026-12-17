@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b715';
+var BUILD='2026-12-17b716';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -4785,16 +4785,22 @@ function libRender(){
       if(_lr.h) cH++;
       if(_lr.w) cW++;
     }
-    var tile=function(n,lab){ return '<div style="flex:1 1 0;min-width:0;background:#283042;border:1px solid #3a4358;border-radius:14px;padding:12px 6px;text-align:center">'
-      +'<div style="font-size:20px;font-weight:800;color:#e8b64a;line-height:1.15">'+n+'</div>'
+    var tile=function(n,lab,sk){ return '<div style="flex:1 1 0;min-width:0;background:#283042;border:1px solid #3a4358;border-radius:14px;padding:12px 6px;text-align:center">'
+      +'<div style="font-size:20px;font-weight:800;color:'+(sk?'#5a6377':'#e8b64a')+';line-height:1.15">'+n+'</div>'
       +'<div style="font-size:11px;color:#b3b9c6;margin-top:5px;white-space:nowrap">'+lab+'</div></div>' };
-    if((_acs==='pending'||_acs==='error')&&!ids.length){
+    /* RULE (١٧ ديسمبر، مراجعة عبدالله: «المستخدم بيشوف رقم غلط وبيتصدم لما يتغيّر»):
+       في حالة التحميل الأرقام شرطة رمادية (skeleton) مش قيمة الكاش — القيمة الكاش تنزل بس
+       لما الجلسة ترجع (in) أو لما يبقى مفيش حساب أصلاً (out/none). */
+    var _skel=(_acs==='pending');
+    var _tiles=function(sk){ return '<div style="display:flex;gap:8px;margin:12px 0 8px">'
+      +tile(sk?'—':cW,'قائمتي',sk)+tile(sk?'—':cH,'شاهدته',sk)+tile(sk?'—':cR,'تقييماتي',sk)+tile(sk?'—':cL,'المفضلة',sk)+'</div>' };
+    if(_skel||(_acs==='error'&&!ids.length)){
       /* لا صفر ولا «سجّل دخولك» وانت مسجّل — بنقول بنجيب بياناتك، ولو القراءة فشلت بنقول كده
          بدل ما نكتب أصفارًا مش مؤكدة (الشكوى كانت: عدّادات كلها صفر وحسابه موجود). */
       st.innerHTML='<div style="background:#283042;border:1px solid #3a4358;border-radius:14px;padding:14px;margin:12px 0 8px;text-align:center;font:700 12.5px Alm,sans-serif;color:#cfd6e4">'
-        +(_acs==='error'?'مش قادرين نجيب بياناتك دلوقتي — جرّب «إعادة المحاولة» في حسابي':'بنجيب بياناتك من حسابك…')+'</div>';
+        +(_acs==='error'?'مش قادرين نجيب بياناتك دلوقتي — جرّب «إعادة المحاولة» في حسابي':'بنجيب بياناتك من حسابك…')+'</div>'+(_skel?_tiles(true):'');
     } else {
-      st.innerHTML='<div style="display:flex;gap:8px;margin:12px 0 8px">'+tile(cW,'قائمتي')+tile(cH,'شاهدته')+tile(cR,'تقييماتي')+tile(cL,'المفضلة')+'</div>';
+      st.innerHTML=_tiles(false);
       /* RULE: بلوك واحد بس لإحصائيات المتابعة — اللي تحت ده هو الوحيد (مفيش شرايط مكررة). */
       try{ czStatsExtra() }catch(e){}
     }
@@ -4807,10 +4813,10 @@ function libRender(){
     /* RULE (مراجعة): الرقم = عدد الأعمال المختلفة في المكتبة، مش مجموع الأربعة (كان بيعيد عدّ نفس العمل مرتين) */
     var _seen={}, _uniq=0;
     for(var _i=0;_i<_pool.length;_i++){ var _rr=_pool[_i].r||{}; if(_rr.r||_rr.l||_rr.h||_rr.w){ var _key=_pool[_i].res?_pool[_i].res.id:null; if(_key&&!_seen[_key]){ _seen[_key]=1; _uniq++ } } }
-    am.textContent=_uniq? _uniq.toLocaleString('en-US')+' في مكتبتك' : '';
+    am.textContent=(_acs!=='pending'&&_uniq)? _uniq.toLocaleString('en-US')+' في مكتبتك' : '';
   }
   var chip=function(k,cur,txt){ return '<span class="lchip'+(cur===k?' on':'')+'" data-lf="'+k+'">'+txt+'</span>' };
-  var h='<div class="libhd"><div class="libt">الأفلام والمسلسلات</div><div class="libc">'+items.length+'</div></div>';
+  var h='<div class="libhd"><div class="libt">الأفلام والمسلسلات</div><div class="libc">'+(_acs==='pending'?'—':items.length)+'</div></div>';
   if(!items.length){
     if(_acs==='pending') h+='<div class="lempty"><b>بنجيب مكتبتك…</b>بيانات حسابك بتوصل، والرف هيتعبّى لوحده.</div>';
     else if(_acs==='error') h+='<div class="lempty"><b>مش قادرين نجيب مكتبتك دلوقتي</b>القراءة من حسابك فشلت — جرّب تحديث الصفحة، أو «إعادة المحاولة» في حسابي.</div>';
@@ -4844,7 +4850,7 @@ function libRender(){
         _rh+='<div class="lrow" data-lid="'+esc(e.res.id||'')+'" data-lk="'+e.res.k+'"><div class="lt"><b>'+esc(x.t)+'</b><span>'+esc(String(x.y||''))+'</span></div>'
           +'<div class="lrstars">'+stars+'</div><div class="lrtext">'+esc(String(e.r.rv||e.r.t||'').slice(0,160))+'</div></div>' });
       hostF.innerHTML=h+_rh; } }catch(e){}
-  var g='<div class="libhd"><div class="libt">الأغاني</div><div class="libc">'+songs.length+'</div></div>';
+  var g='<div class="libhd"><div class="libt">الأغاني</div><div class="libc">'+(_acs==='pending'?'—':songs.length)+'</div></div>';
   if(!songs.length){
     g+='<div class="lempty"><b>رفّ فاضي</b>ما تقيّمه أو تحبه أو تحفظه من الأغاني يظهر هنا.</div>';
   }else{
