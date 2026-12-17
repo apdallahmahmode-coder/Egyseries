@@ -380,13 +380,15 @@ async function pubProfileSync() {
   if (!S.user || !S.db || S.gone) return false;
   /* ممنوع نكتب قبل ما البروفايل يتحمّل: الكتابة بقيم فاضية بتعمل «عضو» فوق اسم المستخدم */
   if (!S.profReady && !S.profSaving) return false;
-  /* b592: ممنوع نكتب مستند عام بلا اسم — ده اللي كان بيخلي الزوار يشوفوا «عضو». */
-  if (!String(PROF.nick || "").trim()) return false;
+  /* b592: ممنوع نكتب مستند عام بلا اسم — ده اللي كان بيخلي الزوار يشوفوا «عضو».
+     b699: الاسم ممكن يكون في S.nick (المستند الخاص) قبل ما يتحمّل PROF — بناخد أي واحد فيهم. */
+  const pubNick = String(PROF.nick || S.nick || "").trim().slice(0, 30);
+  if (!pubNick) return false;
   try {
     const sdk = await fb();
     const res = await writePublicProfile({
       setDoc: sdk.setDoc, doc: sdk.doc, db: S.db, serverTimestamp: sdk.serverTimestamp
-    }, S.user.uid, { nick: PROF.nick, av: PROF.av, photo: PROF.photo, favs: PROF.favs });
+    }, S.user.uid, { nick: pubNick, av: PROF.av, photo: PROF.photo, favs: PROF.favs });
     if (!res.ok) { try { console.warn("pubProfileSync rejected:", res.why) } catch (x) {} }
     return !!res.ok;
   } catch (e) { try { console.warn("pubProfileSync threw:", e && (e.code || e.message)) } catch (x) {} return false }
@@ -407,7 +409,7 @@ async function pubProfileEnsure() {
   /* المستند موجود: بنقارنه بالحقول المنشورة محليًا. لو مختلف (اسم قديم أو مفضلة قديمة)
      بنحدّثه؛ لو مطابق مابنلمسوش. المقارنة بعد تحميل البروفايل، مش قبله. */
   try {
-    const want = publicPayload({ nick: S.nick, av: PROF.av, photo: PROF.photo, favs: PROF.favs });
+    const want = publicPayload({ nick: String(PROF.nick || S.nick || "").trim(), av: PROF.av, photo: PROF.photo, favs: PROF.favs });
     const wf = want.favs || {}, df = (d.favs && typeof d.favs === "object") ? d.favs : {};
     const same = String(d.nick || "") === want.nick
       && ((typeof d.av === "number" ? d.av : 0) === want.av)
@@ -2444,7 +2446,19 @@ async function paintUser(uid) {
   } catch (e) { readErr = true }
   const v = profileView(j0, d);
   const isMe = !!(S.user && S.user.uid && S.user.uid === uid);
-  const headTitle = isMe ? "الحساب" : ((v.exists && v.nick) ? v.nick : "بروفايل");
+  /* b699: لو المستند العام مالوش اسم (حساب قديم اتزامن قبل ما الاسم يتكتب، أو مستند لسه
+     ما اتعملش) بنقرا الاسم من users/<uid> للعرض بس — الاسم مش سري، والمكتبة الخاصة
+     ماتتنزّلش وماتتعرضش. قبل كده الزائر كان بيشوف «عضو» حتى لو صاحب الحساب مختار اسم. */
+  let vNick = String(v.nick || "").trim();
+  if (!isMe && (!v.exists || !vNick || vNick === "عضو")) {
+    try {
+      const pu = await fsReq("/users/" + encodeURIComponent(uid), { timeout: FS_T });
+      const ud = (pu && pu.fields) ? (fsDecFields(pu.fields) || {}) : {};
+      const nn = String(ud.nick || "").trim().slice(0, 30);
+      if (nn) vNick = nn;
+    } catch (e) {}
+  }
+  const headTitle = isMe ? "الحساب" : (vNick || "بروفايل");
   const head = '<div class="archhd"><div class="backb" data-uback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>' + ea(headTitle) + '</h1></div>';
   if (!v.exists) {
     /* مفيش مستند عام: بنقولها بصراحة، ومفيش أي قراءة للمستند الخاص كبديل. */
@@ -2458,10 +2472,10 @@ async function paintUser(uid) {
         : "مقدرناش نحمّل البروفايل دلوقتي. حدّث الصفحة وجرّب تاني.") + '</div>';
       return
     }
-    host.innerHTML = head + '<div class="czrq">' + (isMe ? "بنجهّز بروفايلك العام… افتح الصفحة تاني بعد لحظة." : "عضو. لسه مش فاتح بروفايله.") + "</div>";
+    host.innerHTML = head + '<div class="czrq">' + (isMe ? "بنجهّز بروفايلك العام… افتح الصفحة تاني بعد لحظة." : (vNick ? ea(vNick) + " — لسه مفيش بروفايل عام بيتعرض." : "عضو. لسه مش فاتح بروفايله.")) + "</div>";
     return;
   }
-  const nm = v.nick;
+  const nm = vNick || v.nick;
   const av = v.avatar;
   let h = head;
   h += '<div class="uhd"><div class="uav"><img id="czUav" src="' + ea(av) + '" alt="" onerror="this.onerror=null;this.src=window.__czAVFB"></div>';
