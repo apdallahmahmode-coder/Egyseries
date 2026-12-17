@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b750';
+var BUILD='2026-12-17b751';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -5181,7 +5181,7 @@ function rvCard(rv,lk){
   var _acts='<button class="czrlk rvlk'+(on?' on':'')+'" data-rid="'+esc(rv._id||'')+'" data-on="'+(on?'1':'0')+'">♥ <span class="lkn">'+rvNum(n)+'</span></button>';
   if(!_mine){ _acts+='<button class="czrrep" data-rrep="'+esc(rv._id||'')+'" data-ruid="'+esc(uid)+'">بلاغ</button>'
     +'<button class="czrrep" data-rblk="'+esc(uid)+'" data-rnm="'+esc(nm)+'">حظر</button>' }
-  return '<div class="rvc c'+rvHash(uid)+'" data-uid="'+esc(uid)+'"><div class="rvch"><div class="rvav">'+esc(ch)+'</div><div><div class="rvnm">'+esc(nm)+'</div><div class="rvdt">'+rvWhen(rv)+'</div></div><div class="rvhs">'+rvStars(rv.s)+'</div></div><div class="rvcl"></div>'+(String(rv.t||'').trim()?'<div class="rvtx">'+esc(String(rv.t))+'</div>':'')+_acts+'</div>';
+  return '<div class="rvc c'+rvHash(uid)+'" data-rvuid="'+esc(uid)+'"><div class="rvch"><div class="rvav">'+esc(ch)+'</div><div><div class="rvnm">'+esc(nm)+'</div><div class="rvdt">'+rvWhen(rv)+'</div></div><div class="rvhs">'+rvStars(rv.s)+'</div></div><div class="rvcl"></div>'+(String(rv.t||'').trim()?'<div class="rvtx">'+esc(String(rv.t))+'</div>':'')+_acts+'</div>';
 }
 function wrate(id){
   return '<div class="rvp" id="czRat" data-rid="'+esc(id)+'"><div id="czRatBody"><div class="rvempty">…</div></div>'
@@ -5390,7 +5390,7 @@ async function czRatPaint(id){
   lh.querySelectorAll('.czrrep[data-rblk]').forEach(function(b){ b.onclick=function(ev){
     try{ ev.stopPropagation(); ev.preventDefault() }catch(e){}
     var u=b.getAttribute('data-rblk');
-    try{ if(window.czBlock(u, b.getAttribute('data-rnm'))){ lh.querySelectorAll('.rvc[data-uid="'+u+'"]').forEach(function(n2){ n2.remove() }) } }catch(e){}
+    try{ if(window.czBlock(u, b.getAttribute('data-rnm'))){ lh.querySelectorAll('.rvc[data-rvuid="'+u+'"]').forEach(function(n2){ n2.remove() }) } }catch(e){}
   } });
   var all=document.getElementById('czRvAll');
   if(all){ all.style.display=(revs.length>3?'inline':'none'); all.onclick=function(){ lh.querySelectorAll('.rvc.hid').forEach(function(n){ n.classList.remove('hid') }); all.style.display='none' } }
@@ -8193,7 +8193,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-17-93"></script>
+<script type="module" src="social.js?v=2026-12-17-94"></script>
 <script type="module" src="community.js?v=2026-12-15-7"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
