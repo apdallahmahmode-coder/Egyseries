@@ -31,25 +31,32 @@ function schPaint(){
     if(!ks.length && all.length){ OLDDAY=all[all.length-1]; ks=[OLDDAY] }
     if(!ks.length || (up && (Date.now()-up) > 7*24*3600*1000)){ SCH=null; ks=[]; OLDDAY='' }
   }
-  var map={}, order=[];
+  var map={}, order=[], _now=Date.now();
   for(var i=0;i<ks.length;i++){
     var rows=SCH.days[ks[i]]||[];
     for(var j=0;j<rows.length;j++){
       var e=rows[j], id=e.work_key; if(!id) continue;
       if(!map[id]){ map[id]={t:e['title'],ch:e['channel'],po:e['poster'],ts:{},nx:''}; order.push(id) }
-      if(e['next']) map[id].nx=e['next'];
       var _day=ks[i];
       for(var k=0;k<(e.times||[]).length;k++){
         var _t=e.times[k]; if(!_t||!_t.start) continue;
         /* RULE (مراجعة): المواعيد اللي عدّت بتفضل معروضة ومعلّمة «فات» بدل ما تختفي،
-           واللي جاي بيتعلّم — البيانات بتيجي من builder المواعيد بحقول past وnext.
-           ونفس الميعاد بيتكرر في أكتر من يوم، فبناخد أقرب يوم لسه مجاش هو اللي يمثّل الشيب. */
-        var _np=!(_t.past || (OLDDAY && _day===OLDDAY && schMillis(_day,_t.start) < Date.now())), _o2=map[id].ts[_t.start];
+           واللي جاي بيتعلّم — ونفس الميعاد بيتكرر في أكتر من يوم، فبناخد أقرب يوم لسه مجاش.
+           RULE (b812، ١٨ ديسمبر): «فات» و«الجاي» بيتحسبوا من ساعة الجهاز وقت الرسم، مش من
+           حقول جاهزة في الملف — الملف بيتحدّث مرتين في اليوم، فالحقل الجاهز كان بيفضل
+           بيقول «جاي» على ميعاد عدّى، و«الجاي» بيشاور على يوم تاني خالص. */
+        var _np=schMillis(_day,_t.start)>_now, _o2=map[id].ts[_t.start];
         if(!_o2){ map[id].ts[_t.start]={p:!_np,d:_day} }
         else if(_o2.p&&_np){ _o2.p=false; _o2.d=_day }
       }
     }
   }
+  /* الجاي = أقرب ميعاد لسه مجاش للعمل ده على أي يوم (مش أول ميعاد في الملف) */
+  for(var _wid in map){ if(!map.hasOwnProperty(_wid)) continue;
+    var _w=map[_wid], _best='';
+    for(var _hm in _w.ts){ if(!_w.ts.hasOwnProperty(_hm)) continue;
+      if(!_w.ts[_hm].p){ var _s=(_w.ts[_hm].d||'')+'|'+_hm; if(!_best||_s<_best) _best=_s } }
+    _w.nx=_best }
   /* RULE (١٤ ديسمبر، بطلب عبدالله): الكارت اللي كل مواعيده عدّت مايتعرضش في «على القنوات»؛
      ولو مفيش ولا كارت عنده موعد جاي، القسم كله يختفي (بيحصل تحت خلاص). */
   order=order.filter(function(id){
@@ -58,8 +65,8 @@ function schPaint(){
     return !!OLDDAY;
   });
   function first(id){ var s=Object.keys(map[id].ts).sort(); return s.length?s[0]:'99:99' }
-  /* الترتيب بالميعاد الجاي الأول، ولو مفيش جاي نرجع لأول ميعاد */
-  function key(id){ var n=map[id].nx; return n?n:first(id) }
+  /* الترتيب بالميعاد الجاي الأول (يوم + ساعة)، ولو مفيش جاي نرجع لأول ميعاد */
+  function key(id){ var n=map[id].nx; return n?n:('9999-99-99|'+first(id)) }
   order.sort(function(a,b){ var x=key(a), y=key(b); return x<y?-1:(x>y?1:0) });
   var h='<div class="nowrow">';
   for(var n=0;n<order.length;n++){
@@ -67,9 +74,9 @@ function schPaint(){
     var tl=Object.keys(w.ts).sort(function(a,b){ var A=w.ts[a]||{},B=w.ts[b]||{}; if((A.d||'')!==(B.d||'')) return (A.d||'')<(B.d||'')?-1:1; return a<b?-1:(a>b?1:0) });
     var ps='';
     for(var m=0;m<tl.length;m++){
-      var _o=w.ts[tl[m]]||{}, _p=!!_o.p, _nx=(w.nx&&w.nx===tl[m]);
+      var _o=w.ts[tl[m]]||{}, _p=!!_o.p, _nx=!!(w.nx&&w.nx===((_o.d||today)+'|'+tl[m]));
       var _dl=(!_p&&_o.d&&_o.d!==today)?schDay(_o.d):'';
-      ps+='<span class="tp'+(_p?' past':'')+(_nx?' nxt':'')+(_dl?' day':'')+'">'+( _dl?'<b class="tpd">'+_dl+'</b>':'')+sch12(tl[m])
+      ps+='<span class="tp'+(_p?' past':'')+(_nx?' nxt':'')+(_dl?' day':'')+'">'+( _dl?'<b class="tpd">'+_dl+'</b> ':'')+sch12(tl[m])
         +(_p?'<i class="tpk">فات</i>':(_nx?'<i class="tpk nx">الجاي</i>':''))
         +((!_p&&window.CzReminder&&schMillis(_o.d||today,tl[m])>Date.now())?'<button type="button" class="tpbtn" data-rem="'+esc(order[n])+'|'+esc(_o.d||today)+'|'+esc(tl[m])+'">ذكّرني</button>':'')+'</span>';
     }

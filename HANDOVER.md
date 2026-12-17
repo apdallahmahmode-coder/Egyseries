@@ -45,7 +45,7 @@ the Pages size limit: `cz-assets` (`p/`, `a/`, `art/`, `foreign/`, `cinema/`, `s
 | `preview/foreign/f/<n>.json`, `p/<n>.json` | Shards by `id % 64`: full work records (`po`, `ds`, `cast`, `dir`…) and people records. |
 | `preview/anime/index.json` | Anime catalogue (1,020 entries) + `anime/f/`, `anime/p/` shards. |
 | `preview/lists.json` | Editorial lists (`id,t,d,items[{i,t,y}]`). User lists are local + Firestore, not here. |
-| `preview/schedule_section.json` | TV schedule («على القنوات») — times are converted from elcinema's America/New_York to Africa/Cairo. |
+| `preview/schedule_section.json` | TV schedule («على القنوات»). Built by `tools/schedule_section.py` only: each day comes from elcinema's own date header, times are elcinema's America/New_York clock converted to Africa/Cairo. «فات»/«الجاي» are computed in the browser (`preview/js/inline_17.js`), not stored. |
 | `preview/now.json` | «يعرض الآن» cinema rail (felcinema). |
 | `preview/trending.json`, `trending_now.json` | Trending music rails. |
 | `preview/sn/<0-63>.json` | Compact song-name index (`id -> [title, singerName, singerId]`) used by the favourites shelf. |

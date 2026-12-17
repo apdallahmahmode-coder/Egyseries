@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""يبني preview/schedule_section.json لشريط «على القنوات» من جدول elcinema الحيّ.
+"""يبني preview/schedule_section.json لقسم «على القنوات» من جدول elcinema الحيّ.
 
-المصدر: https://elcinema.com/tvguide/<channel_id>/ — صفحة القناة بترجّع دورة ٢٤ ساعة،
-والوقت مكتوب «HH:MM صباحًا/مساءً» لكن **بتوقيت نيويورك** مش القاهرة. الإثبات (١٥ ديسمبر ٢٠٢٦،
-٤ برامج على القناة الأولى، فرق +٧ ثابت): صباح الخير يا مصر ١٢:٠٠ ص ← ٠٧:٠٠ ص · نشرة الثالثة
-٠٨:٠٠ ص ← ٠٣:٠٠ م · نشرة السادسة ١١:٠٠ ص ← ٠٦:٠٠ م · نشرة التاسعة ٠٢:٠٠ م ← ٠٩:٠٠ م،
-ومصدرين مستقلين (open-epg وجدول ماسبيرو الرسمي) متفقين على نفس الفرق.
+المصدر: https://elcinema.com/tvguide/<channel_id>/ — صفحة القناة فيها بلوكات ليها
+عناوين تواريخ صريحة («الجمعة 18 ديسمبر»)، وكل بلوك فيه سطور «HH:MM صباحًا/مساءً»
+مكتوبة **بتوقيت نيويورك** مش القاهرة. الإثبات (١٥ ديسمبر ٢٠٢٦، القناة الأولى): النشرات
+اسمها على ساعتها في القاهرة — «نشرة الثالثة» ٠٨:٠٠ ص ← ٠٣:٠٠ م، «نشرة السادسة»
+١١:٠٠ ص ← ٠٦:٠٠ م، «نشرة التاسعة» ٠٢:٠٠ م ← ٠٩:٠٠ م، يعني فرق +٧ ثابت.
 
-فبنقرا الوقت كـAmerica/New_York ونحوّله لـAfrica/Cairo بمنطقة زمنية حقيقية (zoneinfo) —
-مش +٧ ثابت، عشان لو التوقيت الصيفي اختلف بين البلدين في يوم مايبقاش فيه غلط ساعة.
+تصحيح b812 (١٨ ديسمبر): اليوم بقى بيتقرا من **عنوان التاريخ في الصفحة نفسها**، مش من
+استنتاج «الساعة رجعت لورا». السبب: كل بلوك في elcinema بيبدأ بعد الضهر (٥ م / ٧ م) ويكمّل
+بعد نص الليل، فالاستنتاج القديم كان بيدّي كل ميعاد تاريخ اليوم اللي قبله — فالمسلسل كان
+بيظهر بمواعيد مختلفة في كل يوم وبميعادين متكررين على نفس الكارت.
+
+عنوان البلوك = يوم العرض **بتوقيت القاهرة** (بلوك «الجمعة ١٨ ديسمبر» بيبدأ ٠٥:٠٠ م نيويورك
+= ١٢:٠٠ ص الجمعة بالقاهرة، وأول برنامج فيه هو اللي بيتعرض دلوقتي). فالساعة بتتحوّل
+بفرق المنطقتين وتتلف على ٢٤ ساعة جوّه نفس اليوم، واليوم مابيتغيّرش.
 
 الاستخدام:
   python3 tools/schedule_section.py            # يكتب preview/schedule_section.json
@@ -20,9 +26,19 @@ from zoneinfo import ZoneInfo
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREV = os.path.join(ROOT, 'preview')
+OUT = os.path.join(PREV, 'schedule_section.json')
 CHANNELS = [(1156, 'نايل دراما'), (1336, 'ماسبيرو زمان')]
 SRC_TZ = ZoneInfo('America/New_York')   # التوقيت اللي elcinema بتنشر بيه
 TZ = ZoneInfo('Africa/Cairo')            # التوقيت اللي بنعرض بيه
+BASE = 'https://apdallahmahmode-coder.github.io/cz-assets/p/'
+FORMAT = 2                               # 2 = تواريخ من عنوان الصفحة (b812)
+
+MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ابريل': 4, 'مايو': 5,
+          'يونيو': 6, 'يوليو': 7, 'أغسطس': 8, 'اغسطس': 8, 'سبتمبر': 9,
+          'أكتوبر': 10, 'اكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+
+# المسلسلات اللي عبدالله حدّدها للقسم (بس). أي برنامج تاني في الجدول بيتشال.
+KEEP_IDS = ['n145', 'n129', 's1654800', 's1235226', 'n16', 'n163', 's1011388']
 
 
 def get(url):
@@ -38,28 +54,36 @@ def norm(s):
     return s
 
 
-# المسلسلات اللي عبدالله حدّدها للقسم (بس). أي برنامج تاني في الجدول بيتشال.
-KEEP = {norm(t) for t in ('وجه القمر', 'الحفار', 'الرجل الآخر', 'أولاد آدم', 'خيال الظل', 'علي الزيبق')}
+def prev_file():
+    try:
+        return json.load(open(OUT, encoding='utf-8'))
+    except Exception:
+        return {}
 
 
 def prev_keys():
+    """عنوان → مفتاح العمل، من الملف السابق (عشان الاسم اللي فيلم ومسلسل مع بعض)."""
     m = {}
-    try:
-        d = json.load(open(os.path.join(PREV, 'schedule_section.json'), encoding='utf-8'))
-        for rows in (d.get('days') or {}).values():
-            for r in rows:
-                k = norm(r.get('title'))
-                if k and k not in m:
-                    m[k] = r.get('work_key')
-    except Exception:
-        pass
+    for rows in (prev_file().get('days') or {}).values():
+        for r in rows:
+            k = norm(r.get('title'))
+            if k and k not in m:
+                m[k] = r.get('work_key')
     return m
 
 
+def roster():
+    """اللي بيتعرض: قائمة عبدالله + أي عمل ظاهر في الملف السابق (مايتشالش من غير طلبه)."""
+    ids = set(KEEP_IDS)
+    for rows in (prev_file().get('days') or {}).values():
+        for r in rows:
+            if r.get('work_key'):
+                ids.add(r['work_key'])
+    return ids
+
+
 def catalogue():
-    # RULE (١٥ ديسمبر): برامج الجدول مسلسلات، والاسم الواحد ممكن يبقى فيلم ومسلسل مع بعض
-    # («الرجل الآخر» فيلم ١٩٧٣ ومسلسل ١٩٩٩). فالسيريز بيتقرا الأول عشان المطابقة ماتختارش
-    # الفيلم بالغلط وتاخد بوستره.
+    # السيريز بيتقرا الأول: «الرجل الآخر» فيلم ١٩٧٣ ومسلسل ١٩٩٩، والمطلوب المسلسل.
     idx = {}
     for f in ('series.json', 'films.json'):
         try:
@@ -84,101 +108,118 @@ def catalogue_by_id():
     return d
 
 
-def rows_for(ch_id):
+def parse_day(label, now):
+    """«الجمعة 18 ديسمبر» → date. لو الشهر بعيد عن شهر النهاردة بسنة، نعدّل السنة."""
+    m = re.search(r'(\d{1,2})\s+(\S+)', label or '')
+    if not m or m.group(2) not in MONTHS:
+        return None
+    day, mon = int(m.group(1)), MONTHS[m.group(2)]
+    year = now.year
+    if mon == 12 and now.month == 1:
+        year -= 1
+    elif mon == 1 and now.month == 12:
+        year += 1
+    try:
+        return datetime.date(year, mon, day)
+    except ValueError:
+        return None
+
+
+def offset_minutes(day):
+    """فرق القاهرة عن نيويورك في اليوم ده (٧ ساعات شتاءً وصيفًا، وبيتحسب مش ثابت)."""
+    noon = datetime.time(12, 0)
+    a = datetime.datetime.combine(day, noon, tzinfo=TZ).utcoffset()
+    b = datetime.datetime.combine(day, noon, tzinfo=SRC_TZ).utcoffset()
+    return int((a - b).total_seconds() // 60)
+
+
+def rows_for(ch_id, now):
+    """سطور القناة: (تاريخ البلوك من العنوان، الساعة كما هي مكتوبة، العنوان، المدة)."""
     h = get('https://elcinema.com/tvguide/%d/' % ch_id)
+    parts = re.split(r'<div class=" dates">\s*([^<]+?)\s*</div>', h)
     out = []
-    for b in re.split(r'(?=<li>\d{1,2}:\d{2})', h):
-        m = re.search(r'<li>(\d{1,2}:\d{2})\s*(صباحًا|مساءً|صباحا|مساءا)?</li>', b)
-        if not m:
+    for i in range(1, len(parts) - 1, 2):
+        day = parse_day(parts[i], now)
+        if not day:
             continue
-        w = re.search(r'<a href="/work/(\d+)/">([^<]+)</a>', b)
-        if not w:
-            continue
-        hh, mm = [int(x) for x in m.group(1).split(':')]
-        ap = m.group(2) or ''
-        if 'مساء' in ap and hh != 12:
-            hh += 12
-        if 'صباح' in ap and hh == 12:
-            hh = 0
-        dur = re.search(r'\[(\d+)\s*دقيقة\]', b)
-        out.append({'t': (hh, mm), 'title': html.unescape(w.group(2)).strip(), 'wid': w.group(1),
-                    'dur': int(dur.group(1)) if dur else None})
+        for b in re.split(r'(?=<li>\d{1,2}:\d{2})', parts[i + 1]):
+            m = re.search(r'<li>(\d{1,2}:\d{2})\s*(صباحًا|مساءً|صباحا|مساءا)?</li>', b)
+            if not m:
+                continue
+            w = re.search(r'<a href="/work/(\d+)/">([^<]+)</a>', b)
+            if not w:
+                continue
+            hh, mm = [int(x) for x in m.group(1).split(':')]
+            ap = m.group(2) or ''
+            if 'مساء' in ap and hh != 12:
+                hh += 12
+            if 'صباح' in ap and hh == 12:
+                hh = 0
+            dur = re.search(r'\[(\d+)\s*دقيقة\]', b)
+            out.append({'day': day, 'hh': hh, 'mm': mm,
+                        'title': html.unescape(w.group(2)).strip(),
+                        'wid': w.group(1), 'dur': int(dur.group(1)) if dur else None})
     return out
 
 
 def main():
     dry = '--dry' in sys.argv
-    cat = catalogue()
-    BYID = catalogue_by_id()
-    PK = prev_keys()
     now = datetime.datetime.now(TZ)
+    today = now.date()
+    cat, BYID, PK, ROST = catalogue(), catalogue_by_id(), prev_keys(), roster()
     days = {}
+    seen = set()
     for ch_id, ch_name in CHANNELS:
         try:
-            rows = rows_for(ch_id)
+            rows = rows_for(ch_id, now)
         except Exception as e:
             print('!! %s: %s' % (ch_name, e))
             continue
         if not rows:
             print('!! %s: صفر صفوف' % ch_name)
             continue
-        # أول صف: أقرب وقت مش بعد دلوقتي بكتر من ٢٤ ساعة — بنبدأ من تاريخ النهاردة ونقدّم لما الساعة ترجع لورا
-        cur = datetime.datetime.now(SRC_TZ).date()   # يوم الجدول بتوقيت المصدر
-        prev_min = None
         for r in rows:
-            hh, mm = r['t']
-            tmin = hh * 60 + mm
-            if prev_min is not None and tmin < prev_min:
-                cur = cur + datetime.timedelta(days=1)
-            prev_min = tmin
-            # RULE (١٥ ديسمبر، بطلب عبدالله): القسم بيعرض المسلسلات الستة المحددة بس.
-            if norm(r['title']) not in KEEP:
-                continue
-            pk = PK.get(norm(r['title']))
-            # لو عندنا مفتاح العمل من الملف السابق، السجل بتاعه هو الصح — مش سجل تاني
-            # نفس اسمه بس نوعه مختلف (ده اللي كان بيخلّي كارت المسلسل ياخد بوستر الفيلم).
-            x = BYID.get(pk) if pk else None
+            key = PK.get(norm(r['title']))
+            x = BYID.get(key) if key else None
             if not x:
                 x = cat.get(norm(r['title']))
-            if not x:
-                x = {'i': None, 't': r['title'], 'u': None}
-            # الوقت زي ما هو مكتوب = نيويورك. بنحوّله للقاهرة بمنطقة زمنية حقيقية.
-            start = datetime.datetime(cur.year, cur.month, cur.day, hh, mm, tzinfo=SRC_TZ).astimezone(TZ)
+            wid = x.get('i') if x else key
+            if wid not in ROST:
+                continue
+            title = (x.get('t') if x else None) or r['title']
+            # الساعة زي ما هي مكتوبة = نيويورك. بنزوّد فرق القاهرة وبنلف على ٢٤ ساعة
+            # جوّه يوم البلوك نفسه (٥ م نيويورك = ١٢:٠٠ ص القاهرة في نفس اليوم).
+            mins = (r['hh'] * 60 + r['mm'] + offset_minutes(r['day'])) % (24 * 60)
+            start = datetime.datetime.combine(r['day'], datetime.time(mins // 60, mins % 60), tzinfo=TZ)
+            if start.date() < today:
+                continue
             end = start + datetime.timedelta(minutes=r['dur'] or 30)
-            # مفتاح اليوم = يوم العرض بتوقيت القاهرة (ميعاد نيويورك ٢٣:٠٠ يبقى ٠٦:٠٠ تاني يوم)
             d = start.date().isoformat()
-            days.setdefault(d, {})
-            key = (x.get('i') or ('sch:' + norm(r['title'])), ch_name)
-            days[d].setdefault(key, {'work_key': x.get('i'), 'title': x.get('t'), 'channel': ch_name,
-                                     'poster': (x.get('u') if str(x.get('u') or '').startswith('http') else ('https://apdallahmahmode-coder.github.io/cz-assets/' + str(x.get('u')).lstrip('/'))) if x.get('u') else None,
-                                     'times': []})
-            days[d][key]['times'].append({'start': start.strftime('%H:%M'), 'end': end.strftime('%H:%M'),
-                                          'past': start < now, '_s': start.isoformat()})
-    nowiso = now.isoformat()
-    nexts = {}
-    for d, m in days.items():
-        for k, v in m.items():
-            for z in v['times']:
-                if z['_s'] and z['_s'] > nowiso and (k not in nexts or z['_s'] < nexts[k]):
-                    nexts[k] = z['_s']
-    out = {'updated': now.replace(microsecond=0).isoformat(), 'days': {}}
-    for d, m in sorted(days.items()):
+            k = (wid, ch_name, start.strftime('%Y-%m-%d %H:%M'))
+            if k in seen:
+                continue
+            seen.add(k)
+            bucket = days.setdefault(d, {}).setdefault((wid, ch_name), {
+                'work_key': wid, 'title': title, 'channel': ch_name,
+                'poster': BASE + wid + '.webp', 'times': []})
+            bucket['times'].append({'start': start.strftime('%H:%M'), 'end': end.strftime('%H:%M')})
+    if not days:
+        sys.exit('ABORT: مفيش أي يوم للمسلسلات المطلوبة — المصدر اتغيّر أو الصفحة فاضية')
+    out = {'v': FORMAT, 'updated': now.replace(microsecond=0).isoformat(), 'days': {}}
+    for d in sorted(days):
         lst = []
-        for k, v in m.items():
-            v['times'].sort(key=lambda z: z['_s'])
-            v['next'] = nexts[k][11:16] if k in nexts else None
-            for z in v['times']:
-                z.pop('_s', None)
+        for v in days[d].values():
+            v['times'].sort(key=lambda z: z['start'])
             lst.append(v)
-        lst.sort(key=lambda v: v['times'][0]['start'] if v['times'] else '99:99')
+        lst.sort(key=lambda v: v['times'][0]['start'])
         out['days'][d] = lst
     for d, lst in out['days'].items():
         print(d, len(lst))
         for v in lst:
-            print('   %-16s %-14s %s  next=%s' % (v['work_key'], v['title'][:14], [t['start'] for t in v['times']], v['next']))
+            print('   %-10s %-14s %-12s %s' % (v['work_key'], v['title'][:14], v['channel'], [t['start'] for t in v['times']]))
     if dry:
         return
-    json.dump(out, open(os.path.join(PREV, 'schedule_section.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('wrote preview/schedule_section.json')
 
 
