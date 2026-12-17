@@ -1211,9 +1211,9 @@ body.vf-sched-grid #schrail .nowrow{display:grid;grid-template-columns:repeat(2,
 body.vf-sched-grid #schrail .ccard{flex:none;width:auto;min-width:0}
 body.vf-sched-grid #schrail .ccard .cb{width:100%}
 /* RULE (١٨ ديسمبر): «شبكة + صغير» = ٣ كروت في الصف بعرض ١٠٤ ومتوسطة في النص، زي مرجع عبدالله */
-body.vf-sched-grid.vf-sched-small #schrail .nowrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;overflow:visible}
-body.vf-sched-grid.vf-sched-small #schrail .ccard{flex:0 0 104px;width:104px}
-body.vf-sched-grid.vf-sched-small #schrail .ccard .cb{width:104px}
+body.vf-sched-grid.vf-sched-small #schrail .nowrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:328px;margin:0 auto;overflow:visible}
+body.vf-sched-grid.vf-sched-small #schrail .ccard{flex:none;width:auto;min-width:0}
+body.vf-sched-grid.vf-sched-small #schrail .ccard .cb{width:100%}
 .lc2{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer}
 .lc2 .lcv{position:relative;aspect-ratio:16/9;background:#1b2130}
 .lc2 .lcol{position:absolute;inset:0;display:grid;gap:2px}
