@@ -7,10 +7,10 @@
             {s:'search',v:'gview',z:'gsize',d:'row'},{s:'singer',v:'svw',z:'svz',d:'row'},
             {s:'home',v:'hview',z:'hsize',d:'grid'},{s:'lists',v:'lview',z:'lsize',d:'grid'},
             {s:'clas',v:'clview',z:'clsize',d:'grid'},
-            {s:'sched',v:'cview',z:'csize',d:'row'}];
+            {s:'sched',v:'cview',z:'csize',d:'grid',dz:'small'}];
   var MAP={fview:'films',fsize:'films',sview:'singers',ssize:'singers',gview:'search',gsize:'search',svw:'singer',svz:'singer',hview:'home',hsize:'home',lview:'lists',lsize:'lists',cview:'sched',csize:'sched',clview:'clas',clsize:'clas'};
   function dfn(sec){ for(var i=0;i<SECS.length;i++){ if(SECS[i].s===sec) return SECS[i] } return {d:'grid'} }
-  function pref(sec){ var v=P[sec]||{}, d=dfn(sec).d; return {o:(v.o==='row'||v.o==='grid')?v.o:d, z:v.z==='small'?'small':'big'} }
+  function pref(sec){ var v=P[sec]||{}, f=dfn(sec), d=f.d; return {o:(v.o==='row'||v.o==='grid')?v.o:d, z:(v.z==='small'||v.z==='big')?v.z:(f.dz||'big')} }
   function paint(){
     SECS.forEach(function(c){
       var v=pref(c.s), b=document.body;

@@ -1,98 +1,59 @@
-
-var SCH=null,SCHL=0,OLDDAY='';
+var SCH=null,SCHL=0;
 function schBuild(){
   var host=document.getElementById('schrail'); if(!host) return;
   if(SCHL) return; SCHL=1;
   fetch('schedule_section.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
-    .then(function(j){ SCH=(j&&j.days)?j:null; schPaint() })
+    .then(function(j){ SCH=(j&&j.works&&j.works.length)?j:null; schPaint() })
     .catch(function(){ SCH=null; schPaint() });
 }
-/* RULE (١٥ ديسمبر ١١:٢٢): صورة عبدالله فيها صفر قبل الساعة للأوقات أقل من ١٠ («٠٧:٠٠ ص»)،
-   فالساعة بخانتين زي الدقايق. */
+/* RULE (١٨ ديسمبر، بطلب عبدالله): «على القنوات» = الستة اللي حدّدهم بالترتيب اللي في مرجعه،
+   والساعة بس على الكارت — مفيش تاريخ ولا «فات/الجاي» مكتوبين على الكارت.
+   الملف بقى قايمة معتمدة (v3: works[]) مش جدول أيام، فمفيش ترتيب تلقائي بالميعاد الجاي:
+   الترتيب هو ترتيب الملف نفسه (أول عمل = أقصى اليمين في الشبكة).
+   حساب المواعيد (اللي عدّى واللي جاي) لسه شغال في schNextAt، وبيستخدمه زرار «ذكّرني»
+   اللي بيظهر جوه التطبيق بس. */
 function schNum(x){ return String(x).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]}) }
 function schAr(x){ return schNum(String(x).padStart(2,'0')) }
 function sch12(t){ var p=t.split(':'), H=+p[0], ap=(H<12?'ص':'م'), hh=H%12; if(hh===0) hh=12; return schAr(hh)+':'+schAr(p[1])+' '+ap }
-/* RULE (مراجعة): ميعاد بعد نص الليل مش «النهاردة» — لو الميعاد على يوم جاي بنكتب يومه جنبه (١٦/١٢)،
-   و«فات» بتتحسب على أقرب يوم لسه مجاش، مش على أول يوم في الملف. */
-function schDay(k){ var p=String(k||'').split('-'); if(p.length<3) return ''; return schAr(p[2])+'/'+schAr(p[1]) }
+function schMillis(day,hm){ var dp=String(day||'').split('-'), tp=String(hm||'').split(':'); if(dp.length<3||tp.length<2) return 0; var t=new Date(+dp[0],(+dp[1])-1,+dp[2],+tp[0],+tp[1],0,0).getTime(); return isNaN(t)?0:t }
+function schDayKey(d){ var m=d.getMonth()+1, y=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(y<10?'0':'')+y }
+/* أقرب ميعاد لسه مجاش للساعة دي (المواعيد بتتكرر كل يوم) */
+function schNextAt(hm){
+  var now=new Date(), best=0, bestDay='';
+  for(var i=0;i<2;i++){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i), day=schDayKey(d), t=schMillis(day,hm);
+    if(t>now.getTime() && (!best||t<best)){ best=t; bestDay=day }
+  }
+  return {at:best,day:bestDay};
+}
 function schPaint(){
   var host=document.getElementById('schrail'), rh=document.getElementById('rhsch'); if(!host) return;
-  var ks=[];
-  var t0=new Date(), y0=t0.getFullYear(), m0=t0.getMonth()+1, d0=t0.getDate();
-  var today=y0+'-'+(m0<10?'0':'')+m0+'-'+(d0<10?'0':'')+d0;
-  OLDDAY='';
-  if(SCH&&SCH.days){
-    var up=Date.parse(SCH.updated||'')||0;
-    var all=Object.keys(SCH.days).sort();
-    for(var q=0;q<all.length;q++){ if(all[q]>=today) ks.push(all[q]) }
-    /* RULE (١٦ ديسمبر، بطلب عبدالله): القسم مايختفيش لمجرد إن مفيش يوم جاي — بيعرض آخر يوم معروف
-       بتاريخه الحقيقي مكتوب في الهيدر، ومفيش أي تلاعب في الـupdated. الاختفاء بس لو الملف نفسه
-       مش موجود/مقروء أو أقدم من ٧ أيام. */
-    if(!ks.length && all.length){ OLDDAY=all[all.length-1]; ks=[OLDDAY] }
-    if(!ks.length || (up && (Date.now()-up) > 7*24*3600*1000)){ SCH=null; ks=[]; OLDDAY='' }
+  if(!SCH||!SCH.works||!SCH.works.length){
+    host.innerHTML=''; host.style.display='none';
+    if(rh) rh.style.display='none';
+    return;
   }
-  var map={}, order=[], _now=Date.now();
-  for(var i=0;i<ks.length;i++){
-    var rows=SCH.days[ks[i]]||[];
-    for(var j=0;j<rows.length;j++){
-      var e=rows[j], id=e.work_key; if(!id) continue;
-      if(!map[id]){ map[id]={t:e['title'],ch:e['channel'],po:e['poster'],ts:{},nx:''}; order.push(id) }
-      var _day=ks[i];
-      for(var k=0;k<(e.times||[]).length;k++){
-        var _t=e.times[k]; if(!_t||!_t.start) continue;
-        /* RULE (مراجعة): المواعيد اللي عدّت بتفضل معروضة ومعلّمة «فات» بدل ما تختفي،
-           واللي جاي بيتعلّم — ونفس الميعاد بيتكرر في أكتر من يوم، فبناخد أقرب يوم لسه مجاش.
-           RULE (b812، ١٨ ديسمبر): «فات» و«الجاي» بيتحسبوا من ساعة الجهاز وقت الرسم، مش من
-           حقول جاهزة في الملف — الملف بيتحدّث مرتين في اليوم، فالحقل الجاهز كان بيفضل
-           بيقول «جاي» على ميعاد عدّى، و«الجاي» بيشاور على يوم تاني خالص. */
-        var _np=schMillis(_day,_t.start)>_now, _o2=map[id].ts[_t.start];
-        if(!_o2){ map[id].ts[_t.start]={p:!_np,d:_day} }
-        else if(_o2.p&&_np){ _o2.p=false; _o2.d=_day }
-      }
-    }
-  }
-  /* الجاي = أقرب ميعاد لسه مجاش للعمل ده على أي يوم (مش أول ميعاد في الملف) */
-  for(var _wid in map){ if(!map.hasOwnProperty(_wid)) continue;
-    var _w=map[_wid], _best='';
-    for(var _hm in _w.ts){ if(!_w.ts.hasOwnProperty(_hm)) continue;
-      if(!_w.ts[_hm].p){ var _s=(_w.ts[_hm].d||'')+'|'+_hm; if(!_best||_s<_best) _best=_s } }
-    _w.nx=_best }
-  /* RULE (١٤ ديسمبر، بطلب عبدالله): الكارت اللي كل مواعيده عدّت مايتعرضش في «على القنوات»؛
-     ولو مفيش ولا كارت عنده موعد جاي، القسم كله يختفي (بيحصل تحت خلاص). */
-  order=order.filter(function(id){
-    var ts=map[id].ts, k;
-    for(k in ts){ if(ts.hasOwnProperty(k) && !ts[k].p) return true }
-    return !!OLDDAY;
-  });
-  function first(id){ var s=Object.keys(map[id].ts).sort(); return s.length?s[0]:'99:99' }
-  /* الترتيب بالميعاد الجاي الأول (يوم + ساعة)، ولو مفيش جاي نرجع لأول ميعاد */
-  function key(id){ var n=map[id].nx; return n?n:('9999-99-99|'+first(id)) }
-  order.sort(function(a,b){ var x=key(a), y=key(b); return x<y?-1:(x>y?1:0) });
-  var h='<div class="nowrow">';
-  for(var n=0;n<order.length;n++){
-    var w=map[order[n]];
-    var tl=Object.keys(w.ts).sort(function(a,b){ var A=w.ts[a]||{},B=w.ts[b]||{}; if((A.d||'')!==(B.d||'')) return (A.d||'')<(B.d||'')?-1:1; return a<b?-1:(a>b?1:0) });
+  var works=SCH.works, h='<div class="nowrow">';
+  for(var n=0;n<works.length;n++){
+    var w=works[n]||{}, id=w.work_key; if(!id) continue;
+    var tl=(w.times||[]).slice().sort();
     var ps='';
     for(var m=0;m<tl.length;m++){
-      var _o=w.ts[tl[m]]||{}, _p=!!_o.p, _nx=!!(w.nx&&w.nx===((_o.d||today)+'|'+tl[m]));
-      var _dl=(!_p&&_o.d&&_o.d!==today)?schDay(_o.d):'';
-      ps+='<span class="tp'+(_p?' past':'')+(_nx?' nxt':'')+(_dl?' day':'')+'">'+( _dl?'<b class="tpd">'+_dl+'</b> ':'')+sch12(tl[m])
-        +(_p?'<i class="tpk">فات</i>':(_nx?'<i class="tpk nx">الجاي</i>':''))
-        +((!_p&&window.CzReminder&&schMillis(_o.d||today,tl[m])>Date.now())?'<button type="button" class="tpbtn" data-rem="'+esc(order[n])+'|'+esc(_o.d||today)+'|'+esc(tl[m])+'">ذكّرني</button>':'')+'</span>';
+      var hm=String(tl[m]||''); if(!hm) continue;
+      var nx=schNextAt(hm);
+      ps+='<span class="tp">'+sch12(hm)
+        +((window.CzReminder&&nx.at)?'<button type="button" class="tpbtn" data-rem="'+esc(id)+'|'+esc(nx.day)+'|'+esc(hm)+'">ذكّرني</button>':'')+'</span>';
     }
-    h+='<div class="ccard" data-sch="'+esc(order[n])+'"><div class="cb">'
-      +(w.po?'<img src="'+esc(w.po)+'" alt="" loading="lazy" decoding="async">':'')
-      +'</div><div class="ct">'+esc(w.t)+'</div><div class="schch">'+esc(w.ch)+'</div><div class="tps">'+ps+'</div></div>';
+    h+='<div class="ccard" data-sch="'+esc(id)+'"><div class="cb">'
+      +(w.poster?'<img src="'+esc(w.poster)+'" alt="" loading="lazy" decoding="async">':'')
+      +'</div><div class="ct">'+esc(w.title)+'</div><div class="schch">'+esc(w.channel)+'</div><div class="tps">'+ps+'</div></div>';
   }
   h+='</div>';
-  host.innerHTML=order.length?h:'';
-  if(rh) rh.style.display=order.length?'':'none';
-  host.style.display=order.length?'':'none';
-  try{ var _sn=document.getElementById('schold');
-    if(_sn){ if(OLDDAY){ _sn.textContent='بيانات '+schDay(OLDDAY); _sn.style.display='' } else { _sn.textContent=''; _sn.style.display='none' } } }catch(e){}
+  host.innerHTML=h;
+  if(rh) rh.style.display='';
+  host.style.display='';
 }
 /* RULE (١٥ ديسمبر): التذكير بيتسجّل في التطبيق بس عبر window.CzReminder؛ في المتصفح مفيش زرار أصلًا. */
-function schMillis(day,hm){ var dp=String(day||'').split('-'), tp=String(hm||'').split(':'); if(dp.length<3||tp.length<2) return 0; var t=new Date(+dp[0],(+dp[1])-1,+dp[2],+tp[0],+tp[1],0,0).getTime(); return isNaN(t)?0:t }
 function schRemind(btn){
   try{
     if(!window.CzReminder||!window.CzReminder.schedule) return;
