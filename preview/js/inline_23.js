@@ -96,7 +96,7 @@
     if(nq) all=all.filter(function(w){ return (window.pnorm?window.pnorm(w.t||''):w.t||'').indexOf(nq)>=0 });
     h+='<div class="res">';
     all.slice(0,30).forEach(function(w){
-      h+='<div class="r" data-adm-pick="'+E(w.i)+'"><img src="'+E((window.AZ?window.AZ('p/'+w.i+'.webp'):'p/'+w.i+'.webp'))+'" alt="" loading="lazy"><div class="t">'+E(w.t||w.i)+' <span style="color:#6f7789">· '+E(w.y||'')+'</span></div></div>';
+      h+='<div class="r" data-adm-pick="'+E(w.i)+'"><img src="'+E((window.AZ?window.AZ('p/'+w.i+'.webp'):'p/'+w.i+'.webp'))+'" alt="" loading="lazy" decoding="async"><div class="t">'+E(w.t||w.i)+' <span style="color:#6f7789">· '+E(w.y||'')+'</span></div></div>';
     });
     if(!all.length) h+='<div class="note">مفيش نتايج.</div>';
     h+='</div>';
@@ -185,7 +185,7 @@
     if(nq) all=all.filter(function(x){ return (window.pnorm?window.pnorm(x.name||''):(x.name||'')).indexOf(nq)>=0 });
     h+='<div class="res">';
     all.slice(0,30).forEach(function(x){
-      h+='<div class="r" data-adm-spick="'+E(x.id)+'"><img src="'+E(spic(x.id))+'" alt="" loading="lazy"><div class="t">'+E(x.name||x.id)+'</div></div>';
+      h+='<div class="r" data-adm-spick="'+E(x.id)+'"><img src="'+E(spic(x.id))+'" alt="" decoding="async" loading="lazy" decoding="async"><div class="t">'+E(x.name||x.id)+'</div></div>';
     });
     if(!all.length) h+='<div class="note">'+(nq?'مفيش نتايج.':'بيتحمّل… جرّب تكتب حرف من الاسم.')+'</div>';
     h+='</div>';

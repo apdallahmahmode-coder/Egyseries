@@ -168,7 +168,7 @@ function listsIndex(){
       for(var k0=0;k0<ML.items.length&&mpv.length<4;k0++){ var u1=lposter(ML.items[k0]); if(u1) mpv.push(u1) }
       mine++;
       h+='<div class="lc2 mylcard" data-list="'+esc(ML.id)+'">'+
-         '<div class="lcv"><div class="lcol c'+mpv.length+'">'+mpv.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">'}).join('')+'</div><span class="lcnt">'+mn+' عمل</span></div>'+
+         '<div class="lcv"><div class="lcol c'+mpv.length+'">'+mpv.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" decoding="async" decoding="async" onerror="this.remove()">'}).join('')+'</div><span class="lcnt">'+mn+' عمل</span></div>'+
          '<div class="lt2" dir="auto">'+esc(ML.t)+'</div><div class="lc3">قائمتي · '+mn+' عمل</div>'+
          (ML.d?'<div class="ld2">'+esc(ML.d)+'</div>':'')+
          '<button class="myldel" data-myldel="'+esc(ML.id)+'" aria-label="اخفِ القائمة على الجهاز" title="اخفِ القائمة على الجهاز">×</button></div>';
@@ -179,7 +179,7 @@ function listsIndex(){
       for(var k=0;k<(L.items||[]).length&&pv.length<4;k++){ var u0=lpic(L.items[k]); if(u0) pv.push(u0) }
       if(!pv.length&&L.cov) pv.push(L.cov);
       h+='<div class="lc2" data-list="'+esc(L.id)+'">'+
-         '<div class="lcv"><div class="lcol c'+pv.length+'">'+pv.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">'}).join('')+'</div><span class="lcnt">'+n+' عمل</span></div>'+
+         '<div class="lcv"><div class="lcol c'+pv.length+'">'+pv.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" decoding="async" decoding="async" onerror="this.remove()">'}).join('')+'</div><span class="lcnt">'+n+' عمل</span></div>'+
          '<div class="lt2" dir="auto">'+esc(L.t)+'</div><div class="lc3" dir="ltr">'+n+' عمل</div>'+
          '<div class="ld2">'+esc(L.d||'')+'</div></div>';
     }
@@ -281,7 +281,7 @@ function listOpen(id){
     items=pfirst(items,function(it){ return !!(it&&it.i&&isRealP(it.i)) });
     var h='<div class="archhd"><div class="backb" data-back><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>قوائم وترشيحات</h1><div class="meta">'+items.length+' عمل</div></div>';
     var u0=lpic(items[0])||L.cov||'';
-    if(u0) h+='<div class="lband"><img src="'+esc(u0)+'" alt="" loading="lazy"></div>';
+    if(u0) h+='<div class="lband"><img src="'+esc(u0)+'" alt="" loading="lazy" decoding="async"></div>';
     h+='<div class="ahd"><h1 dir="auto">'+esc(L.t)+'</h1><div class="adate">'+items.length+' عمل</div></div>';
     /* b475: صفحة القائمة بقى فيها مدخل واضح للإضافة وحذف القائمة (لقوايم المستخدم بس) */
     if(L.mine) h+=mylStatusHTML()+'<div class="row" style="display:flex;gap:8px;margin:0 0 12px">'
@@ -293,7 +293,7 @@ function listOpen(id){
       h+='<div class="lrow" data-lrow="'+j+'">'+
 
          '<div class="lrk" dir="ltr">'+(it.r||(j+1))+'</div>'+
-         '<div class="lrp">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">':(it.sk?'<div class="np3 skl2"></div>':'<div class="np3">'+esc(String(it.t||'?').charAt(0))+'</div>'))+'</div>'+
+         '<div class="lrp">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" decoding="async" decoding="async" onerror="this.remove()">':(it.sk?'<div class="np3 skl2"></div>':'<div class="np3">'+esc(String(it.t||'?').charAt(0))+'</div>'))+'</div>'+
          '<div class="lrt">'+(it.sk?'<b class="skl" aria-label="بيتحمّل"></b>':'<b dir="auto">'+esc(it.t||'')+'</b>')+'<span>'+esc([it.y||'',(function(){ try{ var w=it.i?wfind(it.i):null; if(!w) return ''; var ww=w.w||w; var ep=(ww.ty||ww.k==='series')?(parseInt(ww.e,10)||epl(ww.d)||0):0; return ep?ep+' حلقة':'' }catch(e){ return '' } })(),it.dir||''].filter(Boolean).join(' · '))+'</span>'+((inlib||has||it.sk||(function(){ try{ var rr=window.libResolve?libResolve(it.i):null; return !!(rr&&(rr.k==='foreign'||rr.k==='song'||rr.k==='old')) }catch(e){ return false } })())?'':'<i>مش في المكتبة</i>')+'</div>'+
          '<div class="lrc">‹</div>'+
          (L.mine?'<button class="lrx" type="button" data-lrowdel="'+j+'" aria-label="امسح من القائمة" title="امسح من القائمة">×</button>':'')+

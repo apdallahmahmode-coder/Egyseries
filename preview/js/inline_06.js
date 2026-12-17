@@ -947,7 +947,7 @@ function frender(){
     b+=ftLine(x.i,'rev',x.y)+(rr?'<div class="rtg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>'+rr+'</div>':'');
     var gt=gtext(x.i); if(gt) b+='<div class="gn">'+esc(gt)+'</div>';
     b+='<div class="qa" data-id="'+esc(x.i)+'"><button data-qact="watched" data-id="'+esc(x.i)+'" aria-label="شاهدته" title="شاهدته: علّم إنك شفت العمل ده">✓</button><button data-qact="list" data-id="'+esc(x.i)+'" aria-label="أضف لقائمتي" title="أضف إلى قائمتي: بيتحفظ في قائمتك للمشاهدة بعدين">＋</button></div>';
-    c.innerHTML=b; f.appendChild(c);
+    c.innerHTML=b;if(i<6){var _im=c.getElementsByTagName('img');for(var _j=0;_j<_im.length;_j++){_im[_j].setAttribute('loading','eager');_im[_j].setAttribute('fetchpriority','high');_im[_j].setAttribute('decoding','async');}}f.appendChild(c);
   }
   g.appendChild(f); fshown=end;
   fmUpdate();
