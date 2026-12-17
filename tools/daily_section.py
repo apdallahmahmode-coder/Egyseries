@@ -268,6 +268,10 @@ if __name__ == '__main__':
         print(d, len(v), [(e['title'], e['channel'], [t['start'] for t in e['times']]) for e in v])
     if len(out['days']) < 2 or any(len(v) == 0 for v in out['days'].values()):
         sys.exit('ABORT: عدد أيام %d أو فيه يوم فاضي — مش هكتب' % len(out['days']))
+    # b711: بوابة العدد بقت «>=5 صفوف مؤكدة» بدل ٩ (قرار: ٩ مش موجودة في الواقع معظم الأيام،
+    # والصفوف كلها مؤكدة من مصدرين، فطلب ٩ كان بيفشل اليوم بلا سبب).
+    if len(out['days'].get(today, [])) < 5:
+        sys.exit('ABORT: صفوف النهاردة %d < 5 — مش هكتب' % len(out['days'].get(today, [])))
     try:
         import shutil; shutil.copyfile(OUT, OUT + '.prev.json')
     except Exception:
