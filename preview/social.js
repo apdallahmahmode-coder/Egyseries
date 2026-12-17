@@ -888,6 +888,9 @@ function renderDel() {
     /* b479: نقول للمستخدم قبل ما يدوس إن الحساب نفسه (البريد) ممكن يحتاج دورة تانية */
     h += '<div class="ln" style="margin-top:6px">هنسألك كلمة السر عشان نمسح الحساب نهائيًا (مش بنقدر نمسح حساب من غير ما نتأكد إنه بتاعك).</div>';
     h += '<label for="czDelPass">كلمة السر</label><input id="czDelPass" type="password" dir="ltr" autocomplete="current-password" placeholder="كلمة سر حسابك">';
+    /* b691: رسالة فشل كلمة السر بتترسم تحت الفيلد نفسه. قبل كده كانت بتروح لكارت الحساب
+       فوق خالص (برّه الشاشة) والفيلد بيترسم من جديد فاضي، فالمستخدم ماكانش يعرف حصل إيه. */
+    if (S.delErr) h += '<div class="err" id="czDelErr" role="alert">' + ea(S.delErr) + '</div>';
     h += '<div class="drow"><button class="dbtn go" id="czDelGo">أيوة، امسح كل حاجة</button><button class="dbtn no" id="czDelNo">لا، خلاص</button></div>';
   } else {
     h += '<button class="dbtn" id="czDelAsk">امسح بياناتي</button>';
@@ -898,9 +901,9 @@ function renderDel() {
   /* b484: الهاندلر كان على الحاوية #czDel (ونفس الـid كان على الزرار جواها)، فأي كليك جوه
      الكارت كان بيعيد الرسم وبيبلع الكليك على «أيوة». بقى على الزرار نفسه. */
   const ask = $("#czDelAsk");
-  if (ask) ask.onclick = () => { S.delAsk = true; S.err = ""; S.msg = ""; renderDel(); renderAcct(); };
+  if (ask) ask.onclick = () => { S.delAsk = true; S.err = ""; S.msg = ""; S.delErr = ""; renderDel(); renderAcct(); };
   const delNo = $("#czDelNo");
-  if (delNo) delNo.onclick = () => { S.delAsk = false; renderDel(); };
+  if (delNo) delNo.onclick = () => { S.delAsk = false; S.delErr = ""; renderDel(); };
   const delGo = $("#czDelGo");
   if (delGo) delGo.onclick = () => deleteMyData();
 }
@@ -1209,9 +1212,9 @@ function renderAcct() {
     S.signingOut = false;
   };
   const ask2 = $("#czDelAsk");
-  if (ask2) ask2.onclick = () => { S.delAsk = true; S.err = ""; S.msg = ""; renderAcct(); };
+  if (ask2) ask2.onclick = () => { S.delAsk = true; S.err = ""; S.msg = ""; S.delErr = ""; renderAcct(); };
   const delNo = $("#czDelNo");
-  if (delNo) delNo.onclick = () => { S.delAsk = false; renderAcct(); };
+  if (delNo) delNo.onclick = () => { S.delAsk = false; S.delErr = ""; renderAcct(); };
   const delGo = $("#czDelGo");
   if (delGo) delGo.onclick = () => deleteMyData();
 }
@@ -1224,8 +1227,20 @@ async function deleteMyData() {
      reauthenticate قبل أي مسح، فلو الباسورد غلط مفيش أي حاجة بتتمسح. */
   const passEl = $("#czDelPass");
   const pass = passEl ? String(passEl.value || "") : "";
-  S.err = ""; S.msg = "";
-  if (!pass) { S.err = "اكتب كلمة السر الأول عشان نمسح الحساب نهائيًا."; renderAcct(); return }
+  S.err = ""; S.msg = ""; S.delErr = "";
+  /* b691: الفشل بيتكتب تحت الفيلد نفسه + توست، من غير إعادة رسم للكارت.
+     إعادة الرسم كانت بتمسح كلمة السر المكتوبة وتسيب المستخدم مش عارف إيه اللي حصل. */
+  const delErrShow = (m) => {
+    S.delErr = m;
+    let e = document.getElementById("czDelErr");
+    if (!e && passEl && passEl.parentNode) {
+      e = document.createElement("div"); e.className = "err"; e.id = "czDelErr"; e.setAttribute("role", "alert");
+      passEl.parentNode.insertBefore(e, passEl.nextSibling);
+    }
+    if (e) { e.textContent = m; try { e.scrollIntoView({ block: "center" }) } catch (x) {} }
+    try { toast(m) } catch (x) {}
+  };
+  if (!pass) { delErrShow("اكتب كلمة السر الأول عشان نمسح الحساب نهائيًا."); try { if (passEl) passEl.focus() } catch (x) {} return }
   S.busy = true;
   let reauth = "skip";
   try {
@@ -1239,10 +1254,11 @@ async function deleteMyData() {
   } catch (e) {
     S.busy = false;
     const c = String((e && e.code) || "");
-    S.err = /wrong-password|invalid-credential|invalid-login/i.test(c)
-      ? "كلمة السر مش صح — مكتبناش حاجة ولا مسحنا حاجة."
-      : "مقدرناش نتأكد من كلمة السر دلوقتي — جرّب تاني.";
-    renderAcct(); return;
+    delErrShow(/wrong-password|invalid-credential|invalid-login/i.test(c)
+      ? "كلمة السر غلط — مكتبناش حاجة ولا مسحنا حاجة. اكتبها صح وجرّب تاني."
+      : "مقدرناش نتأكد من كلمة السر دلوقتي — جرّب تاني.");
+    try { if (passEl) passEl.focus() } catch (x) {}
+    return;
   }
   S.busy = true;
   const btn = $("#czDelGo");
@@ -1313,7 +1329,11 @@ async function deleteMyData() {
   S.msg = loginGone
     ? "اتمسح حسابك وكل بياناتك: من السيرفر ومن الجهاز. مفيش حاجة هترجع لو دخلت تاني."
     : "اتمسحت بياناتك من السيرفر ومن الجهاز، ومفيش حاجة هترجع لو دخلت تاني. البريد نفسه لسه مسجّل، ولو عايز تمسحه كمان: ابعته من صفحة «حذف الحساب».";
-  if (softFail) S.err = "بعض العناصر (زي المراجعات أو الصور) ممكن تكون لسه على السيرفر — جرّب تمسح تاني لو ظهرت.";
+  if (softFail) {
+    S.err = "بعض العناصر (زي المراجعات أو الصور) ممكن تكون لسه على السيرفر — جرّب تمسح تاني لو ظهرت.";
+    try { toast("المسح خلص، بس بعض العناصر ممكن تكون لسه على السيرفر.") } catch (x) {}
+  }
+  S.delErr = "";
   renderAcct(); profRender();
   try { if (typeof window.libRender === "function") window.libRender() } catch (e) {}
   try { czFavRender() } catch (e) {}
