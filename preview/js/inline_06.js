@@ -2405,3 +2405,30 @@ function sxNeed(x){
   SXREQ[x.id]=1;
   sxIds().then(function(){ if(sxHas(x.id)) sxLoad(function(){ sxPaint(x) }) });
 }
+/* RULE (18 Dec): grid thumbs from cz-assets3 - any poster img becomes 200/320 with srcset, and falls back to the original if a thumb is missing (new poster before its thumb exists). Runs for every renderer (grid + rails) via MutationObserver. */
+(function(){try{
+ function tb(u){try{
+   if(!u||u.indexOf('cz-assets3')>=0) return null;
+   var m=/\/p\/([^\/?#]+)\.webp/.exec(u); if(m) return 'https://apdallahmahmode-coder.github.io/cz-assets3/t/p/'+m[1];
+   m=/foreign\/posters\/([^\/?#]+)\.webp/.exec(u); if(m) return 'https://apdallahmahmode-coder.github.io/cz-assets3/t/f/'+m[1];
+   m=/\/(an\d+)\.webp/.exec(u); if(m) return 'https://apdallahmahmode-coder.github.io/cz-assets3/t/a/'+m[1];
+   return null }catch(e){return null}}
+ function ap(im){try{
+   if(!im||im.dataset.th) return;
+   /* RULE (18 Dec): thumbs for small grid images only. The big/work-page poster must stay the original file. */
+   try{ if(im.closest && im.closest('.wpost,.wimg,.wbg,.wbgface,.wpcol')) { im.dataset.th='1'; return } }catch(e){}
+   var _w=0; try{ _w=im.getBoundingClientRect().width||im.clientWidth||0 }catch(e){}
+   if(_w>160){ im.dataset.th='1'; return }
+   if(_w===0){ if(!im.dataset.tw){ im.dataset.tw='1'; requestAnimationFrame(function(){ delete im.dataset.tw; ap(im) }) } return }
+   im.dataset.th='1';
+   var u=im.getAttribute('src')||''; var b=tb(u); if(!b) return;
+   im.dataset.fb=u;
+   im.setAttribute('srcset',b+'_200.webp 200w,'+b+'_320.webp 320w');
+   im.setAttribute('sizes','114px');
+   im.setAttribute('src',b+'_320.webp');
+   im.addEventListener('error',function(){ if(this.dataset.fb){ var f=this.dataset.fb; this.dataset.fb=''; this.removeAttribute('srcset'); this.setAttribute('src',f) } },{once:true});
+ }catch(e){}}
+ function sc(r){try{ if(!r||!r.querySelectorAll) return; var a=r.querySelectorAll('img'); for(var i=0;i<a.length;i++) ap(a[i]) }catch(e){}}
+ if(document.readyState!=='loading') sc(document); else document.addEventListener('DOMContentLoaded',function(){sc(document)});
+ new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var an=ms[i].addedNodes; for(var j=0;j<an.length;j++){ var n=an[j]; if(n.nodeType!==1) continue; if(n.tagName==='IMG') ap(n); else sc(n) } } }).observe(document.documentElement,{childList:true,subtree:true});
+}catch(e){}})();
