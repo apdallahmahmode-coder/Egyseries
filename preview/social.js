@@ -250,7 +250,7 @@ body[data-view="user"] .wrap.home{display:none}
 .czrlk.on{color:var(--ac);border-color:rgba(232,182,74,.55)}
 .czrlk b{font-weight:800;font-size:12px}
 /* زرار البلاغ والحظر: صغير وهادي جنب زرار الإعجاب، ومش بيلفت النظر عن المراجعة */
-.czrrep{font-family:Alm,serif;font-size:11px;font-weight:700;color:#8d97a8;background:none;border:1px solid rgba(58,67,88,.7);border-radius:999px;padding:5px 10px;cursor:pointer;line-height:1;margin-inline-start:6px}
+.czrrep{font-family:Alm,serif;font-size:11px;font-weight:700;color:#8d97a8;background:none;border:1px solid rgba(58,67,88,.7);border-radius:999px;padding:5px 10px;min-height:44px;min-width:44px;cursor:pointer;line-height:1;margin-inline-start:6px}
 .czrrep:active{color:var(--ac);border-color:rgba(232,182,74,.55)}
 
 .uhd{display:flex;align-items:center;gap:13px;margin:12px 0 6px}
@@ -2057,7 +2057,7 @@ window.czAskTerms = function (cb) {
     + '<div style="font-size:13px;color:#c9cfdb">ممنوع: الإساءة أو التنمّر أو التحريض، المحتوى الجنسي، انتحال الشخصية، نشر بيانات حد من غير إذنه، والسبام. المحتوى المخالف بيتشال، والحساب اللي بيكرر ممكن يتوقف.</div>'
     + '<div style="font-size:13px;color:#c9cfdb;margin-top:8px">فيه زرار «بلاغ» على كل مراجعة وبوست، وتقدر تحجب أي مستخدم فمش هتشوف محتواه.</div>'
     + '<a href="community-rules.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:12.5px;color:#e8b64a">اقرا القواعد كاملة ‹</a>'
-    + '<div style="display:flex;gap:8px;margin-top:14px"><button id="czTermsOk" style="flex:1;background:#e8b64a;color:#1b1f2a;border:0;border-radius:10px;padding:11px;font:800 13px Alm,serif;cursor:pointer">موافق، كمّل</button>'
+    + '<div style="display:flex;gap:8px;margin-top:14px"><button id="czTermsOk" style="flex:1;background:#e8b64a;color:#1b1f2a;border:0;border-radius:10px;padding:11px;min-height:44px;font:800 13px Alm,serif;cursor:pointer">موافق، كمّل</button>'
     + '<button id="czTermsNo" style="background:none;border:1px solid #3a4358;color:#c9cfdb;border-radius:10px;padding:11px 14px;font:700 13px Alm,serif;cursor:pointer">إلغاء</button></div>'
     + '</div>';
   document.body.appendChild(ov);
@@ -3159,7 +3159,8 @@ else boot();
    those entry points; nothing else changes. */
 window.czSocial = {
   fb, probePublic, likeState, likeToggle, paintReviews, hash36, toast, goAccount, paintUser, openUser, udocDrop,
-  listReviews, saveReview, fsReq, fsRunQuery, fsSave, fsDel,
+  listReviews, saveReview, fsReq, fsRunQuery, fsSave, fsDel, acctRetry,
+  reportReview, czBlock: window.czBlock, czBlocked: window.czBlocked, czUnblock: window.czUnblock,
   czPosts: window.czPosts, czApplyLibMap: window.czApplyLibMap,
   state: S,
   renderAcct: () => renderAcct(),

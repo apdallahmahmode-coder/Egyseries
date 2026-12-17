@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b747';
+var BUILD='2026-12-17b748';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -965,7 +965,7 @@ button[data-qact="watched"][data-watch-gate="error"]{cursor:not-allowed}
 #czQSheet .qshv{font:700 11.5px Alm,serif;color:#b3b9c6;margin:2px 0 8px}
 #czQSheet textarea{width:100%;min-height:76px;background:#0f1219;color:#e9eef7;border:1px solid #2b3346;border-radius:12px;padding:9px;font:13px/1.7 Alm,serif;direction:rtl;text-align:right;resize:vertical;margin-bottom:8px}
 #czQSheet .qshb{display:flex;gap:8px;align-items:center}
-#czQSheet .qshgo{flex:1;background:#e8b64a;color:#151a24;border:0;border-radius:12px;padding:11px;font:800 13.5px Alm,serif;cursor:pointer}
+#czQSheet .qshgo{flex:1;background:#e8b64a;color:#151a24;border:0;border-radius:12px;padding:11px;min-height:44px;font:800 13.5px Alm,serif;cursor:pointer}
 #czQSheet .qshgo:disabled{opacity:.6}
 #czQSheet .qshclr{background:none;border:1px solid #3a4358;color:#c9cfdb;border-radius:12px;padding:11px 12px;font:700 12px Alm,serif;cursor:pointer}
 #czQSheet .qshm{font:700 12px Alm,serif;color:#8ee2a8;margin-top:8px;min-height:16px}
@@ -4778,6 +4778,11 @@ function libRender(){
   var fs=items.filter(function(e){ return libKeep(e.r,LIBF) }), ss=songs.filter(function(e){ return libKeep(e.r,LIBS) });
   /* لوحة حسابي: أربعة أرقام على طول واحد، بنفس لغة تصميم الكروت */
   var _acs=czAcctState();
+  /* RULE (b748, QA: a transient read failure showed a hard error instead of the account):
+     two quiet automatic retries ~2.5s apart before the user ever sees an error state. */
+  try{ if(_acs==='error'){ window.__czAcctAr=window.__czAcctAr||0;
+    if(window.__czAcctAr<2){ window.__czAcctAr++; setTimeout(function(){ try{ if(window.czSocial&&window.czSocial.acctRetry) window.czSocial.acctRetry() }catch(e){} }, 2500) }
+  } else { window.__czAcctAr=0 } }catch(e){}
   var st=document.getElementById('czStats');
   if(st){
     /* RULE (مراجعة): أرقام حسابي إحصائية شخصية مش نتائج فلتر — بتتحسب على كل المكتبة
@@ -4819,7 +4824,7 @@ function libRender(){
       /* لا صفر ولا «سجّل دخولك» وانت مسجّل — بنقول بنجيب بياناتك، ولو القراءة فشلت بنقول كده
          بدل ما نكتب أصفارًا مش مؤكدة (الشكوى كانت: عدّادات كلها صفر وحسابه موجود). */
       st.innerHTML='<div style="background:#283042;border:1px solid #3a4358;border-radius:14px;padding:14px;margin:12px 0 8px;text-align:center;font:700 12.5px Alm,sans-serif;color:#cfd6e4">'
-        +(_acs==='error'?'مش قادرين نجيب بياناتك دلوقتي — جرّب «إعادة المحاولة» في حسابي':'بنجيب بياناتك من حسابك…')+'</div>'+(_skel?_tiles(true):'');
+        +(_acs==='error'?'بنحاول نحمّل بياناتك تاني…':'بنجيب بياناتك من حسابك…')+'</div>'+(_skel?_tiles(true):'');
     } else {
       st.innerHTML=_tiles(false);
       /* RULE: بلوك واحد بس لإحصائيات المتابعة — اللي تحت ده هو الوحيد (مفيش شرايط مكررة). */
@@ -4840,7 +4845,7 @@ function libRender(){
   var h='<div class="libhd"><div class="libt">الأفلام والمسلسلات</div><div class="libc">'+(_acs==='pending'?'—':items.length)+'</div></div>';
   if(!items.length){
     if(_acs==='pending') h+='<div class="lempty"><b>بنجيب مكتبتك…</b>بيانات حسابك بتوصل، والرف هيتعبّى لوحده.</div>';
-    else if(_acs==='error') h+='<div class="lempty"><b>مش قادرين نجيب مكتبتك دلوقتي</b>القراءة من حسابك فشلت — جرّب تحديث الصفحة، أو «إعادة المحاولة» في حسابي.</div>';
+    else if(_acs==='error') h+='<div class="lempty"><b>مش قادرين نحمّل بياناتك دلوقتي</b>بنحاول تاني لوحدنا — حسابك زي ما هو، دي مشكلة اتصال. لو فضلت، «إعادة المحاولة» في حسابي.</div>';
     else h+='<div class="lempty"><b>رفّ فاضي</b>ما تقيّمه أو تحبه أو تضيفه لقائمتك من الأفلام والمسلسلات يظهر هنا.</div>';
   }else{
     h+='<div class="libchips">'+chip('all',LIBF,'الكل')+chip('r',LIBF,'تقييماتي')+chip('l',LIBF,'أعجبني')+chip('w',LIBF,'قائمتي')+chip('h',LIBF,'شاهدته')+'</div>';
@@ -5172,7 +5177,11 @@ function rvCard(rv,lk){
   var nm=(rv.name||'مستخدم'), uid=(rv.uid!=null&&rv.uid!=='')?rv.uid:nm;
   var ch=String(nm).trim().charAt(0)||'؟';
   var on=lk&&lk.on, n=(lk&&lk.n)||0;
-  return '<div class="rvc c'+rvHash(uid)+'"><div class="rvch"><div class="rvav">'+esc(ch)+'</div><div><div class="rvnm">'+esc(nm)+'</div><div class="rvdt">'+rvWhen(rv)+'</div></div><div class="rvhs">'+rvStars(rv.s)+'</div></div><div class="rvcl"></div>'+(String(rv.t||'').trim()?'<div class="rvtx">'+esc(String(rv.t))+'</div>':'')+'<button class="czrlk rvlk'+(on?' on':'')+'" data-rid="'+esc(rv._id||'')+'" data-on="'+(on?'1':'0')+'">♥ <span class="lkn">'+rvNum(n)+'</span></button></div>';
+  var _mine=false; try{ _mine=!!(window.czSocial&&window.czSocial.state&&window.czSocial.state.user&&String(window.czSocial.state.user.uid)===String(rv.uid)) }catch(e){}
+  var _acts='<button class="czrlk rvlk'+(on?' on':'')+'" data-rid="'+esc(rv._id||'')+'" data-on="'+(on?'1':'0')+'">♥ <span class="lkn">'+rvNum(n)+'</span></button>';
+  if(!_mine){ _acts+='<button class="czrrep" data-rrep="'+esc(rv._id||'')+'" data-ruid="'+esc(uid)+'">بلاغ</button>'
+    +'<button class="czrrep" data-rblk="'+esc(uid)+'" data-rnm="'+esc(nm)+'">حظر</button>' }
+  return '<div class="rvc c'+rvHash(uid)+'" data-uid="'+esc(uid)+'"><div class="rvch"><div class="rvav">'+esc(ch)+'</div><div><div class="rvnm">'+esc(nm)+'</div><div class="rvdt">'+rvWhen(rv)+'</div></div><div class="rvhs">'+rvStars(rv.s)+'</div></div><div class="rvcl"></div>'+(String(rv.t||'').trim()?'<div class="rvtx">'+esc(String(rv.t))+'</div>':'')+_acts+'</div>';
 }
 function wrate(id){
   return '<div class="rvp" id="czRat" data-rid="'+esc(id)+'"><div id="czRatBody"><div class="rvempty">…</div></div>'
@@ -5365,7 +5374,7 @@ async function czRatPaint(id){
   }
   var _wr=document.getElementById('czRvWrite');
   if(_wr) _wr.onclick=function(){ var t=document.getElementById('czRevTxt'); if(t){ try{ t.scrollIntoView({block:'center',behavior:'smooth'}) }catch(e){} try{ t.focus() }catch(e){} } };
-  var revs=list.filter(function(r){ return String(r.t||'').trim().length>0 });
+  var revs=list.filter(function(r){ return String(r.t||'').trim().length>0 && !(window.czBlocked&&window.czBlocked(r.uid)) });
   var head=document.getElementById('czRvHead'), cl=document.getElementById('czRvCount'), lh=document.getElementById('czRvList');
   if(head){ head.style.display=revs.length?'flex':'none'; cl.textContent=rvNum(revs.length)+' مراجعات' }
   /* الإعجابات قراءة إضافية لكل مراجعة — بتتخطى لما بنرسم من الكاش */
@@ -5374,6 +5383,12 @@ async function czRatPaint(id){
   /* مفيش رسالة تانية: البانل فوقه بيقول «لسه محدش قيّم» والهيدر بيختفي لو مفيش مراجعات */
   lh.innerHTML=out;
   lh.querySelectorAll('.czrlk[data-rid]').forEach(function(b){ b.onclick=function(){ try{ M.likeToggle(b) }catch(e){} } });
+  /* RULE (b748): توصيل بلاغ/حظر على كارت المراجعة الحقيقي */
+  lh.querySelectorAll('.czrrep[data-rrep]').forEach(function(b){ b.onclick=function(){ try{ if(M.reportReview) M.reportReview(b.getAttribute('data-rrep'), b.getAttribute('data-ruid')) }catch(e){} } });
+  lh.querySelectorAll('.czrrep[data-rblk]').forEach(function(b){ b.onclick=function(){
+    var u=b.getAttribute('data-rblk');
+    try{ if(window.czBlock(u, b.getAttribute('data-rnm'))){ lh.querySelectorAll('.rvc[data-uid="'+u+'"]').forEach(function(n2){ n2.remove() }) } }catch(e){}
+  } });
   var all=document.getElementById('czRvAll');
   if(all){ all.style.display=(revs.length>3?'inline':'none'); all.onclick=function(){ lh.querySelectorAll('.rvc.hid').forEach(function(n){ n.classList.remove('hid') }); all.style.display='none' } }
 }
@@ -8175,7 +8190,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-17-90"></script>
+<script type="module" src="social.js?v=2026-12-17-91"></script>
 <script type="module" src="community.js?v=2026-12-15-7"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
