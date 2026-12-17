@@ -238,7 +238,7 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 /* ختم سينمازيكا على بوسترات المسلسلات (عربي وأجنبي): overlay بـCSS، مش محروق على الصور.
    ملف واحد 300px بيتكرر من الكاش، pointer-events:none عشان مايمنعش الضغط على الكارت. */
 .pseal::after{content:"";position:absolute;right:4%;top:4%;width:15%;min-width:30px;max-width:64px;aspect-ratio:1/1;
-  background:url(img/seal.webp) center/contain no-repeat;opacity:.7;pointer-events:none;z-index:4;
+  background:url(../img/seal.webp) center/contain no-repeat;opacity:.7;pointer-events:none;z-index:4;
   filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
 /* بوستر صفحة العمل: نفس النسبة، فوق يمين، بعيد عن عنوان البوستر اللي تحت */
 .wpost.pseal::after{width:15%;min-width:30px;max-width:64px;right:5%;top:5%}
@@ -1172,7 +1172,7 @@ body.fx #fsrtw{display:none}
 .songsheet .rv{width:100%;margin-top:12px;background:#1b2230;border:1px solid var(--bd);border-radius:10px;color:#e8edf5;font:600 12px Alm,sans-serif;padding:9px 11px};min-height:38px;resize:vertical;line-height:1.5;font-family:inherit}.rvsend{margin-top:8px;display:inline-block;padding:8px 18px;border-radius:9px;border:1px solid rgba(232,182,74,.55);background:rgba(232,182,74,.14);color:#f0d59a;font:800 12.5px Alm,sans-serif;cursor:pointer}.rvsend:disabled{opacity:.6}
 /* ---------- قوائم وترشيحات ---------- */
 /* بلاطة القسم في «من الأرشيف»: بعرض العمودين وبغلاف القسم الرأسي */
-.atlw{grid-column:1/-1;min-height:190px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;text-align:right;padding:18px!important;position:relative;overflow:hidden;border-color:rgba(200,164,94,.35);background:#0d1017 url(art/lists_tile.webp) center/cover no-repeat}
+.atlw{grid-column:1/-1;min-height:190px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;text-align:right;padding:18px!important;position:relative;overflow:hidden;border-color:rgba(200,164,94,.35);background:#0d1017 url(../art/lists_tile.webp) center/cover no-repeat}
 .atlw::before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(9,12,19,.99) 0%,rgba(9,12,19,.97) 42%,rgba(9,12,19,.62) 64%,rgba(9,12,19,.06) 100%)}
 /* بلاطة «قوائم وترشيحات»: ثلاث بوسترات على الشمال + شارة + زرار واضح إن القسم يستاهل يتفتح */
 .atlw .atlp{position:absolute;top:0;bottom:0;inset-inline-end:0;width:43%;display:flex;align-items:center;justify-content:center;gap:7px;z-index:0;pointer-events:none}
