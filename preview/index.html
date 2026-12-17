@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b752';
+var BUILD='2026-12-17b753';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -9433,7 +9433,7 @@ document.addEventListener('click',function(e){
 #czReps a.ti{color:#f2f5fa;text-decoration:none}
 </style>
 <div id="czReps" aria-hidden="true">
-  <div class="rh"><b>البلاغات</b><button id="czRepsX" type="button">إغلاق</button></div>
+  <style>#czReps .rrow{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}#czReps .rrow button{font:700 12px Alm,sans-serif;border-radius:9px;padding:10px 12px;min-height:44px;border:1px solid #38425a;background:#232c3d;color:#e8e2d6;cursor:pointer}#czReps .rrow button.go{background:#e8b64a;border-color:#e8b64a;color:#1b1f2a}#czReps .rmsg{font:700 11.5px Alm,sans-serif;color:#9aa4b6}</style><div class="rh"><b>البلاغات</b><button id="czRepsX" type="button">إغلاق</button></div>
   <div class="rb" id="czRepsBd"></div>
 </div>
 <script>
@@ -9465,23 +9465,63 @@ document.addEventListener('click',function(e){
     if(!list.length && !note) h+='<div class="rn">مفيش بلاغات جديدة دلوقتي.</div>';
     list.forEach(function(r){
       var t=r.title? (r.workId? '<a class="ti" href="#/w/'+esc(r.workId)+'">'+esc(r.title)+'</a>' : '<span class="ti">'+esc(r.title)+'</span>') : '<span class="ti">(من غير اسم عمل)</span>';
-      h+='<div class="rr"><div class="rt"><span class="ty">'+esc(r.type||'تاني')+'</span>'+t+'<span class="tm">'+esc(when(r.at))+'</span></div>'
+      h+='<div class="rr" data-rep="'+esc(r._id||'')+'"><div class="rt"><span class="ty">'+esc(r.type||'تاني')+'</span>'+t+'<span class="tm">'+esc(when(r.at))+'</span></div>'
         +'<div class="rx">'+esc(r.text||'')+'</div>'
-        +(r.year?'<div class="ry">السنة في البلاغ: '+esc(r.year)+'</div>':'')+'</div>';
+        +(r.year?'<div class="ry">السنة في البلاغ: '+esc(r.year)+'</div>':'')
+        +(r.author||r.reviewText? '<div class="ry">صاحب المراجعة: '+esc(r.author||r.targetUid||'?')+' · '+(r.stars?esc(r.stars)+'★':'')+'</div><div class="rx" style="background:#1a2231;border-radius:10px;padding:8px">'+esc(r.reviewText||'')+'</div>' : '')
+        +(r.reporter?'<div class="ry">اللي بلّغ: '+esc(r.reporter)+'</div>':'')
+        +'<div class="rrow"><button type="button" class="go" data-repdel="'+esc(r.reviewId||'')+'" data-repdoc="'+esc(r._id||'')+'">احذف المراجعة</button>'
+        +'<button type="button" data-repign="'+esc(r._id||'')+'">تجاهل</button>'
+        +'<span class="rmsg" data-repmsg="'+esc(r._id||'')+'"></span></div></div>';
     });
     b.innerHTML=h; o.classList.add('on'); o.setAttribute('aria-hidden','false');
-  }
-  function load(){
-    var a=window.czSocial; if(!a||!a.fsReq) return Promise.reject(new Error('no-api'));
-    return a.fsReq('/reports?pageSize=40').then(function(j){
-      var docs=(j&&j.documents)||[];
-      return docs.map(function(d){
-        var f=(a.fsDecFields? a.fsDecFields(d.fields||{}) : {}) || {};
-        return {type:f.type||'تاني', workId:f.workId||'', title:f.title||'', year:f.year||'', text:f.text||'',
-                status:f.status||'', at:d.createTime?Date.parse(d.createTime):0}
-      }).filter(function(r){ return r.status!=='deleted' }).sort(function(x,y){ return (y.at||0)-(x.at||0) });
+    b.querySelectorAll('[data-repign]').forEach(function(btn){
+      btn.onclick=function(){
+        var id=btn.getAttribute('data-repign'); var m=b.querySelector('[data-repmsg="'+id+'"]');
+        var a=window.czSocial; if(!a||!a.fsSave){ if(m) m.textContent='مش قادر'; return }
+        btn.disabled=true; if(m) m.textContent='بيتجاهل…';
+        a.fsSave('reports/'+encodeURIComponent(id),{status:'ignored'}).then(function(){
+          var card=btn.closest('.rr'); if(card) card.remove();
+        }).catch(function(){ btn.disabled=false; if(m) m.textContent='مقدرناش (القواعد ممكن تمنع التعديل)' });
+      };
+    });
+    b.querySelectorAll('[data-repdel]').forEach(function(btn){
+      btn.onclick=function(){
+        var rid=btn.getAttribute('data-repdel'), doc=btn.getAttribute('data-repdoc');
+        var m=b.querySelector('[data-repmsg="'+doc+'"]');
+        var a=window.czSocial; if(!a||!a.fsDel){ if(m) m.textContent='مش قادر'; return }
+        if(!rid){ if(m) m.textContent='البلاغ مفيهوش معرّف مراجعة'; return }
+        btn.disabled=true; if(m) m.textContent='بيتمسح…';
+        a.fsDel('reviews/'+encodeURIComponent(rid)).then(function(){
+          return a.fsSave('reports/'+encodeURIComponent(doc),{status:'deleted'}).catch(function(){});
+        }).then(function(){
+          var card=btn.closest('.rr'); if(card) card.remove();
+        }).catch(function(){ btn.disabled=false; if(m) m.textContent='مقدرناش نمسح (القواعد ممكن تمنع)' });
+      };
     });
   }
+
+  function load(){
+    var a=window.czSocial; if(!a||!a.fsReq) return Promise.reject(new Error('no-api'));
+    return a.fsReq('/reports?pageSize=60').then(function(j){
+      var docs=(j&&j.documents)||[];
+      var rows=docs.map(function(d){
+        var f=(a.fsDecFields? a.fsDecFields(d.fields||{}) : {}) || {};
+        return {_id:String(d.name||'').split('/').pop(), type:f.type||'تاني', workId:f.workId||'', title:f.title||'',
+                year:f.year||'', text:f.text||'', status:f.status||'new', reviewId:f.reviewId||'',
+                targetUid:f.targetUid||'', reporter:f.uid||'', at:d.createTime?Date.parse(d.createTime):0}
+      }).filter(function(r){ return r.status!=='deleted' && r.status!=='ignored' }).sort(function(x,y){ return (y.at||0)-(x.at||0) });
+      return Promise.all(rows.map(function(r){
+        if(!r.reviewId) return r;
+        return a.fsReq('/reviews/'+encodeURIComponent(r.reviewId)).then(function(rd){
+          var f2=(a.fsDecFields? a.fsDecFields((rd&&rd.fields)||{}) : {}) || {};
+          r.author=f2.name||''; r.authorUid=f2.uid||r.targetUid; r.reviewText=f2.t||''; r.stars=f2.s||0;
+          return r;
+        }).catch(function(){ return r });
+      }));
+    })
+  }
+
   function openLive(){ open([], 'بيتحمّل…'); load().then(function(l){ open(l) }).catch(function(){ open([], 'مش قادر أقرأ البلاغات دلوقتي. جرّب تاني بعد شوية.') }) }
   function mountBtn(){
     var host=el('czAcct'); if(!host||!isAdm()||host.querySelector('#czRepsGo')) return;
@@ -9490,7 +9530,7 @@ document.addEventListener('click',function(e){
   }
   function route(){
     var h=(location.hash||'').replace(/^#\/?/,'').toLowerCase();
-    if(h==='reports'){ if(!isAdm()) return true; openLive(); return true }
+    if(h==='reports'||h==='admin/reports'){ if(!isAdm()) return true; openLive(); return true }
     if(h==='reports-demo'){ open(DEMO,'ده عرض تجريبي ببلاغات وهمية محلية — مفيش أي قراءة من قاعدة الإنتاج.'); return true }
     return false
   }
