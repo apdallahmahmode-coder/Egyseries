@@ -938,7 +938,7 @@ function frender(){
   for(var i=fshown;i<end;i++){
     var x=flist[i], c=document.createElement('div'); c.className='fc'+(x.ty==='sahra'?' land':''); c.setAttribute('data-k',i);
     var isC=(x.ty!=='sahra')&&isContainP(x.i); /* بوستر بعيد عن ٢:٣: الصورة كاملة على خلفية مبلّطة منها */
-    var b='<div class="fb'+(isC?' ctfb':'')+((x.k==='series'&&isRealP(x.i))?' pseal':'')+'">'+(x.u?(isC?'<img class="fbbg" src="'+x.u+'" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fbim" data-src="'+x.u+'" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">':'<img data-src="'+x.u+'" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">'):ph(x.t,yl(x.y),kindOf(x)))+'</div>';
+    var _tb=turl(x.i),_tsrc=_tb?_tb+'_320.webp':x.u,_tset=_tb?(_tb+'_200.webp 200w,'+_tb+'_320.webp 320w'):'';var b='<div class="fb'+(isC?' ctfb':'')+((x.k==='series'&&isRealP(x.i))?' pseal':'')+'">'+(x.u?(isC?'<img class="fbbg" src="'+x.u+'" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fbim" data-src="'+_tsrc+'" data-fb="'+x.u+'" data-srcset="'+_tset+'" sizes="114px" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">':'<img data-src="'+_tsrc+'" data-fb="'+x.u+'" data-srcset="'+_tset+'" sizes="114px" alt="" data-t="'+esc(x.t)+'" loading="lazy" decoding="async">'):ph(x.t,yl(x.y),kindOf(x)))+'</div>';
     if(x.u) b+='<div class="t">'+esc(x.t)+'</div>';
     var rr=0; try{ rr=(rec(x.i)||{}).r||0 }catch(e){}
     var _ep=(x.ty||x.k==='series')?(parseInt(x.e,10)||epl(x.d)||0):0;
@@ -1287,10 +1287,13 @@ function n23(im){
     fb.style.setProperty('--pb','url("'+(im.currentSrc||im.src)+'")');
   }catch(e){}
 }
+function turl(id){try{var s=String(id||'');if(!s)return null;var d=/^an\d/.test(s)?'a':(/^Q\d/.test(s)?'f':'p');return 'https://apdallahmahmode-coder.github.io/cz-assets3/t/'+d+'/'+s}catch(e){return null}}
 function loadone(im){
   im.dataset.done='1';
   im.onload=function(){ this.classList.add('in'); n23(this) };
   im.onerror=function(){ var p=this.parentNode; var t=this.getAttribute('data-t'); this.remove(); var d=document.createElement('div'); d.className='np2'; d.innerHTML='<b>'+esc(t||'')+'</b>'; p.appendChild(d) };
+  if(im.dataset.srcset) im.srcset=im.dataset.srcset;
+  im.onerror=function(){ if(this.dataset.fb){ var f=this.dataset.fb; this.dataset.fb=''; this.removeAttribute('srcset'); this.src=f; return } var p=this.parentNode; var t=this.getAttribute('data-t'); this.remove(); var d=document.createElement('div'); d.className='np2'; d.innerHTML='<b>'+esc(t||'')+'</b>'; p.appendChild(d) };
   im.src=im.dataset.src;
   if(im.complete && im.naturalWidth>0){ im.classList.add('in'); n23(im) }
 }
