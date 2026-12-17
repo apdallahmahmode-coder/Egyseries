@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b707';
+var BUILD='2026-12-17b708';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -2143,6 +2143,8 @@ else {
 <script>
 var UST={};
 try{ UST=JSON.parse(localStorage.getItem('cz_user_v1')||'{}') }catch(e){ UST={} }
+/* b708: ترحيل مرة واحدة — أي عمل في «قائمتي» كان متسجل في w بيتحوّل لـl (العلم الموحّد). */
+try{ var _mig=0; for(var _k in UST){ var _r=UST[_k]; if(_r && _r.w && !_r.l){ _r.l=true; _mig++ } } if(_mig){ try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e2){} } }catch(e){}
 /* RULE (١٥ ديسمبر b478): الرسم بيعمل سجل فاضي {} لكل معرّف بيلمسه، فالمخزن كان بيوصل ١٤٦ مفتاح
    منهم ١٢٦ فاضي. بنشيل الفاضي عند التحميل — أي سجل فيه علامة أو ختم وقت بيفضل زي ما هو. */
 try{ var _pr=0;
@@ -2248,6 +2250,10 @@ function czToastLocal(m){
 }
 function toast(m){ try{ if(window.czSocial&&window.czSocial.toast){ window.czSocial.toast(m); return } }catch(e){} czToastLocal(m) }
 function rec(id){ id=wlid(id); return UST[id]||(UST[id]={}) }
+/* b708: «قائمتي» بقت علم واحد. الأفلام كانت بتكتبه في l وصفحات الأنمي/الكرتون في w،
+   فالعمل اللي يتضاف من سطح ماكانش يظهر في قائمة السطح التاني. القارئ بقى ياخد الاتنين،
+   والكاتب بيكتب الاتنين، وترحيل محلي بيحوّل القديم من w لـl. */
+function inList(id){ try{ var r=rec(id); return !!(r && (r.l || r.w)) }catch(e){ return false } }
 function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); /* b474: أول تغيير من غير حساب بيعلّم المكتبة إنها "local" */ try{ if(window.czSocial&&window.czSocial.libSetOwner&&!window.czSocial.libOwner()) window.czSocial.libSetOwner('local') }catch(e){} /* RULE (١٥ ديسمبر): للتقييم ختم خاص بيه — الدمج مع السيرفر بيقارن بيه هو */ if(k==='r') r.rts=r.ts; try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} /* RULE (مراجعة): أي تغيير في ♥ بيعيد بناء مرآة favs في مستند المستخدم — مصدر واحد + مزامنة */ if(k==='l'){ try{ if(window.czFavMirror) window.czFavMirror() }catch(_e){} } }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<div class="np2"><div class="npi2"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div><b'+(lat?' dir="ltr" style="unicode-bidi:isolate"':'')+'>'+esc(s)+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+(k?'<em class="npk">'+esc(String(k))+'</em>':'')+'</div>' }
@@ -2449,6 +2455,13 @@ function czColdRoute(){
     if(V==='album'){ /* ألبوم مفتوح بالفعل؟ سيبنا عليه؛ الهاش العريض ده هو اللي go('album') بيكتبه */ try{ if(!window.ALBCUR) go('singers') }catch(e){} return true }
     var PARAM={album:1,singer:1,work:1,trk:1,person:1,listone:1,artone:1,user:1,toon:1,toons:1};
     if(!PARAM[V] && document.querySelector('.wrap.view.'+V)){ try{ go(V) }catch(e){} return true }
+    /* b708: الـview ممكن مايكونش في الـDOM لسه وقت البوت (خصوصًا #/account قبل ما حالة
+       الحساب تحل) فكان الراوت بيقع للرئيسية. بقى بيمسك الهاش ويعيد المحاولة ~٣ ثواني. */
+    if(!PARAM[V]){
+      var _rt=0;
+      (function retry(){ if(document.querySelector('.wrap.view.'+V)){ try{ go(V) }catch(e){} return } if(_rt++<12) setTimeout(retry,250) })();
+      return true;
+    }
     /* RULE (مراجعة): هاش بلا id (زي #/person أو #/artone) مالهوش صفحة — بنرجّع الرئيسية
        بدل قشرة فاضية */
     if(PARAM[V]){ try{ go('home'); history.replaceState(null,'','#/home') }catch(e){} return true }
@@ -3177,7 +3190,7 @@ function heroPick(){
     var b3=document.getElementById('hkb3'); if(b3) b3.setAttribute('data-id',x.i);
     var b4=document.getElementById('hkb4'); if(b4) b4.setAttribute('data-id',x.i);
     var yt=document.getElementById('hkyt'); if(yt) yt.setAttribute('href',x.yt);
-    if(b2) b2.textContent=rec(x.i).w?'✓ في قائمتي':'＋ قائمتي';
+    if(b2) b2.textContent=inList(x.i)?'✓ في قائمتي':'＋ قائمتي';
     /* RULE: a pick that exists is a pick that shows. homeTidy hides .stage when it runs before
        the catalogue lands, so the block is un-hidden here, once, when there is something in it. */
     var st=document.querySelector('.stage'); if(st) st.style.display='';
@@ -4343,7 +4356,7 @@ document.addEventListener('click',function(e){
   var so=t.closest&&t.closest('[data-sort]');
   if(so&&SCUR){ SSORT=so.getAttribute('data-sort'); sPaintSorts(); SV.entries=sFilter(sBuild(SCUR)); SV.shown=0; var hh=document.getElementById('songlist'); if(hh) hh.innerHTML=''; svRender(); return }
   var lt=t.closest&&t.closest('[data-later]');
-  if(lt){ var i3=lt.getAttribute('data-later'); var v3=!rec(i3).w; setRec(i3,'w',v3); lt.classList.toggle('on',v3); return }
+  if(lt){ var i3=lt.getAttribute('data-later'); var v3=!inList(i3); setRec(i3,'l',v3); setRec(i3,'w',v3); lt.classList.toggle('on',v3); return }
 });
 window.addEventListener('scroll',function(){
   if(document.body.getAttribute('data-view')!=='singer') return;
@@ -4905,7 +4918,7 @@ function openOld(pid){
   var home=document.querySelector('.wrap.home'); if(!home) return;
   document.addEventListener('click',function(e){
     var wl=e.target.closest&&e.target.closest('[data-wl]');
-    if(wl){ var id=wl.getAttribute('data-wl'); if(id){ setRec(id,'w',!rec(id).w); wl.textContent=rec(id).w?'✓ في قائمتي':'＋ قائمتي' } return }
+    if(wl){ var id=wl.getAttribute('data-wl'); if(id){ var nvL=!inList(id); setRec(id,'l',nvL); setRec(id,'w',nvL); wl.textContent=nvL?'✓ في قائمتي':'＋ قائمتي' } return }
     var b=e.target.closest&&e.target.closest('[data-fid],[data-old]');
     if(!b) return;
     var fid=b.getAttribute('data-fid'), od=b.getAttribute('data-old');
@@ -5625,7 +5638,7 @@ function czQueueToast(){ if(CZQT) return; CZQT=1; toast(CZQLIBMSG); setTimeout(f
 function czRunAct(k,id){
   var r=rec(id);
   if(k==='watched') setRec(id,'h',!r.h);
-  else if(k==='list') setRec(id,'w',!r.w);
+  else if(k==='list'){ var nvW=!inList(id); setRec(id,'l',nvW); setRec(id,'w',nvW) }
   else if(k==='love'){
     var U=(window.czSocial&&window.czSocial.user)?window.czSocial.user():null;
     if(!U){ try{ window.czSocial.toast('سجّل دخول عشان تحفظ مفضلتك'); window.czSocial.goAccount() }catch(e){} return }
@@ -5731,7 +5744,7 @@ document.addEventListener('click',function(e){
     var _nv=!r.l; setRec(id,'l',_nv);
     try{ window.czSocial.toast(_nv?'اتضاف لمفضلتك':'اتشال من مفضلتك') }catch(_e){}
   }
-  else if(k==='list') setRec(id,'w',!r.w);
+  else if(k==='list'){ var nvW2=!inList(id); setRec(id,'l',nvW2); setRec(id,'w',nvW2) }
   paintAllQA();
   /* RULE (مراجعة): العدّادات تتحدّث فورًا من غير reload */
   try{ if(document.getElementById('czStats')||document.getElementById('ameta')) libRender() }catch(_e){}
