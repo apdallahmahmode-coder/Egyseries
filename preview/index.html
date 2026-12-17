@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b754';
+var BUILD='2026-12-17b753';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -8193,7 +8193,7 @@ document.addEventListener('click',function(e){
   var g=t.closest&&t.closest('[data-go="lists"]'); if(g){ setTimeout(function(){ listsIndex() },40); return }
 });
 </script>
-<script type="module" src="social.js?v=2026-12-17-95"></script>
+<script type="module" src="social.js?v=2026-12-17-94"></script>
 <script type="module" src="community.js?v=2026-12-15-7"></script>
 <script type="module" src="notifications.js?v=2026-12-15-1"></script>
 <script>/* cold deep links: the last script on the page, so it runs after every other script and after the data files start loading */
@@ -9543,52 +9543,6 @@ document.addEventListener('click',function(e){
   });
   window.addEventListener('hashchange',function(){ route() });
   window.addEventListener('keydown',function(e){ if(e.key==='Escape') close() });
-})();
-</script>
-
-<script>
-/* RULE (١٧ ديسمبر b754): قايمة المحظورين + «إلغاء الحظر» في «حسابي».
-   قبل كده كان مفيش أي طريقة تشيل الحظر، والقايمة كانت محلية بس. */
-(function(){
-  function el(i){ return document.getElementById(i) }
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] }) }
-  function render(){
-    var host=el('czAcct'); if(!host) return;
-    var list=[]; try{ list=Object.keys((window.czBlockList&&window.czBlockList())||{}) }catch(e){}
-    var box=el('czBlkBox');
-    if(!list.length){ if(box) box.remove(); return }
-    if(!box){
-      box=document.createElement('div'); box.id='czBlkBox';
-      box.style.cssText='margin:16px 0 8px';
-      var t=document.createElement('div'); t.className='libt'; t.textContent='المحظورين';
-      t.style.cssText='font:800 14px Alm,sans-serif;margin-bottom:8px;color:#e9eef7';
-      box.appendChild(t);
-      var bd=document.createElement('div'); bd.id='czBlkBd';
-      box.appendChild(bd);
-      host.appendChild(box);
-    }
-    var bd2=el('czBlkBd'); if(!bd2) return;
-    var h='';
-    list.forEach(function(u){
-      var nm=''; try{ nm=((window.czBlockList()||{})[u]||{}).n||'' }catch(e){}
-      h+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)">'
-        +'<div style="flex:1;min-width:0;font:700 12.5px Alm,sans-serif;color:#dfe5ee;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(nm||u)+'</div>'
-        +'<button type="button" data-unblk="'+esc(u)+'" style="min-height:44px;min-width:44px;padding:10px 14px;border-radius:10px;border:1px solid #3a4358;background:#232c3d;color:#e8e2d6;font:700 12px Alm,sans-serif;cursor:pointer">إلغاء الحظر</button>'
-        +'</div>';
-    });
-    bd2.innerHTML=h;
-    bd2.querySelectorAll('[data-unblk]').forEach(function(b){
-      b.onclick=function(ev){ try{ ev.stopPropagation() }catch(e){} var u=b.getAttribute('data-unblk');
-        try{ window.czUnblock(u) }catch(e){}
-        setTimeout(render,300);
-      };
-    });
-  }
-  try{
-    new MutationObserver(render).observe(document.body,{attributes:true,attributeFilter:['data-view']});
-  }catch(e){}
-  document.addEventListener('DOMContentLoaded',render);
-  setTimeout(render,4000);
 })();
 </script>
 </body></html>
