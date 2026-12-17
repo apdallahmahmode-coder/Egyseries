@@ -12,7 +12,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-17b761';
+var BUILD='2026-12-17b762';
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
@@ -9159,13 +9159,16 @@ document.addEventListener('click',function(e){
    ===================================================================== */
 (function(){
   var OV=null, OVK='cz_ov_v1', BID='overrides/main', LOADED=false;
+  /* b762: اللوحة مقفولة على uid صاحب التطبيق. أي حساب تاني: مفيش فتح، مفيش قراءة
+     للمستند، مفيش حفظ — حتى لو المستند لسه من غير مالك. */
+  var OWNER_UID='mJXpoeeRRBeNkTW6Q3DX4Npfl833';
   function api(){ return window.czSocial||null }
   function uid(){ try{ var u=api()&&api().user(); return (u&&u.uid)||'' }catch(e){ return '' } }
   function E(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] }) }
   function cacheGet(){ try{ var j=JSON.parse(localStorage.getItem(OVK)||'null'); return (j&&j.data)?j.data:null }catch(e){ return null } }
   function cachePut(d){ try{ localStorage.setItem(OVK,JSON.stringify({t:Date.now(),data:d})) }catch(e){} }
-  function isOwner(){ return !!(OV&&OV.ownerUid&&OV.ownerUid===uid()) }
-  function mayUse(){ if(!uid()) return false; if(!OV||!OV.ownerUid) return true; return isOwner() }
+  function isOwner(){ return !!uid() && uid()===OWNER_UID }
+  function mayUse(){ return isOwner() }
 
   function ovLoad(){
     if(LOADED) return Promise.resolve(OV);
@@ -9202,7 +9205,7 @@ document.addEventListener('click',function(e){
   };
 
   window.czOvApply=applyText;
-  window.czOvBoot=function(){ return ovLoad().then(function(){ applyText(); return OV }) };
+  window.czOvBoot=function(){ if(!isOwner()) return Promise.resolve(null); return ovLoad().then(function(){ applyText(); return OV }) };
 
   /* ---------------- الواجهة ---------------- */
   function box(){ return document.getElementById('czAdmBd') }
@@ -9275,6 +9278,7 @@ document.addEventListener('click',function(e){
   function msg(t,ok){ var m=document.getElementById('czAdmMsg'); if(m){ m.className=ok?'ok':'err'; m.textContent=t } }
   function patch(id,vals){
     var u=uid();
+    if(!isOwner()){ msg('لوحة التحرير لصاحب التطبيق بس.'); return Promise.reject(new Error('not-owner')) }
     if(OV&&OV.ownerUid&&OV.ownerUid!==u){ msg('الحفظ مرفوض: المستند مملوك لحساب تاني ('+OV.ownerUid+').'); return Promise.reject(new Error('not-owner')) }
     var next={ v:Date.now(), ownerUid:(OV&&OV.ownerUid)||u,
       titles:Object.assign({},(OV&&OV.titles)||{}), descs:Object.assign({},(OV&&OV.descs)||{}),
@@ -9307,6 +9311,7 @@ document.addEventListener('click',function(e){
   }
   function revert(id){
     if(!OV){ msg('مفيش تعديلات محفوظة.',true); return }
+    if(!isOwner()){ msg('لوحة التحرير لصاحب التطبيق بس.'); return }
     var u=uid();
     if(OV.ownerUid&&OV.ownerUid!==u){ msg('مرفوض: المستند مملوك لحساب تاني.'); return }
     var next={ v:Date.now(), ownerUid:OV.ownerUid||u,
@@ -9354,6 +9359,7 @@ document.addEventListener('click',function(e){
     box().scrollTop=0;
   }
   function saveS(id){
+    if(!isOwner()){ msg('لوحة التحرير لصاحب التطبيق بس.'); return }
     var u=uid();
     if(OV&&OV.ownerUid&&OV.ownerUid!==u){ msg('الحفظ مرفوض: المستند مملوك لحساب تاني ('+OV.ownerUid+').'); return }
     var n=document.getElementById('czAdmSN'), b=document.getElementById('czAdmSB');
@@ -9382,6 +9388,7 @@ document.addEventListener('click',function(e){
   /* مدخل «حسابي» — بيظهر لصاحب المستند بس (أو لحد أول حفظ) */
   function mountEntry(){
     var host=document.getElementById('czAcct'); if(!host||!uid()) return;
+    if(!isOwner()) return;
     if(host.querySelector('#czAdmGo')) return;
     ovLoad().then(function(){
       if(!mayUse()) return;
@@ -9402,7 +9409,10 @@ document.addEventListener('click',function(e){
 
   /* راوت #/admin */
   function route(){
-    if(location.hash.replace(/^#\/?/,'').toLowerCase()==='admin'){ open(); return true }
+    if(location.hash.replace(/^#\/?/,'').toLowerCase()==='admin'){
+      if(!isOwner()){ try{ location.hash='#/' }catch(e){} return true }
+      open(); return true
+    }
     return false
   }
   window.addEventListener('hashchange',function(){ route() });
@@ -9410,7 +9420,8 @@ document.addEventListener('click',function(e){
 
   /* التحميل والتطبيق: بعد ما داتا الأعمال تتحمّل */
   function boot(){
-    ovLoad().then(function(){ applyText() });
+    if(isOwner()){ ovLoad().then(function(){ applyText() }) }
+    else { try{ localStorage.removeItem(OVK) }catch(e){} }
     setTimeout(function(){ applyText() },1500);
     setTimeout(function(){ applyText() },4000);
     /* b499: songs.json (المطربين) بيتحمّل متأخر — نعيد التطبيق لحد ما يوصل */
