@@ -59,7 +59,15 @@ function libWipeLocal() {
 }
 function libMayPush() { return !!(S.user && S.libLoaded && !S.libIncomplete && libOwner() === S.user.uid) }
 function watchedGate() {
-  if (S.user) return S.libIncomplete ? 'error' : libMayPush() ? '' : 'loading';
+  /* RULE (b761): الانتظار مايفضلش للأبد — لو السحب ماكملش في ١٥ ثانية بنرجع الحالة
+     الافتراضية (الأزرار تشتغل) بدل «…» الدائم. */
+  if (S.user) {
+    if (S.libIncomplete) return 'error';
+    if (libMayPush()) return '';
+    if (!S._gateAt) S._gateAt = Date.now();
+    if (Date.now() - S._gateAt > 15000) return 'error';
+    return 'loading';
+  }
   if (acctFlag() || S.auth === 'pending' || S.busy) return S.auth === 'error' ? 'error' : 'loading';
   return '';
 }
@@ -658,6 +666,7 @@ async function onUser(u) {
   S.user = u || null;
   S.libLoaded = false;
   S.libPullComplete = null;
+  S._gateAt = 0;
   if (!u) {
     try { if (window.czListsIdentity) window.czListsIdentity(acctFlag()&&!S.signingOut&&!S.gone?null:"local") } catch (e) {}
     /* فشل استرجاع الجلسة مش زي تسجيل خروج: لو العلامة موجودة والمستخدم ماطلبش خروج،
@@ -729,10 +738,18 @@ async function onUser(u) {
        «مقدرناش نحمّل مكتبتك». */
     if (S.user !== u) return;
     if (!dOK) {
+      /* RULE (١٧ ديسمبر b761، بلاغ QA: المكتبة مش بتتحمّل على deep link في جلسة جديدة):
+         فشل قراءة مستند المستخدم كان بيسيب الأزرار على «…» للأبد. بقى فيه إعادتين
+         تلقائيتين قصيرتين، والبوابة (watchedGate) بتفكّ الانتظار بعد ١٥ ثانية. */
       S.libIncomplete = true; S.libLoaded = false;
       renderAcct(); profRender();
+      try {
+        S._udRetry = (S._udRetry || 0) + 1;
+        if (S._udRetry <= 2) setTimeout(function () { try { if (S.user === u) { S._udRetry = (S._udRetry || 1) - 1; onUser(u) } } catch (e) {} }, 2500 * S._udRetry);
+      } catch (e) {}
       return;
     }
+    try { S._udRetry = 0 } catch (e) {}
     S.libIncomplete = false; S.libTooBig = false;
   try { profReset() } catch (e) {}
     /* بروفايل جهاز من حساب تاني مش بيتخلط ومش بيترفع */
@@ -1087,6 +1104,7 @@ function acctFlag() { try { return localStorage.getItem(LSK_ON) === "1" } catch 
    إنه يشيل العلامة من غير ما المستخدم يدوس «تسجيل الخروج» في الحالة العادية. */
 function acctSignOut() {
   S.signingOut = true;
+  var _outUid = (S.user && S.user.uid) || "";
   try { localStorage.removeItem(LSK_ON); } catch (e) {}
   /* b474: المكتبة المحلية تتشال عند الخروج (محفوظة على السيرفر تحت صاحبها) والملك يرجع فاضي،
      فاللي يدخل بعد كده مايشوفهاش. */
@@ -1095,7 +1113,7 @@ function acctSignOut() {
   S.libIncomplete = false;
   S.user = null; S.nick = ""; S.pubEnsuredUid = ""; S.profReady = false; S.auth = "out"; S.authTries = 0;
   S.termsAt = 0; S.termsVer = ""; S.termsUid = "";
-  try { localStorage.removeItem(blkKey()); } catch (e) {}
+  try { localStorage.removeItem(BLKKEY + ":" + (_outUid || "guest")); } catch (e) {}
   try { if (S.au) fb().then(function (au) { return au.signOut(S.au) }).catch(function () {}) } catch (e) {}
   setTimeout(function () { S.signingOut = false }, 1200);
   renderAcct(); profRender();
@@ -1915,6 +1933,8 @@ async function likeToggle(btn) {
    كان بيورث محظورين حساب H. القايمة بقت لكل حساب بمفتاح فيه الـuid، وبتتحمّل من مستند
    الحساب عند الدخول وبتتشال عند الخروج — نفس نمط cz_terms_v1. */
 const BLKKEY = "cz_block_v1";
+/* RULE (b761): المفتاح القديم العام (قبل فصل الحسابات) بيتشال مرة واحدة عند الإقلاع. */
+try { localStorage.removeItem("cz_block_v1"); } catch (e) {}
 function blkKey() { return BLKKEY + ":" + ((S.user && S.user.uid) || "guest") }
 function blkGet() { try { return JSON.parse(localStorage.getItem(blkKey()) || "{}") || {}; } catch (e) { return {}; } }
 function blkSave(o) {
