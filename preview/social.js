@@ -2476,6 +2476,14 @@ async function paintUser(uid) {
         : "مقدرناش نحمّل البروفايل دلوقتي. حدّث الصفحة وجرّب تاني.") + '</div>';
       return
     }
+    /* RULE (١٧ ديسمبر b744، بلاغ عبدالله: حساب جديد مالوش اسم بيفضل «بنجهّز بروفايلك العام» للأبد):
+       لو صاحب الحساب نفسه ومفيش اسم، بنقول السبب صريح ونحط زرار يوديه على تحديد الاسم،
+       بدل رسالة انتظار مالهاش نهاية. */
+    if (isMe && !String(S.nick || "").trim()) {
+      host.innerHTML = head + '<div class="czrq">محتاج تحدد «الاسم اللي هيظهر مع مراجعاتك» الأول — من غيره مفيش بروفايل عام يتعرض.<br><button type="button" id="czPubName" class="qshgo" style="margin-top:10px">حدّد اسمك</button></div>';
+      try { var _pn = document.getElementById("czPubName"); if (_pn) _pn.onclick = function () { try { goAccount() } catch (e) { try { location.hash = "#/account" } catch (e2) {} } }; } catch (e) {}
+      return;
+    }
     host.innerHTML = head + '<div class="czrq">' + (isMe ? "بنجهّز بروفايلك العام… افتح الصفحة تاني بعد لحظة." : (vNick ? ea(vNick) + " — لسه مفيش بروفايل عام بيتعرض." : "عضو. لسه مش فاتح بروفايله.")) + "</div>";
     return;
   }
