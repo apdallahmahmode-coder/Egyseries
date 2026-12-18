@@ -33,7 +33,10 @@ function schPaint(){
     if(rh) rh.style.display='none';
     return;
   }
-  var works=SCH.works, h='<div class="nowrow">';
+  var works=SCH.works;
+  /* RULE (١٨ ديسمبر، طلب عبدالله): اللي ليه بوستر الأول، واللي من غير بوستر آخر القايمة. */
+  try{ if(typeof pfirst==='function') works=pfirst(works,function(w){ return !!(w&&w.poster) }); }catch(e){}
+  var h='<div class="nowrow">';
   for(var n=0;n<works.length;n++){
     var w=works[n]||{}, id=w.work_key; if(!id) continue;
     var tl=(w.times||[]).slice().sort();

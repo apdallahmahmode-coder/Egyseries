@@ -1799,6 +1799,8 @@ function albPaint(x){
   if(ch) ch.innerHTML='<button data-albf="all" class="'+(ALBF==='all'?'on':'')+'">الكل '+all.length+'</button>'
     +'<button data-albf="studio" class="'+(ALBF==='studio'?'on':'')+'">ستوديو '+(all.length-live)+'</button>'
     +'<button data-albf="live" class="'+(ALBF==='live'?'on':'')+'">حفلات '+live+'</button>';
+  /* RULE (١٨ ديسمبر، طلب عبدالله): الألبومات اللي ليها غلاف الأول، واللي من غير غلاف آخر الشريطة. */
+  try{ if(typeof pfirst==='function') all=pfirst(all,function(r){ return !!(r&&r.cover) }); }catch(e){}
   var h='';
   for(var k=0;k<all.length;k++){ var r=all[k];
     if(ALBF==='live'&&r.type!=='live') continue;

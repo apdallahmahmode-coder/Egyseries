@@ -2304,15 +2304,22 @@ try{ document.addEventListener('click',function(e){
 function isEgCinema(x){
   if(!x) return false;
   if(/^[fn]\d+$/i.test(String(x.id||''))) return true;
+  if(/^Q\d+$/.test(String(x.id||''))) return true;
   if(/\/cz-assets\/p\//.test(String(x.u||''))) return true;
+  if(/\/cz-assets\/cinema\//.test(String(x.u||''))) return true;
   var t=nowKey(x.t); if(!t) return false;
   try{ var F=(typeof BO!=='undefined'&&BO&&BO.films)||{}; for(var k in F){ if(nowKey(F[k].ar||F[k].en||k)===t) return true } }catch(e){}
   return false;
 }
 function nowPaint(){
   var host=document.getElementById('newrail'), rh=document.getElementById('rhnew'); if(!host) return;
-  var a=NOW||[], cine=[], plat=[];
-  for(var i=0;i<a.length;i++){ if((a[i].pl||'')==='السينما'){ if(isEgCinema(a[i])) cine.push(a[i]) } else plat.push(a[i]) }
+  var a=NOW||[], cine=[], plat=[], fxnow=[];
+  /* RULE (١٨ ديسمبر، طلب عبدالله): الأفلام الأجنبية اللي بتعرض في السينمات المصرية
+     بتظهر في القسم ده كمان، في مجموعة لوحدها، مش مخلوطة بالمصري. */
+  for(var i=0;i<a.length;i++){ if((a[i].pl||'')==='السينما'){
+    if(/[A-Za-z]/.test(String(a[i].t||''))) fxnow.push(a[i]);
+    else if(isEgCinema(a[i])) cine.push(a[i]);
+  } else plat.push(a[i]) }
   /* RULE (مراجعة): قسم «في دور العرض» كان بيتبني من شباك التذاكر بس (٥ أفلام)، فبقية الأفلام
      اللي بتعرض فعلًا ماكانتش بتظهر. بقى الأساس قايمة المصادر الحيّة في now.json،
      وشباك التذاكر بيضيف أي فيلم عنده إيراد ومش موجود في القايمة (مش بيحلّ محلها). */
@@ -2322,7 +2329,9 @@ function nowPaint(){
   /* RULE (15 ديسمبر، بطلب عبدالله: الشاشة تحت ثانيتين): الرف كان بيرسم ٤١ كارت مرة واحدة،
      يعني ٤١ صورة بتتحمّل قبل ما الصفحة تخلص تحميل وبتزاحم السكربتات. بقى ٨ كروت + «المزيد».
      اللي مش معروض مش مختفي: زرار المزيد بيضيف الباقي، والعدد مكتوب عليه. */
-  var NOWSTEP=8, nowAll={cine:cine, plat:plat};
+  /* RULE (١٨ ديسمبر، طلب عبدالله): اللي ليه بوستر الأول، واللي من غير بوستر آخر القايمة. */
+  try{ if(typeof pfirst==='function'){ cine=pfirst(cine,function(x){ return !!(x&&x.u) }); fxnow=pfirst(fxnow,function(x){ return !!(x&&x.u) }); plat=pfirst(plat,function(x){ return !!(x&&x.u) }); } }catch(e){}
+  var NOWSTEP=8, nowAll={cine:cine, fx:fxnow, plat:plat};
   try{ window.__nowCine=cine; window.__nowPlat=plat }catch(e){}
   function grp(title,key){
     var list=nowAll[key]; if(!list.length) return '';
@@ -2332,7 +2341,7 @@ function nowPaint(){
     if(list.length>shown) h+='<div style="text-align:center;margin:10px 0"><button class="b3" type="button" data-nmore="'+key+'">المزيد ('+(list.length-shown)+')</button></div>';
     return h+'</div>';
   }
-  var h=grp('في دور العرض','cine')+grp('على المنصات','plat');
+  var h=grp('في دور العرض','cine')+grp('أجنبي في السينمات','fx')+grp('على المنصات','plat');
   host.className='';
   host.innerHTML=h;
   if(rh) rh.style.display=h?'':'none';
