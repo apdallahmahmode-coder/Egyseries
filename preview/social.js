@@ -1270,13 +1270,21 @@ async function deleteMyData() {
     if (e) { e.textContent = m; try { e.scrollIntoView({ block: "center" }) } catch (x) {} }
     try { toast(m) } catch (x) {}
   };
-  if (!pass) { delErrShow("اكتب كلمة السر الأول عشان نمسح الحساب نهائيًا."); try { if (passEl) passEl.focus() } catch (x) {} return }
+  /* RULE (18 Dec, Google Play review): sign-in is not only email+password — Google too.
+     A Google account has no password with us, so we re-auth through Google's own popup. */
+  const cur0 = S.au && S.au.currentUser;
+  let isGoogle = false;
+  try { isGoogle = !!(cur0 && cur0.providerData && cur0.providerData.some(p => p && p.providerId === "google.com")) } catch (e) {}
+  if (!pass && !isGoogle) { delErrShow("اكتب كلمة السر الأول عشان نمسح الحساب نهائيًا."); try { if (passEl) passEl.focus() } catch (x) {} return }
   S.busy = true;
   let reauth = "skip";
   try {
     const au = await fb();
     const cur = S.au && S.au.currentUser;
-    if (cur && cur.email && au.EmailAuthProvider && au.reauthenticateWithCredential) {
+    if (cur && isGoogle && au.GoogleAuthProvider && au.reauthenticateWithPopup) {
+      await au.reauthenticateWithPopup(cur, new au.GoogleAuthProvider());
+      reauth = "ok";
+    } else if (cur && cur.email && au.EmailAuthProvider && au.reauthenticateWithCredential) {
       const cred = au.EmailAuthProvider.credential(cur.email, pass);
       await au.reauthenticateWithCredential(cur, cred);
       reauth = "ok";
@@ -1326,6 +1334,35 @@ async function deleteMyData() {
     await step(async () => { await delWhere(q2(collection(S.db, "rlikes"), w2("uid", "==", uid), l2(50))) }, "الإعجابات");
     /* 4) ملفه العام — ده المستند اللي فيه المكتبة والاسم والمفضلة */
     await step(async () => { await deleteDoc(doc(S.db, "users", uid)) }, "الملف الشخصي");
+    /* 4ب) RULE (١٨ ديسمبر، مراجعة جوجل بلاي): الحذف لازم يغطي كل حاجة مربوطة بالـuid —
+       البروفايل العام، بوستات المجتمع وتعليقاته، اللايكات، وقوايم السيرفر. قبل كده
+       كان بيسيبهم، وده اللي بيخلي «احذف بياناتي» ناقص. */
+    await step(async () => { await deleteDoc(doc(S.db, "profiles", uid)) }, "البروفايل العام");
+    await step(async () => { await delWhere(q2(collection(S.db, "users", uid, "lists"), l2(200))) }, "قوايم السيرفر");
+    await step(async () => { await delWhere(q2(collection(S.db, "users", uid, "library"), l2(200))) }, "مكتبة السيرفر");
+    await step(async () => { await delWhere(q2(collection(S.db, "postLikes"), w2("uid", "==", uid), l2(200))) }, "لايكات المجتمع");
+    /* بوستات المجتمع: بنمسح تعليقاته على بوستات الناس التانية الأول، وبعدها بوستاته هو
+       وتعليقاتها. collectionGroup محتاج فهرس، ولو مش موجود بنكمّل من غير ما نوقف المسح. */
+    await step(async () => {
+      try {
+        const { collectionGroup } = await fb();
+        const snap = await getDocs(query(collectionGroup(S.db, "comments"), where("uid", "==", uid), limit(300)));
+        const refs = []; snap.forEach(d => refs.push(d.ref));
+        for (const r of refs) await deleteDoc(r);
+      } catch (e) { /* فهرس ناقص: التعليقات هتتشال مع البوست بتاعه أو تفضل — بنسجّلها */ failed.push("تعليقات المجتمع"); softFail = true; }
+    }, "تعليقات المجتمع");
+    await step(async () => {
+      const snap = await getDocs(query(collection(S.db, "posts"), where("uid", "==", uid), limit(100)));
+      const refs = []; snap.forEach(d => refs.push(d.ref));
+      for (const r of refs) {
+        try {
+          const cs = await getDocs(collection(r, "comments"));
+          const cr = []; cs.forEach(d => cr.push(d.ref));
+          for (const c of cr) await deleteDoc(c);
+        } catch (e) {}
+        await deleteDoc(r);
+      }
+    }, "بوستات المجتمع");
   } catch (e) { softFail = true }
 
   /* 5) نسخة الجهاز — تتشال مهما كانت نتيجة السيرفر */

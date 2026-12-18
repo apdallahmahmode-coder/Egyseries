@@ -201,7 +201,8 @@
       + '<div class="act"><button data-cmlike="' + esc(p.id) + '">♡ <b>' + arNum(p.lk || 0) + '</b></button>'
       + '<button data-cmcmt="' + esc(p.id) + '">💬 <b>' + arNum(p.cm || 0) + '</b></button>'
       + (canDel(p) ? '<button class="rep" data-cmdel="' + esc(p.id) + '">حذف</button>' : '')
-      + '<button class="rep" data-cmrep="' + esc(p.id) + '">بلاغ</button></div></div>';
+      + '<button class="rep" data-cmrep="' + esc(p.id) + '">بلاغ</button>'
+        + '<button class="rep" data-cmrepu="' + esc(p.uid || "") + '">بلاغ على صاحب البوست</button></div></div>';
   }
 
   function renderFeed() {
@@ -392,6 +393,8 @@
       let h = "";
       snap.forEach(d => {
         const x = d.data();
+        /* المحظور بتاعه مايبانش هنا كمان، مش في الفيد بس. */
+        if (x && x.uid && window.czBlocked && window.czBlocked(x.uid)) return;
         h += '<div class="cr"><div class="cn">' + esc(x.nm || "مستخدم") + '</div><div class="ct">' + esc(x.text || "") + '</div>'
           + '<div class="cd"><span>' + when(x.ts) + '</span><span data-cmcrep="' + esc(d.id) + '">بلاغ</span></div></div>';
       });
@@ -407,6 +410,12 @@
     if (!me()) { window.czSocial.goAccount(); return; }
     const text = String(inp.value || "").trim();
     if (!text) return;
+    /* RULE (18 Dec, Google Play review): التعليق كان بيتبعت من غير موافقة على قواعد المجتمع،
+       عكس البوست والمراجعة. نفس البوابة هنا. */
+    if (window.czAskTerms && !window.czTermsOk()) {
+      window.czAskTerms(function () { try { sendComment() } catch (e) {} });
+      return;
+    }
     if (badWord(text)) { window.czSocial.toast("التعليق مخالف لشروط النشر."); return; }
     inp.value = "";
     try {
@@ -427,7 +436,8 @@
       const { collection, addDoc } = await fbmods();
       await addDoc(collection(window.czSocial.state.db, "reports"), {
         type: kind, workId: "", title: String(id || ""), year: "",
-        text: kind === "post" ? "بلاغ على بوست في المجتمع" : "بلاغ على تعليق في المجتمع",
+        text: kind === "author" ? "بلاغ على صاحب بوست في المجتمع"
+            : (kind === "post" ? "بلاغ على بوست في المجتمع" : "بلاغ على تعليق في المجتمع"),
         uid: me() ? me().uid : null, ts: Date.now()
       });
       window.czSocial.toast("اتبلّغ، شكرًا. هنراجعه.");
@@ -488,7 +498,8 @@
       if (t.closest && t.closest("[data-cmlike]")) { like(t.closest("[data-cmlike]").getAttribute("data-cmlike")); return; }
       if (t.closest && t.closest("[data-cmcmt]")) { openComments(t.closest("[data-cmcmt]").getAttribute("data-cmcmt")); return; }
       if (t.closest && t.closest("[data-cmdel]")) { delPost(t.closest("[data-cmdel]").getAttribute("data-cmdel")); return; }
-      if (t.closest && t.closest("[data-cmrep]")) { report("post", t.closest("[data-cmrep]").getAttribute("data-cmrep")); return; }
+      if (t.closest && t.closest("[data-cmrepu]")) { report("author", t.closest("[data-cmrepu]").getAttribute("data-cmrepu")); return; }
+    if (t.closest && t.closest("[data-cmrep]")) { report("post", t.closest("[data-cmrep]").getAttribute("data-cmrep")); return; }
       if (t.closest && t.closest("[data-cmcrep]")) { report("comment", t.closest("[data-cmcrep]").getAttribute("data-cmcrep")); return; }
       if (t.closest && t.closest("#czMore")) { loadFeed(false); return; }
       if (t.closest && t.closest("#czCommRetry")) { C.err = false; C.list = []; try { C.host.innerHTML = '<div class="czempty">بيتحمّل…</div>' } catch (e) {} loadFeed(true); return; }
