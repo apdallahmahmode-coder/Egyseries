@@ -3,7 +3,12 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function uid() { return request.auth.uid; }
-    function isOwner() { return signedIn() && uid() == 'mJXpoeeRRBeNkTW6Q3DX4Npfl833'; }
+    /* المالك = نفس الحساب بالإيميل الشخصي + الـuid معًا (قرار عبدالله ١٨ ديسمبر). */
+    function isOwner() {
+      return signedIn()
+        && request.auth.token.email == 'apdallah132004@gmail.com'
+        && uid() == 'mJXpoeeRRBeNkTW6Q3DX4Npfl833';
+    }
     function onlyChanged(keys) {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
     }
@@ -21,19 +26,20 @@ service cloud.firestore {
     }
     match /profiles/{userId} {
       allow read: if true;
-      allow create, update: if signedIn() && uid() == userId && profileOk();
+      allow create, update: if signedIn() && (uid() == userId || isOwner()) && profileOk();
+      allow delete: if isOwner();
     }
     match /users/{userId} {
       allow read: if signedIn() && uid() == userId;
-      allow create, update, delete: if signedIn() && uid() == userId;
+      allow create, update, delete: if signedIn() && (uid() == userId || isOwner());
       match /items/{itemId} {
-        allow read, write: if signedIn() && uid() == userId;
+        allow read, write: if signedIn() && (uid() == userId || isOwner());
       }
       match /lists/{listId} {
-        allow read, write: if signedIn() && uid() == userId;
+        allow read, write: if signedIn() && (uid() == userId || isOwner());
       }
       match /library/{docId} {
-        allow read, write: if signedIn() && uid() == userId;
+        allow read, write: if signedIn() && (uid() == userId || isOwner());
       }
     }
     match /reviews/{rid} {
