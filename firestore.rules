@@ -38,7 +38,8 @@ service cloud.firestore {
     }
     match /reviews/{rid} {
       allow read: if true;
-      allow create, update: if signedIn() && request.resource.data.uid == uid();
+      allow create: if signedIn() && request.resource.data.uid == uid();
+      allow update: if signedIn() && resource.data.uid == uid() && request.resource.data.uid == uid();
       allow delete: if signedIn() && (resource.data.uid == uid() || isOwner());
     }
     match /reports/{rid} {
@@ -54,7 +55,13 @@ service cloud.firestore {
     match /posts/{pid} {
       allow read: if true;
       allow create: if signedIn() && request.resource.data.uid == uid();
-      allow update: if signedIn() && onlyChanged(['lk','cm']);
+      allow update: if signedIn() && onlyChanged(['lk','cm'])
+        && (!('lk' in resource.data) || (request.resource.data.lk is int
+             && request.resource.data.lk >= 0
+             && request.resource.data.lk <= resource.data.lk + 1))
+        && (!('cm' in resource.data) || (request.resource.data.cm is int
+             && request.resource.data.cm >= 0
+             && request.resource.data.cm <= resource.data.cm + 1));
       allow delete: if signedIn() && (resource.data.uid == uid() || isOwner());
       match /comments/{cid} {
         allow read: if true;
@@ -66,6 +73,13 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create: if signedIn() && request.resource.data.uid == uid();
       allow delete: if signedIn() && resource.data.uid == uid();
+    }
+    /* overrides: مستند الإعدادات اللي inline_23 بيكتب فيه. القراءة عامة (كل الزوار بيقروا
+       الإعدادات)، والكتابة للمالك بس. قبل كده ماكانش فيه rule خالص فكان بيقع على
+       catch-all deny ويترفض بـ403. */
+    match /overrides/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
     }
     match /works/{workId}/photos/{photoId} {
       allow read: if true;
