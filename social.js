@@ -64,7 +64,7 @@ function libWipeLocal() {
 function deviceWipePrivate(prevUid) {
   /* المفاتيح بتتبني جوه الدالة: PROWN معرّف بعد المكان ده، والاستخدام في const على المستوى
      الأعلى كان بيرمي ReferenceError وقت التحميل. */
-  const DEVPRIV = [LIBOWN, "cz_user_v1", "cz_profile_v1", PROWN, "cz_pub_v1", "cz_block_v1"];
+  const DEVPRIV = [LIBOWN, "cz_user_v1", "cz_profile_v1", PROWN, "cz_pub_v1", "cz_block_v1", "cz_signin_bar_v1"];
   try { libWipeLocal() } catch (e) {}
   try { libSetOwner("") } catch (e) {}
   try { if (typeof profReset === "function") profReset() } catch (e) {}
