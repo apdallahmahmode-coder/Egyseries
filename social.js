@@ -57,6 +57,37 @@ function libWipeLocal() {
   try { if (typeof window.libRender === "function") window.libRender() } catch (e) {}
   try { if (typeof czFavRender === "function") czFavRender() } catch (e) {}
 }
+/* RULE (١٨ ديسمبر، بلاغ خصوصية من عبدالله): مكتبة الزائر كانت بتفضل على الجهاز بعد تسجيل
+   الخروج، وأول حساب جديد على نفس الجهاز كان يشوف مفضلة اللي قبله. أول خروج (أو أول دخول
+   بحساب مختلف) بيمسح كل حاجة خاصة على الجهاز: المكتبة + البروفايل المحلي + القوايم +
+   كاشات الحساب. بيانات الحساب نفسه على السيرفر ما بتتمسش. */
+function deviceWipePrivate(prevUid) {
+  /* المفاتيح بتتبني جوه الدالة: PROWN معرّف بعد المكان ده، والاستخدام في const على المستوى
+     الأعلى كان بيرمي ReferenceError وقت التحميل. */
+  const DEVPRIV = [LIBOWN, "cz_user_v1", "cz_profile_v1", PROWN, "cz_pub_v1", "cz_block_v1"];
+  try { libWipeLocal() } catch (e) {}
+  try { libSetOwner("") } catch (e) {}
+  try { if (typeof profReset === "function") profReset() } catch (e) {}
+  for (const k of DEVPRIV) { try { localStorage.removeItem(k) } catch (e) {} }
+  try {
+    const del = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      /* القوايم مش هنا: عبدالله قال إنها سليمة ومتلمسهاش — هي أصلًا بمفتاح فيه الـuid
+         فمفيش حساب تاني بيشوفها، ومسحها ممكن يضيّع قوايم صاحبها. */
+      if (k.indexOf("cz_udoc_") === 0 || k.indexOf("cz_rvc_") === 0 || k.indexOf("cz_lkc_") === 0) del.push(k);
+    }
+    del.forEach(k => { try { localStorage.removeItem(k) } catch (e) {} });
+  } catch (e) {}
+  try { const sb = document.getElementById("czSignBar"); if (sb) sb.remove() } catch (e) {}
+  try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {}
+  try { if (typeof window.libRender === "function") window.libRender() } catch (e) {}
+  try { if (typeof czFavRender === "function") czFavRender() } catch (e) {}
+  try { profRender() } catch (e) {}
+  try { renderAcct() } catch (e) {}
+}
+window.czDeviceWipePrivate = deviceWipePrivate;
 function libMayPush() { return !!(S.user && S.libLoaded && !S.libIncomplete && libOwner() === S.user.uid) }
 function watchedGate() {
   /* RULE (b761): الانتظار مايفضلش للأبد — لو السحب ماكملش في ١٥ ثانية بنرجع الحالة
@@ -659,6 +690,10 @@ window.czRvCache = {
 };
 
 async function onUser(u) {
+  const prevUid = (S.user && S.user.uid) || "";
+  /* RULE (١٨ ديسمبر): حساب مختلف بيدخل على نفس الجهاز — بيانات اللي قبله بتتمسح قبل تحميل
+     الجديد، عشان مفيش وراثة. (الزائر اللي مالوش حساب ما بيتمسحش.) */
+  if (prevUid && u && u.uid !== prevUid) { try { deviceWipePrivate(prevUid) } catch (e) {} }
   /* RULE (b746): terms consent is per account - any user change or sign-out resets it */
   try { if (((u && u.uid) || "") !== ((S.user && S.user.uid) || "")) { S.termsAt = 0; S.termsVer = ""; S.termsUid = "" } } catch (e) {}
   if (S.user && u && S.user.uid !== u.uid) { S.pubEnsuredUid = ""; S.profReady = false; }
@@ -680,6 +715,8 @@ async function onUser(u) {
     if (acctFlag() && !S.signingOut && !S.gone) { S.auth = "error"; renderAcct(); profRender(); return }
     S.auth = "out";
     S.nick = "";
+    /* RULE (١٨ ديسمبر): الخروج الحقيقي بيمسح بيانات الجهاز (مش فشل استرجاع الجلسة). */
+    if (prevUid && (S.signingOut || S.gone)) { try { deviceWipePrivate(prevUid) } catch (e) {} }
     try { localStorage.removeItem(LSK_ON); } catch (e) {}
     profLoadLocal();
     renderAcct();
@@ -1238,7 +1275,10 @@ function renderAcct() {
   };
   $("#czOut").onclick = async () => {
     S.signingOut = true;
+    const outUid = (S.user && S.user.uid) || "";
     try { const au = await fb(); await au.signOut(S.au); } catch (e) {}
+    /* RULE (١٨ ديسمبر): حتى لو النداء فشل، الجهاز بيتنضف — البيانات على السيرفر مش بتتأثر */
+    try { if (outUid) deviceWipePrivate(outUid) } catch (e) {}
     S.signingOut = false;
   };
   const ask2 = $("#czDelAsk");
