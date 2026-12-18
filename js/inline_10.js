@@ -2800,7 +2800,7 @@ function boLoad(force){
       fetch(u,o).then(function(r){ if(!done){ done=true; clearTimeout(tm); res(r) } },function(e){ if(!done){ done=true; clearTimeout(tm); rej(e) } });
     });
   };
-  BOP=boFetch('../boxoffice.json'+q)
+  BOP=boFetch('boxoffice.json'+q)
     .then(function(r){ if(!r.ok) throw 0; return r.json() })
     .catch(function(){ return boFetch('https://apdallahmahmode-coder.github.io/Egyseries/boxoffice.json'+q).then(function(r){ if(!r.ok) throw 0; return r.json() }) })
     .then(function(j){ if(!j||!j.rows) throw 0; BO=j; BOFAIL=false; BOAT=Date.now(); try{ localStorage.setItem('egy_bo',JSON.stringify(j)) }catch(e){} return j })

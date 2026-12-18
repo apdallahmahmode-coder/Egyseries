@@ -12,7 +12,7 @@
    ٤) الصور اللي بتفشل أوفلاين بترجع فشل عادي، والتطبيق بيرسم كارت العنوان
       المصمم بدالها (أحسن من صورة مكسورة).
    ------------------------------------------------------------------ */
-var VER='cz2-202612180919';
+var VER='cz2-202612180929';
 var SHELL='cz2-shell-'+VER, ASSET='cz2-asset-'+VER;
 var SHELL_FILES=['./','./index.html','./offline.html','./manifest.json',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',
@@ -70,6 +70,11 @@ self.addEventListener('fetch',function(e){
   try{ url=new URL(req.url) }catch(err){ return }
   if(url.origin!==self.location.origin) return;
   if(req.headers.get('range')) return;
+  /* RULE (18 Dec, root migration): the app lives at the root now and /preview/ is a redirect
+     page. Without this the SW hijacked /preview/index.html and served the cached app shell,
+     which then loaded assets from the old path and 404'd. Anything under /preview/ goes to
+     the network untouched. */
+  if(url.pathname.indexOf('/preview/')>=0) return;
 
   /* ---- فتح التطبيق: الكاش الأول ---- */
   if(req.mode==='navigate'){

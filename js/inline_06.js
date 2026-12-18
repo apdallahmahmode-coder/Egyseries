@@ -191,8 +191,8 @@ var PTH_SA=/src="((?:https?:\/\/[^"']*?\/|\.\.\/)?(sg|art)\/([A-Za-z0-9_\-\.]+?)
 function czSw(o){ return ' data-o="'+o+'" loading="lazy" decoding="async" onerror="if(!this.getAttribute(\'data-fb\')){this.setAttribute(\'data-fb\',\'1\');this.src=this.getAttribute(\'data-o\')}else{this.onerror=null;if(typeof phFall===\'function\')phFall(this)}"'; }
 function czThumbHTML(v){
   if(v.indexOf('/p/')<0&&v.indexOf('sg/')<0&&v.indexOf('art/')<0) return v;
-  v=v.replace(PTH_RE,function(m,orig,base){ if(!PTHOK[base]) return m; return 'src="../pth/'+base+'.webp"'+czSw(orig) });
-  return v.replace(PTH_SA,function(m,orig,dir,name){ if(dir!=='sg'||!PTHSG[name]) return m; return 'src="../pth/'+dir+'/'+name+'.webp"'+czSw(orig) });
+  v=v.replace(PTH_RE,function(m,orig,base){ if(!PTHOK[base]) return m; return 'src="pth/'+base+'.webp"'+czSw(orig) });
+  return v.replace(PTH_SA,function(m,orig,dir,name){ if(dir!=='sg'||!PTHSG[name]) return m; return 'src="pth/'+dir+'/'+name+'.webp"'+czSw(orig) });
 }
 (function(){
   try{
@@ -206,7 +206,7 @@ function czThumbHTML(v){
 })();
 function czBigOne(im,o){
   var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(o||''); var b=m?m[1]:null;
-  if(b&&BIGT[b]){ var u='../pth/big/'+b+'.webp'; if(im.getAttribute('src')!==u){ im.onerror=function(){ this.onerror=null; this.src=o }; im.src=u } }
+  if(b&&BIGT[b]){ var u='pth/big/'+b+'.webp'; if(im.getAttribute('src')!==u){ im.onerror=function(){ this.onerror=null; this.src=o }; im.src=u } }
   else if(o&&im.getAttribute('src')!==o){ im.removeAttribute('onerror'); im.src=o }
 }
 function czRestoreFull(){
@@ -1056,7 +1056,7 @@ function heroPick(){
   var x=pool[((slot%pool.length)+pool.length)%pool.length];
   HK=x;
   try{
-    var im=document.getElementById('hkimg');    if(im){ var hb=null, src2='';      if(x.u&&!isBlankP(x.u)){ im.setAttribute('data-o',x.u); hb=(/([A-Za-z0-9_\-]+)\.webp$/.exec(x.u)||[])[1]; src2=(hb&&BIGT[hb])?'../pth/big/'+hb+'.webp':x.u }      else { src2=hkCard(x); im.setAttribute('data-o',src2) }      im.removeAttribute('data-fb'); im.classList.remove('dead'); im.src=src2 }
+    var im=document.getElementById('hkimg');    if(im){ var hb=null, src2='';      if(x.u&&!isBlankP(x.u)){ im.setAttribute('data-o',x.u); hb=(/([A-Za-z0-9_\-]+)\.webp$/.exec(x.u)||[])[1]; src2=(hb&&BIGT[hb])?'pth/big/'+hb+'.webp':x.u }      else { src2=hkCard(x); im.setAttribute('data-o',src2) }      im.removeAttribute('data-fb'); im.classList.remove('dead'); im.src=src2 }
     var hz=document.querySelector('.hero'); if(hz&&im&&im.src){ hz.style.setProperty('--hkb','url("'+im.src+'")') }
     var t=document.getElementById('hkt'); if(t) t.textContent=x.t||'';
     var kind=x.ty?'سهرة تلفزيونية':(x.k==='film'?'فيلم':'مسلسل');
