@@ -995,6 +995,10 @@ function nload(){
 function nbuild(){
   var host=document.getElementById('newrail'), rh=document.getElementById('rhnew');
   if(!host||!rh) return;
+  /* RULE (١٨ ديسمبر): الرف ده بقى ملك nowPaint (قسم «يعرض الآن»: سينما + منصات).
+     nbuild كان بيخفي الرف أو يستبدل محتواه حسب مين خلّص الأول، فالقسم كان يختفي
+     من الصفحة الحقيقية. لو nowPaint رسم فيه نخرج فورًا. */
+  if(host.querySelector('.nowgrp')) return;
   var byid={}, i, films=FD.film||[], series=FD.series||[];
   for(i=0;i<films.length;i++) byid[films[i].i]=films[i];
   for(i=0;i<series.length;i++) byid[series[i].i]=series[i];
