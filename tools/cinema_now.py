@@ -184,9 +184,14 @@ def main():
         if str(_i.get('pl')) != 'السينما' or _i.get('d'):
             continue
         _p = _prev_by.get(norm(_i.get('t')))
-        if _p and _p.get('d'):
+        if not _p:
+            continue
+        if _p.get('d'):
             _i['d'] = _p['d']
             _i['dl'] = _p.get('dl') or _i.get('dl')
+        # بوستر اتأكد قبل كده ومالوش بديل دلوقتي: نفضل على القديم بدل ما يبقى فاضي
+        if not _i.get('u') and _p.get('u'):
+            _i['u'] = _p['u']
     carried, dropped = [], []
     for i in prev:
         if str(i.get('pl')) != 'السينما':

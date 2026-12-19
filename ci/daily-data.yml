@@ -3,8 +3,8 @@
 name: daily-data
 
 # Regenerates the two live data files that go stale on their own:
-#   preview/now.json              «يعرض الآن» (cinema rail)
-#   preview/schedule_section.json «على القنوات» (TV schedule, 30h validity)
+#   now.json              «يعرض الآن» (cinema rail)
+#   schedule_section.json «على القنوات» (TV schedule, 30h validity)
 # Runs without any agent or laptop being online. If it fails one day the 30h window
 # still covers the gap; two runs a day keep a wide margin.
 
@@ -43,7 +43,7 @@ jobs:
           import json, sys, datetime
           ok = True
           try:
-              now = json.load(open('preview/now.json', encoding='utf-8'))
+              now = json.load(open('now.json', encoding='utf-8'))
               items = now.get('items') or []
               print('now.json items:', len(items))
               if not items:
@@ -51,7 +51,7 @@ jobs:
           except Exception as e:
               print('now.json unreadable:', e); ok = False
           try:
-              ss = json.load(open('preview/schedule_section.json', encoding='utf-8'))
+              ss = json.load(open('schedule_section.json', encoding='utf-8'))
               u = ss.get('updated')
               rows = sum(len(v) for v in (ss.get('days') or {}).values())
               print('schedule updated:', u, 'rows:', rows)
@@ -71,10 +71,10 @@ jobs:
         run: |
           git config user.name  "Egyseries"
           git config user.email "egyseries-app@users.noreply.github.com"
-          if git diff --quiet -- preview/now.json preview/schedule_section.json; then
+          if git diff --quiet -- now.json schedule_section.json; then
             echo "no change today"
             exit 0
           fi
-          git add preview/now.json preview/schedule_section.json
+          git add now.json schedule_section.json
           git commit -m "data: تحديث يومي — now.json + schedule_section.json"
           git push
