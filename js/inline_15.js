@@ -252,6 +252,15 @@
     }).catch(function(){ box.innerHTML='<div class="gempty">مفيش أعمال مربوطة بالمخرج ده في الكتالوج.</div>' });
   }
   document.addEventListener('click',function(e){
+    /* RULE (عبدالله، 19 Dec): كل واحد خلف الكاميرا بقى ليه صفحة — الدوسة على الاسم
+       بتفتح الصفحة، والدوسة على باقي الصف بتفرد أعماله زي الأول. */
+    try{
+      var gcw=e.target&&e.target.closest?e.target.closest('[data-gcrew]'):null;
+      if(gcw && e.target.closest('.gtx b') && window.popen){
+        var nm0=(gcw.querySelector('.gtx b')||{}).textContent;
+        if(nm0){ e.preventDefault(); e.stopPropagation(); window.popen(String(nm0).trim()); return }
+      }
+    }catch(err){}
     /* RULE (١٥ ديسمبر): `data-gfx` (نتايج الأجنبي) كانت ناقصة من قايمة الـclosest، فالفرع اللي
        بينادي fxwork كان مستحيل يشتغل — الصف بيتعرض والدوسة مابتعملش حاجة. */
     var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gfx],[data-anf],[data-gsing],[data-gsong],[data-gtrk],[data-galbum],[data-galb],[data-gcrew],[data-gmore]'):null;
