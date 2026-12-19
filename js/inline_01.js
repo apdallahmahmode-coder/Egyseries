@@ -2,21 +2,34 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-19-2304';
+var BUILD='2026-12-19-2323';
 /* RULE (19 ديسمبر): رقم الكاش مبقاش BUILD لوحده — بقى BUILD + نافذة زمنية ١٥ دقيقة،
    عشان أي داتا بتتحدّث من وكلاء تانيين (cz-assets, foreign/index.json, posters.json)
    تظهر للمستخدم في نفس الربع ساعة من غير ما البيلد بتاعي يتغيّر. */
 window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
+/* RULE (19 ديسمبر، طلب عبدالله): أي ملف داتا بيفشل (شبكة واقعة أو ٥٠٣ من جيت هب بيدجز)
+   بيتعاد طلبه مرتين بفاصل قصير قبل ما نسلم بالفشل — أول فتحة على نت ضعيف متطلعش صفحة فاضية. */
+function czRetryable(r){ return !r || r.status>=500 || r.status===429 || r.status===408 }
 window.fetch=function(u,o){try{
   if(typeof u==='string'&&/\.json($|\?)/.test(u)){
     if(u.indexOf('v=')<0&&u.indexOf('t=')<0){ u+=(u.indexOf('?')<0?'?':'&')+'v='+window.CZV }
-    /* RULE (19 ديسمبر): الداتا بتتحدّث من وكلاء تانيين، فمش هنغيّر الرابط (ده بيلغي الكاش
-       وينزّل الملف كامل). بدلها بنطلب revalidation: المتصفح يبعت If-None-Match، وجيت هب
-       بيدجز يرد ٣٠٤ من غير بودي لو الملف ما اتغيّرش. */
     o=o||{}; if(!o.cache) o.cache='no-cache';
   }
 }catch(e){}
-return f.call(this,u,o)}})();
+var self=this;
+function czAttempt(n){
+  return f.call(self,u,o).then(function(r){
+    if(!czRetryable(r)) return r;
+    if(n>=2){ window.czLog&&window.czLog('data gave up '+r.status,u); return r }
+    window.czLog&&window.czLog('data retry '+(n+1)+' ('+r.status+')',u);
+    return new Promise(function(res){setTimeout(res,450*(n+1))}).then(function(){return czAttempt(n+1)});
+  },function(err){
+    if(n>=2){ window.czLog&&window.czLog('data gave up (network)',u); throw err }
+    window.czLog&&window.czLog('data retry '+(n+1)+' (network)',u);
+    return new Promise(function(res){setTimeout(res,450*(n+1))}).then(function(){return czAttempt(n+1)});
+  });
+}
+return czAttempt(0)}})();
 /* RULE (مراجعة b269): كل دالة بتتنادى من كولباك تحميل لازم تكون معرّفة في أول بلوك،
    لأن تعريف الدوال مش بيترفع بين بلوكات <script> المختلفة، والكولباك ممكن يسبق البلوك اللي بعده. */
 window.czLatT=function(t){ var v=String(t||'');
