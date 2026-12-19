@@ -613,6 +613,34 @@ async function fsRunQuery(collectionId, field, value, lim) {
   });
   return out;
 }
+/* RULE (عبدالله، 19 Dec): البحث لازم يلاقي حسابات المستخدمين بالاسم.
+   استعلام مدى على حقل الاسم n في profiles — من غير فهرس مركّب (حقل واحد).
+   لو القواعد رفضت، بيرجع فاضي بهدوء ومفيش أي رسالة خطأ للمستخدم. */
+async function fsQueryNameRange(collectionId, field, q, lim) {
+  const sq = { structuredQuery: {
+    from: [{ collectionId: collectionId }],
+    where: { compositeFilter: { op: "AND", filters: [
+      { fieldFilter: { field: { fieldPath: field }, op: "GREATER_THAN_OR_EQUAL", value: fsEnc(q) } },
+      { fieldFilter: { field: { fieldPath: field }, op: "LESS_THAN_OR_EQUAL", value: fsEnc(q + "\uf8ff") } }
+    ] } },
+    select: { fields: ["n", "a"].map(f => ({ fieldPath: f })) },
+    limit: lim || 12
+  } };
+  const res = await fsReq(":runQuery", { method: "POST", body: sq });
+  const out = [];
+  (res || []).forEach(row => {
+    if (!row || !row.document) return;
+    const id = String(row.document.name || "").split("/").pop();
+    out.push(Object.assign({ _id: id }, fsDecFields(row.document.fields || {})));
+  });
+  return out;
+}
+async function searchProfiles(q) {
+  q = String(q || "").trim();
+  if (q.length < 2) return [];
+  try { return await fsQueryNameRange("profiles", "n", q, 12) } catch (e) { return [] }
+}
+
 async function fsSave(path, obj) {
   const mask = Object.keys(obj).filter(k => obj[k] !== undefined).map(k => "updateMask.fieldPaths=" + encodeURIComponent(k)).join("&");
   return fsReq("/" + path + (mask ? "?" + mask : ""), { method: "PATCH", auth: true, body: { fields: fsFields(obj) } });
@@ -3290,7 +3318,7 @@ else boot();
    those entry points; nothing else changes. */
 window.czSocial = {
   fb, probePublic, likeState, likeToggle, paintReviews, hash36, toast, goAccount, paintUser, openUser, udocDrop,
-  listReviews, saveReview, fsReq, fsRunQuery, fsSave, fsDel, acctRetry,
+  listReviews, saveReview, fsReq, fsRunQuery, fsSave, fsDel, acctRetry, searchProfiles,
   reportReview, czBlock: window.czBlock, czBlocked: window.czBlocked, czUnblock: window.czUnblock,
   czPosts: window.czPosts, czApplyLibMap: window.czApplyLibMap,
   state: S,

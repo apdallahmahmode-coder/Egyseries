@@ -215,6 +215,24 @@
     h+=sec('مقالات',R.art.slice(0,cap).map(ra),R.art.length,(T==='all'&&R.art.length>cap)?['art']:null);
     h+=sec('قوائم',R.list.slice(0,cap).map(rl),R.list.length,(T==='all'&&R.list.length>cap)?['list']:null);
     host.innerHTML=h;
+    /* RULE (عبدالله، 19 Dec): البحث يلاقي حسابات المستخدمين بالاسم — قسم «حسابات» فوق
+       النتايج، والدوسة على الحساب بتفتح بروفايله (#/u/{uid}). */
+    try{
+      var _q0=(qi&&qi.value.trim())||'';
+      if(_q0.length>=2 && window.czSocial && window.czSocial.searchProfiles){
+        var box=document.createElement('div'); box.id='czaccts';
+        box.innerHTML='<div class="gsec"><h2>حسابات</h2><span>…</span></div>';
+        host.insertBefore(box, host.firstChild);
+        window.czSocial.searchProfiles(_q0).then(function(list){
+          if(!box.parentNode) return;
+          if(!list||!list.length){ box.parentNode.removeChild(box); return }
+          var hh='<div class="gsec"><h2>حسابات</h2><span>'+list.length+'</span></div>';
+          for(var i=0;i<list.length;i++){ var u=list[i], nm=String(u.n||'مستخدم');
+            hh+='<div class="grow" data-czuser="'+E(u._id)+'"><span class="gth rd">'+E(nm.charAt(0))+'</span><span class="gtx"><b>'+E(nm)+'</b><i>حساب</i></span></div>' }
+          box.innerHTML=hh;
+        }).catch(function(){ try{ box.parentNode.removeChild(box) }catch(e){} });
+      }
+    }catch(e){}
   }
   function setType(t){ G.type=t; var c=el('gchips'); if(c){ var b=c.querySelectorAll('.gc'); for(var i=0;i<b.length;i++) b[i].classList.toggle('on', b[i].getAttribute('data-gt')===t) } run() }
   function openSinger(id){
@@ -263,6 +281,8 @@
     }catch(err){}
     /* RULE (١٥ ديسمبر): `data-gfx` (نتايج الأجنبي) كانت ناقصة من قايمة الـclosest، فالفرع اللي
        بينادي fxwork كان مستحيل يشتغل — الصف بيتعرض والدوسة مابتعملش حاجة. */
+    var cu=e.target&&e.target.closest?e.target.closest('[data-czuser]'):null;
+    if(cu && window.czSocial && window.czSocial.openUser){ try{ window.czSocial.openUser(cu.getAttribute('data-czuser')); return }catch(err){} }
     var t=e.target&&e.target.closest?e.target.closest('[data-gwork],[data-gfx],[data-anf],[data-gsing],[data-gsong],[data-gtrk],[data-galbum],[data-galb],[data-gcrew],[data-gmore]'):null;
     if(!t) return;
     if(t.hasAttribute('data-gfx')){ var _fxid=t.getAttribute('data-gfx'); try{ if(window.fxwork) fxwork(_fxid) }catch(errF){} return }
