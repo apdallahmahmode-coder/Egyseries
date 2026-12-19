@@ -2896,6 +2896,11 @@ function czFavMount() {
   } catch (e) {}
   el.innerHTML = czFavShelves(); try { czFavAlign() } catch (e) {}
 }
+/* RULE (١٩ ديسمبر، بلاغ QA على بيلد ٠٤٥٠): القلب ♡ في صفحة العمل بيتنفّذ من inline_10.js
+   (data-qact="love")، وملف social.js موديول فمفيش دالة منه عالمية. من غير الباب ده،
+   الإضافة من صفحة العمل كانت بتحدّث العدّاد (libRender) وتسيب رفوف «حسابي» قديمة،
+   والإزالة بـ× كانت شغالة لأنها جوه الموديول. */
+window.czFavRender = czFavRender;
 function czFavRender() {
   const el = $("#czFavHost");
   if (!el) return;

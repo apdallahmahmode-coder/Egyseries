@@ -1271,6 +1271,11 @@ document.addEventListener('click',function(e){
   paintAllQA();
   /* RULE (مراجعة): العدّادات تتحدّث فورًا من غير reload */
   try{ if(document.getElementById('czStats')||document.getElementById('ameta')) libRender() }catch(_e){}
+  /* RULE (١٩ ديسمبر، بلاغ QA على بيلد ٠٤٥٠: «العدّاد بيتحدّث والشبكة لأ، والإزالة بتحدّث الاتنين»):
+     الإضافة من ♡ هنا كانت بتحدّث العدّاد بس؛ رفوف المفضلة في «حسابي» كانت بتتعاد من مسار
+     الإزالة بـ× (جوه social.js) وبس. بنعيد رسم الرفوف هنا كمان، وبعد libRender عشان
+     مايمسحهاش (نفس قاعدة مسار الإزالة). */
+  try{ if(typeof window.czFavRender==="function") window.czFavRender() }catch(_e){}
   var hw=document.querySelector('.hero [data-wl]');
   if(hw){ var hid=hw.getAttribute('data-wl'); if(hid) hw.textContent=rec(hid).w?'✓ في قائمتي':'＋ قائمتي' }
 },true);
