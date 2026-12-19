@@ -2304,21 +2304,29 @@ function fxperson(id,push){
       var ph=(x&&x.photo)?x.photo:((p&&p.ph)?(AZ('foreign/img/'+id+'.webp')):'');
       var ax={name:nm,nationality:(x&&x.nationality)||'',birth:(x&&x.birth)||(p&&p.b)||'',death:(x&&x.death)||(p&&p.dd)||'',g:(x&&x.g)||''};
       var mt=ameta(ax), bio=String((x&&x.bio)||'').trim();
-      var fl=(p&&p.fl)||[], cin=[], tv=[];
+      /* RULE (عبدالله، 19 Dec): الفيلموغرافيا الأجنبية تتقسّم بالأدوار زي المصرية —
+         كل عمل بيظهر في كل قسم دوره فيه، وكل قسم تنازلي بالسنة.
+         الحروف جاية من foreign/p/<n>.json → fl[3]: a تمثيل · d إخراج · w تأليف · m موسيقى. */
+      var fl=(p&&p.fl)||[];
+      var ROLE=[['a','تمثيل'],['d','إخراج'],['w','تأليف'],['m','موسيقى']];
+      var byR={a:[],d:[],w:[],m:[]};
       for(var i=0;i<fl.length;i++){ var r=fl[i];
-        var it={i:r[0],t:r[1],y:parseInt(r[2],10)||0,m:(r[4]==='series'?'tv':'cinema')};
-        (it.m==='tv'?tv:cin).push(it) }
+        var roles=String(r[3]||'a'), it={i:r[0],t:r[1],y:parseInt(r[2],10)||0,m:(r[4]==='series'?'tv':'cinema')}, seenR={};
+        for(var k=0;k<roles.length;k++){ var c=roles.charAt(k);
+          if(seenR[c]||!byR[c]) continue; seenR[c]=1; byR[c].push(it) }
+      }
       var srt=function(a,b){ return (b.y-a.y) || String(a.t).localeCompare(String(b.t),'ar') };
-      cin.sort(srt); tv.sort(srt);
-      var shown=cin.length+tv.length;
+      for(var kk=0;kk<ROLE.length;kk++) byR[ROLE[kk][0]].sort(srt);
+      var shown=fl.length;
+      var med=[]; for(var kk2=0;kk2<ROLE.length;kk2++){ var cc=byR[ROLE[kk2][0]].length; if(cc) med.push(ROLE[kk2][1]+' '+cc) }
       var h=head+'<div class="aphd">'+fpxPic(nm,ph)+'<div class="apcol"><div class="apnm">'+esc(nm)+'</div>'
         +(mt?'<div class="apmeta">'+esc(mt)+'</div>':'')
         +'<div class="apcnt">'+shown+' عمل</div>'
-        +'<div class="apmed">'+(cin.length?'سينما '+cin.length:'')+(cin.length&&tv.length?' · ':'')+(tv.length?'تلفزيون '+tv.length:'')+'</div></div></div>';
+        +'<div class="apmed">'+med.join(' · ')+'</div></div></div>';
       if(bio) h+='<div class="abio">'+esc(bio)+'</div>';
       h+=awsec('',id);
-      if(cin.length) h+='<div class="agrp"><div class="agh"><h2>سينما</h2><span class="agc">'+cin.length+'</span></div>'+fpxGrid(cin)+'</div>';
-      if(tv.length) h+='<div class="agrp"><div class="agh"><h2>تلفزيون</h2><span class="agc">'+tv.length+'</span></div>'+fpxGrid(tv)+'</div>';
+      for(var kk3=0;kk3<ROLE.length;kk3++){ var rk=ROLE[kk3][0], rl=ROLE[kk3][1], arr=byR[rk];
+        if(arr.length) h+='<div class="agrp"><div class="agh"><h2>'+rl+'</h2><span class="agc">'+arr.length+'</span></div>'+fpxGrid(arr)+'</div>' }
       if(!shown) h+='<div class="agrp"><div class="wempty">مفيش أعمال مسجّلة للفنان ده.</div></div>';
       host.innerHTML=h;
     });
