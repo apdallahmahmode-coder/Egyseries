@@ -1529,7 +1529,8 @@ function pdraw(key){
   /* RULE (عبدالله، 19 Dec): لو الفنان عنده actors/<id>.json، هو المصدر الوحيد للفيلموغرافيا
      — الكتالوج بيضيف البوستر والمعرّف بس، ومفيش أعمال زيادة من مسار تاني. */
   var crewL=CREW[key];
-  if(crewL===undefined){ crewRows(key,function(){ try{ if(document.body.getAttribute('data-view')==='person') pdraw(key) }catch(e){} }) }
+  var stillHere=function(){ try{ return document.body.getAttribute('data-view')==='person' || (location.hash||'').indexOf(encodeURIComponent(key))>=0 }catch(e){ return false } };
+  if(crewL===undefined){ crewRows(key,function(){ try{ if(stillHere()) pdraw(key) }catch(e){} }) }
   var crewMode=!!(crewL && crewL.length);
   var actorMode=crewMode || !!(AROW[key] && AROW[key].length);
   var allw=(crewMode||actorMode)?[]:e.w.concat(more);
