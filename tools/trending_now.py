@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""trending_now.py — يبني preview/trending_now.json لقسم «الأكثر رواجاً الآن» في سينمازيكا.
+"""trending_now.py — يبني trending_now.json لقسم «الأكثر رواجاً الآن» في سينمازيكا.
 
 المصدر: شارتات Apple Music (Top 100) لمصر والسعودية والإمارات ولبنان والأردن والكويت وقطر،
 من صفحة kworb.net/charts/apple_s/<كود البلد>.html. مفيش تقديرات ومفيش أرقام من عندنا.
@@ -10,8 +10,8 @@
     python3 tools/trending_now.py --dry      # يطبع النتيجة من غير ما يكتب الملف
     python3 tools/trending_now.py --date 2026-12-13
 
-بيقرا:  preview/songs.json, preview/albums_v10.json, tools/trending_artists.json, preview/trending_now.json (لو موجود)
-بيكتب:  preview/trending_now.json  +  preview/trn/<slug>.jpg (أغلفة الأغاني الجديدة)
+بيقرا:  songs.json, albums_v10.json, tools/trending_artists.json, trending_now.json (لو موجود)
+بيكتب:  trending_now.json  +  trn/<slug>.jpg (أغلفة الأغاني الجديدة)
 """
 import argparse, json, os, re, sys, unicodedata, urllib.parse, urllib.request
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""trending_merge.py — يحوّل أغاني الشارت الجديدة (new:1 في preview/trending_now.json)
-لأغاني حقيقية في preview/songs.json: id جديد، ومطرب جديد لو مش موجود.
+"""trending_merge.py — يحوّل أغاني الشارت الجديدة (new:1 في trending_now.json)
+لأغاني حقيقية في songs.json: id جديد، ومطرب جديد لو مش موجود.
 
     python3 tools/trending_merge.py            # ينفّذ
     python3 tools/trending_merge.py --dry      # يقول هيعمل إيه من غير كتابة
 
 آمن على التكرار: لو الأغنية موجودة أصلًا (نفس العنوان بعد التطبيع عند نفس المطرب) بيربطها بالـid
-الموجود وما يضيفش نسخة تانية. بيعمل نسخة احتياطية preview/songs.json.bak قبل الكتابة.
+الموجود وما يضيفش نسخة تانية. بيعمل نسخة احتياطية songs.json.bak قبل الكتابة.
 مش بيلمس أي أغنية موجودة ومش بيغيّر أي id قديم.
 """
 import argparse, hashlib, json, os, re, shutil, sys, unicodedata

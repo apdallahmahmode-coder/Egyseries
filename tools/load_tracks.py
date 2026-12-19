@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""يحمل تراكات الألبومات من مانيفستات CSV على preview/albums_v10.json.
+"""يحمل تراكات الألبومات من مانيفستات CSV على albums_v10.json.
 
 الأعمدة: album_id,singer,album,year,n,track_title,duration_sec  (n = ترتيب التراك)
 ألبومات list_no_tracks.csv بتتخطى تمامًا (مفيش تراكات ترجع).
@@ -9,7 +9,7 @@
 import csv, json, os, re, sys, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PREV = os.path.join(ROOT, 'preview')
+PREV = ROOT
 AR = re.compile(r'[\u0600-\u06ff]')
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""يبني preview/schedule_section.json لقسم «على القنوات».
+"""يبني schedule_section.json لقسم «على القنوات».
 
 الملف بقى **قايمة معتمدة** (v3: works[]) — الستة اللي المستخدم حدّدهم بالترتيب اللي في
 مرجعه (لقطة ١٨ ديسمبر ٢٠٢٦)، والساعة بس على الكارت من غير أي تاريخ.
@@ -13,7 +13,7 @@
 المواعيد المعتمدة — لو المصدر اتغيّر يبان في اللوج من غير ما الملف يتغيّر.
 
 الاستخدام:
-  python3 tools/schedule_section.py            # يكتب preview/schedule_section.json
+  python3 tools/schedule_section.py            # يكتب schedule_section.json
   python3 tools/schedule_section.py --dry      # يطبع من غير كتابة
   python3 tools/schedule_section.py --verify   # يقارن بالجدول الحيّ (بيطبع بس)
 """
@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PREV = os.path.join(ROOT, 'preview')
+PREV = ROOT
 OUT = os.path.join(PREV, 'schedule_section.json')
 CHANNELS = [(1156, 'نايل دراما'), (1336, 'ماسبيرو زمان')]
 SRC_TZ = ZoneInfo('America/New_York')   # التوقيت اللي elcinema بتنشر بيه
@@ -159,7 +159,7 @@ def main():
     if '--dry' in sys.argv:
         return
     json.dump(data, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('wrote preview/schedule_section.json')
+    print('wrote schedule_section.json')
 
 
 if __name__ == '__main__':

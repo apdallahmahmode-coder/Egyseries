@@ -4,15 +4,15 @@
 الاستخدام:  python3 tools/apply_synopses.py /path/synopses.json
 
 الشكل المتوقع: { "<work id>": {"line": "...", "story": "..."} }
-- line  -> preview/why.json   (سطر «ليه تشوفه الليلة» في الهيرو)
-- story -> حقل d في preview/films.json أو preview/series.json (قسم «القصة»)
+- line  -> why.json   (سطر «ليه تشوفه الليلة» في الهيرو)
+- story -> حقل d في films.json أو series.json (قسم «القصة»)
 
 مبدأ: **بس الأعمال اللي في الملف** — أي عمل تاني مايتلمسش. الملف بيدمج على اللي موجود
 (الدفعات الجديدة بتكمّل القديمة)، وبيطبع إحصائية عشان تتأكد قبل الـcommit.
 """
 import json, os, sys
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'preview')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 def load(p):
     with open(os.path.join(ROOT, p), encoding='utf-8') as f: return json.load(f)
 def save(p, obj):

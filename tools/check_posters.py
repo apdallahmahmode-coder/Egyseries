@@ -19,7 +19,7 @@ Exit 1 on failure. Run from anywhere; paths resolve from the repo root.
 import json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PRE = os.path.join(ROOT, 'preview')
+PRE = ROOT
 
 def load(name):
     return json.load(open(os.path.join(PRE, name), encoding='utf-8'))
@@ -39,8 +39,8 @@ def staged_ids():
     for path in out:
         if path.startswith('p/') and path.endswith('.webp'):
             ids.add(os.path.basename(path)[:-5])
-    if any(p == 'preview/posters.json' for p in out):
-        old = subprocess.run(['git', 'show', 'HEAD:preview/posters.json'],
+    if any(p == 'posters.json' for p in out):
+        old = subprocess.run(['git', 'show', 'HEAD:posters.json'],
                              cwd=ROOT, capture_output=True, text=True).stdout
         new = open(os.path.join(PRE, 'posters.json'), encoding='utf-8').read()
         try:
@@ -69,7 +69,7 @@ def main():
         if problems:
             for p in problems:
                 print('FAIL:', p)
-            print('Fix: remove those ids from preview/posters_removed.json in this commit.')
+            print('Fix: remove those ids from posters_removed.json in this commit.')
             return 1
         print('staged poster check OK (%d ids touched)' % len(ids))
         return 0

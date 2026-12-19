@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""يبني فهرس أسماء أغاني مخفّف ومقسّم (preview/sn/<bucket>.json) من preview/songs.json.
+"""يبني فهرس أسماء أغاني مخفّف ومقسّم (sn/<bucket>.json) من songs.json.
 
 الغرض: رف «أغانيّ المفضلة» يحلّ id الأغنية لاسمها ومطربها من غير ما يحمّل songs.json
 (٧٤ ألف أغنية / ٨.٨ ميجا). كل bucket = int(hex-suffix, 16) % 64 — نفس الحساب في social.js.
@@ -9,8 +9,8 @@
 import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, 'preview', 'songs.json')
-OUT = os.path.join(ROOT, 'preview', 'sn')
+SRC = os.path.join(ROOT, 'songs.json')
+OUT = os.path.join(ROOT, 'sn')
 NB = 64
 
 

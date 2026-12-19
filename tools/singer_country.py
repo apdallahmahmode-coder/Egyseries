@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""singer_country.py — يحدّد جنسية مطربي الكتالوج من ويكيبيديا العربية ويكتب preview/singer_country.json.
+"""singer_country.py — يحدّد جنسية مطربي الكتالوج من ويكيبيديا العربية ويكتب singer_country.json.
 
 قاعدة الأمان: بنكتب جنسية المطرب بس لما المصدر يكون واضح:
   - الصفحة مش صفحة توضيح،
@@ -9,7 +9,7 @@
 المطرب اللي جنسيته مش متأكدة مش بيتكتب له بلد خالص، وبيظهر في «الكل» بس — ممنوع نخمّن «مصري» كافتراضي.
 
 التشغيل (من جذر الريبو):
-    python3 tools/singer_country.py            # يكتب preview/singer_country.json
+    python3 tools/singer_country.py            # يكتب singer_country.json
     python3 tools/singer_country.py --report   # تقرير تغطية من غير كتابة
 """
 import argparse, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request, hashlib
@@ -180,7 +180,7 @@ def main():
     args = ap.parse_args()
     deadline = time.time() + args.max_seconds
 
-    songs = json.load(open(os.path.join("preview", "songs.json"), encoding="utf-8"))
+    songs = json.load(open(os.path.join("songs.json"), encoding="utf-8"))
     singers = songs["singers"]
     overrides = {}
     if os.path.exists(OVR):
@@ -321,7 +321,7 @@ def main():
         return 0
 
     out = {sid: c for sid, c in sorted(result.items())}
-    p = os.path.join("preview", "singer_country.json")
+    p = os.path.join("singer_country.json")
     with open(p, "w", encoding="utf-8") as f:
         f.write('{"dv":"%s","n":%d,"c":' % (__import__("datetime").date.today().isoformat(), len(out)))
         f.write(json.dumps(out, ensure_ascii=False, separators=(",", ":")))

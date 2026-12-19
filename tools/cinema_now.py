@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""يبني preview/now.json لقسم «في السينما دلوقتي» من مصدرين حيّين.
+"""يبني now.json لقسم «في السينما دلوقتي» من مصدرين حيّين.
 
 المصادر (بتتقرأ كل مرة، مفيش قايمة ثابتة):
   - elcinema.com/now/        → أفلام «يعرض حاليًا في سينمات مصر»
   - felcinema.com/area/cairo → أفلام القاهرة النهاردة (JSON-LD ItemList)
 
 الاستخدام:
-  python3 tools/cinema_now.py            # يكتب preview/now.json
+  python3 tools/cinema_now.py            # يكتب now.json
   python3 tools/cinema_now.py --dry      # يطبع اللي هيتكتب من غير كتابة
 """
 import json, re, sys, html, urllib.request, datetime, os
 
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PREV = os.path.join(ROOT, 'preview')
+PREV = ROOT
 
 
 def get(url):
@@ -88,6 +88,26 @@ except Exception:
     CPOST = {}
 
 
+CZ = os.environ.get('CZ_ASSETS', '/tmp/cz-assets')
+CZ_URL = 'https://apdallahmahmode-coder.github.io/cz-assets/'
+
+
+def cinema_url(title, slug=None):
+    """رابط بوستر السينما من cz-assets.
+
+    الترتيب: السلاگ الجاهز من cinema_posters.json، وبعده اسم العنوان المطبَّع
+    (نفس norm اللي بيتبني بيه الملفات في cinema/fx). fx الأول لأنه النسخة الحقيقية.
+    """
+    names = [n for n in (slug, norm(title) + '.webp') if n]
+    if not os.path.isdir(CZ):
+        return CZ_URL + 'cinema/fx/' + names[-1] + '?v=3'
+    for name in names:
+        for sub, ver in (('cinema/fx/', '?v=3'), ('cinema/', '')):
+            if os.path.exists(os.path.join(CZ, sub, name)):
+                return CZ_URL + sub + name + ver
+    return None
+
+
 def poster_eg(x):
     p = x.get('u') or x.get('v') or ''
     if p.startswith('http'):
@@ -123,8 +143,7 @@ def main():
             report.append(('FX', t, x[0]))
         else:
             # بوستر حقيقي متولّد مسبقًا في cz-assets/cinema/ (من صور elcinema/felcinema)
-            _m = CPOST.get(t)
-            _u = ('https://apdallahmahmode-coder.github.io/cz-assets/cinema/' + _m) if _m else None
+            _u = cinema_url(t, CPOST.get(t))
             items.append({'t': t, 'k': 'film', 'pl': 'السينما', 'd': None, 'dl': 'يعرض الآن', 'u': _u, 'src': s, 'id': None})
             report.append(('—', t, None))
     # بنحافظ على بنود المنصات (شاهد/نتفليكس/WATCH IT/يانجو) اللي مش سينما — مصدرها ملف تاني
@@ -137,9 +156,9 @@ def main():
     # أي فيلم لسه من غير بوستر (مطابقة كتالوج قديمة/بلا علامة) بياخد البوستر الجاهز لو موجود
     for _it in items:
         if not _it.get('u'):
-            _m = CPOST.get(_it.get('t'))
-            if _m:
-                _it['u'] = 'https://apdallahmahmode-coder.github.io/cz-assets/cinema/' + _m
+            _c = cinema_url(_it.get('t') or '', CPOST.get(_it.get('t')))
+            if _c:
+                _it['u'] = _c
     # RULE (١٥ ديسمبر): كل بند لازم يكون معاه id — من غيره أي حاجة عايزة تربط
     # «يعرض الآن» بالكتالوج بالمعرّف مش قادرة. البنود اللي جاية من مصدر خارجي
     # (منصات/سينما بلا مطابقة) بتتحل بالعنوان المطبَّع من الكتالوج المصري.
@@ -160,6 +179,15 @@ def main():
     except Exception:
         prev = []
     present = {norm(i.get('t')): i for i in items if str(i.get('pl')) == 'السينما'}
+    # تاريخ العرض اللي اتسجّل قبل كده مايتشالش لما المصدر يبطّل يبعته
+    _prev_by = {norm(i.get('t')): i for i in prev if str(i.get('pl')) == 'السينما'}
+    for _i in items:
+        if str(_i.get('pl')) != 'السينما' or _i.get('d'):
+            continue
+        _p = _prev_by.get(norm(_i.get('t')))
+        if _p and _p.get('d'):
+            _i['d'] = _p['d']
+            _i['dl'] = _p.get('dl') or _i.get('dl')
     carried, dropped = [], []
     for i in prev:
         if str(i.get('pl')) != 'السينما':
@@ -213,7 +241,7 @@ def main():
     if dry:
         return
     json.dump(out, open(os.path.join(PREV, 'now.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('wrote preview/now.json')
+    print('wrote now.json')
 
 
 if __name__ == '__main__':

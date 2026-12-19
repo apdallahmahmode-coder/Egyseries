@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""trending_rail.py — يبني preview/trending.json لرف «الترند» في الرئيسية.
+"""trending_rail.py — يبني trending.json لرف «الترند» في الرئيسية.
 
 القاعدة (معلنة وثابتة):
   - المصادر: شارتات منشورة بس — Apple Music Egypt (Top 100) و Shazam Egypt (Top 200)
     من صفحات kworb.net. مفيش تقديرات ومفيش أرقام من عندنا.
   - الترتيب: أفضل مركز في أي شارت، والتعادل بمجموع المراكز، والتعادل التاني بعدد الشارتات.
-  - العنصر اللي مالوش صورة مطابقة في الكتالوج (sg/<id>.webp في preview/sg) بيتشال
+  - العنصر اللي مالوش صورة مطابقة في الكتالوج (sg/<id>.webp في sg) بيتشال
     من الرف خالص — مش بيتحط في آخره. كده أول عناصر الملف كلها عندها صورة حقيقية.
 
 التشغيل (من جذر الريبو):
     python3 tools/trending_rail.py --dry     # يطبع النتيجة من غير ما يكتب
-    python3 tools/trending_rail.py           # يكتب preview/trending.json
+    python3 tools/trending_rail.py           # يكتب trending.json
 
-بيقرا:  preview/songs.json, preview/albums_v10.json, tools/trending_artists.json,
-        tools/trending_aliases.json, preview/sg/*.webp
-بيكتب:  preview/trending.json
+بيقرا:  songs.json, albums_v10.json, tools/trending_artists.json,
+        tools/trending_aliases.json, sg/*.webp
+بيكتب:  trending.json
 """
 import argparse, json, os, re, sys, unicodedata, urllib.request
 
@@ -70,7 +70,7 @@ def parse(html, limit):
 
 
 def find_photo(cat_singer, singer_names, chart_artist):
-    """مسار صورة موجود فعلًا في preview/sg، أو '' لو مفيش."""
+    """مسار صورة موجود فعلًا في sg، أو '' لو مفيش."""
     cands = []
     if cat_singer:
         cands.append("sg/%s.webp" % cat_singer)
@@ -80,7 +80,7 @@ def find_photo(cat_singer, singer_names, chart_artist):
             if s:
                 cands.append("sg/%s.webp" % s)
     for c in cands:
-        if os.path.exists(os.path.join("preview", c)):
+        if os.path.exists(os.path.join(c)):
             return c
     return ""
 
@@ -93,7 +93,7 @@ def main():
 
     aliases = TN.load_aliases()
     idx = TN.load_catalogue()
-    songs = json.load(open(os.path.join("preview", "songs.json"), encoding="utf-8"))
+    songs = json.load(open(os.path.join("songs.json"), encoding="utf-8"))
     sname = {sg["i"]: sg.get("a") or sg.get("e") or "" for sg in songs.get("singers", [])}
     sname_lat = {sg["i"]: sg.get("e") or sg.get("a") or "" for sg in songs.get("singers", [])}
 
@@ -150,7 +150,7 @@ def main():
     if args.dry:
         print(json.dumps(doc, ensure_ascii=False, indent=1))
         return 0
-    p = os.path.join("preview", "trending.json")
+    p = os.path.join("trending.json")
     with open(p, "w", encoding="utf-8") as f:
         f.write('{"dv":"%s","src":%s,"n":%d,"items":[\n' %
                 (doc["dv"], json.dumps(doc["src"], ensure_ascii=False), doc["n"]))

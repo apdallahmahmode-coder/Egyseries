@@ -42,11 +42,11 @@ def tnorm(t):
     return re.sub(r'\s+', ' ', t).strip()
 
 
-def load_catalogue(preview='preview'):
+def load_catalogue(catalogue_dir='.'):
     """cast key -> [(title, year_int_or_None, work_id)]"""
     idx = defaultdict(list)
     for fn in ('films.json', 'series.json'):
-        path = os.path.join(preview, fn)
+        path = os.path.join(catalogue_dir, fn)
         if not os.path.exists(path):
             continue
         for rec in json.load(open(path, encoding='utf-8')):
@@ -81,8 +81,8 @@ def person_works(html):
     return out
 
 
-def check(manifest_path, preview='preview'):
-    cat = load_catalogue(preview)
+def check(manifest_path, catalogue_dir='.'):
+    cat = load_catalogue(catalogue_dir)
     rows = list(csv.DictReader(open(manifest_path, encoding='utf-8-sig')))
     results = []
     for r in rows:

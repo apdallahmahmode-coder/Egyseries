@@ -10,7 +10,7 @@
 """
 import json, sys, os, glob
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'preview')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
 def load():
     j = json.load(open(os.path.join(ROOT, 'songs.json'), encoding='utf-8'))

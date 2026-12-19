@@ -9,11 +9,11 @@ Reads the id list from the JSON file given by --ids (default: the attached
 removed-ids-2026-12-10.json). Every file it touches is written with the same
 key order and separators as before, so the diff is only the removed rows.
 
-Poster image files under preview/p/ are never touched.
+Poster image files under p/ are never touched.
 """
 import json, sys, os, argparse
 
-BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'preview')
+BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BASE = os.path.normpath(BASE)
 
 

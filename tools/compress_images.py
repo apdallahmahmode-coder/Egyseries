@@ -10,12 +10,12 @@
 
 القواعد (أول قاعدة تطابق المسار هي اللي بتتطبق):
     p/                       600px / q60    بوسترات مصرية
-    preview/now/             600px / q60    بوسترات «يعرض الآن» على الرئيسية
-    preview/foreign/posters/ 800px / q80    بوسترات أجنبية مرسومة
-    preview/foreign/img/     400px / q80    صور شخصية أجنبية
-    preview/a/               400px / q80    صور فنانين
+    now/             600px / q60    بوسترات «يعرض الآن» على الرئيسية
+    foreign/posters/ 800px / q80    بوسترات أجنبية مرسومة
+    foreign/img/     400px / q80    صور شخصية أجنبية
+    a/               400px / q80    صور فنانين
     أكبر ٥٠ بوستر رئيسي     800px / q80    استثناء (HOME_TOP50 تحت)
-    preview/sg/, preview/art/, actors/, pth/, preview/pl/, preview/tc/, أي .png
+    sg/, art/, actors/, pth/, pl/, tc/, أي .png
                              SKIP           مش بنلمسها
 
 ضمانات:
@@ -51,20 +51,20 @@ except ImportError:
 SKIP = 'skip'
 RULES = [
     ('p/',                      (600, 60, 'بوستر مصري')),
-    ('preview/now/',            (600, 60, 'بوستر يعرض الآن')),
-    ('preview/foreign/posters/', (800, 80, 'بوستر أجنبي مرسوم')),
-    ('preview/foreign/img/',    (400, 80, 'صورة شخصية أجنبية')),
-    ('preview/a/',              (400, 80, 'صورة فنان')),
-    ('preview/sg/',             SKIP),
-    ('preview/art/',            SKIP),
+    ('now/',            (600, 60, 'بوستر يعرض الآن')),
+    ('foreign/posters/', (800, 80, 'بوستر أجنبي مرسوم')),
+    ('foreign/img/',    (400, 80, 'صورة شخصية أجنبية')),
+    ('a/',              (400, 80, 'صورة فنان')),
+    ('sg/',             SKIP),
+    ('art/',            SKIP),
     ('actors/',                 SKIP),
     ('pth/',                    SKIP),
-    ('preview/pl/',             SKIP),
-    ('preview/tc/',             SKIP),
+    ('pl/',             SKIP),
+    ('tc/',             SKIP),
 ]
 HOME_RULE = (800, 80, 'أكبر ٥٠ بوستر رئيسي')
 IMAGE_EXT = ('.webp', '.jpg', '.jpeg', '.png')
-TOP50_POOLS = ('p/', 'preview/foreign/posters/', 'preview/now/')
+TOP50_POOLS = ('p/', 'foreign/posters/', 'now/')
 STATE_FILE = os.path.join('.git', 'image_compress_state.json')
 GIT_ID = ['-c', 'user.name=Egyseries',
           '-c', 'user.email=egyseries-app@users.noreply.github.com']
@@ -87,7 +87,7 @@ def rule_for(rel):
 
 def home_top50(root):
     """أكبر ٥٠ بوستر في الأماكن اللي الصفحة الرئيسية بتسحب منها،
-    + أي مسار بوستر مكتوب inline في preview/index.html."""
+    + أي مسار بوستر مكتوب inline في index.html."""
     found = []
     for pool in TOP50_POOLS:
         base = os.path.join(root, pool)
@@ -98,11 +98,11 @@ def home_top50(root):
                     found.append((os.path.getsize(p), os.path.relpath(p, root).replace(os.sep, '/')))
     found.sort(reverse=True)
     top = {p for _, p in found[:50]}
-    idx = os.path.join(root, 'preview', 'index.html')
+    idx = os.path.join(root, 'index.html')
     if os.path.exists(idx):
         html = open(idx, encoding='utf-8', errors='ignore').read()
         for m in re.findall(r'(?:p|posters)/[A-Za-z0-9_.-]+\.(?:webp|jpg|jpeg)', html):
-            for cand in (m, 'preview/foreign/' + m, 'preview/' + m):
+            for cand in (m, 'foreign/' + m, '' + m):
                 if os.path.exists(os.path.join(root, cand)):
                     top.add(cand)
     return top

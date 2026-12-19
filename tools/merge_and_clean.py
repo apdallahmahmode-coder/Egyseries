@@ -9,7 +9,7 @@
 import csv, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PREV = os.path.join(ROOT, 'preview')
+PREV = ROOT
 
 
 def load(p):
