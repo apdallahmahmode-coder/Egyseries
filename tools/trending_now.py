@@ -71,7 +71,7 @@ def load_allow():
 def load_catalogue():
     """title index: norm(title) -> [(song_id, singer_id, [singer name keys])]"""
     idx = {}
-    songs = json.load(open(os.path.join("preview", "songs.json"), encoding="utf-8"))
+    songs = json.load(open("songs.json", encoding="utf-8"))
     for sg in songs.get("singers", []):
         keys = [norm(sg.get("a")), norm(sg.get("e"))]
         keys = [k for k in keys if k]
@@ -80,7 +80,7 @@ def load_catalogue():
                 nt = norm(t)
                 if nt:
                     idx.setdefault(nt, []).append((row[0], sg.get("i"), keys))
-    albums = json.load(open(os.path.join("preview", "albums_v10.json"), encoding="utf-8"))
+    albums = json.load(open("albums_v10.json", encoding="utf-8"))
     for s in albums.get("songs", []):
         nt = norm(s.get("title_ar") or s.get("title_lat") or s.get("title"))
         if nt:
@@ -223,7 +223,7 @@ def main():
     picks.sort(key=lambda d: (d["p"].get("eg", 200 + min(list(d["p"].values()))), -d["score"]))
 
     prev = {}
-    outfile = os.path.join("preview", "trending_now.json")
+    outfile = "trending_now.json"
     if os.path.exists(outfile):
         try:
             for it in json.load(open(outfile, encoding="utf-8")).get("items", []):
@@ -231,7 +231,7 @@ def main():
         except Exception:
             pass
 
-    os.makedirs(os.path.join("preview", "trn"), exist_ok=True)
+    os.makedirs("trn", exist_ok=True)
     items, added, existed, kept = [], 0, 0, []
     for i, d in enumerate(picks, 1):
         hit = d["hit"]
@@ -240,13 +240,13 @@ def main():
         pkey = norm(d["title"]) + "|" + norm(d["artist"])
         old = prev.get(pkey) or {}
         cv = old.get("cv") or ""
-        if cv and not os.path.exists(os.path.join("preview", cv)):
+        if cv and not os.path.exists(cv):
             cv = ""
         if not cv:
             art = itunes_cover(d["artist"], d["title"])
             if art:
                 name = "trn/%s.jpg" % (slug(d["title"]) or slug(d["artist"]) or "track")
-                dest = os.path.join("preview", name)
+                dest = name
                 if os.path.exists(dest):
                     # never overwrite a cover already on the site: keep it, report it
                     cv = name

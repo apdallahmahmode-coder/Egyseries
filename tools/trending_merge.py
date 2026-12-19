@@ -56,8 +56,8 @@ def main():
     ap.add_argument("--dry", action="store_true")
     args = ap.parse_args()
 
-    tp = os.path.join("preview", "trending_now.json")
-    sp = os.path.join("preview", "songs.json")
+    tp = "trending_now.json"
+    sp = "songs.json"
     tr = json.load(open(tp, encoding="utf-8"))
     sd = json.load(open(sp, encoding="utf-8"))
     singers = sd.get("singers", [])
@@ -107,7 +107,7 @@ def main():
     # RULE (مراجعة): اسم المطرب بيتعرض بالعربي من كتالوجنا (اسم الإصدار الرسمي على آبل مصر لسه لاتيني،
     # فالعنوان بيفضل زي ما هو من المصدر، لكن المطرب عربي).
     # طبقة العنوان العربي: ملف منفصل، ومش بنلمس العنوان الأصلي في songs.json
-    arp = os.path.join("preview", "trending_titles_ar.json")
+    arp = "trending_titles_ar.json"
     artitles = {}
     try:
         artitles = (json.load(open(arp, encoding="utf-8")) or {}).get("titles", {}) or {}
