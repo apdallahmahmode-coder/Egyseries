@@ -642,7 +642,22 @@ async function fsQueryNameRange(collectionId, field, q, lim) {
 async function searchProfiles(q) {
   q = String(q || "").trim();
   if (q.length < 2) return [];
-  try { return await fsQueryNameRange("profiles", "nick", q, 12) } catch (e) { return [] }
+  let out = [];
+  try { out = await fsQueryNameRange("profiles", "nick", q, 12) } catch (e) { out = [] }
+  if (out.length) return out;
+  /* فايرستور مابيعملش بحث جوه النص، فالاسم اللي في النص (مش في الأول) كان مايتلاقاش.
+     لو البادئة رجعت فاضي: نقرا صفحة من البروفايلات (٢٠٠) ونفلتر جوه النص. */
+  try {
+    const r = await fsReq("/profiles?pageSize=200&mask.fieldPaths=nick&mask.fieldPaths=av", {});
+    const rows = [];
+    (r.documents || []).forEach(d => {
+      const f = fsDecFields(d.fields || {});
+      const nm = String(f.nick || "");
+      if (!nm || nm.toLowerCase().indexOf(q.toLowerCase()) < 0) return;
+      rows.push({ _id: String(d.name || "").split("/").pop(), nick: nm, av: f.av });
+    });
+    return rows.slice(0, 12);
+  } catch (e) { return [] }
 }
 
 async function fsSave(path, obj) {
