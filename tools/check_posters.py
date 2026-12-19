@@ -25,11 +25,22 @@ def load(name):
     return json.load(open(os.path.join(PRE, name), encoding='utf-8'))
 
 def fname(url):
-    return str(url or '').split('/')[-1]
+    return str(url or '').split('?')[0].split('/')[-1]
+
+CZ = os.environ.get('CZ_ASSETS', '/tmp/cz-assets')
+
 
 def exists(url):
-    f = fname(url)
-    return bool(f) and os.path.exists(os.path.join(ROOT, 'p', f))
+    """الملف موجود؟ p/ جوه الريبو، أو cz-assets/p، أو مسار نسبي زي img/x.webp."""
+    raw = str(url or '').split('?')[0]
+    f = fname(raw)
+    if not f:
+        return False
+    cands = [os.path.join(ROOT, 'p', f), os.path.join(CZ, 'p', f), os.path.join(CZ, raw)]
+    if not raw.startswith('http'):
+        cands.append(os.path.join(ROOT, raw))
+    return any(os.path.exists(c) for c in cands)
+
 
 def staged_ids():
     """ids whose poster this commit installs or repoints."""
