@@ -98,8 +98,10 @@ function keyOf(u){
     /* RULE (١٥ ديسمبر): المفتاح كان بيرمي الـquery، فـ`albums_v10.json?v=BUILD` بيتخزن تحت
        نفس مفتاح النسخة القديمة — وأي تحديث لملف بيانات كبير مايبانش للمستخدم غير في زيارة
        تانية (لما التحديث الخلفي يخلص). المفتاح بقى بياخد v= معاه. */
-    var v=a.searchParams.get('v');
-    return v ? (a.pathname+'?v='+v) : a.pathname
+    var v=a.searchParams.get('v'), t=a.searchParams.get('t');
+    /* RULE (19 ديسمبر): المفتاح بياخد t= كمان — نافذة الـ١٥ دقيقة — عشان داتا
+       الوكلاء التانيين تتحمّل جديدة من غير ما البيلد بتاعي يتغيّر. */
+    return (v ? (a.pathname+'?v='+v) : a.pathname) + (t ? '&t='+t : '')
   }catch(e){ return null }
 }
 function withVer(u){
