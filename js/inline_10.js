@@ -1393,17 +1393,29 @@ function actorsIndex(cb){
 var AROW={}, AEID={}, AFX=null, AFXP=null, AFXQ=[], CATBY=null;
 /* ---------- crew/<id>.json: فيلموغرافيا خلف الكاميرا، سطر لكل دور (عبدالله، 19 Dec) ---------- */
 var CREW={}, CPEND=null, CQUEUE=[];
+var CNAMES=null, CNP=null, CNQ=[];
+function crewNames(cb){
+  if(CNAMES) return cb(CNAMES);
+  if(CNP){ CNQ.push(cb); return }
+  CNP=1;
+  fetch('crew_index_names.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ CNAMES=(j&&typeof j==='object')?j:{} }).catch(function(){ CNAMES={} }).then(function(){ var q=CNQ; CNQ=[]; for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} } });
+}
 function crewRows(key,cb){
   if(CREW[key]!==undefined) return cb(CREW[key]);
   actorsIndex(function(ix){
     var eid=AEID[key]||ix[key]||ix[key.replace(/\s+/g,'')];
     if(!eid){ for(var _k in ix){ if(_k.replace(/\s+/g,'')===key){ eid=ix[_k]; break } } }
-    if(!eid){ CREW[key]=null; return cb(null) }
+    if(!eid){ crewNames(function(cn){ var e2=cn[key]||cn[key.replace(/\s+/g,'')]; if(!e2){ CREW[key]=null; return cb(null) } AEID[key]=e2; crewFetch(e2,key,cb) }); return }
     AEID[key]=eid;
     fetch('crew/'+eid+'.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){
       CREW[key]=(j&&j.w instanceof Array)?j.w:null; cb(CREW[key]);
     }).catch(function(){ CREW[key]=null; cb(null) });
   });
+}
+function crewFetch(eid,key,cb){
+  fetch('crew/'+eid+'.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){
+    CREW[key]=(j&&j.w instanceof Array)?j.w:null; cb(CREW[key]);
+  }).catch(function(){ CREW[key]=null; cb(null) });
 }
 function actorForeign(cb){
   if(AFX) return cb(AFX);
