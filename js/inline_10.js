@@ -1390,7 +1390,7 @@ function actorsIndex(cb){
   var fire=function(){ var q=AIDXP||[]; AIDXP=null; for(var i=0;i<q.length;i++){ try{ q[i](AIDXM||{}) }catch(e){} } };
   fetch('actors_index.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ AIDXM=(j&&typeof j==='object')?j:{}; fire() }).catch(function(){ AIDXM={}; fire() });
 }
-var AROW={}, AEID={}, AFX=null, AFXP=null, AFXQ=[];
+var AROW={}, AEID={}, AFX=null, AFXP=null, AFXQ=[], CATBY=null;
 function actorForeign(cb){
   if(AFX) return cb(AFX);
   if(AFXP){ AFXQ.push(cb); return }
