@@ -1379,6 +1379,35 @@ function artxLoad(cb){
   if(ARTXDONE) return cb();
   fetch('artists_extra.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ ARTX=(j&&typeof j==='object'&&!(j instanceof Array))?j:{}; ARTXN=null; ARTXDONE=true; cb() }).catch(function(){ ARTX={}; ARTXN=null; ARTXDONE=true; cb() });
 }
+/* ---------- v21: الفيلموغرافيا الكاملة من actors/<id>.json (عبدالله، 19 Dec) ----------
+   actors_index.json: اسم الفنان (عربي/إنجليزي) → رقم إلسينما. actors/<id>.json فيه w =
+   [[العنوان, السنة, النوع, دور/عنوان عربي], ...] لكل عمل معروف للفنان، مش بس اللي في الكتالوج. */
+var AIDXM=null, AIDXP=null;
+function actorsIndex(cb){
+  if(AIDXM) return cb(AIDXM);
+  if(AIDXP){ AIDXP.push(cb); return }
+  AIDXP=[cb];
+  var fire=function(){ var q=AIDXP||[]; AIDXP=null; for(var i=0;i<q.length;i++){ try{ q[i](AIDXM||{}) }catch(e){} } };
+  fetch('actors_index.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ AIDXM=(j&&typeof j==='object')?j:{}; fire() }).catch(function(){ AIDXM={}; fire() });
+}
+var AROW={}, AEID={}, AFX=null, AFXP=null, AFXQ=[];
+function actorForeign(cb){
+  if(AFX) return cb(AFX);
+  if(AFXP){ AFXQ.push(cb); return }
+  AFXP=1;
+  fetch('actor_foreign.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ AFX=(j&&typeof j==='object')?j:{} }).catch(function(){ AFX={} }).then(function(){ var q=AFXQ; AFXQ=[]; for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} } });
+}
+function actorRows(key,cb){
+  if(AROW[key]!==undefined) return cb(AROW[key]);
+  actorsIndex(function(ix){
+    var eid=ix[key]||ix[key.replace(/\s+/g,'')];
+    if(!eid){ AROW[key]=null; return cb(null) }
+    AEID[key]=eid;
+    fetch('actors/'+eid+'.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){
+      AROW[key]=(j&&j.w instanceof Array)?j.w:null; cb(AROW[key]);
+    }).catch(function(){ AROW[key]=null; cb(null) });
+  });
+}
 var ARTXN=null;
 function artxNorm(){
   if(ARTXN) return ARTXN;
@@ -1489,6 +1518,33 @@ function pdraw(key){
     if(h2){ if(p2[1] && String(h2.role||'').indexOf(p2[1])<0) h2.role=(h2.role?h2.role+'، ':'')+p2[1]; continue }
     var n2={i:p2[0],t:wd.t,y:parseInt(wd.y,10)||0,m:(wd.k==='series'?'tv':'cinema'),role:p2[1]||''};
     seenW[p2[0]]=n2; allw.push(n2) }
+  /* ---- v21: أعمال actors/<id>.json — الفيلموغرافيا الكاملة (عربي + أجنبي) ----
+     RULE (عبدالله، 19 Dec): العمل اللي في الكتالوج العربي يظهر عربي ببوستره؛ اللي مش في
+     الكتالوج وليه مقابل أجنبي (actor_foreign) يظهر بالعنوان الأجنبي وبوستر الأجنبي ويفتح
+     صفحة العمل الأجنبي؛ والباقي سطر عنوان + سنة + نوع. مفيش تكرار بنفس العنوان والسنة. */
+  if(!CATBY){ CATBY={}; var _cf=(FD.film||[]).concat(FD.series||[]);
+    for(var _ci=0;_ci<_cf.length;_ci++){ var _cw=_cf[_ci], _ck=norm(_cw.t); if(_ck&&!CATBY[_ck]) CATBY[_ck]=_cw } }
+  var arowsL=AROW[key];
+  if(arowsL===undefined){ actorRows(key,function(){ try{ if(document.body.getAttribute('data-view')==='person') pdraw(key) }catch(e){} }) }
+  else if(arowsL && arowsL.length){
+    if(!AFX){ actorForeign(function(){ try{ if(document.body.getAttribute('data-view')==='person') pdraw(key) }catch(e){} }) }
+    var _fxl=(AFX&&AEID[key]&&AFX[AEID[key]])||[], _fmap={};
+    for(var _fi=0;_fi<_fxl.length;_fi++){ var _f=_fxl[_fi]; _fmap[norm(_f[1])+'|'+(parseInt(_f[2],10)||0)]=_f }
+    var _seenT={};
+    for(var _ai=0;_ai<allw.length;_ai++){ _seenT[norm(allw[_ai].t)+'|'+(parseInt(allw[_ai].y,10)||0)]=1 }
+    var ROLEW={ 'ضيف':1,'غناء':1,'التعليق الصوتي':1,'صوت':1,'ظهور خاص':1,'مشاركة':1,'أرشيف':1,'تعليق صوتي':1,'الراوي':1 };
+    for(var _ri=0;_ri<arowsL.length;_ri++){
+      var _r=arowsL[_ri], _t=String(_r[0]||'').trim(); if(!_t) continue;
+      var _y=parseInt(_r[1],10)||0, _kind=String(_r[2]||''), _alt=String(_r[3]||'').trim();
+      var _m=/مسرح/.test(_kind)?'theatre':(/مسلسل|سهرة|برنامج/.test(_kind)?'tv':'cinema');
+      var _c=CATBY[norm(_t)] || (_alt&&!ROLEW[_alt] ? CATBY[norm(_alt)] : null);
+      if(_c){ if(!seenW[_c.i]){ var _ne={i:_c.i,t:_c.t,y:parseInt(_c.y,10)||_y,m:amed(_c),u:_c.u||''}; seenW[_c.i]=_ne; allw.push(_ne) } continue }
+      var _tk=norm(_t)+'|'+_y; if(_seenT[_tk]) continue; _seenT[_tk]=1;
+      var _fx=_fmap[_tk];
+      if(_fx){ allw.push({i:_fx[0],t:_fx[1],y:parseInt(_fx[2],10)||_y,m:(_fx[3]==='series'?'tv':'cinema'),f:1,u:fxPosterURL(_fx[0])}) }
+      else allw.push({i:'',t:_t,y:_y,m:_m})
+    }
+  }
   /* RULE: the catalogue links a person by name, so two people who share a name end up on
      one page. When the artist's own dates contradict the works on the page we mark the page
      «اسم متكرر»; when most of the works predate the artist's birth the page carries two
