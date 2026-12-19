@@ -1530,7 +1530,16 @@ function pdraw(key){
      — الكتالوج بيضيف البوستر والمعرّف بس، ومفيش أعمال زيادة من مسار تاني. */
   var crewL=CREW[key];
   var stillHere=function(){ try{ return document.body.getAttribute('data-view')==='person' || (location.hash||'').indexOf(encodeURIComponent(key))>=0 }catch(e){ return false } };
-  if(crewL===undefined){ crewRows(key,function(){ try{ if(stillHere()) pdraw(key) }catch(e){} }) }
+  if(crewL===undefined){
+    /* RULE (عبدالله، 19 Dec): صفحة الفنان تستنى crew/<id>.json قبل أول رسم، وتوري «بيتحمّل»
+       بدل رسمة الممثل القديمة، وبعدها رسمة واحدة كاملة — مش رسمة أولى وبعدين تصحيح. */
+    host.innerHTML=h+'<div class="wempty" id="pwait">بيتحمّل…</div>';
+    var _wdone=0;
+    var _wgo=function(){ if(_wdone) return; _wdone=1; try{ if(stillHere()) pdraw(key) }catch(e){} };
+    crewRows(key,_wgo);
+    setTimeout(function(){ if(_wdone) return; if(CREW[key]===undefined) CREW[key]=null; _wgo() },9000);
+    return;
+  }
   var crewMode=!!(crewL && crewL.length);
   var actorMode=crewMode || !!(AROW[key] && AROW[key].length);
   var allw=(crewMode||actorMode)?[]:e.w.concat(more);
