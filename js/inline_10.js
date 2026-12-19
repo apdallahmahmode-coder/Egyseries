@@ -1538,8 +1538,10 @@ function pdraw(key){
     /* لسه مستنيين actor_foreign: مفيش دمج ولا أعمال في اللحظة دي */
   }
   else if(arowsL && arowsL.length){
-    var _fxl=(AFX&&AEID[key]&&AFX[AEID[key]])||[], _fmap={};
-    for(var _fi=0;_fi<_fxl.length;_fi++){ var _f=_fxl[_fi]; _fmap[norm(_f[1])+'|'+(parseInt(_f[2],10)||0)]=_f }
+    var _fxl=(AFX&&AEID[key]&&AFX[AEID[key]])||[], _fmap={}, _fyear={}, _fused={};
+    for(var _fi=0;_fi<_fxl.length;_fi++){ var _f=_fxl[_fi], _fy=parseInt(_f[2],10)||0;
+      _fmap[norm(_f[1])+'|'+_fy]=_f;
+      (_fyear[_fy]=_fyear[_fy]||[]).push(_f) }
     var _seenT={};
     for(var _ai=0;_ai<allw.length;_ai++){ _seenT[norm(allw[_ai].t)+'|'+(parseInt(allw[_ai].y,10)||0)]=1 }
     var ROLEW={ 'ضيف':1,'غناء':1,'التعليق الصوتي':1,'صوت':1,'ظهور خاص':1,'مشاركة':1,'أرشيف':1,'تعليق صوتي':1,'الراوي':1 };
@@ -1551,7 +1553,9 @@ function pdraw(key){
       if(_c){ if(!seenW[_c.i]){ var _ne={i:_c.i,t:_c.t,y:parseInt(_c.y,10)||_y,m:amed(_c),u:_c.u||''}; seenW[_c.i]=_ne; allw.push(_ne) } continue }
       var _tk=norm(_t)+'|'+_y; if(_seenT[_tk]) continue; _seenT[_tk]=1;
       var _fx=_fmap[_tk];
-      if(_fx){ allw.push({i:_fx[0],t:_fx[1],y:parseInt(_fx[2],10)||_y,m:(_fx[3]==='series'?'tv':'cinema'),f:1,u:fxPosterURL(_fx[0])}) }
+      /* لو العنوان مختلف بين المصدرين: نطابق بالسنة لو سنة واحدة عندها سطر أجنبي واحد بس */
+      if(!_fx && _fyear[_y] && _fyear[_y].length===1 && !_fused[_fyear[_y][0][0]]) _fx=_fyear[_y][0];
+      if(_fx){ _fused[_fx[0]]=1; allw.push({i:_fx[0],t:_fx[1],y:parseInt(_fx[2],10)||_y,m:(_fx[3]==='series'?'tv':'cinema'),f:1,u:fxPosterURL(_fx[0])}) }
       else allw.push({i:'',t:_t,y:_y,m:_m})
     }
   }
