@@ -1547,7 +1547,8 @@ function pdraw(key){
       var _qc=null; try{ if(_qid){ var _qw=wfind(_qid); _qc=(_qw&&(_qw.w||_qw))||null } }catch(e){}
       if(_qc && !_qc.i) _qc=null;
       var _qm=/مسرح/.test(_qk)?'theatre':(/مسلسل|سهرة|برنامج/.test(_qk)?'tv':'cinema');
-      var _qkey=_qid||('t:'+norm(_qt)+'|'+_qy);
+      /* سطر لكل دور: نفس العمل بدورين = سطرين، فالمفتاح لازم يشمل الدور */
+      var _qkey=(_qid||('t:'+norm(_qt)+'|'+_qy))+'|'+_qrole;
       if(seenW[_qkey]) continue;
       var _qe={i:_qc?_qc.i:'', t:_qc?_qc.t:_qt, y:_qc?(parseInt(_qc.y,10)||_qy):_qy,
                m:_qc?amed(_qc):_qm, role:_qrole, u:_qc?(_qc.u||''):''};
