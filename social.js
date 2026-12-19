@@ -123,7 +123,7 @@ function profMayPush() { return !!(S.user && !S.libIncomplete && (profOwner() ==
 const PHOTO_MAX = 40000;
 
 const PROF = { photo: null, av: 0, favs: { film: [], series: [], song: [] } };
-const S = { au: null, db: null, user: null, nick: "", pub: null, err: "", msg: "", busy: false, delAsk: false, gone: false, libLoaded: false };
+const S = { au: null, db: null, user: null, nick: "", pub: null, err: "", msg: "", busy: false, delAsk: false, gone: false, libLoaded: false, libServer: false };
 window.S = S;
 const WIPED = "cz_wiped";
 
@@ -747,6 +747,7 @@ async function onUser(u) {
   if (!u) { S.pubEnsuredUid = ""; S.profReady = false; }
   S.user = u || null;
   S.libLoaded = false;
+  S.libServer = false;
   S.libPullComplete = null;
   S._gateAt = 0;
   if (!u) {
@@ -882,7 +883,7 @@ async function onUser(u) {
   if (_srvLib) {
     if (!_mine) libWipeLocal();
     libSetOwner(S.user.uid);
-    try { applyLibMap(d.lib); S.libLoaded = true; try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {} try { if (typeof window.libRender === "function") window.libRender() } catch (e) {} try { czFavRender() } catch (e) {} } catch (e) {}
+    try { applyLibMap(d.lib); S.libServer = true; S.libLoaded = true; try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {} try { if (typeof window.libRender === "function") window.libRender() } catch (e) {} try { czFavRender() } catch (e) {} } catch (e) {}
   } else if (libHasData() && _own && _own !== "local" && !_mine) {
     libWipeLocal(); libSetOwner(S.user.uid); S.libOther = true;
   } else {
@@ -930,6 +931,7 @@ async function onUser(u) {
     if (S.libPullComplete === false) {
       S.libIncomplete = true;
       try { window.czApplyRemote(map) } catch (e) {}
+      S.libServer = true;
       S.libLoaded = true;
       try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {}
       renderAcct(); profRender();
@@ -937,6 +939,7 @@ async function onUser(u) {
     }
     if (map) {
       try { window.czApplyRemote(map); } catch (e) {}
+      S.libServer = true;
       S.libLoaded = true;
       /* هجرة لمرة واحدة: بعد السحب القديم بنكتب المكتبة كلها في المستند، فالفتحات الجاية
          بتقرا مستند واحد بس. */
@@ -3352,7 +3355,9 @@ window.czSocial = {
   libOwner: libOwner, libSetOwner: libSetOwner, libHasData: libHasData, libWipeLocal: libWipeLocal,
   profOwner: profOwner, profSetOwner: profSetOwner, profMayPush: profMayPush,
   watchedGate,
-  libReady: () => !!S.libLoaded,
+  /* RULE (١٩ ديسمبر، بلاغ «١١ ثم ١٣»): الأرقام ما تظهرش من الكاش — لازم مكتبة السيرفر تكون
+     وصلت في الجلسة دي. libLoaded لوحده كان بيتحقق من مستند المستخدم قبل السحب فالكاش بيعدّي. */
+  libReady: () => !!(S.libLoaded && S.libServer),
   authState: () => S.auth
 };
 /* RULE (b655، قرار عبدالله ١٧ ديسمبر): تسريع التعافي — كان الـSDK بيتحمّل عند الطلب (٢٫١٧ ثانية)
