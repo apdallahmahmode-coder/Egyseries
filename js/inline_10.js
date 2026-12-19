@@ -1563,9 +1563,10 @@ function pdraw(key){
       crewRows(key,function(v){ if(v&&v.length){ CREW[key]=v; _wgo() } else { CREW[key]=null; _wgo() } }) };
     crewRows(key,function(v){ if(v&&v.length) return _wgo(); setTimeout(_retry,350) });
     /* حاجز أول: ٥ ثواني — جرّب تاني (وقتها تكون ملفات الإقلاع خلصت) وبعدها ارسم */
-    setTimeout(function(){ if(_wdone) return; _retry() },5000);
+    setTimeout(function(){ if(_wdone) return; _retry() },4000);
+    setTimeout(function(){ if(_wdone) return; _retry() },8000);
     /* حاجز أخير: ١٢ ثانية — ارسم صفحة الممثل زي الأول مهما حصل، مفيش «بيتحمّل» للأبد */
-    setTimeout(function(){ if(_wdone) return; if(CREW[key]===undefined) CREW[key]=null; _wgo() },12000);
+    setTimeout(function(){ if(_wdone) return; if(CREW[key]===undefined) CREW[key]=null; _wgo() },14000);
     return;
   }
   var crewMode=!!(crewL && crewL.length);
@@ -1750,6 +1751,9 @@ function artIdLoad(cb){
 function artIdOf(key){ return (ARTIDM&&ARTIDM[key])?String(ARTIDM[key]):'' }
 function artNameOf(id){ return (ARTIDR&&ARTIDR[String(id)])?ARTIDR[String(id)]:'' }
 try{ setTimeout(function(){ artIdLoad() }, 1500) }catch(e){}
+/* RULE (عبدالله، 19 Dec): فهرس أسماء الـcrew يتسخّن من بدري عشان صفحة الفنان
+   تلاقيه جاهز، بدل ما أول طلب يضيع وقت الإقلاع. */
+try{ setTimeout(function(){ try{ crewNames(function(){}) }catch(e){} }, 900) }catch(e){}
 function popen(name,push){
   var key=pnorm(name).replace(/\s+/g,'');
   var v=document.body.getAttribute('data-view');
