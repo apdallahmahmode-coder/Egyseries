@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:08:10+02:00",
+ "updated_at": "2026-12-19T16:28:00+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -1339,7 +1339,7 @@
    "d": "2026-12-17",
    "captured_at": "2026-12-18T15:07:10+02:00",
    "source": "cinema-track.com",
-   "status": "captured_not_published",
+   "status": "published",
    "total": 3214932,
    "tickets": 20989,
    "films": 5,
@@ -1398,6 +1398,73 @@
      "total": 4831304,
      "st": "Now Playing",
      "fetched": "2026-12-18T15:07:10+02:00"
+    }
+   ],
+   "corroboration": "Masr Times 792311 (2026-12-18 16:36): all five daily takes exactly (Hadoota 2,313,593, Leila 490,890, Matloub 196,767, Wala Kan 182,954, Crybto 30,728), day total 3,214,932, 20,989 tickets, and Hadoota 215,607,409 / Leila 20,097,408 / Matloub 83,154,530 cumulatives - matches the tracker. Wala Kan and Crybto cumulatives were tracker-only. Rejected: sa24.co (Film Yard series, Hadoota 2,324,972 / 219.9m); mobtada 1679735, youm7 7658860 and washwasha 514849 print 16 December's figures as 217.6m."
+  },
+  {
+   "d": "2026-12-18",
+   "captured_at": "2026-12-19T16:27:00+02:00",
+   "source": "cinema-track.com",
+   "status": "captured_not_published",
+   "total": 4158394,
+   "tickets": 27483,
+   "films": 5,
+   "rows": [
+    {
+     "d": "2026-12-18",
+     "f": "hadoota",
+     "rev": 3063034,
+     "tix": 20133,
+     "cin": 74,
+     "vs": -47.6,
+     "total": 218670443,
+     "st": "Now Playing",
+     "fetched": "2026-12-19T16:27:00+02:00"
+    },
+    {
+     "d": "2026-12-18",
+     "f": "leila-bazet-khalis",
+     "rev": 571618,
+     "tix": 3732,
+     "cin": 58,
+     "vs": -47.3,
+     "total": 20669026,
+     "st": "Now Playing",
+     "fetched": "2026-12-19T16:27:00+02:00"
+    },
+    {
+     "d": "2026-12-18",
+     "f": "matloub-aaeleyan",
+     "rev": 256347,
+     "tix": 1796,
+     "cin": 37,
+     "vs": -36.6,
+     "total": 83410877,
+     "st": "Now Playing",
+     "fetched": "2026-12-19T16:27:00+02:00"
+    },
+    {
+     "d": "2026-12-18",
+     "f": "wala-kan-ala-el-bal",
+     "rev": 230522,
+     "tix": 1613,
+     "cin": 37,
+     "vs": -42.1,
+     "total": 48702755,
+     "st": "Now Playing",
+     "fetched": "2026-12-19T16:27:00+02:00"
+    },
+    {
+     "d": "2026-12-18",
+     "f": "crybto",
+     "rev": 36873,
+     "tix": 209,
+     "cin": 3,
+     "vs": -72.8,
+     "total": 4868177,
+     "st": "Now Playing",
+     "fetched": "2026-12-19T16:27:00+02:00"
     }
    ]
   }
