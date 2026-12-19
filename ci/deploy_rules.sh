@@ -6,7 +6,9 @@ curl -sSL -o r.rules https://raw.githubusercontent.com/apdallahmahmode-coder/Egy
 echo "bytes=$(wc -c < r.rules)"
 jq -Rs '{source:{files:[{name:"firestore.rules",content:.}]}}' r.rules > b.json
 TOK=$(gcloud auth print-access-token)
+REL=$(curl -s -H "Authorization: Bearer $TOK" https://firebaserules.googleapis.com/v1/projects/cinemazika/releases | jq -r '.releases[0].name')
+echo "REL=$REL"
 RS=$(curl -s -X POST -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" -d @b.json https://firebaserules.googleapis.com/v1/projects/cinemazika/rulesets | jq -r .name)
 echo "RULESET=$RS"
-curl -s -X PATCH -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" -d "{\"name\":\"projects/cinemazika/releases/cloud.firestore\",\"rulesetName\":\"$RS\"}" "https://firebaserules.googleapis.com/v1/projects/cinemazika/releases/cloud.firestore?updateMask=rulesetName" | head -c 500
+curl -s -X PATCH -H "Authorization: Bearer $TOK" -H "Content-Type: application/json" -d "{\"name\":\"$REL\",\"rulesetName\":\"$RS\"}" "https://firebaserules.googleapis.com/v1/$REL?updateMask=rulesetName" | head -c 600
 echo
