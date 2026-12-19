@@ -2831,7 +2831,23 @@ function czFavShelves() {
     if (!filled) {
       /* RULE (مراجعة): «فاضي» مش زي «بيتحمّل». لو فيه مفضلات في المكتبة بس الكتالوج
          لسه ماجاش، بنقول بيتحمّل مش «لسه مفيش أعمال» — وبعد ١٢ ثانية بنقول إننا مش قادرين. */
-      const pending = arr.length > 0;
+      /* RULE (١٩ ديسمبر، بلاغ QA على بيلد ٠٣٥٠): «لسه مفيش أعمال هنا» كانت بتطلع وفي المكتبة
+         مفضلة فعلًا، والرف مايعيدش المحاولة أبدًا — لأن شرط الانتظار كان بيتحسب من القايمة
+         بعد الفلترة بالنوع (اللي بتكون فاضية لحد ما الكتالوج يوصل)، مش من المخزن نفسه.
+         بقى الشرط على المخزن: أي سجل عنده l يخلي الرف «بيتحمّل» ويعيد المحاولة لحد ما
+         الكتالوج يوصّل نوعه، ولو ماجاش بيقول الحقيقة بدل ما يقول «مفيش أعمال». */
+      /* «مش محلول» = سجل مفضلة لسه نوعه مش معروف (الكتالوج ماجاش). السجل اللي نوعه معروف
+         ومش من القسم ده مش بيخلي الرف يستنى — عشان قسم فاضي فعلًا مايفضلش يقول «بيتحمّل». */
+      const unresolved = (function () {
+        const _st = favStoreGet(); let _n = 0;
+        for (const _id in _st) {
+          if (!_st[_id] || !_st[_id].l) continue;
+          let _k = null; try { _k = favKindOf(_id) } catch (e) { _k = null }
+          if (!_k) _n++;
+        }
+        return _n;
+      })();
+      const pending = arr.length > 0 || unresolved > 0;
       const stuck = pending && czFavRender._n >= 10;
       h += '<div class="fvs"><div class="fvh"><div class="fvt">' + FAVTITLE[k] + '</div><div class="fvc"></div></div>'
          + (pending
@@ -3111,6 +3127,11 @@ document.addEventListener("click", function (e) {
       if (b.getAttribute("data-favid") === id) b.classList.toggle("on", r.on);
     });
     czFavRender();
+    /* RULE (١٩ ديسمبر، بلاغ QA على بيلد ٠٣٥٠): القلب من صفحة العمل كان بيحدّث الرفوف بس،
+       وأرقام «حسابي» (تایل المفضلة) تفضل قديمة لحد ما الصفحة تتعاد. بنعيد رسم المكتبة
+       والأرقام هنا كمان، بنفس ترتيب مسار الإزالة بـ× تحت. */
+    try { if (typeof window.libRender === "function") window.libRender(); } catch (e) {}
+    try { if (typeof window.paintAllQA === "function") window.paintAllQA(); } catch (e) {}
     return;
   }
   if ((c = t.closest("[data-favrm]"))) {
