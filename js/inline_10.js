@@ -1391,6 +1391,20 @@ function actorsIndex(cb){
   fetch('actors_index.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ AIDXM=(j&&typeof j==='object')?j:{}; fire() }).catch(function(){ AIDXM={}; fire() });
 }
 var AROW={}, AEID={}, AFX=null, AFXP=null, AFXQ=[], CATBY=null;
+/* ---------- crew/<id>.json: فيلموغرافيا خلف الكاميرا، سطر لكل دور (عبدالله، 19 Dec) ---------- */
+var CREW={}, CPEND=null, CQUEUE=[];
+function crewRows(key,cb){
+  if(CREW[key]!==undefined) return cb(CREW[key]);
+  actorsIndex(function(ix){
+    var eid=AEID[key]||ix[key]||ix[key.replace(/\s+/g,'')];
+    if(!eid){ for(var _k in ix){ if(_k.replace(/\s+/g,'')===key){ eid=ix[_k]; break } } }
+    if(!eid){ CREW[key]=null; return cb(null) }
+    AEID[key]=eid;
+    fetch('crew/'+eid+'.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){
+      CREW[key]=(j&&j.w instanceof Array)?j.w:null; cb(CREW[key]);
+    }).catch(function(){ CREW[key]=null; cb(null) });
+  });
+}
 function actorForeign(cb){
   if(AFX) return cb(AFX);
   if(AFXP){ AFXQ.push(cb); return }
@@ -1502,8 +1516,11 @@ function pdraw(key){
   if(x&&x.birth){ var bm=String(x.birth).match(/^(\d{4})/); if(bm) by=parseInt(bm[1],10) }
   /* RULE (عبدالله، 19 Dec): لو الفنان عنده actors/<id>.json، هو المصدر الوحيد للفيلموغرافيا
      — الكتالوج بيضيف البوستر والمعرّف بس، ومفيش أعمال زيادة من مسار تاني. */
-  var actorMode=!!(AROW[key] && AROW[key].length);
-  var allw=actorMode?[]:e.w.concat(more);
+  var crewL=CREW[key];
+  if(crewL===undefined){ crewRows(key,function(){ try{ if(document.body.getAttribute('data-view')==='person') pdraw(key) }catch(e){} }) }
+  var crewMode=!!(crewL && crewL.length);
+  var actorMode=crewMode || !!(AROW[key] && AROW[key].length);
+  var allw=(crewMode||actorMode)?[]:e.w.concat(more);
   /* RULE: extra credits come from artists_extra[key].w = [[title,year,kind,role,workId],...]
      and never from the cast line of a work. A credit whose work is already in the
      cast-derived list is skipped, so nobody sees the same work twice. */
@@ -1522,6 +1539,21 @@ function pdraw(key){
     if(h2){ if(p2[1] && String(h2.role||'').indexOf(p2[1])<0) h2.role=(h2.role?h2.role+'، ':'')+p2[1]; continue }
     var n2={i:p2[0],t:wd.t,y:parseInt(wd.y,10)||0,m:(wd.k==='series'?'tv':'cinema'),role:p2[1]||''};
     seenW[p2[0]]=n2; allw.push(n2) }
+  /* ---- crew/<id>.json: كل سطر دور، والمعرّف بيربطه بالكتالوج ---- */
+  if(crewMode){
+    for(var _qi=0;_qi<crewL.length;_qi++){
+      var _qr=crewL[_qi], _qt=String(_qr[0]||'').trim(); if(!_qt) continue;
+      var _qy=parseInt(_qr[1],10)||0, _qk=String(_qr[2]||''), _qrole=String(_qr[3]||'').trim(), _qid=String(_qr[4]||'');
+      var _qc=null; try{ if(_qid){ var _qw=wfind(_qid); _qc=(_qw&&(_qw.w||_qw))||null } }catch(e){}
+      if(_qc && !_qc.i) _qc=null;
+      var _qm=/مسرح/.test(_qk)?'theatre':(/مسلسل|سهرة|برنامج/.test(_qk)?'tv':'cinema');
+      var _qkey=_qid||('t:'+norm(_qt)+'|'+_qy);
+      if(seenW[_qkey]) continue;
+      var _qe={i:_qc?_qc.i:'', t:_qc?_qc.t:_qt, y:_qc?(parseInt(_qc.y,10)||_qy):_qy,
+               m:_qc?amed(_qc):_qm, role:_qrole, u:_qc?(_qc.u||''):''};
+      seenW[_qkey]=_qe; allw.push(_qe);
+    }
+  }
   /* ---- v21: أعمال actors/<id>.json — الفيلموغرافيا الكاملة (عربي + أجنبي) ----
      RULE (عبدالله، 19 Dec): العمل اللي في الكتالوج العربي يظهر عربي ببوستره؛ اللي مش في
      الكتالوج وليه مقابل أجنبي (actor_foreign) يظهر بالعنوان الأجنبي وبوستر الأجنبي ويفتح
@@ -1617,11 +1649,24 @@ function pdraw(key){
     if(/تصوير/.test(r)) return 'تصوير';
     if(/مونتاج|مونتير/.test(r)) return 'مونتاج';
     if(/موسيق|ألحان|الحان|ملحن/.test(r)) return 'موسيقى';
+    if(/تمثيل|ممثل/.test(r)) return 'تمثيل';
+    if(/صوت/.test(r)) return 'صوت';
+    if(/ديكور/.test(r)) return 'ديكور';
+    if(/كاستينج|اختيار ممثلين/.test(r)) return 'كاستينج';
+    if(/ماكياج|مكياج/.test(r)) return 'ماكياج';
+    if(/معمل/.test(r)) return 'معمل';
+    if(/توزيع/.test(r)) return 'توزيع';
+    if(/ملابس/.test(r)) return 'ملابس';
+    if(/جرافيك|غرافيك/.test(r)) return 'جرافيكس';
+    if(/فوتوغراف|صور فوتوغرافية/.test(r)) return 'فوتوغرافيا';
+    if(/دوبلاج|دبلجة/.test(r)) return 'دوبلاج';
+    if(/مجازف/.test(r)) return 'مجازفة';
+    if(/علاقات عامة/.test(r)) return 'علاقات عامة';
     return 'أعمال أخرى';
   }
   cw.sort(abyYear);
   if(cw.length){
-    var AORDER=['إخراج','إنتاج','تأليف','تصوير','مونتاج','موسيقى','أعمال أخرى'], AG={};
+    var AORDER=['إخراج','إنتاج','تأليف','تمثيل','تصوير','مونتاج','موسيقى','صوت','ديكور','كاستينج','ماكياج','معمل','توزيع','ملابس','جرافيكس','فوتوغرافيا','دوبلاج','مجازفة','علاقات عامة','أعمال أخرى'], AG={};
     for(var _gi=0;_gi<cw.length;_gi++){ var _gr=arole(cw[_gi].role); (AG[_gr]=AG[_gr]||[]).push(cw[_gi]) }
     for(var _oi=0;_oi<AORDER.length;_oi++){ var _gn=AORDER[_oi], _gl=AG[_gn];
       if(!_gl||!_gl.length) continue;
