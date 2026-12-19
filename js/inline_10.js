@@ -1402,36 +1402,33 @@ function crewNames(cb){
 }
 /* RULE (عبدالله، 19 Dec): الفيلموغرافيا لازم تظهر دايمًا — طلب واحد مكرر مش اتنين،
    ومحاولة تانية لو الشبكة زلّت، ومفيش تخزين لنتيجة فاشلة على إنها «مفيش ملف». */
-var CREWQ={}, CREWTRY={};
+/* RULE (عبدالله، 19 Dec): الفيلموغرافيا لازم تظهر دايمًا — مسار واحد مباشر من غير
+   طابور مشترك (الطابور كان ممكن يعلّق للأبد)، ومحاولة تانية لو الشبكة زلّت،
+   وحاجز زمني ٧ ثواني عشان الصفحة ماتفضلش «بيتحمّل» على نت بطيء. */
 function crewRows(key,cb){
   if(CREW[key]!==undefined && CREW[key]!==null) return cb(CREW[key]);
-  if(CREWQ[key]){ CREWQ[key].push(cb); return }
-  CREWQ[key]=[cb];
-  var fin=function(v){ CREW[key]=v; var q=CREWQ[key]||[]; delete CREWQ[key]; for(var i=0;i<q.length;i++){ try{ q[i](v) }catch(e){} } };
-  var byId=function(eid){
+  var done=0;
+  var fin=function(v){ if(done) return; done=1; CREW[key]=v; try{ cb(v) }catch(e){} };
+  var byId=function(eid,tries){
     if(!eid) return fin(null);
     AEID[key]=eid;
-    fetch('crew/'+eid+'.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){
+    fetch('crew/'+eid+'.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){
       if(j&&j.w instanceof Array) return fin(j.w);
-      throw 0;
-    }).catch(function(){
-      var n=(CREWTRY[key]||0)+1; CREWTRY[key]=n;
-      if(n>2) return fin(null);
-      setTimeout(function(){ byId(eid) },450);
-    });
+      fin(null);
+    }).catch(function(){ if((tries||0)<1) return setTimeout(function(){ byId(eid,(tries||0)+1) },450); fin(null) });
   };
-  var byNames=function(){
+  try{
     crewNames(function(cn){
       var e2=cn&&(cn[key]||cn[key.replace(/\s+/g,'')]);
-      if(e2) return byId(e2);
+      if(e2) return byId(e2,0);
       actorsIndex(function(ix){
         var eid=AEID[key]||ix[key]||ix[key.replace(/\s+/g,'')];
         if(!eid){ for(var _k in ix){ if(_k.replace(/\s+/g,'')===key){ eid=ix[_k]; break } } }
-        byId(eid);
+        byId(eid,0);
       });
     });
-  };
-  byNames();
+  }catch(e){ fin(null) }
+  setTimeout(function(){ if(!done) fin(null) },7000);
 }
 function crewFetch(eid,key,cb){
   fetch('crew/'+eid+'.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){
