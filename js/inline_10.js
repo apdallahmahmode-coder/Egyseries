@@ -1418,6 +1418,8 @@ function crewRows(key,cb){
     }).catch(function(){ if((tries||0)<1) return setTimeout(function(){ byId(eid,(tries||0)+1) },450); fin(null) });
   };
   try{
+    var _ax=null; try{ _ax=(typeof axrec==='function')?axrec(key):null }catch(e){}
+    if(_ax && _ax.eid){ byId(String(_ax.eid),0); setTimeout(function(){ if(!done) fin(null) },7000); return }
     crewNames(function(cn){
       var e2=cn&&(cn[key]||cn[key.replace(/\s+/g,'')]);
       if(e2) return byId(e2,0);
@@ -1529,7 +1531,10 @@ var PMG={}, PCWL=0, PCWQ=[], PCWD={};
 function pcload(cb){ if(window.PCW){cb&&cb();return} if(cb) PCWQ.push(cb); if(PCWL){return} PCWL=1;
   fetch('pcrew.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){ window.PCW=j||{} }).catch(function(){ window.PCW={} }).then(function(){ var q=PCWQ; PCWQ=[]; for(var qi=0;qi<q.length;qi++){ try{ q[qi]() }catch(e){} } }) }
 function pdraw(key){
-  var ix=aidx(), e=ix[key], host=document.getElementById('personView');   if(!e){ var an0=artxNorm()[key]; if(an0 && ((an0.bio&&String(an0.bio).trim()) || (an0.w&&an0.w.length))){ e={n:String(an0.name||key),w:[]} } }
+  var ix=aidx(), e=ix[key], host=document.getElementById('personView');
+  /* RULE (عبدالله، 19 Dec): كل واحد خلف الكاميرا ليه ملف crew لازم صفحته تفتح،
+     حتى لو اسمه مش في سطور التمثيل — الريكورد في artists_extra بيحمل الاسم والـid. */
+  if(!e){ var an0=artxNorm()[key]; if(an0 && (an0.n || an0.crew || (an0.bio&&String(an0.bio).trim()) || (an0.w&&an0.w.length))){ e={n:String(an0.n||an0.name||key),w:[]} } }
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
   if(!e){ host.innerHTML=h+'<div class="wempty">مش لاقيين الفنان ده.</div>'; go('person'); return }
   var x=axrec(key), mt=ameta(x), bio=(x&&x.bio)?String(x.bio).trim():'';
@@ -1920,10 +1925,22 @@ function fxpLoad(){
       .catch(function(){ FXPST={} })
       .then(function(){ var q=FXPSTL||[]; FXPSTL=0; for(var i=0;i<q.length;i++) try{ q[i]() }catch(e){} });
   }
+  var PPL_ARTX=-1;
   function pplBuild(){
-    if(PPL) return PPL;
-    PPL=[];
+    var _an=0; try{ for(var _k0 in ARTX) _an++ }catch(e){}
+    if(PPL && PPL_ARTX===_an) return PPL;
+    PPL_ARTX=_an; PPL=[];
     try{ var ix=aidx(); for(var k in ix){ if(!ix.hasOwnProperty(k)) continue; var e=ix[k]; PPL.push({n:e.n,k:k,c:(e.w||[]).length,t:'a'}) } }catch(e){}
+    /* RULE (عبدالله، 19 Dec): اللي خلف الكاميرا لازم يطلع في البحث — ريكورداتهم
+       في artists_extra (crew:1) بتتضاف لقائمة الأشخاص حتى لو مش في سطور التمثيل. */
+    try{
+      if(ARTXDONE){ var seen0={};
+        for(var k1 in ARTX){ if(!ARTX.hasOwnProperty(k1)) continue; var z1=ARTX[k1];
+          if(!z1||!z1.crew||!z1.n) continue;
+          if(ix[k1]) continue;
+          if(seen0[k1]) continue; seen0[k1]=1;
+          PPL.push({n:String(z1.n),k:k1,c:0,t:'a'}) } }
+    }catch(e){}
     try{ if(PSL) for(var i=0;i<PSL.length;i++){ var r=PSL[i]; if(!r||!r[0]) continue; PPL.push({n:r[0],q:r[1],c:r[2]||0,t:'f'}) } }catch(e){}
     return PPL;
   }
