@@ -2296,7 +2296,9 @@ function fxperson(id,push){
   go('person'); window.scrollTo(0,0);
   if(push!==false){ try{ history.pushState({fxp:id,d:(navState().d||0)+1},'','#/fxp/'+encodeURIComponent(id)) }catch(e){} }
   if(!AWD){ awload(function(){ try{ if(document.body.getAttribute('data-view')==='person') fxperson(id,false) }catch(e){} }) }
-  fpxLoad(function(){ fxposterLoad(function(){
+  /* RULE (عبدالله، 19 Dec): البوستر بييجي من صف العمل في foreign/index.json، فلازم
+     الفهرس يكون محمّل قبل رسم الشبكة — وإلا كل الأعمال تطلع كروت حروف. */
+  fxload(function(){ fpxLoad(function(){ fxposterLoad(function(){
     fxshard('p',id,function(p){
       var x=fpxRec(id), head='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
       if(!p && !x){ host.innerHTML=head+'<div class="wempty">مش لاقيين الفنان ده.</div>'; return }
@@ -2330,7 +2332,7 @@ function fxperson(id,push){
       if(!shown) h+='<div class="agrp"><div class="wempty">مفيش أعمال مسجّلة للفنان ده.</div></div>';
       host.innerHTML=h;
     });
-  }) });
+  }) }) });
 }
 
 /* ---- home rail ---- */
