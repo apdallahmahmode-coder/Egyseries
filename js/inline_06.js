@@ -912,6 +912,17 @@ function fapply(){
      فيه نتايج بنفس الكلمة — بدل ما نقول للمستخدم إن العمل مش موجود. */
   if(fq && fq.length>=3 && fmode==='all' && !flist.length){
     var _anHit=false,_fxHit=false,_i,_af,_ff;
+    /* فهارس الأنمي/الأجنبي بتتحمّل عند الطلب — لو لسه ماجتش بنطلبها ونعيد المحاولة مرة واحدة
+       (العلامة __czFbT بتمنع أي لوب لو التحميل فشل). */
+    try{
+      var _fbKey=String(fq);
+      if(window.__czFbT!==_fbKey){
+        var _need=false;
+        if(!(window.AN&&AN.idx)&&typeof anload==='function'){ _need=true; try{ anload(function(){ try{ fapply() }catch(e){} }) }catch(e){} }
+        if(!(window.FX&&FX.idx)&&typeof fxload==='function'){ _need=true; try{ fxload(function(){ try{ fapply() }catch(e){} }) }catch(e){} }
+        if(_need){ window.__czFbT=_fbKey; return }
+      }
+    }catch(e){}
     try{
       _af=(window.AN&&AN.idx&&AN.idx.films)||[];
       for(_i=0;_i<_af.length;_i++){ if(norm(String(_af[_i][1]||'')+' '+String(_af[_i][7]||'')).indexOf(fq)>=0){ _anHit=true; break } }
