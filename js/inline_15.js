@@ -55,8 +55,9 @@
     fetch('crew_index.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){
       /* RULE (مراجعة): سجل واحد لكل اسم — كان فيه صفّين لنفس المخرج (٧ أعمال / ١ عمل). */
       var mm={},oo=[]; (j||[]).forEach(function(c){ var k=N(c.n||''); if(!k) return;
-        if(!mm[k]){ mm[k]={n:c.n,i:c.i||c.n,r:c.r||'',w:(c.w||[]).slice()}; oo.push(mm[k]) }
-        else { mm[k].w=mm[k].w.concat(c.w||[]); if(!mm[k].r&&c.r) mm[k].r=c.r } });
+        var cc=c.c||(c.w||[]).length;
+        if(!mm[k]){ mm[k]={n:c.n,i:c.i||c.n,r:c.r||'',c:cc}; oo.push(mm[k]) }
+        else { mm[k].c=Math.max(mm[k].c||0,cc); if(!mm[k].r&&c.r) mm[k].r=c.r } });
       G.crew=oo; if(G.open) run() }).catch(function(){ G.crew=[] });
   }
   function rw(x){
@@ -123,7 +124,7 @@
   function ra(x){ return '<div class="grow" data-art="'+E(x.i)+'"><span class="gth">📄</span><span class="gtx"><b>'+E(x.t||'')+'</b><i>'+E(x.d||'')+'</i></span></div>' }
   function rl(x){ return '<div class="grow" data-list="'+E(x.id)+'"><span class="gth">≡</span><span class="gtx"><b>'+E(x.t||'')+'</b><i>'+E((((x.items||[]).length))+' عمل')+'</i></span></div>' }
   function rcast(x){ return '<div class="grow" data-gcast="'+E(x.n)+'"><span class="gth rd">'+(x.n||'?').charAt(0)+'</span><span class="gtx"><b>'+E(x.n)+'</b><i>'+x.c+' عمل</i></span></div>' }
-  function rc(x){ return '<div class="grow" data-gcrew="'+E(x.i||x.n)+'"><span class="gth rd">'+(x.n||'?').charAt(0)+'</span><span class="gtx"><b>'+E(x.n)+'</b><i>'+E((x.r?x.r+' · ':'')+(x.w||[]).length+' عمل')+'</i></span></div><div class="gwlist" id="gwl_'+E(x.i||x.n)+'"></div>' }
+  function rc(x){ var _c=x.c||(x.w||[]).length; return '<div class="grow" data-gcrew="'+E(x.i||x.n)+'"><span class="gth rd">'+(x.n||'?').charAt(0)+'</span><span class="gtx"><b>'+E(x.n)+'</b><i>'+E((x.r?x.r+' · ':'')+_c+' عمل')+'</i></span></div><div class="gwlist" id="gwl_'+E(x.i||x.n)+'"></div>' }
   /* RULE (مراجعة): عنوان لاتيني برقم عربي-هندي ملزوق («Vol.١») بيتظبط لـ«Vol. 1» */
   function czLatT(t){ var v=String(t||'');
     var ar=(v.match(/[\u0600-\u06FF]/g)||[]).length, la=(v.match(/[A-Za-z]/g)||[]).length;
@@ -240,8 +241,15 @@
     var box=el('gwl_'+((c.i||c.n)));
     if(!box) return;
     if(box.innerHTML){ box.innerHTML=''; return }
-    var h=''; for(var j=0;j<c.w.length && j<40;j++){ var w=G.byId[c.w[j]]; if(w) h+=rw(w) }
-    box.innerHTML=h||'<div class="gempty">مفيش أعمال مربوطة بالمخرج ده في الكتالوج.</div>';
+    var render=function(ids){ var h=''; for(var j=0;j<ids.length && j<40;j++){ var w=G.byId[ids[j]]; if(w) h+=rw(w) }
+      box.innerHTML=h||'<div class="gempty">مفيش أعمال مربوطة بالمخرج ده في الكتالوج.</div>' };
+    if(c.w && c.w.length) return render(c.w);
+    /* RULE (عبدالله، 19 Dec): الفهرس بقى خفيف (عدد الأعمال بس) — الأعمال نفسها
+       بتتجاب من ملف الـcrew وقت الفتح، عشان تحميل البحث مايكبرش. */
+    box.innerHTML='<div class="gempty">بيتحمّل…</div>';
+    fetch('crew/'+(c.i||'')+'.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){
+      var ids=((j&&j.w)||[]).map(function(x){ return x&&x[4] }).filter(Boolean); render(ids);
+    }).catch(function(){ box.innerHTML='<div class="gempty">مفيش أعمال مربوطة بالمخرج ده في الكتالوج.</div>' });
   }
   document.addEventListener('click',function(e){
     /* RULE (١٥ ديسمبر): `data-gfx` (نتايج الأجنبي) كانت ناقصة من قايمة الـclosest، فالفرع اللي
