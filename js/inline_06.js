@@ -906,6 +906,23 @@ function fapply(){
   if(fdec){ flist=flist.filter(function(x){ var n=fnum(x.y); return n!==null && n>=fdec && n<fdec+10 }) }
   if(fdur && RT){ flist=flist.filter(function(x){ return durok(rtmin(x.i)) }) }
   if(window.BWF && BWF.length){ flist=flist.filter(function(x){ return BWF.indexOf(x.i)>=0 }) }
+  /* RULE (١٩ ديسمبر، من جولة عبدالله): البحث في «أعمال» كان بيبص على الكتالوج المصري بس،
+     فأي اسم لاتيني (SPY×FAMILY، Band of Brothers) كان بيرجّع «مفيش نتائج» مع إن العمل موجود
+     في الأنمي أو الأجنبي. لو مفيش نتيجة مصرية والاسم ٣ حروف أو أكتر، بنحوّل على القسم اللي
+     فيه نتايج بنفس الكلمة — بدل ما نقول للمستخدم إن العمل مش موجود. */
+  if(fq && fq.length>=3 && fmode==='all' && !flist.length){
+    var _anHit=false,_fxHit=false,_i,_af,_ff;
+    try{
+      _af=(window.AN&&AN.idx&&AN.idx.films)||[];
+      for(_i=0;_i<_af.length;_i++){ if(norm(String(_af[_i][1]||'')+' '+String(_af[_i][7]||'')).indexOf(fq)>=0){ _anHit=true; break } }
+    }catch(e){}
+    if(_anHit){ try{ AN.q=String(fq); if(typeof anopen==='function'){ anopen(true); return } }catch(e){} }
+    try{
+      _ff=(window.FX&&FX.idx&&FX.idx.films)||[];
+      for(_i=0;_i<_ff.length;_i++){ if(norm(String(_ff[_i][1]||'')).indexOf(fq)>=0){ _fxHit=true; break } }
+    }catch(e){}
+    if(_fxHit){ try{ if(typeof fxopen==='function'){ fxopen(true); return } }catch(e){} }
+  }
   try{ durNote(base, flist.length) }catch(e){}
   flist.sort(fcmp);
   if(fmode!=='toon' && fmode!=='plays'){ try{ fsrtApply() }catch(e){} }
