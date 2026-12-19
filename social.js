@@ -623,7 +623,7 @@ async function fsQueryNameRange(collectionId, field, q, lim) {
       { fieldFilter: { field: { fieldPath: field }, op: "GREATER_THAN_OR_EQUAL", value: fsEnc(q) } },
       { fieldFilter: { field: { fieldPath: field }, op: "LESS_THAN_OR_EQUAL", value: fsEnc(q + "\uf8ff") } }
     ] } },
-    select: { fields: ["n", "a"].map(f => ({ fieldPath: f })) },
+    select: { fields: ["nick", "av"].map(f => ({ fieldPath: f })) },
     limit: lim || 12
   } };
   const res = await fsReq(":runQuery", { method: "POST", body: sq });
@@ -638,7 +638,7 @@ async function fsQueryNameRange(collectionId, field, q, lim) {
 async function searchProfiles(q) {
   q = String(q || "").trim();
   if (q.length < 2) return [];
-  try { return await fsQueryNameRange("profiles", "n", q, 12) } catch (e) { return [] }
+  try { return await fsQueryNameRange("profiles", "nick", q, 12) } catch (e) { return [] }
 }
 
 async function fsSave(path, obj) {

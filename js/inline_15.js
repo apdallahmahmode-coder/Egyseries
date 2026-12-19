@@ -227,7 +227,7 @@
           if(!box.parentNode) return;
           if(!list||!list.length){ box.parentNode.removeChild(box); return }
           var hh='<div class="gsec"><h2>حسابات</h2><span>'+list.length+'</span></div>';
-          for(var i=0;i<list.length;i++){ var u=list[i], nm=String(u.n||'مستخدم');
+          for(var i=0;i<list.length;i++){ var u=list[i], nm=String(u.nick||u.n||'مستخدم');
             hh+='<div class="grow" data-czuser="'+E(u._id)+'"><span class="gth rd">'+E(nm.charAt(0))+'</span><span class="gtx"><b>'+E(nm)+'</b><i>حساب</i></span></div>' }
           box.innerHTML=hh;
         }).catch(function(){ try{ box.parentNode.removeChild(box) }catch(e){} });
