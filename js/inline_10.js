@@ -1939,7 +1939,7 @@ function fxpLoad(){
           if(!z1||!z1.crew||!z1.n) continue;
           if(ix[k1]) continue;
           if(seen0[k1]) continue; seen0[k1]=1;
-          PPL.push({n:String(z1.n),k:k1,c:0,t:'a'}) } }
+          PPL.push({n:String(z1.n),k:k1,c:(z1.c||0),t:'a'}) } }
     }catch(e){}
     try{ if(PSL) for(var i=0;i<PSL.length;i++){ var r=PSL[i]; if(!r||!r[0]) continue; PPL.push({n:r[0],q:r[1],c:r[2]||0,t:'f'}) } }catch(e){}
     return PPL;
