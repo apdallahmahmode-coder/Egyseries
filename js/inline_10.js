@@ -1529,9 +1529,15 @@ function pdraw(key){
   if(!CATBY){ CATBY={}; var _cf=(FD.film||[]).concat(FD.series||[]);
     for(var _ci=0;_ci<_cf.length;_ci++){ var _cw=_cf[_ci], _ck=norm(_cw.t); if(_ck&&!CATBY[_ck]) CATBY[_ck]=_cw } }
   var arowsL=AROW[key];
-  if(arowsL===undefined){ actorRows(key,function(){ try{ if(document.body.getAttribute('data-view')==='person') pdraw(key) }catch(e){} }) }
+  /* RULE (عبدالله، 19 Dec): السطور الأجنبية لازم تظهر دايمًا — الفيلموغرافيا ما بتترسمش
+     غير لما الملفين يوصلوا مع بعض، وبعدها إعادة رسم واحدة مضمونة. */
+  var actorRedraw=function(){ try{ if(document.body.getAttribute('data-view')==='person') pdraw(key) }catch(e){} };
+  if(arowsL===undefined){ actorRows(key,actorRedraw) }
+  if(arowsL && !AFX){ actorForeign(actorRedraw) }
+  if(arowsL && !AFX){
+    /* لسه مستنيين actor_foreign: مفيش دمج ولا أعمال في اللحظة دي */
+  }
   else if(arowsL && arowsL.length){
-    if(!AFX){ actorForeign(function(){ try{ if(document.body.getAttribute('data-view')==='person') pdraw(key) }catch(e){} }) }
     var _fxl=(AFX&&AEID[key]&&AFX[AEID[key]])||[], _fmap={};
     for(var _fi=0;_fi<_fxl.length;_fi++){ var _f=_fxl[_fi]; _fmap[norm(_f[1])+'|'+(parseInt(_f[2],10)||0)]=_f }
     var _seenT={};
