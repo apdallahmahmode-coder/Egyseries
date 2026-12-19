@@ -1876,6 +1876,9 @@ function fxgrid(reset){
   }
   var a=fxitems();
   FX.list=a;
+  /* RULE (١٩ ديسمبر): ونفس الشيء بالعكس — بحث أجنبي ملقاش حاجة بيدوّر في الأنمي. */
+  if(!a.length&&fxq()&&fxq().length>=3){ try{ var _an=(window.AN&&AN.idx&&AN.idx.films)||[],_qa=fxq().toLowerCase(); for(var _k2=0;_k2<_an.length;_k2++){ if(String(_an[_k2][1]||'').toLowerCase().indexOf(_qa)>=0){ AN.q=_qa; if(typeof anopen==='function'){ anopen(true); return } } } }catch(e){} }
+
   var n=Math.min((FX.page+1)*FXPER,a.length), h='';
   for(var i=0;i<n;i++) h+=fxcard(a[i]);
   host.innerHTML=h;
@@ -2526,6 +2529,10 @@ function angrid(reset){
   if(reset!==0) AN.page=0;
   if(!AN.idx){ host.innerHTML='<div class="wempty" style="grid-column:1/-1">بيانات الأنمي مش محمّلة.</div>'; return }
   var a=anitems(); AN.list=a;
+  /* RULE (١٩ ديسمبر): لو البحث جوه الأنمي ملقاش حاجة، بندوّر في الأجنبي بدل «٠ عمل أنمي» —
+     نفس مشكلة الأسماء اللاتينية اللي بتقابلها صفحة «أعمال». */
+  if(!a.length&&AN.q&&String(AN.q).length>=3){ try{ var _fx=(window.FX&&FX.idx&&FX.idx.films)||[],_q=String(AN.q).toLowerCase(); for(var _k=0;_k<_fx.length;_k++){ if(String(_fx[_k][1]||'').toLowerCase().indexOf(_q)>=0){ if(typeof fxopen==='function'){ fxopen(true); return } } } }catch(e){} }
+
   var n=Math.min((AN.page+1)*ANPER,a.length),h='';
   for(var i=0;i<n;i++) h+=ancard(a[i]);
   host.innerHTML=h; AN.page=Math.floor((n-1)/ANPER);
