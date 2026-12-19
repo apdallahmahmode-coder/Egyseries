@@ -1430,18 +1430,17 @@ function apic(key,e){
   return '<div class="apfig"><div class="apic ph"><span>'+esc((e.n||'?').charAt(0))+'</span></div></div>';
 }
 function arows(list){
-  var h='',cards='';
+  /* RULE (عبدالله, 19 Dec): الترتيب الزمني هو اللي بيحدد مكان الكارت — العمل اللي من غير
+     بوستر بياخد كارت بكارت مصمم في نفس مكانه، بدل ما يتزحزح لآخر القايمة. */
+  var h='';
   for(var i=0;i<list.length;i++){
     var r=list[i], at=r.f?'data-fxf':'data-wgo';
-    if(r.u){
-      cards+='<div class="arc" '+at+'="'+esc(r.i)+'"><div class="arcb"><img src="'+esc(r.u)+'" alt="" loading="lazy" decoding="async"></div>'+
-             '<div class="arct">'+esc(r.t)+'</div><div class="arcy">'+(r.y||'')+'<span class="arm">'+(r.m==='cinema'?'فيلم':(r.m==='tv'?'تلفزيون':(r.m==='theatre'?'مسرح':'أعمال')))+'</span>'+(r.role?'<span class="arm arcr">'+esc(r.role)+'</span>':'')+'</div></div>';
-    } else {
-      h+='<div class="arow" '+at+'="'+esc(r.i)+'"><span class="at2">'+esc(r.t)+'</span><span class="ay">'+(r.y||'')+(r.role?' · '+esc(r.role):'')+'</span></div>';
-    }
+    var face=r.u?('<img src="'+esc(r.u)+'" alt="" loading="lazy" decoding="async">')
+                :('<span class="arcph">'+esc(String(r.t||'?').slice(0,1))+'</span>');
+    h+='<div class="arc" '+at+'="'+esc(r.i)+'"><div class="arcb'+(r.u?'':' ph')+'">'+face+'</div>'+
+       '<div class="arct">'+esc(r.t)+'</div><div class="arcy">'+(r.y||'')+'<span class="arm">'+(r.m==='cinema'?'فيلم':(r.m==='tv'?'تلفزيون':(r.m==='theatre'?'مسرح':'أعمال')))+'</span>'+(r.role?'<span class="arm arcr">'+esc(r.role)+'</span>':'')+'</div></div>';
   }
-  if(cards) h='<div class="arcs">'+cards+'</div>'+h;
-  return h;
+  return h?'<div class="arcs">'+h+'</div>':'';
 }
 var PMG={}, PCWL=0, PCWQ=[], PCWD={};
 /* RULE: crew credits scraped from elcinema live in pcrew.json, keyed by artist, as
@@ -1502,9 +1501,10 @@ function pdraw(key){
     if(by && r.y && r.y<by-15) ambE++;
     visN++; shown++;
     if(r.role) cw.push(r); else if(r.m==='cinema') cin.push(r); else if(r.m==='tv') tv.push(r); else if(r.m==='theatre') th.push(r) }
-  cin.sort(function(a,b){ var ay=parseInt(a.y,10)||0, by=parseInt(b.y,10)||0; return by-ay || String(a.t).localeCompare(String(b.t),'ar') });
-  tv.sort(function(a,b){ var ay=parseInt(a.y,10)||0, by=parseInt(b.y,10)||0; return by-ay || String(a.t).localeCompare(String(b.t),'ar') });
-  cin=pfirst(cin,pHasPoster); tv=pfirst(tv,pHasPoster); th=pfirst(th,pHasPoster);
+  /* RULE (عبدالله, 19 Dec): الفيلموغرافيا ترتيب زمني تنازلي — الأحدث الأول، وبدون ما
+     البوسترات تتقدّم على غيرها. كل مجموعة بتترتب لوحدها بنفس المقارنة. */
+  function abyYear(a,b){ var ay=parseInt(a.y,10)||0, by=parseInt(b.y,10)||0; return by-ay || String(a.t).localeCompare(String(b.t),'ar') }
+  cin.sort(abyYear); tv.sort(abyYear); th.sort(abyYear); cw.sort(abyYear);
   var sg=psinger(key);
   var ambMix=(ambE>0 && ambE*2>=visN && (ambE>=3 || ambE===visN)), amb=(ambE>0||ambL>0);
   var face=ambMix?('<div class="apfig"><div class="apic ph"><span>'+esc((e.n||'?').charAt(0))+'</span></div></div>'):apic(key,e);
