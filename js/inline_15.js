@@ -201,6 +201,7 @@
     if(!total){
       var wtxt=q?('«'+(qi?qi.value.trim():'')+'»'):('سنة '+(yi?yi.value:''));
       host.innerHTML='<div class="gempty">مفيش نتائج لـ'+E(wtxt)+'.<br>جرّب كلمة أقصر، أو شيل فلتر السنة، أو اكتب الاسم من غير «ال» التعريف.</div>';
+      tryAccounts();
       return;
     }
     var h='';
@@ -215,24 +216,27 @@
     h+=sec('مقالات',R.art.slice(0,cap).map(ra),R.art.length,(T==='all'&&R.art.length>cap)?['art']:null);
     h+=sec('قوائم',R.list.slice(0,cap).map(rl),R.list.length,(T==='all'&&R.list.length>cap)?['list']:null);
     host.innerHTML=h;
-    /* RULE (عبدالله، 19 Dec): البحث يلاقي حسابات المستخدمين بالاسم — قسم «حسابات» فوق
-       النتايج، والدوسة على الحساب بتفتح بروفايله (#/u/{uid}). */
-    try{
-      var _q0=(qi&&qi.value.trim())||'';
-      if(_q0.length>=2 && window.czSocial && window.czSocial.searchProfiles){
-        var box=document.createElement('div'); box.id='czaccts';
-        box.innerHTML='<div class="gsec"><h2>حسابات</h2><span>…</span></div>';
-        host.insertBefore(box, host.firstChild);
-        window.czSocial.searchProfiles(_q0).then(function(list){
-          if(!box.parentNode) return;
-          if(!list||!list.length){ box.parentNode.removeChild(box); return }
-          var hh='<div class="gsec"><h2>حسابات</h2><span>'+list.length+'</span></div>';
-          for(var i=0;i<list.length;i++){ var u=list[i], nm=String(u.nick||u.n||'مستخدم');
-            hh+='<div class="grow" data-czuser="'+E(u._id)+'"><span class="gth rd">'+E(nm.charAt(0))+'</span><span class="gtx"><b>'+E(nm)+'</b><i>حساب</i></span></div>' }
-          box.innerHTML=hh;
-        }).catch(function(){ try{ box.parentNode.removeChild(box) }catch(e){} });
-      }
-    }catch(e){}
+    tryAccounts();
+  }
+  /* RULE (عبدالله، 19 Dec): البحث يلاقي حسابات المستخدمين بالاسم — قسم «حسابات» فوق
+     النتايج، والدوسة على الحساب بتفتح بروفايله (#/u/{uid}). بيظهر كمان لما مفيش
+     نتايج في الكتالوج، لأن الاسم ممكن يكون اسم حساب مستخدم مش عمل. */
+  function tryAccounts(){
+    var host=el('gres'); if(!host) return;
+    var qi=el('gq');
+    var q0=(qi&&qi.value.trim())||'';
+    if(q0.length<2 || !window.czSocial || !window.czSocial.searchProfiles) return;
+    var box=document.createElement('div'); box.id='czaccts';
+    box.innerHTML='<div class="gsec"><h2>حسابات</h2><span>…</span></div>';
+    host.insertBefore(box, host.firstChild);
+    window.czSocial.searchProfiles(q0).then(function(list){
+      if(!box.parentNode) return;
+      if(!list||!list.length){ box.parentNode.removeChild(box); return }
+      var hh='<div class="gsec"><h2>حسابات</h2><span>'+list.length+'</span></div>';
+      for(var i=0;i<list.length;i++){ var u=list[i], nm=String(u.nick||u.n||'مستخدم');
+        hh+='<div class="grow" data-czuser="'+E(u._id)+'"><span class="gth rd">'+E(nm.charAt(0))+'</span><span class="gtx"><b>'+E(nm)+'</b><i>حساب</i></span></div>' }
+      box.innerHTML=hh;
+    }).catch(function(){ try{ box.parentNode.removeChild(box) }catch(e){} });
   }
   function setType(t){ G.type=t; var c=el('gchips'); if(c){ var b=c.querySelectorAll('.gc'); for(var i=0;i<b.length;i++) b[i].classList.toggle('on', b[i].getAttribute('data-gt')===t) } run() }
   function openSinger(id){
