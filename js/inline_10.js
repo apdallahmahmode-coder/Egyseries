@@ -1500,11 +1500,14 @@ function pdraw(key){
   var cin=[], tv=[], th=[], cw=[], shown=0, dy=0, by=0;
   if(x&&x.death){ var dm=String(x.death).match(/^(\d{4})/); if(dm) dy=parseInt(dm[1],10) }
   if(x&&x.birth){ var bm=String(x.birth).match(/^(\d{4})/); if(bm) by=parseInt(bm[1],10) }
-  var allw=e.w.concat(more);
+  /* RULE (عبدالله، 19 Dec): لو الفنان عنده actors/<id>.json، هو المصدر الوحيد للفيلموغرافيا
+     — الكتالوج بيضيف البوستر والمعرّف بس، ومفيش أعمال زيادة من مسار تاني. */
+  var actorMode=!!(AROW[key] && AROW[key].length);
+  var allw=actorMode?[]:e.w.concat(more);
   /* RULE: extra credits come from artists_extra[key].w = [[title,year,kind,role,workId],...]
      and never from the cast line of a work. A credit whose work is already in the
      cast-derived list is skipped, so nobody sees the same work twice. */
-  var crw=(x&&x.w&&x.w.length)?x.w:[], seenW={};
+  var crw=(!actorMode&&x&&x.w&&x.w.length)?x.w:[], seenW={};
   for(var q0=0;q0<allw.length;q0++){ if(allw[q0]&&allw[q0].i) seenW[allw[q0].i]=allw[q0] }
   for(var q1=0;q1<crw.length;q1++){ var c1=crw[q1]; if(!c1||!c1[4]) continue;
     var hit=seenW[c1[4]];
@@ -1512,7 +1515,7 @@ function pdraw(key){
     var ne={i:c1[4],t:c1[0],y:parseInt(c1[1],10)||0,m:(String(c1[2]||'').indexOf('مسلسل')>=0?'tv':'cinema'),role:c1[3]||''};
     seenW[c1[4]]=ne; allw.push(ne) }
   if(!window.PCW){ pcload(function(){ try{ if(!PCWD[key] && document.body.getAttribute('data-view')==='person'){ PCWD[key]=1; pdraw(key) } }catch(e){} }) }
-  var pcw=(window.PCW&&window.PCW[key])||[];
+  var pcw=actorMode?[]:((window.PCW&&window.PCW[key])||[]);
   for(var q2=0;q2<pcw.length;q2++){ var p2=pcw[q2]; if(!p2||!p2[0]) continue;
     var wd=wfind(p2[0]); if(!wd||!wd.w) continue; wd=wd.w;
     var h2=seenW[p2[0]];
@@ -1552,10 +1555,12 @@ function pdraw(key){
      different people and cannot be separated, so the face and the bio are hidden
      (عبدالله, 10 Dec: «الوش الغلط أسوأ من مفيش وش»). A single stray work never hides a
      real star's photo. */
-  var ambE=0, ambL=0, visN=0;
+  var ambE=0, ambL=0, visN=0; if(actorMode){ ambE=0; ambL=0 }
   for(var i=0;i<allw.length;i++){ var r=allw[i];
-    if(dy && r.y && r.y>dy+2){ ambL++; continue }   /* wrong-person guard: work dated >2y after death */
-    if(by && r.y && r.y<by-15) ambE++;
+    if(!actorMode){
+      if(dy && r.y && r.y>dy+2){ ambL++; continue }   /* wrong-person guard: work dated >2y after death */
+      if(by && r.y && r.y<by-15) ambE++;
+    }
     visN++; shown++;
     if(r.role) cw.push(r); else if(r.m==='cinema') cin.push(r); else if(r.m==='tv') tv.push(r); else if(r.m==='theatre') th.push(r) }
   /* RULE (عبدالله, 19 Dec): الفيلموغرافيا ترتيب زمني تنازلي — الأحدث الأول، وبدون ما
