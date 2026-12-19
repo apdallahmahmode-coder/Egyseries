@@ -1606,7 +1606,28 @@ function pdraw(key){
   /* RULE: the theatre group is hidden until the catalogue actually carries plays.
      An empty «مسرح 0» block on every artist page reads as a broken section, so it is
      left out entirely rather than shown with a zero. */
-  /* RULE (١٥ ديسمبر، طلب عبدالله): قسم المسرحيات اتشال من الواجهة — السجلات والتقييمات باقية، بس مش بتتعرض. */   cw.sort(function(a,b){ var ay=parseInt(a.y,10)||0, by2=parseInt(b.y,10)||0; return by2-ay || String(a.t).localeCompare(String(b.t),'ar') });   if(cw.length) h+='<div class="agrp"><div class="agh"><h2>خلف الكاميرا</h2><span class="agc">'+cw.length+'</span></div>'+arows(cw)+'</div>';
+  /* RULE (١٥ ديسمبر، طلب عبدالله): قسم المسرحيات اتشال من الواجهة — السجلات والتقييمات باقية، بس مش بتتعرض. */
+  /* RULE (عبدالله، 19 Dec): صفحة الشخص خلف الكاميرا بتتقسم بالدور — إخراج/إنتاج/تأليف/تصوير/
+     مونتاج/موسيقى — وكل قسم أعماله تنازلي بالسنة. أي دور تاني بيروح «أعمال أخرى». */
+  function arole(role){
+    var r=String(role||'').trim();
+    if(/مخرج|إخراج|اخراج/.test(r)) return 'إخراج';
+    if(/منتج|إنتاج|انتاج/.test(r)) return 'إنتاج';
+    if(/مؤلف|تأليف|تاليف|كاتب|سيناريو|قصة|قصه/.test(r)) return 'تأليف';
+    if(/تصوير/.test(r)) return 'تصوير';
+    if(/مونتاج|مونتير/.test(r)) return 'مونتاج';
+    if(/موسيق|ألحان|الحان|ملحن/.test(r)) return 'موسيقى';
+    return 'أعمال أخرى';
+  }
+  cw.sort(abyYear);
+  if(cw.length){
+    var AORDER=['إخراج','إنتاج','تأليف','تصوير','مونتاج','موسيقى','أعمال أخرى'], AG={};
+    for(var _gi=0;_gi<cw.length;_gi++){ var _gr=arole(cw[_gi].role); (AG[_gr]=AG[_gr]||[]).push(cw[_gi]) }
+    for(var _oi=0;_oi<AORDER.length;_oi++){ var _gn=AORDER[_oi], _gl=AG[_gn];
+      if(!_gl||!_gl.length) continue;
+      h+='<div class="agrp"><div class="agh"><h2>'+_gn+'</h2><span class="agc">'+_gl.length+'</span></div>'+arows(_gl)+'</div>';
+    }
+  }
   /* RULE (١٥ ديسمبر، من جولة عبدالله): صفحة «الفنان» كانت أعمال بس — صفحة «المطرب»
      فيها الأغاني. بقى هنا قسم «أغاني وألبومات» من سجل المطرب، والصف بيفتح الألبوم. */
   if(sg&&sg.albums&&sg.albums.length){
