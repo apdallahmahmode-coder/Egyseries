@@ -20,6 +20,9 @@ def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=45).read().decode('utf-8', 'ignore')
 
 
+CZ = os.environ.get('CZ_ASSETS', '/tmp/cz-assets')
+CZ_URL = 'https://apdallahmahmode-coder.github.io/cz-assets/'
+
 ELC_PAGES = ['https://elcinema.com/now/',
              'https://elcinema.com/now/?page=2',
              'https://elcinema.com/now/?page=3']
@@ -71,7 +74,7 @@ def load_catalogue():
             pass
     fx = {}
     try:
-        d = json.load(open('/tmp/cz-assets/foreign/index.json', encoding='utf-8'))
+        d = json.load(open(os.path.join(CZ, 'foreign', 'index.json'), encoding='utf-8'))
         for x in d.get('films', []):
             k = norm(x[1])
             if k and k not in fx:
@@ -86,10 +89,6 @@ try:
     CPOST = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools', 'cinema_posters.json'), encoding='utf-8'))
 except Exception:
     CPOST = {}
-
-
-CZ = os.environ.get('CZ_ASSETS', '/tmp/cz-assets')
-CZ_URL = 'https://apdallahmahmode-coder.github.io/cz-assets/'
 
 
 def cinema_url(title, slug=None):
