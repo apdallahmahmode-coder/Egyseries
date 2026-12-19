@@ -1562,7 +1562,10 @@ function pdraw(key){
     var _retry=function(){ if(_wdone) return; try{ delete CREW[key] }catch(e){}
       crewRows(key,function(v){ if(v&&v.length){ CREW[key]=v; _wgo() } else { CREW[key]=null; _wgo() } }) };
     crewRows(key,function(v){ if(v&&v.length) return _wgo(); setTimeout(_retry,350) });
-    setTimeout(function(){ if(_wdone) return; if(CREW[key]===undefined) CREW[key]=null; _wgo() },9000);
+    /* حاجز أول: ٥ ثواني — جرّب تاني (وقتها تكون ملفات الإقلاع خلصت) وبعدها ارسم */
+    setTimeout(function(){ if(_wdone) return; _retry() },5000);
+    /* حاجز أخير: ١٢ ثانية — ارسم صفحة الممثل زي الأول مهما حصل، مفيش «بيتحمّل» للأبد */
+    setTimeout(function(){ if(_wdone) return; if(CREW[key]===undefined) CREW[key]=null; _wgo() },12000);
     return;
   }
   var crewMode=!!(crewL && crewL.length);
