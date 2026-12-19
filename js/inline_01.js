@@ -2,18 +2,18 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-19-1935';
+var BUILD='2026-12-19-1940';
 /* RULE (19 ديسمبر): رقم الكاش مبقاش BUILD لوحده — بقى BUILD + نافذة زمنية ١٥ دقيقة،
    عشان أي داتا بتتحدّث من وكلاء تانيين (cz-assets, foreign/index.json, posters.json)
    تظهر للمستخدم في نفس الربع ساعة من غير ما البيلد بتاعي يتغيّر. */
-window.CZT=String(Math.floor(Date.now()/900000));
-window.CZV=BUILD+'.'+window.CZT;(function(){var f=window.fetch;if(!f)return;
+window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
-  if(typeof u==='string'){
-    if(/\.json($|\?)/.test(u)&&u.indexOf('t=')<0){
-      if(u.indexOf('v=')<0){ u+=(u.indexOf('?')<0?'?':'&')+'v='+window.CZV }
-      u+=(u.indexOf('?')<0?'?':'&')+'t='+window.CZT;
-    }
+  if(typeof u==='string'&&/\.json($|\?)/.test(u)){
+    if(u.indexOf('v=')<0&&u.indexOf('t=')<0){ u+=(u.indexOf('?')<0?'?':'&')+'v='+window.CZV }
+    /* RULE (19 ديسمبر): الداتا بتتحدّث من وكلاء تانيين، فمش هنغيّر الرابط (ده بيلغي الكاش
+       وينزّل الملف كامل). بدلها بنطلب revalidation: المتصفح يبعت If-None-Match، وجيت هب
+       بيدجز يرد ٣٠٤ من غير بودي لو الملف ما اتغيّرش. */
+    o=o||{}; if(!o.cache) o.cache='no-cache';
   }
 }catch(e){}
 return f.call(this,u,o)}})();

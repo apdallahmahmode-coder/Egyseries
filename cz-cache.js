@@ -98,10 +98,8 @@ function keyOf(u){
     /* RULE (١٥ ديسمبر): المفتاح كان بيرمي الـquery، فـ`albums_v10.json?v=BUILD` بيتخزن تحت
        نفس مفتاح النسخة القديمة — وأي تحديث لملف بيانات كبير مايبانش للمستخدم غير في زيارة
        تانية (لما التحديث الخلفي يخلص). المفتاح بقى بياخد v= معاه. */
-    var v=a.searchParams.get('v'), t=a.searchParams.get('t');
-    /* RULE (19 ديسمبر): المفتاح بياخد t= كمان — نافذة الـ١٥ دقيقة — عشان داتا
-       الوكلاء التانيين تتحمّل جديدة من غير ما البيلد بتاعي يتغيّر. */
-    return (v ? (a.pathname+'?v='+v) : a.pathname) + (t ? '&t='+t : '')
+    var v=a.searchParams.get('v');
+    return v ? (a.pathname+'?v='+v) : a.pathname
   }catch(e){ return null }
 }
 function withVer(u){
@@ -142,12 +140,14 @@ function stale(rec){
 /* ملفات الأنمي (preview/anime/*.json) صغيرة ومحتواها بيتصلّح كتير (أسماء، بوسترات،
    ترتيب)، ولو عرضناها من الكاش الأول المستخدم بيشوف نسخة قديمة في أول فتحة بعد كل
    نشر. فبنجيبها من الشبكة الأول زي الملفات اليومية، والكاش بديل لو النت قطع. */
-var FRESH=/(^|\/)(now|boxoffice|film_totals|schedule_section|recent|trending)\.json$|(^|\/)anime\/(index|genres|pindex|search|f\/\d+|p\/\d+)\.json$|(^|\/)foreign\/(index|genres|pindex|poster_ids|search|dir|f\/\d+|p\/\d+)\.json$/i;
+var FRESH=/(^|\/)(now|boxoffice|film_totals|schedule_section|recent|trending|posters|films|lists|songs|albums_v6|albums_v10|albums|crew_index|crew_index_names|artists_extra|actors_index|actor_foreign|pcrew|music_genres|articles|legacy|album_id_map|runtime|awards)\.json$|(^|\/)anime\/(index|genres|pindex|search|f\/\d+|p\/\d+)\.json$|(^|\/)foreign\/(index|genres|pindex|poster_ids|search|dir|f\/\d+|p\/\d+)\.json$/i;
 function netFirst(k,input,init){
   /* cache:'no-store' مهم: من غيره المتصفح بيرد من كاش HTTP بتاعه (transferSize=0)
      ويفضل يعرض نسخة قديمة لحد ما الـmax-age يخلص. إحنا عايزين الشبكة بجد. */
   var o={}; try{ if(init) for(var q in init) o[q]=init[q] }catch(e){}
-  o.cache='no-store';
+  /* RULE (19 ديسمبر): no-cache بدل no-store — المتصفح بيعمل revalidation بـIf-None-Match
+     وبياخد ٣٠٤ من غير بودي لو الملف ما اتغيّرش، بدل ما ينزّل الملف كامل في كل فتحة. */
+  o.cache='no-cache';
   return origFetch(input,o).then(function(r){
     if(r&&r.ok){ storeResp(k,r.clone()); return r }
     return getBody(k).then(function(rec){ return rec?cachedResponse(rec):r });
