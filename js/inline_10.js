@@ -1421,6 +1421,11 @@ function crewRows(key,cb){
     crewNames(function(cn){
       var e2=cn&&(cn[key]||cn[key.replace(/\s+/g,'')]);
       if(e2) return byId(e2,0);
+      if(!cn){ setTimeout(function(){ try{ crewNames(function(cn2){
+        var e3=cn2&&(cn2[key]||cn2[key.replace(/\s+/g,'')]);
+        if(e3) return byId(e3,0);
+        fin(null);
+      }) }catch(e){ fin(null) } },500); return }
       actorsIndex(function(ix){
         var eid=AEID[key]||ix[key]||ix[key.replace(/\s+/g,'')];
         if(!eid){ for(var _k in ix){ if(_k.replace(/\s+/g,'')===key){ eid=ix[_k]; break } } }
@@ -1554,7 +1559,9 @@ function pdraw(key){
     host.innerHTML=h+'<div class="wempty" id="pwait">بيتحمّل…</div>';
     var _wdone=0;
     var _wgo=function(){ if(_wdone) return; _wdone=1; try{ if(stillHere()) pdraw(key) }catch(e){} };
-    crewRows(key,_wgo);
+    var _retry=function(){ if(_wdone) return; try{ delete CREW[key] }catch(e){}
+      crewRows(key,function(v){ if(v&&v.length){ CREW[key]=v; _wgo() } else { CREW[key]=null; _wgo() } }) };
+    crewRows(key,function(v){ if(v&&v.length) return _wgo(); setTimeout(_retry,350) });
     setTimeout(function(){ if(_wdone) return; if(CREW[key]===undefined) CREW[key]=null; _wgo() },9000);
     return;
   }
