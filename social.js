@@ -617,23 +617,27 @@ async function fsRunQuery(collectionId, field, value, lim) {
    استعلام مدى على حقل الاسم n في profiles — من غير فهرس مركّب (حقل واحد).
    لو القواعد رفضت، بيرجع فاضي بهدوء ومفيش أي رسالة خطأ للمستخدم. */
 async function fsQueryNameRange(collectionId, field, q, lim) {
+  /* فايرستور بيرجّع المستندات مرتّبة بالحقل مع حد أدنى واحد (>=)، وده كافي:
+     المطابقات بالبادئة بتبقى متتالية، فبنقطع أول ما البادئة تختلف.
+     (فلترين AND على نفس الحقل بيرفض من غير فهرس مركّب، فمابنستخدموش.) */
   const sq = { structuredQuery: {
     from: [{ collectionId: collectionId }],
-    where: { compositeFilter: { op: "AND", filters: [
-      { fieldFilter: { field: { fieldPath: field }, op: "GREATER_THAN_OR_EQUAL", value: fsEnc(q) } },
-      { fieldFilter: { field: { fieldPath: field }, op: "LESS_THAN_OR_EQUAL", value: fsEnc(q + "\uf8ff") } }
-    ] } },
+    where: { fieldFilter: { field: { fieldPath: field }, op: "GREATER_THAN_OR_EQUAL", value: fsEnc(q) } },
+    orderBy: [{ field: { fieldPath: field }, direction: "ASCENDING" }],
     select: { fields: ["nick", "av"].map(f => ({ fieldPath: f })) },
-    limit: lim || 12
+    limit: 40
   } };
   const res = await fsReq(":runQuery", { method: "POST", body: sq });
   const out = [];
   (res || []).forEach(row => {
     if (!row || !row.document) return;
+    const f = fsDecFields(row.document.fields || {});
+    const nm = String(f.nick || "");
+    if (!nm || nm.indexOf(q) !== 0) return;
     const id = String(row.document.name || "").split("/").pop();
-    out.push(Object.assign({ _id: id }, fsDecFields(row.document.fields || {})));
+    out.push({ _id: id, nick: nm, av: f.av });
   });
-  return out;
+  return out.slice(0, lim || 12);
 }
 async function searchProfiles(q) {
   q = String(q || "").trim();
