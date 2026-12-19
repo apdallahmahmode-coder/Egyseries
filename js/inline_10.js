@@ -393,7 +393,9 @@ function openOld(pid){
   var home=document.querySelector('.wrap.home'); if(!home) return;
   document.addEventListener('click',function(e){
     var wl=e.target.closest&&e.target.closest('[data-wl]');
-    if(wl){ var id=wl.getAttribute('data-wl'); if(id){ var nvL=!inList(id); setRec(id,'l',nvL); setRec(id,'w',nvL); wl.textContent=nvL?'✓ في قائمتي':'＋ قائمتي' } return }
+    /* RULE (١٩ ديسمبر، بلاغ QA: «＋ قائمتي بيقلب المفضلة»): زرار «＋ قائمتي» في الهيرو كان
+       بيكتب 'l' كمان — فالإضافة لقائمتي كانت بتشيل العمل من المفضلة. بقى 'w' بس. */
+    if(wl){ var id=wl.getAttribute('data-wl'); if(id){ var nvL=!rec(id).w; setRec(id,'w',nvL); wl.textContent=nvL?'✓ في قائمتي':'＋ قائمتي' } return }
     var b=e.target.closest&&e.target.closest('[data-fid],[data-old]');
     if(!b) return;
     var fid=b.getAttribute('data-fid'), od=b.getAttribute('data-old');
@@ -1161,7 +1163,9 @@ function czQueueToast(){ if(CZQT) return; CZQT=1; toast(CZQLIBMSG); setTimeout(f
 function czRunAct(k,id){
   var r=rec(id);
   if(k==='watched') setRec(id,'h',!r.h);
-  else if(k==='list'){ var nvW=!inList(id); setRec(id,'l',nvW); setRec(id,'w',nvW) }
+  /* نفس القاعدة (١٩ ديسمبر): ＋ قائمتي بيلمس 'w' بس — مش 'l'. المسار ده بيشغّل الضغطات
+     اللي بتتصفّ في الطابور وقت تحميل المكتبة، وكان بيرجع يقلب المفضلة لما الطابور يتنفّذ. */
+  else if(k==='list'){ setRec(id,'w',!r.w) }
   else if(k==='love'){
     var U=(window.czSocial&&window.czSocial.user)?window.czSocial.user():null;
     if(!U){ try{ window.czSocial.toast('سجّل دخول عشان تحفظ مفضلتك'); window.czSocial.goAccount() }catch(e){} return }
@@ -1267,7 +1271,10 @@ document.addEventListener('click',function(e){
     var _nv=!r.l; setRec(id,'l',_nv);
     try{ window.czSocial.toast(_nv?'اتضاف لمفضلتك':'اتشال من مفضلتك') }catch(_e){}
   }
-  else if(k==='list'){ var nvW2=!inList(id); setRec(id,'l',nvW2); setRec(id,'w',nvW2) }
+  /* RULE (١٩ ديسمبر، بلاغ QA على بيلد ٠٥٠٠: «＋ قائمتي بيقلب حالة المفضلة»): المسار ده كان
+     بيكتب على مفتاحين — 'l' (المفضلة) و 'w' (قائمتي) — فكل ضغطة على ＋ كانت بتقلب ♡ كمان،
+     والعمل اللي في مفضلته كان بيتشال منها. ＋ قائمتي بيلمس 'w' بس؛ المفضلة مالهاش علاقة بيه. */
+  else if(k==='list'){ setRec(id,'w',!rec(id).w) }
   paintAllQA();
   /* RULE (مراجعة): العدّادات تتحدّث فورًا من غير reload */
   try{ if(document.getElementById('czStats')||document.getElementById('ameta')) libRender() }catch(_e){}
