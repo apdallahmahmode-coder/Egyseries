@@ -1554,7 +1554,19 @@ function pdraw(key){
       var _tk=norm(_t)+'|'+_y; if(_seenT[_tk]) continue; _seenT[_tk]=1;
       var _fx=_fmap[_tk];
       /* لو العنوان مختلف بين المصدرين: نطابق بالسنة لو سنة واحدة عندها سطر أجنبي واحد بس */
-      if(!_fx && _fyear[_y] && _fyear[_y].length===1 && !_fused[_fyear[_y][0][0]]) _fx=_fyear[_y][0];
+      if(!_fx && _fyear[_y]){
+        var _cand=_fyear[_y];
+        if(_cand.length===1 && !_fused[_cand[0][0]]) _fx=_cand[0];
+        else {
+          /* نفس السنة بأكتر من سطر: نطابق لو فيه كلمة مشتركة في العنوان */
+          var _tk2=norm(_t).split(/[^\w\u0600-\u06FF]+/), _best=null;
+          for(var _cj=0;_cj<_cand.length;_cj++){ var _cc=_cand[_cj]; if(_fused[_cc[0]]) continue;
+            var _ct=norm(_cc[1]).split(/[^\w\u0600-\u06FF]+/), _hit=0;
+            for(var _ta=0;_ta<_tk2.length;_ta++){ if(_tk2[_ta]&&_tk2[_ta].length>2&&_ct.indexOf(_tk2[_ta])>=0) _hit++ }
+            if(_hit>0){ _best=_cc; break } }
+          if(_best) _fx=_best;
+        }
+      }
       if(_fx){ _fused[_fx[0]]=1; allw.push({i:_fx[0],t:_fx[1],y:parseInt(_fx[2],10)||_y,m:(_fx[3]==='series'?'tv':'cinema'),f:1,u:fxPosterURL(_fx[0])}) }
       else allw.push({i:'',t:_t,y:_y,m:_m})
     }
