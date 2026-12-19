@@ -1401,6 +1401,7 @@ function actorRows(key,cb){
   if(AROW[key]!==undefined) return cb(AROW[key]);
   actorsIndex(function(ix){
     var eid=ix[key]||ix[key.replace(/\s+/g,'')];
+    if(!eid){ for(var _k in ix){ if(_k.replace(/\s+/g,'')===key){ eid=ix[_k]; break } } }
     if(!eid){ AROW[key]=null; return cb(null) }
     AEID[key]=eid;
     fetch('actors/'+eid+'.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){
