@@ -2,8 +2,11 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-19-1833';
-window.CZV=BUILD;(function(){var f=window.fetch;if(!f)return;
+var BUILD='2026-12-19-1933';
+/* RULE (19 ديسمبر): رقم الكاش مبقاش BUILD لوحده — بقى BUILD + نافذة زمنية ١٥ دقيقة،
+   عشان أي داتا بتتحدّث من وكلاء تانيين (cz-assets, foreign/index.json, posters.json)
+   تظهر للمستخدم في نفس الربع ساعة من غير ما البيلد بتاعي يتغيّر. */
+window.CZV=BUILD+'.'+Math.floor(Date.now()/900000);(function(){var f=window.fetch;if(!f)return;
 window.fetch=function(u,o){try{
   if(typeof u==='string'){
     var q=u.indexOf('?');
