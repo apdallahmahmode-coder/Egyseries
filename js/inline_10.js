@@ -1990,7 +1990,7 @@ function fxpLoad(){
     if(FXPST){ cb&&cb(); return }
     if(FXPSTL){ if(cb) FXPSTL.push(cb); return }
     FXPSTL=cb?[cb]:[];
-    fetch(AZ('foreign/poster_ids.json')).then(function(r){ return r.ok?r.json():null })
+    fetch(AZ('foreign/poster_ids.json')+'?v='+BUILD).then(function(r){ return r.ok?r.json():null })
       .then(function(j){ FXPST={}; (j||[]).forEach(function(q){ FXPST[q]=1 }) })
       .catch(function(){ FXPST={} })
       .then(function(){ var q=FXPSTL||[]; FXPSTL=0; for(var i=0;i<q.length;i++) try{ q[i]() }catch(e){} });
