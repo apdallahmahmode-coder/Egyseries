@@ -1538,6 +1538,13 @@ function pdraw(key){
   /* RULE (عبدالله، 19 Dec): كل واحد خلف الكاميرا ليه ملف crew لازم صفحته تفتح،
      حتى لو اسمه مش في سطور التمثيل — الريكورد في artists_extra بيحمل الاسم والـid. */
   if(!e){ var an0=artxNorm()[key]; if(an0 && (an0.n || an0.crew || (an0.bio&&String(an0.bio).trim()) || (an0.w&&an0.w.length))){ e={n:String(an0.n||an0.name||key),w:[]} } }
+  /* RULE (٢٠ ديسمبر): فنان/مخرج عنده crew/<id>.json لكنه مش في كاست الكتالوج ولا في
+     artists_extra كان بيطلع «مش لاقيين الفنان ده» وصفحته مقفولة. بنعتبره موجود لو ليه
+     صف في actors_index، وبعدها crewRows بتجيب ملفه زي أي حد. */
+  if(!e){ try{ var _am=(window.AIDXM)||null;
+    var _ak=_am?(_am[key]||_am[String(key).replace(/\s+/g,'')]):null;
+    if(_ak){ e={n:String(key),w:[],eid:String(_ak)} }
+    else if(!_am){ actorsIndex(function(){ try{ if(document.body.getAttribute('data-view')==='person') pdraw(key) }catch(e9){} }) } }catch(e8){} }
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
   if(!e){ host.innerHTML=h+'<div class="wempty">مش لاقيين الفنان ده.</div>'; go('person'); return }
   var x=axrec(key), mt=ameta(x), bio=(x&&x.bio)?String(x.bio).trim():'';
