@@ -1305,7 +1305,7 @@ function slrender(){
   var host=document.getElementById('sglist'); if(!host||!window.SD) return;
   var q=norm(document.getElementById('sq').value), out=[], n=0;
   SD.singers.forEach(function(sg){ (sg.s||[]).forEach(function(r){ if(n>=300) return;
-    var t=r[1]||''; if(q && norm(t).indexOf(q)<0 && norm(sg.name).indexOf(q)<0) return;
+    var t=r[1]||''; if(q && !(window.czNameHit?czNameHit(document.getElementById('sq').value,[t,sg.name,sg.en]):(norm(t).indexOf(q)>=0||norm(sg.name).indexOf(q)>=0))) return;
     n++; out.push('<div class="srow3" data-sing="'+sg.id+'" data-sid="'+r[0]+'"><div class="st3">'+esc(t)+'</div><div class="ss3">'+esc(sg.name)+'</div></div>') }) });
   host.innerHTML = out.join('') || '<div class="wempty">مفيش نتايج</div>';
 }

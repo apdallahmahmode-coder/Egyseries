@@ -2,7 +2,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-20-0007';
+var BUILD='2026-12-20-0329';
 /* RULE (19 ديسمبر): رقم الكاش مبقاش BUILD لوحده — بقى BUILD + نافذة زمنية ١٥ دقيقة،
    عشان أي داتا بتتحدّث من وكلاء تانيين (cz-assets, foreign/index.json, posters.json)
    تظهر للمستخدم في نفس الربع ساعة من غير ما البيلد بتاعي يتغيّر. */
@@ -38,6 +38,32 @@ window.czLatT=function(t){ var v=String(t||'');
     v=v.replace(/\b(Vol|No|Pt|Part|Chapter)\.(?=\S)/gi,'$1. ') }
   return v };
 /* RULE (مراجعة): خريطة الـalbum ids القديمة → الجديدة، ملف صغير بيتحمّل مرة واحدة */
+/* RULE (20 ديسمبر، طلب عبدالله بالفويس): البحث لازم يلاقي نفس الفنان بالعربي أو باللاتيني،
+   ويشتغل لو الكويري مختلط (samy شيخ) أو من غير مسافات. التطبيع بيوحّد الهمزات وى/ي وة/ه
+   ويشيل التشكيل والتطويل، والمطابقة بتقسّم الكويري كلمات وكل كلمة لازم تتلاقى في أي من
+   الأسماء (عربي + لاتيني)، وكمان مطابقة مضغوطة من غير مسافات. */
+window.czNormName=function(s){ return String(s==null?'':s)
+  .replace(/[\u064B-\u0652\u0670\u0640\u0653-\u0655]/g,'')
+  .replace(/[أإآٱ]/g,'ا').replace(/[ىیۍ]/g,'ي').replace(/ة/g,'ه')
+  .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك')
+  .replace(/[’'`´\-_.,،;:()\[\]]/g,' ')
+  .replace(/\s+/g,' ').trim().toLowerCase() };
+window.czNameHit=function(q,names){
+  var nq=window.czNormName(q); if(!nq) return true;
+  var hay=[], comp=[];
+  (names||[]).forEach(function(n){ var v=window.czNormName(n); if(!v) return; hay.push(v); comp.push(v.replace(/ /g,'')) });
+  if(!hay.length) return false;
+  var H=hay.join(' '), C=comp.join('');
+  var okAll=nq.split(' ').every(function(t){
+    if(!t) return true;
+    if(H.indexOf(t)>=0) return true;
+    if(t.length>3 && t.indexOf('ال')===0 && H.indexOf(t.slice(2))>=0) return true;
+    return false;
+  });
+  if(okAll) return true;
+  var qc=nq.replace(/ /g,'');
+  return qc.length>1 && C.indexOf(qc)>=0;
+};
 window.CZALBMAP=null;
 try{ fetch('album_id_map.json?v='+window.CZV).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j) window.CZALBMAP=j }).catch(function(){}) }catch(e){}
 /* RULE (مراجعة): هيرو الرئيسية بيفضل في الـDOM وهو مخفي على الصفحات التانية، فكان بيسيب

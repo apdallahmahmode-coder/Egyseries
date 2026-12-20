@@ -1423,7 +1423,7 @@ var SFGROUP='all';
 function srender(){
   if(!SD){ sdLoad(srender); return }
   var q=norm(document.getElementById('sq').value), g=document.getElementById('sgrid'), out=[];
-  var arr=SD.singers.filter(function(x){ return !q || norm(x.name).indexOf(q)>=0 || norm(x.en).indexOf(q)>=0 });
+  var arr=SD.singers.filter(function(x){ return !q || (window.czNameHit?czNameHit(document.getElementById('sq').value,[x.name,x.en]):(norm(x.name).indexOf(q)>=0||norm(x.en).indexOf(q)>=0)) });
   /* RULE (عبدالله): «مصري» = المتأكد إنه مصري من مصدر (singer_country.json) بس. «عربي» = كل اللي مش أجنبي،
      بما فيهم اللي جنسيته لسه مش متأكدة — فمحدش بيختفي من الفلتر ومحدش بيتقال عليه غلط. */
   if(SFGROUP==='eg'){ if(!SC) scLoad(function(){ srender() }); arr=arr.filter(function(x){ return !x.fx && SC && SC[x.id]==='EG' }) }
