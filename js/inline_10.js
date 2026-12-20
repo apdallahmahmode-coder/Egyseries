@@ -1882,7 +1882,15 @@ function proute(){ var ma=location.hash.match(/^#\/album\/(.+)$/);
   if(ma){ var ak=decodeURIComponent(ma[1]); /* التحويل بقى جوه czAlbumOpen، وبس لو الـid مش موجود في الداتا */ try{ czAlbumOpen(ak,0) }catch(e){} return true }
   var m=location.hash.match(/^#\/a\/(.+)$/); if(!m) return false;
   var _av=decodeURIComponent(m[1]);
-  if(/^[0-9]+$/.test(_av)){ artIdLoad(function(){ var nm=artNameOf(_av); if(nm) popen(nm,false); else { try{ go('home') }catch(e){} } }); return true }
+  /* RULE (٢٠ ديسمبر): لينك فنان قديم يوجّه للفنان الجديد بعد الدمج — الخريطة في legacy.json
+     (نفس ملف تحويلات الأعمال/الألبومات)، وتتنفذ بس لما الـid مش موجود في الداتا. */
+  if(/^[0-9]+$/.test(_av)){ var _pgo=function(){ artIdLoad(function(){
+      var nm=artNameOf(_av), id=_av, n=0;
+      while(!nm&&n++<5){ var nx=(WLMAP&&WLMAP[id]); if(!nx||nx===id) break; id=String(nx); nm=artNameOf(id) }
+      if(nm){ if(id!==_av){ var cid=artIdOf(nm)||id; try{ history.replaceState({p:nm,d:(navState().d||0)},'','#/a/'+encodeURIComponent(cid)) }catch(e){} } popen(nm,false) }
+      else { try{ go('home') }catch(e){} } }) };
+    if(!WLMAP){ fetch('legacy.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(m){ if(m&&typeof m==='object'){ WLMAP=m; WLREV=null } }).catch(function(){}).then(_pgo) } else _pgo();
+    return true }
   popen(_av,false); return true }
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('[data-wgo-p]'); if(a){ e.preventDefault(); popen(a.getAttribute('data-wgo-p'),true); return }
