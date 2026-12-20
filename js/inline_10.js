@@ -1797,10 +1797,10 @@ function artIdLoad(cb){
 }
 function artIdOf(key){ return (ARTIDM&&ARTIDM[key])?String(ARTIDM[key]):'' }
 function artNameOf(id){ return (ARTIDR&&ARTIDR[String(id)])?ARTIDR[String(id)]:'' }
-try{ setTimeout(function(){ artIdLoad() }, 1500) }catch(e){}
+(window.czLate||function(f){ setTimeout(f,4000) })(function(){ try{ artIdLoad() }catch(e){} })
 /* RULE (عبدالله، 19 Dec): فهرس أسماء الـcrew يتسخّن من بدري عشان صفحة الفنان
    تلاقيه جاهز، بدل ما أول طلب يضيع وقت الإقلاع. */
-try{ setTimeout(function(){ try{ crewNames(function(){}) }catch(e){} }, 900) }catch(e){}
+(window.czLate||function(f){ setTimeout(f,4000) })(function(){ try{ crewNames(function(){}) }catch(e){} })
 function popen(name,push){
   var key=pnorm(name).replace(/\s+/g,'');
   var v=document.body.getAttribute('data-view');
@@ -2063,7 +2063,7 @@ function fxdirLoad(cb){
     .catch(function(){ FX.dir={} })
     .then(function(){ var q=FX.dirl||[]; FX.dirl=null; for(var i=0;i<q.length;i++){ try{ q[i]&&q[i]() }catch(e){} } });
 }
-try{ (window.requestIdleCallback||function(f){ setTimeout(f,900) })(function(){ try{ fxdirLoad() }catch(e){} }) }catch(e){}
+(window.czLate||function(f){ setTimeout(f,4000) })(function(){ try{ fxdirLoad() }catch(e){} })
 function fxgtext(qid){
   if(!FX.gd) return '';
   var g=FX.gd.w[qid]; if(!g) return '';

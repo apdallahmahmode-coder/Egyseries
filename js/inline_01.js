@@ -2,7 +2,7 @@
    فمستحيل حد يفضل على نسخة قديمة من غير ما يعرف. غيّر الرقم مع كل نشر. */
 /* RULE (مراجعة): CZV بقى = BUILD نفسه، فبيتغيّر مع كل نشرة ويفرّق بين شل قديم وجديد وقت
    التحقق، من غير ما يظهر في الوش للزائر. تعريف BUILD اتنقل هنا عشان CZV ياخده. */
-var BUILD='2026-12-20-1929';
+var BUILD='2026-12-20-1932';
 /* RULE (19 ديسمبر): رقم الكاش مبقاش BUILD لوحده — بقى BUILD + نافذة زمنية ١٥ دقيقة،
    عشان أي داتا بتتحدّث من وكلاء تانيين (cz-assets, foreign/index.json, posters.json)
    تظهر للمستخدم في نفس الربع ساعة من غير ما البيلد بتاعي يتغيّر. */
@@ -65,7 +65,18 @@ window.czNameHit=function(q,names){
   return qc.length>1 && C.indexOf(qc)>=0;
 };
 window.CZALBMAP=null;
-try{ fetch('album_id_map.json?v='+window.CZV).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j) window.CZALBMAP=j }).catch(function(){}) }catch(e){}
+/* RULE (٢٠ ديسمبر، الشبكة الضعيفة): أي ملف مش لازم لرسم أول شاشة بيتأجل لبعد ما الصفحة
+   ترسم، وبعدها بيتحمّل واحد ورا التاني بفاصل — عشان مايزاحمش films.json على اتصالات
+   المتصفح (٦ للمضيف). czLate هو الطابور المشترك لكل الملفات دي. */
+(function(){
+  var q=[],armed=0,step=900,lead=1200;
+  function fire(){ var i=0; (function next(){ if(i>=q.length) return; var f=q[i++]; try{ f() }catch(e){} setTimeout(next,step) })() }
+  window.czLate=function(fn){ if(typeof fn!=='function') return; q.push(fn); if(armed) return; armed=1;
+    var arm=function(){ setTimeout(fire,lead) };
+    try{ if(document.readyState==='complete') arm(); else window.addEventListener('load',arm) }catch(e){ arm() }
+  };
+})();
+czLate(function(){ try{ fetch('album_id_map.json?v='+window.CZV).then(function(r){ return r.ok?r.json():null }).then(function(j){ if(j) window.CZALBMAP=j }).catch(function(){}) }catch(e){} });
 /* RULE (مراجعة): هيرو الرئيسية بيفضل في الـDOM وهو مخفي على الصفحات التانية، فكان بيسيب
    h1#hkt بعنوان عمل تاني في شجرة الوصول. بنخفيه دلاليًا على غير الرئيسية. */
 /* b495: أزرار هيرو الرئيسية (#hkb1..#hkb4) كانت بتفضل في الصفحة وهي مخفية وقت ما انت على
