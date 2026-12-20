@@ -596,7 +596,11 @@ function pmap(cb){
 }
 function papply(m){ if(!FD[m]) return; if(HID) FD[m]=FD[m].filter(function(x){ return !HID[x.i] }); for(var k=0;k<FD[m].length;k++){ var x=FD[m][k]; if(TYM&&TYM[x.i]) x.ty=TYM[x.i]; if(PRM&&PRM[x.i]){ x.u=''; x.v=''; continue } if(isWideP(x.i)&&x.ty!=='sahra'){ x.u=''; x.v=''; continue } if(!PMAP) continue; var u=PMAP[x.i]; if(typeof u==='string'){ u=AZ(u); if(x.u&&x.v===x.u) x.v=u; x.u=u } } }
 var FLOAD_FAIL=0;
-function fload(m,cb){ if(m==='all'||m==='sahra'||m==='tv'){ var k=0,d=function(){ if(++k>=2) cb() }; fload('film',d); fload('series',d); return } if(FD[m]){cb();return}
+function fload(m,cb){ if(m==='all'||m==='sahra'||m==='tv'){ var k=0,d=function(){ if(++k>=2) cb() }; fload('film',d); fload('series',d); return }
+  /* RULE (٢٠ ديسمبر): الدفعة الصفرية بتتحمّل الأول (٦٠ عمل، ~٥ كيلو) عشان الشبكة ترسم
+     فورًا على الشبكة الضعيفة، والملف الكامل بييجي بعدها ويستبدلها. FDSEED بيمنع fload
+     إنه يفتكر الدفعة الصفرية هي الكتالوج ويقف. */
+  if(FD[m]&&!(window.FDSEED&&window.FDSEED[m])){cb();return}
   var url=(m==='film'?'films':'series')+'.json', tries=0;
   var run=function(){ tries++;
     fetch(url+(tries>1?('?r='+Date.now()):''),{priority:'high'}).then(function(r){ if(!r.ok) throw 0; return r.json() })
@@ -607,7 +611,7 @@ function fload(m,cb){ if(m==='all'||m==='sahra'||m==='tv'){ var k=0,d=function()
         if(m==='film'){ var _fx=[],_kp=[]; for(var _i=0;_i<j.length;_i++){ var _r=j[_i]; if(_r&&_r.foreign===true){ _fx.push(_r) } else { _kp.push(_r) } }
           if(_fx.length){ window.CZFXW=window.CZFXW||{}; for(var _q=0;_q<_fx.length;_q++){ window.CZFXW[_fx[_q].i]={w:_fx[_q]} } j=_kp } }
         for(var _nv=0;_nv<j.length;_nv++){ var _rv=j[_nv]; if(_rv&&!_rv.v) _rv.v=_rv.u }
-        FD[m]=j; FLOAD_FAIL=0; pmap(function(){ papply(m); cb(); fmore(m) }) })
+        FD[m]=j; if(window.FDSEED) FDSEED[m]=0; FLOAD_FAIL=0; pmap(function(){ papply(m); cb(); fmore(m) }) })
       .catch(function(){ if(tries<2){ setTimeout(run,1200); return } FLOAD_FAIL=1; try{ fapply() }catch(e){} })
   };
   run() }
@@ -2560,6 +2564,9 @@ function detfill(node,cb){
   var started=0;
   function go(){
     if(started) return; started=1;
+    try{
+      if(typeof fseed==='function'){ fseed(function(){ try{ fcounts(); if(document.body.getAttribute('data-view')==='films') fapply() }catch(e){} }) }
+    }catch(e){}
     try{ if(typeof window.__czBootData==='function') window.__czBootData() }catch(e){ try{ console.warn('cz data start',e&&e.message) }catch(_){} }
   }
   try{
@@ -2583,6 +2590,23 @@ function detfill(node,cb){
    الخلفية ويكمّل القايمة والبحث. طول ما التاني بيتحمّل العدّاد بيقول «بيكمّل التحميل…»
    عشان المستخدم مايفتكرش إن النتيجة ناقصة وهو مش عارف. */
 var FMORE={},FPART=0;
+/* ---------- الدفعة الصفرية ---------- */
+window.FDSEED=window.FDSEED||{};
+function fseed(cb){
+  var need=[], tags=[];
+  if(!FD.film){ need.push('films_0'); tags.push('film') }
+  if(!FD.series){ need.push('series_0'); tags.push('series') }
+  if(!need.length){ cb&&cb(); return }
+  var got=0;
+  function done(){ if(++got<need.length) return;
+    try{ if(FD.film||FD.series){ FPART=1 } }catch(e){}
+    cb&&cb(); }
+  for(var i=0;i<need.length;i++){ (function(tag,name){
+    fetch(name+'.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
+      .then(function(j){ if(j&&j.length){ FD[tag]=j; FDSEED[tag]=1 } })
+      .catch(function(){}).then(done);
+  })(tags[i],need[i]) }
+}
 function fmore(m){
   if(FMORE[m]) return; FMORE[m]=1; FPART=1;
   var u=(m==='film'?'films_2':'series_2')+'.json?v='+BUILD;

@@ -168,10 +168,25 @@ def main():
         # والباقي في tag_2.json بيتحمّل في الخلفية ويكمّل القايمة والبحث.
         withp = [r for r in idx if r.get('u')]
         nop = [r for r in idx if not r.get('u')]
+        # دفعة الصفر: أول ٦٠ عمل ببوستر بالأحدث سنا والأعلى تقييمًا — دي اللي بترسم
+        # الشبكة فورًا على الشبكة الضعيفة (حوالي ٥ كيلو مضغوط).
+        def rank(r):
+            try:
+                y = int(r.get('y') or 0)
+            except Exception:
+                y = 0
+            if y < 1900 or y > 2026:
+                y = 0  # اللي لسه ماتنزلش أو سنة غلط مايسبقش الأعمال الحقيقية
+            try:
+                rt = float(r.get('rating') or 0)
+            except Exception:
+                rt = 0.0
+            return (-y, -rt, str(r.get('i') or ''))
+        seed = sorted(withp, key=rank)[:60]
         full = len(json.dumps(recs, ensure_ascii=False))
         a = len(json.dumps(withp, ensure_ascii=False))
         b = len(json.dumps(nop, ensure_ascii=False))
-        out.append((tag, p, withp, p2, nop))
+        out.append((tag, p, withp, p2, nop, seed))
         print('%s: %d works (%s) raw %.1fMB -> %.1f + %.1fMB (%d with poster, %d without), %s'
               % (tag, len(recs), state, full / 1048576, a / 1048576, b / 1048576,
                  len(withp), len(nop), 'check only' if check else 'written'))
@@ -180,9 +195,10 @@ def main():
     print('detail rows:', len(det), {k: v for k, v in sorted(moved.items()) if v})
     if check:
         return
-    for tag, p, withp, p2, nop in out:
+    for tag, p, withp, p2, nop, seed in out:
         dump(p, withp)
         dump(p2, nop)
+        dump(os.path.join(ROOT, tag + '_0.json'), seed)
     for n in range(SHARDS):
         part = {k: v for k, v in det.items() if shard_of(k) == n}
         dump(os.path.join(detdir, '%02d.json' % n), part)
