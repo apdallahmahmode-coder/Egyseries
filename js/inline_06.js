@@ -594,7 +594,7 @@ var FLOAD_FAIL=0;
 function fload(m,cb){ if(m==='all'||m==='sahra'||m==='tv'){ var k=0,d=function(){ if(++k>=2) cb() }; fload('film',d); fload('series',d); return } if(FD[m]){cb();return}
   var url=(m==='film'?'films':'series')+'.json', tries=0;
   var run=function(){ tries++;
-    fetch(url+(tries>1?('?r='+Date.now()):'')).then(function(r){ if(!r.ok) throw 0; return r.json() })
+    fetch(url+(tries>1?('?r='+Date.now()):''),{priority:'high'}).then(function(r){ if(!r.ok) throw 0; return r.json() })
       .then(function(j){ if(!j||!(j instanceof Array)||!j.length) throw 0;
         /* RULE (٢٠ ديسمبر): الأعمال المعلَّمة foreign:true أعمال أجنبية — مبتظهرش في الرئيسية
            ولا في قايمة الأفلام المصرية، بس صفحاتها لازم تفتح عشان لينكات فيلموجرافي الفنانين.
@@ -602,7 +602,7 @@ function fload(m,cb){ if(m==='all'||m==='sahra'||m==='tv'){ var k=0,d=function()
         if(m==='film'){ var _fx=[],_kp=[]; for(var _i=0;_i<j.length;_i++){ var _r=j[_i]; if(_r&&_r.foreign===true){ _fx.push(_r) } else { _kp.push(_r) } }
           if(_fx.length){ window.CZFXW=window.CZFXW||{}; for(var _q=0;_q<_fx.length;_q++){ window.CZFXW[_fx[_q].i]={w:_fx[_q]} } j=_kp } }
         for(var _nv=0;_nv<j.length;_nv++){ var _rv=j[_nv]; if(_rv&&!_rv.v) _rv.v=_rv.u }
-        FD[m]=j; FLOAD_FAIL=0; pmap(function(){ papply(m); cb() }) })
+        FD[m]=j; FLOAD_FAIL=0; pmap(function(){ papply(m); cb(); fmore(m) }) })
       .catch(function(){ if(tries<2){ setTimeout(run,1200); return } FLOAD_FAIL=1; try{ fapply() }catch(e){} })
   };
   run() }
@@ -949,7 +949,7 @@ function fapply(){
     else if(_html&&_host&&_host.parentNode){ var _t=document.createElement('div'); _t.innerHTML=_html; _host.parentNode.insertBefore(_t.firstChild,_host) }
   }catch(e){}
   fshown=0; var _fg=document.getElementById('fgrid'); _fg.innerHTML=''; _fg.className='fgrid'+(fmode==='plays'?' gplc':''); frender();
-  var fm=document.getElementById('fmeta'); if(fm) fm.textContent=flist.length.toLocaleString('en-US')+' عمل';
+  var fm=document.getElementById('fmeta'); if(fm) fm.textContent=flist.length.toLocaleString('en-US')+' عمل'+(window.FPART?' · بيكمّل التحميل…':'');
   try{ ctysync() }catch(e){}
   try{ if(window.FX&&!FX.open) fxhits() }catch(e){}
   try{ fpersist() }catch(e){}
@@ -2569,3 +2569,36 @@ function detfill(node,cb){
     }
   }catch(e){ setTimeout(go,800) }
 })();
+
+/* ---------- المرحلة التانية من الكتالوج ----------
+   RULE (٢٠ ديسمبر): films.json/series.json بقوا مرحلتين — الأول فيهم الأعمال اللي ليها
+   بوستر (ده اللي الشبكة بترسمه فورًا)، والتاني films_2.json/series_2.json بيتحمّل في
+   الخلفية ويكمّل القايمة والبحث. طول ما التاني بيتحمّل العدّاد بيقول «بيكمّل التحميل…»
+   عشان المستخدم مايفتكرش إن النتيجة ناقصة وهو مش عارف. */
+var FMORE={},FPART=0;
+function fmore(m){
+  if(FMORE[m]) return; FMORE[m]=1; FPART=1;
+  var u=(m==='film'?'films_2':'series_2')+'.json?v='+BUILD;
+  fetch(u).then(function(r){ if(!r.ok) throw 0; return r.json() })
+    .then(function(j2){
+      if(!j2||!(j2 instanceof Array)||!j2.length){ fmoreDone(m); return }
+      var base=FD[m]||[], seen={}, i, add=[];
+      for(i=0;i<base.length;i++) seen[base[i].i]=1;
+      for(i=0;i<j2.length;i++){ var r=j2[i]; if(!r||!r.i||seen[r.i]) continue;
+        if(!r.v) r.v=r.u;
+        if(r.foreign===true){ window.CZFXW=window.CZFXW||{}; if(!window.CZFXW[r.i]) window.CZFXW[r.i]={w:r}; continue }
+        seen[r.i]=1; add.push(r) }
+      FD[m]=base.concat(add);
+      pmap(function(){ try{ papply(m) }catch(e){}; fmoreDone(m) });
+    })
+    .catch(function(){ try{ console.warn('[cz] '+m+' stage 2 failed') }catch(e){}; fmoreDone(m) });
+}
+function fmoreDone(m){
+  if(FD.film&&FD.series) FPART=0;
+  try{ fcounts() }catch(e){}
+  try{
+    if(document.body.getAttribute('data-view')==='films'){
+      if((window.scrollY||0)<600){ fapply() } else { var fm=document.getElementById('fmeta'); if(fm&&window.FPART) fm.textContent=fm.textContent }
+    }
+  }catch(e){}
+}

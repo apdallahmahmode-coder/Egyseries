@@ -107,10 +107,8 @@ def split(recs, det, moved):
                 continue
             if k in r:
                 o[k] = r[k]
-        if 'v' not in o and o.get('u'):
-            o['v'] = o['u']
-        elif o.get('v') == o.get('u'):
-            o.pop('v')
+        # v بيتساب زي ما هو بالحرف: مفيش إضافة ولا مسح. أي تغيير فيه بيغيّر
+        # مئات السجلات من غير سبب ويكسر أي كاش مبني عليه.
         # عدد الحلقات بيتحسب هنا مرة واحدة بدل ما يتقرا من الوصف في المتصفح
         if not o.get('e'):
             n = epl(r.get('d'))
@@ -149,30 +147,42 @@ def main():
     for tag in ('films', 'series'):
         p = os.path.join(ROOT, tag + '.json')
         recs = load(p)
-        if is_lean(recs):
-            n = merge_back(recs, read_shards(detdir))
-            state = 'lean (+%d rows from shards)' % n
-        else:
-            state = 'full'
+        p2 = os.path.join(ROOT, tag + '_2.json')
+        if os.path.exists(p2):
+            extra = load(p2)
+            have = set(r.get('i') for r in recs)
+            recs = recs + [r for r in extra if r.get('i') not in have]
+        # بنلمّ الشاردات دايمًا قبل التقسيم: لو الملف اتكتب ناقص (أداة كتبت d لعمل واحد
+        # بس) الشاردات بترجّع الباقي، فمفيش وصف بيضيع في أي حالة.
+        n = merge_back(recs, read_shards(detdir))
+        state = 'merged (+%d rows)' % n
         if merge:
             if not check:
                 dump(p, recs)
+                if os.path.exists(p2):
+                    os.remove(p2)
             print('%s: %d works — merged back' % (tag, len(recs)))
             continue
         idx = split(recs, det, moved)
+        # الفهرس على مرحلتين: اللي ليه بوستر الأول (التطبيق يرسم بيه فورًا)،
+        # والباقي في tag_2.json بيتحمّل في الخلفية ويكمّل القايمة والبحث.
+        withp = [r for r in idx if r.get('u')]
+        nop = [r for r in idx if not r.get('u')]
         full = len(json.dumps(recs, ensure_ascii=False))
-        lean = len(json.dumps(idx, ensure_ascii=False))
-        out.append((tag, p, idx))
-        print('%s: %d works (%s) raw %.1fMB -> %.1fMB, %s'
-              % (tag, len(recs), state, full / 1048576, lean / 1048576,
-                 'check only' if check else 'written'))
+        a = len(json.dumps(withp, ensure_ascii=False))
+        b = len(json.dumps(nop, ensure_ascii=False))
+        out.append((tag, p, withp, p2, nop))
+        print('%s: %d works (%s) raw %.1fMB -> %.1f + %.1fMB (%d with poster, %d without), %s'
+              % (tag, len(recs), state, full / 1048576, a / 1048576, b / 1048576,
+                 len(withp), len(nop), 'check only' if check else 'written'))
     if merge:
         return
     print('detail rows:', len(det), {k: v for k, v in sorted(moved.items()) if v})
     if check:
         return
-    for tag, p, idx in out:
-        dump(p, idx)
+    for tag, p, withp, p2, nop in out:
+        dump(p, withp)
+        dump(p2, nop)
     for n in range(SHARDS):
         part = {k: v for k, v in det.items() if shard_of(k) == n}
         dump(os.path.join(detdir, '%02d.json' % n), part)
