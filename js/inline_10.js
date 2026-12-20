@@ -1622,6 +1622,14 @@ function pdraw(key){
       var _qy=parseInt(_qr[1],10)||0, _qk=String(_qr[2]||''), _qrole=String(_qr[3]||'').trim(), _qid=String(_qr[4]||'');
       var _qc=null; try{ if(_qid){ var _qw=wfind(_qid); _qc=(_qw&&(_qw.w||_qw))||null } }catch(e){}
       if(_qc && !_qc.i) _qc=null;
+      /* RULE (٢٠ ديسمبر): سطر كريدج بمعرّف أجنبي (tt…) مش موجود في الكتالوج كان بيطلع كارت
+         فاضي بلا بوستر رغم إن العمل العربي موجود في الكتالوج ببوستره. بنطابقه بالعنوان+السنة. */
+      if(!_qc){ try{ var _qk2=norm(_qt), _qc2=(CATBY&&CATBY[_qk2])||null;
+        if(!_qc2){ var _qa=(FD.film||[]).concat(FD.series||[]);
+          for(var _qb=0;_qb<_qa.length;_qb++){ var _qw3=_qa[_qb]; if(norm(_qw3.t)!==_qk2) continue;
+            var _qwy=parseInt(_qw3.y,10)||0; if(_qy&&_qwy&&Math.abs(_qwy-_qy)>1) continue;
+            if(_qw3.u){ _qc2=_qw3; break } if(!_qc2) _qc2=_qw3 } }
+        _qc=_qc2 }catch(e){} }
       var _qm=/مسرح/.test(_qk)?'theatre':(/مسلسل|سهرة|برنامج/.test(_qk)?'tv':'cinema');
       /* سطر لكل دور: نفس العمل بدورين = سطرين، فالمفتاح لازم يشمل الدور */
       var _qkey=(_qid||('t:'+norm(_qt)+'|'+_qy))+'|'+_qrole;
