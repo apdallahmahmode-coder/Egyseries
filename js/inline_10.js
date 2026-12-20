@@ -1608,7 +1608,9 @@ function pdraw(key){
     var wd=wfind(p2[0]); if(!wd||!wd.w) continue; wd=wd.w;
     var h2=seenW[p2[0]];
     if(h2){ if(p2[1] && String(h2.role||'').indexOf(p2[1])<0) h2.role=(h2.role?h2.role+'، ':'')+p2[1]; continue }
-    var n2={i:p2[0],t:wd.t,y:parseInt(wd.y,10)||0,m:(wd.k==='series'?'tv':'cinema'),role:p2[1]||''};
+    /* RULE (٢٠ ديسمبر): سطور pcrew كانت بتتحوّل لعمل من الكتالوج بس من غير بوستره،
+       فصفحة المخرج كلها كروت فاضية رغم إن البوستر موجود. بناخد u من نفس صف الكتالوج. */
+    var n2={i:p2[0],t:wd.t,y:parseInt(wd.y,10)||0,m:(wd.k==='series'?'tv':'cinema'),role:p2[1]||'',u:(wd.u||'')};
     seenW[p2[0]]=n2; allw.push(n2) }
   /* ---- crew/<id>.json: كل سطر دور، والمعرّف بيربطه بالكتالوج ---- */
   if(crewMode){
