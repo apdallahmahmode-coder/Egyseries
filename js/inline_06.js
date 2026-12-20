@@ -2625,7 +2625,8 @@ function fmore(m){
     .catch(function(){ try{ console.warn('[cz] '+m+' stage 2 failed') }catch(e){}; fmoreDone(m) });
 }
 function fmoreDone(m){
-  if(FD.film&&FD.series) FPART=0;
+  /* FPART مايقفلش غير لما الاتنين يبقوا الكتالوج الحقيقي مش الدفعة الصفرية */
+  if(FD.film&&FD.series&&!(window.FDSEED&&(FDSEED.film||FDSEED.series))) FPART=0;
   /* الملفات اللي اتأجلت من الإقلاع بتشتغل هنا: بعد ما الكتالوج الأساسي وصل */
   try{ if(typeof window.__czPdBoot==='function') window.__czPdBoot() }catch(e){}
   try{ cload() }catch(e){}
