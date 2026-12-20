@@ -164,6 +164,15 @@ var REALP='|ae16|ae20|ae24|e11001|e11003|e11011|e11016|e11027|e11029|e11032|e110
 var PREVIEWCARDS={e7491:1,e8257:1,e12124:1,f1936447:1,s2046984:1};
 function isRealP(i){ return !PREVIEWCARDS[i]&&!(PRM&&PRM[i])&&REALP.indexOf('|'+i+'|')>=0 }
 function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); return !!(m&&BLANKP.indexOf('|'+m[1]+'|')>=0) }
+/* RULE (٢٠ ديسمبر): «اختيار الليلة» ما يختارش غير عمل له بوستر حقيقي بجودة عالية:
+   مش كارت مرسوم، مش placeholder، مش صورة مكسورة، عرضه ٥٠٠ بكسل على الأقل، ونسبته ٢:٣ تقريبًا.
+   المقاسات من pdim.json — ولو المقاس مش معروف العمل مابيدخلش الاختيار. */
+function pqOk(i){
+  if(!i||!isRealP(i)) return false;
+  var d=(PD&&PD[i])?PD[i]:null; if(!d||d.length<2) return false;
+  var w=fnum(d[0]),h=fnum(d[1]); if(w===null||h===null||w<500) return false;
+  var r=h/w; return r>=1.35&&r<=1.65;
+}
 /* --- أصول الصور: دومين مستقل (cz-assets) — كل مسار صورة لازم يمر من هنا --- */
 var ABASE='https://apdallahmahmode-coder.github.io/cz-assets/';
 var ABASE2='https://apdallahmahmode-coder.github.io/cz-assets2/';
@@ -1066,10 +1075,13 @@ function heroPick(){
   function add(l){ for(var i=0;i<(l||[]).length;i++){ var x=l[i]; if(!x||!x.yt) continue; if(!(x.k==='series'||x.ty)) continue; pool.push(x) } }
   add(FD.series); add(FD.film);
   if(!pool.length) return;
-  /* RULE: the hero never shows a blank/white poster; pick a work that has a real one */
-  var clean=pool.filter(function(x){ return !!x.u && !isBlankP(x.u) && !x.ty });
-  if(!clean.length) clean=pool.filter(function(x){ return !!x.u && !isBlankP(x.u) });
-  if(clean.length) pool=clean;
+  /* RULE (٢٠ ديسمبر): الاختيار بيدور على أعمال لها بوستر حقيقي بجودة عالية بس — مش كارت مرسوم،
+     مش صورة بيضا، مش ملف مكسور، مش بوستر أقل من ٥٠٠ بكسل ولا نسبة بعيدة عن ٢:٣.
+     ومفيش fallback لكارت: لو المرشح مش مؤهل بيتخطاه للي بعده. المقاسات في pdim.json فبنستناها مرة. */
+  if(!PD){ if(PDL.length<60) PDL.push(function(){ try{ heroPick() }catch(e){} }); return }
+  var ok=pool.filter(function(x){ return !!x.u && !/^data:/.test(String(x.u)) && pqOk(x.i) });
+  if(!ok.length) return;
+  pool=ok;
   pool.sort(function(a,b){ return String(a.i)<String(b.i)?-1:1 });
   var slot=Math.floor(Date.now()/432e5)+HKOFF;
   var x=pool[((slot%pool.length)+pool.length)%pool.length];
