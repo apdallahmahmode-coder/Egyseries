@@ -1020,6 +1020,12 @@ async function czRatePick(id,stars,force){
 }
 function wdraw(hit){
   var w=hit.w,p=hit.p,node=p||w,host=document.getElementById('workView');
+  /* RULE (٢٠ ديسمبر، بعد تقسيم الكتالوج): الوصف/المنصات/الكاست الإضافي بقوا في det/NN.json
+     والفهرس بقى عليه dd:1. لازم نطلب الشارد من هنا نفسه — مش من لفّال حوالين wdraw،
+     لأن كذا سكربت بيلفّ wdraw وبيغطّي على اللي قبله. الطلب مرة واحدة لكل عمل. */
+  if(node&&node.dd&&!node.d&&typeof detfill==='function'){
+    try{ detfill(node,function(){ try{ if(node.d&&document.body.getAttribute('data-view')==='work'&&(!window.WCUR||WCUR===w.i)) wdraw(hit) }catch(e){} }) }catch(e){}
+  }
   var t=node.t||w.t,y=node.y||'',cast=node.c||'',desc=node.d||'';
   var kind=w.ty?'سهرات وأفلام تلفزيونية':((w.k==='film')?'فيلم':'مسلسل'),eps=(node.e||epl(node.d||desc)||w.e||epl(w.d)||0);
   var src=node.u||node.v||w.u||w.v||null;
