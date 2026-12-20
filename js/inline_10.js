@@ -1543,6 +1543,7 @@ function pdraw(key){
      صف في actors_index، وبعدها crewRows بتجيب ملفه زي أي حد. */
   if(!e){ try{ var _am=(window.AIDXM)||null;
     var _ak=_am?(_am[key]||_am[String(key).replace(/\s+/g,'')]):null;
+    if(!_ak&&_am){ var _kn=String(key).replace(/\s+/g,''); for(var _kx in _am){ if(String(_kx).replace(/\s+/g,'')===_kn){ _ak=_am[_kx]; break } } }
     if(_ak){ e={n:String(key),w:[],eid:String(_ak)} }
     else if(!_am){ actorsIndex(function(){ try{ if(document.body.getAttribute('data-view')==='person') pdraw(key) }catch(e9){} }) } }catch(e8){} }
   var h='<div class="archhd"><div class="backb" data-wback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>الفنان</h1></div>';
