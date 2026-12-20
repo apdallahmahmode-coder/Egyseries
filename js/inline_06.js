@@ -604,7 +604,7 @@ function fload(m,cb){ if(m==='all'||m==='sahra'||m==='tv'){ var k=0,d=function()
            ولا في قايمة الأفلام المصرية، بس صفحاتها لازم تفتح عشان لينكات فيلموجرافي الفنانين.
            فبنشيلها من FD.film ونحفظها في CZFXW، وwfind بيرجع لها. */
         if(m==='film'){ var _fx=[],_kp=[]; for(var _i=0;_i<j.length;_i++){ var _r=j[_i]; if(_r&&_r.foreign===true){ _fx.push(_r) } else { _kp.push(_r) } }
-          if(_fx.length){ window.CZFXW=window.CZFXW||{}; for(var _q=0;_q<_fx.length;_q++){ window.CZFXW[_fx[_q].i]=_fx[_q] } j=_kp } }
+          if(_fx.length){ window.CZFXW=window.CZFXW||{}; for(var _q=0;_q<_fx.length;_q++){ window.CZFXW[_fx[_q].i]={w:_fx[_q]} } j=_kp } }
         FD[m]=j; FLOAD_FAIL=0; pmap(function(){ papply(m); cb() }) })
       .catch(function(){ if(tries<2){ setTimeout(run,1200); return } FLOAD_FAIL=1; try{ fapply() }catch(e){} })
   };
