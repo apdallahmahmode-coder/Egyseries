@@ -1990,7 +1990,13 @@ function fxpLoad(){
     if(FXPST){ cb&&cb(); return }
     if(FXPSTL){ if(cb) FXPSTL.push(cb); return }
     FXPSTL=cb?[cb]:[];
-    fetch(AZ('foreign/poster_ids.json')+'?v='+BUILD).then(function(r){ return r.ok?r.json():null })
+    /* RULE (٢٠ ديسمبر): jsDelivr كان شايل نسخة base64 مكسورة لـposter_ids.json عند @main
+       والـpurge مابيغيّرهاش. بنجيب الملف من raw.githubusercontent الأول (بيخدم آخر main
+       دايمًا وCORS مفتوح)، ولو وقع نرجع لمسار الأصول المعتاد. */
+    var RAW='https://raw.githubusercontent.com/apdallahmahmode-coder/cz-assets/main/foreign/poster_ids.json?v='+BUILD;
+    fetch(RAW).then(function(r){ if(!r.ok) throw 0; return r.json() })
+      .then(function(j){ if(!(j instanceof Array)||!j.length) throw 0; return j })
+      .catch(function(){ return fetch(AZ('foreign/poster_ids.json')+'?v='+BUILD).then(function(r){ return r.ok?r.json():null }) })
       .then(function(j){ FXPST={}; (j||[]).forEach(function(q){ FXPST[q]=1 }) })
       .catch(function(){ FXPST={} })
       .then(function(){ var q=FXPSTL||[]; FXPSTL=0; for(var i=0;i<q.length;i++) try{ q[i]() }catch(e){} });
