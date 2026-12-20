@@ -1883,12 +1883,29 @@ function proute(){ var ma=location.hash.match(/^#\/album\/(.+)$/);
   var m=location.hash.match(/^#\/a\/(.+)$/); if(!m) return false;
   var _av=decodeURIComponent(m[1]);
   /* RULE (٢٠ ديسمبر): لينك فنان قديم يوجّه للفنان الجديد بعد الدمج — الخريطة في legacy.json
-     (نفس ملف تحويلات الأعمال/الألبومات)، وتتنفذ بس لما الـid مش موجود في الداتا. */
-  if(/^[0-9]+$/.test(_av)){ var _pgo=function(){ artIdLoad(function(){
-      var nm=artNameOf(_av), id=_av, n=0;
-      while(!nm&&n++<5){ var nx=(WLMAP&&WLMAP[id]); if(!nx||nx===id) break; id=String(nx); nm=artNameOf(id) }
-      if(nm){ if(id!==_av){ var cid=artIdOf(nm)||id; try{ history.replaceState({p:nm,d:(navState().d||0)},'','#/a/'+encodeURIComponent(cid)) }catch(e){} } popen(nm,false) }
-      else { try{ go('home') }catch(e){} } }) };
+     (نفس ملف تحويلات الأعمال/الألبومات)، وتتنفذ بس لما الـid مش موجود في الداتا.
+     الاسم بيتجاب من أي فهرس يعرف الـid: artist_ids.json، وبعده actors_index.json، وبعده
+     crew_index_names.json — لأن بعض الـids المدموجة موجودة في actors_index بس. */
+  function artNameAny(id,cb){
+    var s0=String(id), nm=artNameOf(s0);
+    if(nm){ cb(nm); return }
+    actorsIndex(function(m){ var hit='';
+      for(var k in m){ if(!m.hasOwnProperty(k)) continue; if(String(m[k])===s0){ hit=k; break } }
+      if(hit){ cb(hit); return }
+      crewNames(function(cn){ var h2='';
+        if(cn) for(var k2 in cn){ if(!cn.hasOwnProperty(k2)) continue; if(String(cn[k2])===s0){ h2=k2; break } }
+        cb(h2||'');
+      });
+    });
+  }
+  if(/^[0-9]+$/.test(_av)){ var _pgo=function(){
+      var id=_av, n=0;
+      while(n++<5){ var nx=(WLMAP&&WLMAP[id]); if(!nx||String(nx)===id) break; id=String(nx) }
+      artNameAny(id,function(nm){
+        if(!nm){ try{ go('home') }catch(e){} return }
+        if(id!==_av){ try{ history.replaceState({p:nm,d:(navState().d||0)},'','#/a/'+encodeURIComponent(artIdOf(nm)||id)) }catch(e){} }
+        popen(nm,false);
+      }) };
     if(!WLMAP){ fetch('legacy.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(m){ if(m&&typeof m==='object'){ WLMAP=m; WLREV=null } }).catch(function(){}).then(_pgo) } else _pgo();
     return true }
   popen(_av,false); return true }
