@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T16:20:00+02:00",
+ "updated_at": "2026-12-20T16:21:00+02:00",
  "note": "Tracker captures. The tracker only serves its latest day (its ?date= parameter is ignored), so a day not captured while it is current is lost. One entry per day; status says whether it is published in boxoffice.json. A past day is recoverable at /daily/?date=YYYY-MM-DD, but that page shows each film's current cumulative, so a live capture is still what records the as-of totals. Rule: a figure that can only be obtained by reconstruction (a past day's cumulative derived from a later one) is left null, never filled.",
  "days": [
   {
@@ -1406,7 +1406,7 @@
    "d": "2026-12-18",
    "captured_at": "2026-12-19T16:27:00+02:00",
    "source": "cinema-track.com",
-   "status": "captured_not_published",
+   "status": "published",
    "total": 4158394,
    "tickets": 27483,
    "films": 5,
@@ -1466,73 +1466,8 @@
      "st": "Now Playing",
      "fetched": "2026-12-19T16:27:00+02:00"
     }
-   ]
-  },
-  {
-   "d": "2026-12-19",
-   "captured_at": "2026-12-20T16:20:00+02:00",
-   "source": "cinema-track.com",
-   "status": "captured_not_published",
-   "total": 2646251,
-   "tickets": 17298,
-   "films": 5,
-   "rows": [
-    {
-     "d": "2026-12-19",
-     "f": "hadoota",
-     "rev": 1919631,
-     "tix": 12351,
-     "cin": 74,
-     "vs": -41.4,
-     "total": 220590074,
-     "st": "Now Playing",
-     "fetched": "2026-12-20T16:20:00+02:00"
-    },
-    {
-     "d": "2026-12-19",
-     "f": "leila-bazet-khalis",
-     "rev": 388695,
-     "tix": 2612,
-     "cin": 58,
-     "vs": -39.8,
-     "total": 21057721,
-     "st": "Now Playing",
-     "fetched": "2026-12-20T16:20:00+02:00"
-    },
-    {
-     "d": "2026-12-19",
-     "f": "wala-kan-ala-el-bal",
-     "rev": 167269,
-     "tix": 1205,
-     "cin": 37,
-     "vs": -32.4,
-     "total": 48870024,
-     "st": "Now Playing",
-     "fetched": "2026-12-20T16:20:00+02:00"
-    },
-    {
-     "d": "2026-12-19",
-     "f": "matloub-aaeleyan",
-     "rev": 152667,
-     "tix": 1025,
-     "cin": 37,
-     "vs": -29.4,
-     "total": 83563544,
-     "st": "Now Playing",
-     "fetched": "2026-12-20T16:20:00+02:00"
-    },
-    {
-     "d": "2026-12-19",
-     "f": "crybto",
-     "rev": 17989,
-     "tix": 105,
-     "cin": 4,
-     "vs": -76.8,
-     "total": 4886166,
-     "st": "Now Playing",
-     "fetched": "2026-12-20T16:20:00+02:00"
-    }
-   ]
+   ],
+   "corroboration": "Masr Times 792560 (2026-12-19 14:43): Hadoota 3,063,034, Leila 571,618, Matloub 256,347, Wala Kan 230,522, day total 4,158,394, and the Hadoota 218,670,443 / Leila 20,669,026 / Matloub 83,410,877 cumulatives - matches the tracker. Al Masry Al Youm 19 Dec 16:05 and Egypt Telegraph 19 Dec 14:20 give Hadoota 3,063,034 with 20.1k tickets and cumulative 218,670,000. Masr Times slips on two non-headline fields: its Crybto row prints 27,483 (the admissions figure) and its ticket total repeats 20,989, so Crybto 36,873 and the 27,483 ticket total stay tracker-only - both confirmed arithmetically by the 19 Dec cumulatives."
   }
  ]
 }
