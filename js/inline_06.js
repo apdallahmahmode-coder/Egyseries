@@ -371,23 +371,13 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
       /* RULE (مراجعة): الشيب مايظهرش غير لما فيه نسخة أحدث منشورة — رقم build ثابت في وش
          التطبيق بيبان زي حاجة ناقصة. الحالة الوحيدة اللي يظهر فيها: «نسخة جديدة». */
       function start(){
+        /* RULE (٢٠ ديسمبر، طلب عبدالله): مفيش «نسخة جديدة — دوس للتحديث». لو السيرفر عليه
+           بناء أحدث، التطبيق يحدّث نفسه لوحده في الخلفية من غير أي زرار أو شيب. */
         setTimeout(function(){
           try{
             fetch('./index.html?czv='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text() }).then(function(t){
               var m=t.match(/var BUILD='([^']+)'/); if(!m||!b||m[1]===b) return;
-              var el=chipEl();
-              el.textContent='نسخة جديدة — دوس للتحديث';
-              el.style.pointerEvents='auto'; el.style.cursor='pointer'; el.style.color='#e8c274'; el.style.borderColor='rgba(232,194,116,.6)';
-              el.onclick=function(){
-                el.textContent='بيحدّث…';
-                var done=function(){ location.reload() };
-                try{
-                  navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister() })) })
-                    .then(function(){ return caches.keys() })
-                    .then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k) })) })
-                    .then(done).catch(done);
-                }catch(e){ done() }
-              };
+              window.czSilentUpdate();
             }).catch(function(){});
           }catch(e){}
         },4000);
@@ -397,35 +387,30 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
     /* RULE (١٧ ديسمبر b744، بلاغ عبدالله: بانر «فيه نسخة جديدة» فاضل ظاهر والبناء هو هو):
        البانر بقى بيتأكد الأول إن بناء السيرفر مختلف عن بناء الصفحة، ومايظهرش لو الاتنين واحد
        (بانر قديم من service worker قديم كان بيفضل معلّق على الشاشة). */
-    window.czShowUpdate=function(){
-      if(document.getElementById('czUpd')) return;
-      if(window.__czUpdChk) return; window.__czUpdChk=1;
-      var _draw=function(){
-        window.__czUpdChk=0;
-        if(document.getElementById('czUpd')) return;
-        var d=document.createElement('div'); d.id='czUpd';
-      d.innerHTML='<span>فيه نسخة جديدة من التطبيق</span><button type="button" id="czUpdBtn">حدّث</button>';
-      /* RULE (١٥ ديسمبر، من مراجعة b465): البانر كان fixed فوق الهيدر فكان بيغطي عنوان الصفحة
-         وزرار الرجوع («البحث» مدفون تحته). بقى أول عنصر في الصفحة، بيدفع المحتوى لتحت. */
-      try{ document.body.insertBefore(d, document.body.firstChild) }catch(e){ document.body.appendChild(d) }
-      try{ var _h=d.getBoundingClientRect().height||44; document.documentElement.style.setProperty('--czupdh',_h+'px'); document.body.classList.add('czupd-on') }catch(e){}
-      document.getElementById('czUpdBtn').onclick=function(){
-        var b=document.getElementById('czUpdBtn'); if(b){ b.disabled=true; b.textContent='بيحدّث…' }
-        (async function(){
-          try{ var ks=await caches.keys(); await Promise.all(ks.map(function(k){ return caches.delete(k) })) }catch(e){}
-          try{ var rs=await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function(r){ return r.unregister() })) }catch(e){}
-          location.reload();
-        })();
-      };
-      };
+    window.czShowUpdate=function(){ window.czSilentUpdate() };
+    /* RULE (٢٠ ديسمبر): التحديث الصامت — الـSW الجديد ياخد المكان فورًا، وأول ما الصفحة
+       تبقى متحكَّم فيها بالنسخة الجديدة بنعمل reload واحد بهدوء (مرة واحدة كل ٢٠ ثانية). */
+    window.czSilentUpdate=function(){
       try{
-        fetch('index.html?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text() }).then(function(t){
-          var m=String(t).match(/var BUILD='([^']+)'/);
-          if(m&&window.BUILD&&m[1]===window.BUILD){ window.__czUpdChk=0; return }
-          _draw();
-        }).catch(function(){ _draw() });
-      }catch(e){ _draw() }
+        if(!navigator.serviceWorker) return;
+        navigator.serviceWorker.getRegistration().then(function(reg){
+          if(reg&&reg.waiting){ try{ reg.waiting.postMessage({t:'czSkip'}) }catch(e){} return }
+          if(reg&&reg.active){ try{ reg.update() }catch(e){} }
+        }).catch(function(){});
+      }catch(e){}
     };
+    try{
+      if(navigator.serviceWorker){
+        var _czSilentDone=0;
+        navigator.serviceWorker.addEventListener('controllerchange',function(){
+          if(_czSilentDone) return; _czSilentDone=1;
+          var last=0; try{ last=+(sessionStorage.getItem('czSilentReload')||0) }catch(e){}
+          if(Date.now()-last<20000) return;
+          try{ sessionStorage.setItem('czSilentReload',String(Date.now())) }catch(e){}
+          try{ location.reload() }catch(e){}
+        });
+      }
+    }catch(e){}
     navigator.serviceWorker.addEventListener('message',function(e){ var d=e.data||{}; if(d&&d.t==='czShellNew') window.czShowUpdate() });
     navigator.serviceWorker.ready.then(function(reg){
       if(reg.waiting&&navigator.serviceWorker.controller) window.czShowUpdate();

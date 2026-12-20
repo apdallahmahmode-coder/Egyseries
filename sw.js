@@ -12,7 +12,7 @@
    ٤) الصور اللي بتفشل أوفلاين بترجع فشل عادي، والتطبيق بيرسم كارت العنوان
       المصمم بدالها (أحسن من صورة مكسورة).
    ------------------------------------------------------------------ */
-var VER='cz2-202612201251';
+var VER='cz2-202612201327';
 var SHELL='cz2-shell-'+VER, ASSET='cz2-asset-'+VER;
 var SHELL_FILES=['./','./index.html','./offline.html','./manifest.json',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',
@@ -131,7 +131,7 @@ self.addEventListener('fetch',function(e){
 
 self.addEventListener('message',function(e){
   var d=e.data;
-  if(d==='skip-waiting'){ try{ self.skipWaiting() }catch(err){} return }
+  if(d==='skip-waiting'||(d&&d.t==='czSkip')){ try{ self.skipWaiting() }catch(err){} return }
   if(d==='cz-clear'){
     e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k) })) }));
     return;
