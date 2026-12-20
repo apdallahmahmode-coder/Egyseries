@@ -1531,6 +1531,9 @@ var PMG={}, PCWL=0, PCWQ=[], PCWD={};
 function pcload(cb){ if(window.PCW){cb&&cb();return} if(cb) PCWQ.push(cb); if(PCWL){return} PCWL=1;
   fetch('pcrew.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){ window.PCW=j||{} }).catch(function(){ window.PCW={} }).then(function(){ var q=PCWQ; PCWQ=[]; for(var qi=0;qi<q.length;qi++){ try{ q[qi]() }catch(e){} } }) }
 function pdraw(key){
+  /* الكتالوج بالفهرس بالعنوان — محتاجينه بدري عشان مطابقة الفيلموغرافيا بالبوستر */
+  if(!CATBY){ CATBY={}; try{ var _cf0=(FD.film||[]).concat(FD.series||[]);
+    for(var _ci0=0;_ci0<_cf0.length;_ci0++){ var _cw0=_cf0[_ci0], _ck0=norm(_cw0.t); if(_ck0&&!CATBY[_ck0]) CATBY[_ck0]=_cw0 } }catch(e){} }
   var ix=aidx(), e=ix[key], host=document.getElementById('personView');
   /* RULE (عبدالله، 19 Dec): كل واحد خلف الكاميرا ليه ملف crew لازم صفحته تفتح،
      حتى لو اسمه مش في سطور التمثيل — الريكورد في artists_extra بيحمل الاسم والـid. */
@@ -1546,6 +1549,18 @@ function pdraw(key){
       for(var q=0;q<e.w.length;q++) seen[norm(e.w[q].t)]=1;
       var fl=(p&&p.fl)||[];
       for(var q=0;q<fl.length;q++){ var r=fl[q], k=norm(r[1]); if(seen[k]) continue; seen[k]=1;
+        /* RULE (٢٠ ديسمبر، شكوى عبدالله): الفيلموغرافيا الجاية من ويكي‌داتا كانت بتترسم ببوستر
+           الأجنبي بس، فالعمل العربي اللي ليه بوستر في الكتالوج كان بيطلع كارت فاضي. بنطابق
+           السطر مع الكتالوج بالعنوان+السنة (وبالعنوان لوحده لو السنة مش مؤكدة) وناخد معرّفه
+           وبوستره من نفس مصدر التطبيق، ويفتح صفحة العمل العربي. */
+        var _cr=(typeof CATBY!=='undefined'&&CATBY)?CATBY[k]:null;
+        if(!_cr){ var _ry=parseInt(r[2],10)||0; var _b=null;
+          try{ var _all=(FD.film||[]).concat(FD.series||[]);
+            for(var _bi=0;_bi<_all.length;_bi++){ var _w2=_all[_bi]; if(norm(_w2.t)!==k) continue;
+              var _wy=parseInt(_w2.y,10)||0;
+              if(!_ry||!_wy||Math.abs(_wy-_ry)<=1){ if(_w2.u){ _b=_w2; break } if(!_b) _b=_w2 } } }catch(e){}
+          _cr=_b }
+        if(_cr){ out.push({i:_cr.i,t:_cr.t,y:parseInt(_cr.y,10)||r[2]||0,m:amed(_cr),u:_cr.u||''}); continue }
         out.push({i:r[0],t:r[1],y:r[2]||0,m:(r[4]==='series'?'tv':'cinema'),f:1,u:(FXPST&&FXPST[r[0]])?fxPosterURL(r[0]):''}) }
       PMG[key].w=out; pdraw(key);
     }) });
