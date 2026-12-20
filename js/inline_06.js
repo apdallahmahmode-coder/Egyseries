@@ -601,6 +601,7 @@ function fload(m,cb){ if(m==='all'||m==='sahra'||m==='tv'){ var k=0,d=function()
            فبنشيلها من FD.film ونحفظها في CZFXW، وwfind بيرجع لها. */
         if(m==='film'){ var _fx=[],_kp=[]; for(var _i=0;_i<j.length;_i++){ var _r=j[_i]; if(_r&&_r.foreign===true){ _fx.push(_r) } else { _kp.push(_r) } }
           if(_fx.length){ window.CZFXW=window.CZFXW||{}; for(var _q=0;_q<_fx.length;_q++){ window.CZFXW[_fx[_q].i]={w:_fx[_q]} } j=_kp } }
+        for(var _nv=0;_nv<j.length;_nv++){ var _rv=j[_nv]; if(_rv&&!_rv.v) _rv.v=_rv.u }
         FD[m]=j; FLOAD_FAIL=0; pmap(function(){ papply(m); cb() }) })
       .catch(function(){ if(tries<2){ setTimeout(run,1200); return } FLOAD_FAIL=1; try{ fapply() }catch(e){} })
   };
@@ -1099,6 +1100,9 @@ function heroPick(){
        الهيرو مابيعرضش سطر قالب خالص — السطر اللي بيفضح نفسه أسوأ من مفيش سطر.
        (النبذات الحقيقية جاية كملف بعدين، وساعتها هتتعرض عادي.) */
     var dd=document.getElementById('hkd'); if(dd) dd.textContent=(typeof isTplDesc==='function'&&isTplDesc(x.d))?'':String(x.d||'').slice(0,230);
+    /* الهيرو بياخد وصفه من شارد التفاصيل لو الفهرس خفيف — سطر واحد بس بيتغير لما يوصل */
+    if(x.dd&&!x.d){ detfill(x,function(){ if(typeof HK!=='undefined'&&HK!==x) return;
+      var d2=document.getElementById('hkd'); if(d2) d2.textContent=(typeof isTplDesc==='function'&&isTplDesc(x.d))?'':String(x.d||'').slice(0,230) }) }
     var wy=document.getElementById('hkwhy'); if(wy) wy.textContent=whyLine(x);
     if(!GDL){ try{ gload(function(){ try{ heroPick() }catch(e){} }) }catch(e){} }
     var b1=document.getElementById('hkb1'); if(b1){ b1.setAttribute('data-fid',x.i); b1.textContent=x.k==='film'?'افتح الفيلم':'افتح المسلسل' }
@@ -1361,7 +1365,7 @@ document.getElementById('fgch').addEventListener('click',function(e){ var b=e.ta
 document.getElementById('fq').addEventListener('input',function(){ fq=norm(this.value); try{ fpersist() }catch(e){}; fapply(); try{ var st=navState(); st.v='films'; st.q=this.value; history.replaceState(st,'',location.hash) }catch(e){} });
 (function(){ var b=document.getElementById('flmorebtn'); if(b) b.addEventListener('click',function(){ try{ frender() }catch(e){} }); })();
 window.addEventListener('scroll',function(){ if(document.body.getAttribute('data-view')!=='films')return; kick(); /* الأجنبي ليه قايمته وترقيمه؛ من غير السطر ده السكرول كان بيزوّد أعمال مصرية جوه شبكة الأجنبي */ if(window.FX&&FX.open) return; if(fshown>=flist.length)return; if(window.innerHeight+window.scrollY>document.body.offsetHeight-900) frender() },{passive:true});
-fload('film',function(){ var __czBoot=function(){ fcounts(); fapply(); fload('series',function(){ try{ fcounts(); gbuild(); try{ nowBuild(); }catch(e){} try{ heroPick(); }catch(e){} try{ clasBuild(); clsRailBuild(); }catch(e){} try{ if(window.rdPaint) rdPaint() }catch(e){} try{ ftLoad(function(){ if(document.body.getAttribute('data-view')==='films') fapply(); try{ nbuild() }catch(e){} }) }catch(e){} var __rw=false; try{ if(typeof wroute==='function') __rw=wroute() }catch(e){} if(!__rw){ var __rp=false; try{ if(typeof proute==='function') __rp=proute() }catch(e){} if(__rw||__rp){ window.__czRouted=1 } if(!__rp){ try{ var hm=location.hash.match(/^#\/([a-z]+)\/?$/); if(hm && hm[1]!=='home' && document.querySelector('.view.'+hm[1])) go(hm[1]); }catch(e){} } } else { window.__czRouted=1 } try{ if(window.czColdRoute) czColdRoute() }catch(e){} }catch(e){ try{ console.warn('cz boot',e&&e.message) }catch(_){} } }) }; if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ try{ __czBoot() }catch(e){} },0) }) } else { try{ __czBoot() }catch(e){} } });
+window.__czBootData=function(){ fload('film',function(){ var __czBoot=function(){ fcounts(); fapply(); fload('series',function(){ try{ fcounts(); gbuild(); try{ nowBuild(); }catch(e){} try{ heroPick(); }catch(e){} try{ clasBuild(); clsRailBuild(); }catch(e){} try{ if(window.rdPaint) rdPaint() }catch(e){} try{ ftLoad(function(){ if(document.body.getAttribute('data-view')==='films') fapply(); try{ nbuild() }catch(e){} }) }catch(e){} var __rw=false; try{ if(typeof wroute==='function') __rw=wroute() }catch(e){} if(!__rw){ var __rp=false; try{ if(typeof proute==='function') __rp=proute() }catch(e){} if(__rw||__rp){ window.__czRouted=1 } if(!__rp){ try{ var hm=location.hash.match(/^#\/([a-z]+)\/?$/); if(hm && hm[1]!=='home' && document.querySelector('.view.'+hm[1])) go(hm[1]); }catch(e){} } } else { window.__czRouted=1 } try{ if(window.czColdRoute) czColdRoute() }catch(e){} }catch(e){ try{ console.warn('cz boot',e&&e.message) }catch(_){} } }) }; if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ try{ __czBoot() }catch(e){} },0) }) } else { try{ __czBoot() }catch(e){} } })};
 gload(function(){ gbuild(); if(document.body.getAttribute('data-view')==='films') fapply() });
 try{ clasBuild() }catch(e){}
 try{ setTimeout(function(){ try{ homeTidy() }catch(e){} },1200); setTimeout(function(){ try{ homeTidy() }catch(e){} },3600) }catch(e){}
@@ -2457,17 +2461,111 @@ function sxNeed(x){
    /* RULE (18 Dec): thumbs for small grid images only. The big/work-page poster must stay the original file. */
    try{ if(im.closest && im.closest('.wpost,.wimg,.wbg,.wbgface,.wpcol')) { im.dataset.th='1'; return } }catch(e){}
    var _w=0; try{ _w=im.getBoundingClientRect().width||im.clientWidth||0 }catch(e){}
-   if(_w>160){ im.dataset.th='1'; return }
+   if(_w>300){ im.dataset.th='1'; return }
    if(_w===0){ if(!im.dataset.tw){ im.dataset.tw='1'; requestAnimationFrame(function(){ delete im.dataset.tw; ap(im) }) } return }
    im.dataset.th='1';
    var u=im.getAttribute('src')||''; var b=tb(u); if(!b) return;
    im.dataset.fb=u;
-   im.setAttribute('srcset',b+'_200.webp 200w,'+b+'_400.webp 400w');
-   im.setAttribute('sizes',Math.round(w)+'px');
-   im.setAttribute('src',b+'_400.webp');
+   var _big=_w>210;
+   im.setAttribute('srcset',b+'_200.webp 200w,'+b+'_240.webp 240w'+(_big?','+b+'_400.webp 400w':''));
+   im.setAttribute('sizes',Math.round(_w)+'px');
+   im.setAttribute('src',_big?b+'_400.webp':b+'_240.webp');
    im.addEventListener('error',function(){ if(this.dataset.fb){ var f=this.dataset.fb; this.dataset.fb=''; this.removeAttribute('srcset'); this.setAttribute('src',f) } },{once:true});
  }catch(e){}}
- function sc(r){try{ if(!r||!r.querySelectorAll) return; var a=r.querySelectorAll('img'); for(var i=0;i<a.length;i++) ap(a[i]) }catch(e){}}
+ function apb(el){try{
+   if(!el||el.dataset.thb) return;
+   var u=el.getAttribute('data-bg')||''; var b=tb(u); if(!b) return;
+   el.dataset.thb='1'; el.setAttribute('data-bgf',u); el.setAttribute('data-bg',b+'_240.webp');
+ }catch(e){}}
+ function sc(r){try{ if(!r||!r.querySelectorAll) return; var a=r.querySelectorAll('img'); for(var i=0;i<a.length;i++) ap(a[i]);
+   var g=r.querySelectorAll('[data-bg]'); for(var j=0;j<g.length;j++) apb(g[j]) }catch(e){}}
  if(document.readyState!=='loading') sc(document); else document.addEventListener('DOMContentLoaded',function(){sc(document)});
  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var an=ms[i].addedNodes; for(var j=0;j<an.length;j++){ var n=an[j]; if(n.nodeType!==1) continue; if(n.tagName==='IMG') ap(n); else sc(n) } } }).observe(document.documentElement,{childList:true,subtree:true});
 }catch(e){}})();
+
+/* ---------- تفاصيل العمل: شاردات صغيرة بتتحمّل لما المستخدم يفتح العمل ----------
+   RULE (٢٠ ديسمبر، الأداء على الشبكة الضعيفة): films.json/series.json بقوا فهرس
+   خفيف للقوايم والبحث. الوصف والكاست الإضافي والمنصات ومعرّف ويكي-داتا اتنقلوا
+   لـ det/NN.json (٦٤ شارد، ~١٥ كيلو مضغوط للشارد)، وبتتحمّل لما صفحة العمل تفتح بس.
+   أي عمل في الفهرس عليه dd:1 — لو الملف اتكتب كامل تاني (من غير تقسيم) dd بيغيب
+   والصفحة بتشتغل زي الأول من غير أي طلب زيادة. */
+var DSH={},DSHP={},DSHMISS={};
+function dshard(id){ var h=0,s=String(id||''); for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0 } h=((h%64)+64)%64; return ('0'+h).slice(-2) }
+function detload(id,cb){
+  if(!id){ cb&&cb(null); return }
+  if(DSH[id]){ cb&&cb(DSH[id]); return }
+  var k=dshard(id);
+  if(DSHMISS[k]){ cb&&cb(null); return }
+  var pr=DSHP[k];
+  if(!pr){
+    pr=DSHP[k]=fetch('det/'+k+'.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
+      .then(function(j){ if(j&&typeof j==='object'){ for(var x in j){ if(Object.prototype.hasOwnProperty.call(j,x)) DSH[x]=j[x] } } return 1 })
+      .catch(function(){ DSHMISS[k]=1; try{ console.warn('[cz-det] shard '+k+' failed') }catch(e){} return 0 });
+  }
+  pr.then(function(ok){ cb&&cb(ok?(DSH[id]||null):null) });
+}
+function detfill(node,cb){
+  if(!node||!node.dd||node.d){ cb&&cb&&cb(); return }
+  if(node._dxq){ if(cb) node._dxq.push(cb); return }
+  if(node._dx){ cb&&cb&&cb(); return }
+  node._dx=1; node._dxq=cb?[cb]:[];
+  detload(node.i,function(det){
+    if(det){ for(var k in det){ if(Object.prototype.hasOwnProperty.call(det,k)&&node[k]==null) node[k]=det[k] } }
+    var q=node._dxq||[]; node._dxq=null;
+    for(var i=0;i<q.length;i++){ try{ q[i]&&q[i]() }catch(e){} }
+  });
+}
+/* wdraw في inline_10 — بنلفّه من هنا عشان كل مسارات فتح العمل (كولد لينك، كارت،
+   هيرو، جزء من مسلسل) تعدي على نفس النقطة. الرسم بيحصل فورًا باللي في الفهرس،
+   وبعدين الوصف/الكاست بيتحطوا لو مكانهم لسه مفتوح. */
+(function(){
+  var tries=0;
+  function wrap(){
+    if(typeof window.wdraw!=='function'){ if(tries++<400) setTimeout(wrap,50); return }
+    if(window.wdraw.__czd) return;
+    var o=window.wdraw;
+    var f=function(hit){
+      try{
+        var node=hit&&(hit.p||hit.w);
+        if(node&&node.dd&&!node.d){
+          detfill(node,function(){
+            try{
+              var cur=(typeof WCUR!=='undefined')?WCUR:(window.WCUR||null);
+              if(!cur) return;
+              if(document.body.getAttribute('data-view')!=='work') return;
+              if(node.i===cur||(hit.w&&hit.w.i===cur)) window.wdraw(hit);
+            }catch(e){}
+          });
+        }
+      }catch(e){}
+      return o.apply(this,arguments);
+    };
+    f.__czd=1; window.wdraw=f;
+  }
+  wrap();
+})();
+
+/* ---------- بدء تحميل الكتالوج بعد أول رسم ----------
+   RULE (٢٠ ديسمبر): الكتالوج (٦+٦ ميجا خام) كان بيبدأ مع الـHTML نفسه، فكان بينافس
+   الستايل والسكربتات وبوستر الهيرو على نفس الشريط، والصفحة تقعد دقايق فاضية على
+   شبكة ضعيفة. بقى بيبدأ بعد ما بوستر الهيرو يخلص (أو بعد ٨ ثواني لو النت واقف). */
+(function(){
+  var started=0;
+  function go(){
+    if(started) return; started=1;
+    try{ if(typeof window.__czBootData==='function') window.__czBootData() }catch(e){ try{ console.warn('cz data start',e&&e.message) }catch(_){} }
+  }
+  try{
+    var hk=document.getElementById('hkimg');
+    if(hk && !hk.complete){
+      var arm=function(){ setTimeout(go,500) };
+      hk.addEventListener('load',arm); hk.addEventListener('error',arm);
+      setTimeout(go,8000);
+    } else if(document.readyState==='complete'){
+      setTimeout(go,400);
+    } else {
+      window.addEventListener('load',function(){ setTimeout(go,1200) });
+      setTimeout(go,8000);
+    }
+  }catch(e){ setTimeout(go,800) }
+})();
