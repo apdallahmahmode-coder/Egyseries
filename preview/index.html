@@ -5,6 +5,8 @@
 <title>سينمازيكا</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="../">
-<script>location.replace('../' + (location.hash || '') + (location.search || ''));</script>
+<script>/* RULE (20 ديسمبر، طلب عبدالله): الـquery قبل الـhash. العكس كان بيحط ?qa=...
+   جوه الـhash، فالراوتر بيقرا الـid غلط (Q...%3Fqa%3Ddelivery) واللينكات القديمة بتبوظ. */
+location.replace('../' + (location.search || '') + (location.hash || ''));</script>
 <style>body{background:#0d1017;color:#c9cfdb;font-family:system-ui,Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}a{color:#c8a45e}</style>
-</head><body><p>التطبيق اتنقل — <a href="../">افتح سينمازيكا</a></p></body></html>
+</head><body><p>التطبيق اتنقل — <a id="czGo" href="../">افتح سينمازيكا</a></p><script>try{document.getElementById('czGo').href='../'+(location.search||'')+(location.hash||'')}catch(e){}</script></body></html>
