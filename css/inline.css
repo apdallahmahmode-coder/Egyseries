@@ -254,8 +254,8 @@ body.vf-singers-small #sgrid{grid-template-columns:repeat(4,1fr);gap:9px}
 .np2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 9px;text-align:center;background:linear-gradient(165deg,#1d2432 0%,#151a24 55%,#0e121a 100%);overflow:hidden}
 /* RULE (٢٠ ديسمبر، طلب عبدالله): الكارت المصمم يبقى محترم — هوية سينمازيكا، مش مربع فاضي. */
 .np2::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(130px 96px at 50% 24%,rgba(232,182,74,.18),transparent 72%),linear-gradient(0deg,rgba(0,0,0,.28),transparent 55%)}
-.np2::after{content:'';position:absolute;left:10%;right:10%;bottom:9px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,182,74,.45),transparent)}
-.np2 b{font-family:AlmX,serif;font-weight:800;font-size:13px;line-height:1.4;color:#e9edf6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.np2::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(180deg,rgba(255,255,255,.045) 0 1px,transparent 1px 9px)}
+.np2 b{position:relative;z-index:1;font-family:AlmX,serif;font-weight:900;font-size:15px;line-height:1.22;color:#f4f7fc;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:94%;text-shadow:0 1px 3px rgba(0,0,0,.65);letter-spacing:0}
 .np2 i{font-style:normal;font-size:11px;color:var(--mut);font-weight:600}
 .np2 .npk{font-style:normal;font-size:10px;font-weight:800;color:#e8c274;background:rgba(232,194,116,.12);border:1px solid rgba(232,194,116,.30);border-radius:999px;padding:2.5px 9px;margin-top:3px;letter-spacing:.2px}
 .fb .np2 .npk{font:800 10.5px Alm,sans-serif}
