@@ -128,7 +128,8 @@ function mmss(ms){ if(!ms) return ''; var s=Math.round(ms/1000); return Math.flo
    للـid اللي فضل بدل ما نضيّع بيانات حد. بتحمّل مرة واحدة وبتتطبّق كمان على المخزّن المحلي. */
 var CZSIDMAP=null;
 function czSid(id){ if(!id) return id; var m=CZSIDMAP; return (m&&m[id])?m[id]:id }
-(function(){
+var CZSIDQ=0;
+function czSidLoad(){ if(CZSIDQ) return; CZSIDQ=1;
   fetch('song_id_map.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(m){
     if(!m||typeof m!=='object') return; CZSIDMAP=m;
     /* STOPPED 2026-12-10: the in-place rewrite of the stored library is disabled until the
@@ -137,7 +138,7 @@ function czSid(id){ if(!id) return id; var m=CZSIDMAP; return (m&&m[id])?m[id]:i
        czSid() still translates ids at read time, which needs no stored change. */
     return;
   }).catch(function(){});
-})();
+}
 var WLMAP=null,WLREV=null;
 function wlid(id){ if(!id) return id; var m=WLMAP; return (m&&m[id])?m[id]:id }
 function waliasOf(c){ if(!WLREV){ WLREV={}; if(WLMAP){ for(var k in WLMAP){ if(!Object.prototype.hasOwnProperty.call(WLMAP,k)) continue; var t=WLMAP[k]; (WLREV[t]=WLREV[t]||[]).push(k) } } } return WLREV[c]||[] }
@@ -169,8 +170,12 @@ function isBlankP(u){ var m=/([A-Za-z0-9_\-]+)\.webp$/.exec(String(u||'')); retu
    المقاسات من pdim.json — ولو المقاس مش معروف العمل مابيدخلش الاختيار. */
 function pqOk(i){
   if(!i||!isRealP(i)) return false;
-  var d=(PD&&PD[i])?PD[i]:null; if(!d||d.length<2) return false;
-  var w=fnum(d[0]),h=fnum(d[1]); if(w===null||h===null||w<500) return false;
+  var d=(PD&&PD[i])?PD[i]:null;
+  /* RULE (٢٠ ديسمبر): pdim بقى «الاستثناءات بس» — الغياب معناه مقاس ٢:٣ قياسي وعرض كفاية،
+     مش «غير مؤهل». الاستثناءات (نسبة بعيدة عن ٢:٣ أو عرض أقل من ٥٠٠) هي اللي بتتحفظ. */
+  if(!d||d.length<2) return true;
+  var w=fnum(d[0]),h=fnum(d[1]); if(w===null||h===null) return true;
+  if(w<500) return false;
   var r=h/w; return r>=1.35&&r<=1.65;
 }
 /* --- أصول الصور: دومين مستقل (cz-assets) — كل مسار صورة لازم يمر من هنا --- */
@@ -560,7 +565,7 @@ else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'&&v!=='trk'){ if(cur.v!=
           g2.innerHTML='<div class="lempty"><b>مش قادر يحمّل الأعمال دلوقتي</b>جرّب تحديث الصفحة.</div>';
       }catch(e){} },7000);
     }catch(e){} },700) }
-  try{ rtload(function(){ try{ if(document.body.getAttribute('data-view')==='films'){ fapply(); if(window.FX&&FX.open) fxgrid(1) } }catch(e){} }) }catch(e){} try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ trnLoad() }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
+try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ trnLoad() }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
 document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('click',function(){
   var t=n.getAttribute('data-tab'); if(t==='search'){ go('gsearch'); try{ if(window.czLoadMusic) czLoadMusic() }catch(e){} setTimeout(function(){var g=document.getElementById('gq'); if(g)g.focus()},60); return } if(t==='singers'){ try{ if(window.czLoadMusic) czLoadMusic() }catch(e){} } go(t) }) });
 document.querySelectorAll('[data-go]').forEach(function(e){ e.addEventListener('click',function(){ go(e.getAttribute('data-go')) }) });
@@ -670,7 +675,7 @@ document.addEventListener('click',function(e){
   var c=(t&&t.closest)?t.closest('#fctychip'):null;
   if(c){ e.preventDefault(); e.stopPropagation(); ctyset(null) }
 },true);
-try{ cload() }catch(e){}
+
 
 /* ---- نتيجة البحث مقسّمة: الفنانين (fpeople) + مقالات + قوائم ---- */
 var FG={ar:null,li:null,arL:0,liL:0};
@@ -879,6 +884,8 @@ function fsrtStart(){ try{ var r=document.getElementById('fsrt'); if(!r) return;
   for(var i=0;i<tries.length;i++){ r.scrollLeft=tries[i]; if(inside()) return }
  }catch(e){} }
 function fapply(){
+    /* RULE (٢٠ ديسمبر): runtime.json (١١٣ كيلو) بيتحمّل لما فلتر المدة يتستخدم، مش مع فتح القائمة */
+    if(fdur && !RT){ try{ rtload(function(){ fapply() }) }catch(e){} }
     /* RULE: مفيش عدّاد ولا قايمة قبل ما films.json وseries.json يوصلوا — رقم غلط أسوأ من انتظار */
     if(fmode!=='toon'&&fmode!=='plays'&&(!FD.film||!FD.series)){
       var mh=document.getElementById('fmeta'); if(mh) mh.textContent=(window.FLOAD_FAIL?'مش قادر أحمّل، جرّب تحديث':'بيتحمّل…');
@@ -1405,7 +1412,7 @@ function clsRailBuild(){
   }
   host.innerHTML=h;
 }
-pdLoad(function(){ try{ clsRailBuild() }catch(e){}; try{ clsRailSort() }catch(e){}; try{ CLP=null; CLPK=''; if(document.body.getAttribute('data-view')==='clas') clRender() }catch(e){} });
+window.__czPdBoot=function(){ pdLoad(function(){ try{ clsRailBuild() }catch(e){}; try{ clsRailSort() }catch(e){}; try{ CLP=null; CLPK=''; if(document.body.getAttribute('data-view')==='clas') clRender() }catch(e){} }) };
 function clsRefresh(){ try{ if(document.body.getAttribute('data-view')==='clas') clRender() }catch(e){} }
 /* ---------- singers ---------- */
 var SD=null;
@@ -2595,6 +2602,10 @@ function fmore(m){
 }
 function fmoreDone(m){
   if(FD.film&&FD.series) FPART=0;
+  /* الملفات اللي اتأجلت من الإقلاع بتشتغل هنا: بعد ما الكتالوج الأساسي وصل */
+  try{ if(typeof window.__czPdBoot==='function') window.__czPdBoot() }catch(e){}
+  try{ cload() }catch(e){}
+  try{ czSidLoad() }catch(e){}
   try{ fcounts() }catch(e){}
   try{
     if(document.body.getAttribute('data-view')==='films'){

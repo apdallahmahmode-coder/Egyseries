@@ -1786,6 +1786,9 @@ function pdraw(key){
 /* RULE (مراجعة): رابط الفنان بقى بالـid اللاتيني بدل الاسم العربي المرمّز.
    الخريطة (artist_ids.json) بتتحمّل مرة واحدة، ولو لسه ماجتش بنكتب الاسم زي الأول. */
 var ARTIDM=null, ARTIDR=null, ARTIDQ=null;
+/* RULE (٢٠ ديسمبر): czLate في inline_01، بس لو السكربت ده اتأخر أو اتغيّر لازم مايقعش
+   التطبيق — أي حاجة مش دالة بترجع للتأجيل البسيط. */
+function czLater(fn){ try{ var f=window.czLate; if(typeof f==='function'){ f(fn); return } }catch(e){} setTimeout(fn,4000) }
 function artIdLoad(cb){
   if(ARTIDM){ cb&&cb(); return }
   if(ARTIDQ){ if(cb) ARTIDQ.push(cb); return }
@@ -1797,10 +1800,10 @@ function artIdLoad(cb){
 }
 function artIdOf(key){ return (ARTIDM&&ARTIDM[key])?String(ARTIDM[key]):'' }
 function artNameOf(id){ return (ARTIDR&&ARTIDR[String(id)])?ARTIDR[String(id)]:'' }
-(window.czLate||function(f){ setTimeout(f,4000) })(function(){ try{ artIdLoad() }catch(e){} })
+czLater(function(){ try{ artIdLoad() }catch(e){} })
 /* RULE (عبدالله، 19 Dec): فهرس أسماء الـcrew يتسخّن من بدري عشان صفحة الفنان
    تلاقيه جاهز، بدل ما أول طلب يضيع وقت الإقلاع. */
-(window.czLate||function(f){ setTimeout(f,4000) })(function(){ try{ crewNames(function(){}) }catch(e){} })
+czLater(function(){ try{ crewNames(function(){}) }catch(e){} })
 function popen(name,push){
   var key=pnorm(name).replace(/\s+/g,'');
   var v=document.body.getAttribute('data-view');
@@ -2063,7 +2066,7 @@ function fxdirLoad(cb){
     .catch(function(){ FX.dir={} })
     .then(function(){ var q=FX.dirl||[]; FX.dirl=null; for(var i=0;i<q.length;i++){ try{ q[i]&&q[i]() }catch(e){} } });
 }
-(window.czLate||function(f){ setTimeout(f,4000) })(function(){ try{ fxdirLoad() }catch(e){} })
+czLater(function(){ try{ fxdirLoad() }catch(e){} })
 function fxgtext(qid){
   if(!FX.gd) return '';
   var g=FX.gd.w[qid]; if(!g) return '';
@@ -3216,7 +3219,7 @@ function paintNowTotals(){
       else {
         /* RULE: الرقم اليومي لازم يبقى معاه اسم اليوم اللي بيخصه، مقروء من آخر يوم منشور في boxoffice.json */
         var _pd=boPub().d||'', _pm=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(_pd));
-        var _lab=_pm?('إيراد '+(+_pm[3])+' '+(BOARM[+_pm[2]-1]||'')):'إيراد آخر يوم';
+        var _lab=_pm?('إيراد '+(+_pm[3])+' '+((typeof BOARM!=='undefined'&&BOARM&&BOARM[+_pm[2]-1])||'')):'إيراد آخر يوم';
         nd.innerHTML='<div class="bocc"><span class="bl">'+esc(_lab)+'</span><b>'+esc(boShort(dv))+'</b></div>';
         nd.style.display='block'
       }
