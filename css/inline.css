@@ -492,11 +492,11 @@ body.fx .decw{display:none}
 .wbg{position:absolute;inset:0}
 .wbg img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .wbgface{display:none}
-.wbgfade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(27,31,42,.08) 0%,rgba(27,31,42,.26) 40%,rgba(27,31,42,.70) 74%,var(--bg) 100%)}
+.wbgfade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,16,23,.34) 0%,rgba(13,16,23,.30) 38%,rgba(13,16,23,.74) 72%,var(--bg) 100%)}
 body[data-view="work"] .wph{position:relative;z-index:2;margin-top:-50px}
 @media(min-width:900px){
   .whero{height:340px;margin:0 -16px 0;border-radius:0 0 20px 20px}
-  .wbg img{object-position:center top;filter:blur(34px) brightness(.62) saturate(1.05);transform:scale(1.22)}
+  .wbg img{object-position:center top;filter:none;transform:none}
   .wbgface{display:block;position:absolute;top:0;left:0;height:100%;overflow:hidden}
   .wbgface img{height:185%;width:auto;display:block;-webkit-mask-image:linear-gradient(to right,#000 56%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to right,#000 56%,rgba(0,0,0,0) 100%)}
   body[data-view="work"] .wph{margin-top:-84px;gap:22px}
@@ -1490,11 +1490,13 @@ body[data-view="gsearch"] .wrap.home{display:none}
 /* RULE (مراجعة): فلتر الباك دروب لازم يشتغل على الموبايل كمان — النسخة اللي كانت جوه
    @media(min-width:900px) ماكانتش بتطبق تحت ٩٠٠px فالنص المطبوع في البوستر كان بيبان شبح. */
 /* RULE (مراجعة): الباك دروب كان بيتعمّى لدرجة إنه يبان فاضي — تخفيف التعتيم + طبقة لون من هوية التطبيق */
-img.wbg,.wbg img{filter:blur(24px) brightness(.95) saturate(1.1);transform:scale(1.18)}
+/* RULE (20 ديسمبر، طلب عبدالله): خلفية صفحة العمل بقت قصّة حادة من البوستر نفسه،
+   مش نسخة مبلورة. الوضوح للنص جاي من طبقة التدرّج (wbgfade) مش من البلور. */
+img.wbg,.wbg img{filter:none;transform:none;object-fit:cover;object-position:center top}
 /* RULE (١٥ ديسمبر): على الموبايل الخلفية كانت بتطلع مساحة فاضية — قصّ من أعلى البوستر (سما/فراغ)
    + blur ٢٤px بيمسح التفاصيل، فتبان لون سادة. القصّ بقى من نص الصورة والـblur أخف. */
 @media(max-width:899px){
-  .whero .wbg img{filter:blur(14px) brightness(.85) saturate(1.15);transform:scale(1.12);object-position:center 30%}
+  .whero .wbg img{filter:none;transform:none;object-position:center 22%}
 }
 .whero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(135deg,rgba(232,182,74,.16),rgba(232,182,74,0) 58%)}
 
