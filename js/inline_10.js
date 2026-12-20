@@ -2254,8 +2254,8 @@ function fxwork(id,keep){
     var isS=f.k==='series';
     var h='<div class="archhd"><div class="backb" data-fxback><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div><h1>تفاصيل العمل</h1></div>';
     /* RULE: بوستر الأجنبي من po في الشارد، ولو فاضي والمعرّف في poster_ids نستخدم posters/<id>.webp. المسار عبر AZ() لأنه تحت preview/ بيرجع 404. */
-    if(!f.po && !window.FXPST){ try{ fxposterLoad(function(){ try{ fxwork(id,true) }catch(e){} }); return }catch(e){} }
-    var fpo=(f.po&&String(f.po))||((window.FXPST&&FXPST[id])?('posters/'+id+'.webp'):'');
+    if(!f.po && !FXPST){ try{ fxposterLoad(function(){ try{ fxwork(id,true) }catch(e){} }); return }catch(e){} }
+    var fpo=(f.po&&String(f.po))||((FXPST&&FXPST[id])?('posters/'+id+'.webp'):'');
     /* RULE (١٧ ديسمبر): صفحة العمل بتاخد الأصل الكبير pb (jpg بالحجم الكامل) والشبكة بتفضل
        على webp ٥٠٠×٧٤٥ من fxPosterURL. لو مفيش pb (بوسترات قديمة) بنرجع لـ po زي الأول. */
     var fpb=(f.pb&&String(f.pb))||'';
