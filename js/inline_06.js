@@ -462,7 +462,9 @@ function czCardFor(im){
        فالعنوان كان بيطلع فاضي والمكان بيبان مربع فاضي. العنوان بقى على الصورة نفسها. */
     if(!t&&im.getAttribute){ t=im.getAttribute('data-t')||''; if(!y) y=im.getAttribute('data-y')||'' }
   }catch(e2){}
-  return ph(t,y);
+  var kk='';
+  try{ var f2=card&&card.getAttribute('data-fid'); if(f2&&window.wfind){ var w2=wfind(f2); if(w2&&w2.w) kk=(w2.w.k==='film')?'فيلم':((w2.w.ty)?'سهرة':'مسلسل') } }catch(e4){}
+  return ph(t,y,kk);
 }
 document.addEventListener('error',function(e){
   var im=e.target; if(!im||!im.tagName||im.tagName!=='IMG') return;
