@@ -1603,7 +1603,10 @@ function pdraw(key){
     var ne={i:c1[4],t:c1[0],y:parseInt(c1[1],10)||0,m:(String(c1[2]||'').indexOf('مسلسل')>=0?'tv':'cinema'),role:c1[3]||''};
     seenW[c1[4]]=ne; allw.push(ne) }
   if(!window.PCW){ pcload(function(){ try{ if(!PCWD[key] && document.body.getAttribute('data-view')==='person'){ PCWD[key]=1; pdraw(key) } }catch(e){} }) }
-  var pcw=actorMode?[]:((window.PCW&&window.PCW[key])||[]);
+  /* RULE (٢٠ ديسمبر): مفاتيح pcrew.json من غير مسافات (يوسفشاهين) والـkey هنا بالمسافة
+     (يوسف شاهين)، فكانت سطور الكريدج كلها بتتجاهل والبوسطرات ما بتظهرش. بنجرب الشكلين. */
+  var _pck=String(key||''); var _pcs=(window.PCW&&(window.PCW[_pck]||window.PCW[_pck.replace(/\s+/g,'')]))||[];
+  var pcw=actorMode?[]:_pcs;
   for(var q2=0;q2<pcw.length;q2++){ var p2=pcw[q2]; if(!p2||!p2[0]) continue;
     var wd=wfind(p2[0]); if(!wd||!wd.w) continue; wd=wd.w;
     var h2=seenW[p2[0]];
