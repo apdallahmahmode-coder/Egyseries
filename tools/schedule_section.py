@@ -116,14 +116,41 @@ def rows_for(ch_id, now):
 
 
 def build():
+    """RULE (عبدالله، ٢٠ ديسمبر): القسم يعرض المواعيد الحيّة من المصدر، مش القايمة المعتمدة.
+    القايمة بقت مجرد «مين يدخل القسم»؛ المواعيد من الجدول الحيّ، وأي عمل مش معروض
+    النهاردة في المصدر بيتشال من القسم."""
     now = datetime.datetime.now(TZ)
+    today = now.date()
+    cands = [(a[0], a[1]) for a in APPROVED] + [('s1011388', 'رابعة تعود')]
+    by_title = {norm(t): k for k, t in cands}
+    live = {}
+    for ch_id, ch_name in CHANNELS:
+        try:
+            rows = rows_for(ch_id, now)
+        except Exception:
+            rows = []
+        for r in rows:
+            if r['day'] != today:
+                continue
+            key = by_title.get(norm(r['title']))
+            if not key:
+                continue
+            e = live.setdefault(key, {'times': set(), 'ch': []})
+            e['times'].add(r['hm'])
+            if ch_name not in e['ch']:
+                e['ch'].append(ch_name)
     works = []
-    for wid, title, ch, times in APPROVED:
-        works.append({'work_key': wid, 'title': title, 'channel': ch,
-                      'poster': BASE + wid + '.webp', 'times': list(times)})
+    for key, title in cands:
+        e = live.get(key)
+        if not e or not e['times']:
+            continue
+        works.append({'work_key': key, 'title': title,
+                      'channel': ' · '.join(e['ch']),
+                      'poster': BASE + key + '.webp',
+                      'times': sorted(e['times'])})
     return {'v': FORMAT, 'updated': now.replace(microsecond=0).isoformat(),
-            'src': 'approved-2026-12-18',
-            'note': 'القايمة المعتمدة (الستة بس) بترتيب العرض؛ الساعة بتوقيت القاهرة من غير تاريخ.',
+            'src': 'live-elcinema',
+            'note': 'المواعيد من جدول elcinema الحيّ بتوقيت القاهرة؛ الأعمال اللي مش معروضة النهاردة مش موجودة.',
             'works': works}
 
 
