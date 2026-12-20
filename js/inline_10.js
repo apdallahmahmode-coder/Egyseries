@@ -415,7 +415,7 @@ function windex(){ var k=((FD&&FD.film)?FD.film.length:-1)+'/'+((FD&&FD.series)?
   for(var i=0;i<all.length;i++){ var w=all[i]; WIDX[w.i]={w:w,p:null};
     var ps=w.parts||[]; for(var j=0;j<ps.length;j++){ if(!WIDX[ps[j].i]) WIDX[ps[j].i]={w:w,p:ps[j]} } }
   return WIDX }
-function wfind(id){ if(!id) return null; var ix=windex(); return ix[id]||null }
+function wfind(id){ if(!id) return null; var ix=windex(); return ix[id]||(window.CZFXW&&window.CZFXW[id])||null }
 function epl(d){ if(!d) return 0; var m=String(d).match(/(\d{1,4})\s*حلق/); return m?parseInt(m[1],10):0 }
 /* ---------- تبويبات صفحة العمل: الكاست / خلف الكاميرا / التصنيف ---------- */
 var FPP=null,FPPD=false,FPPB=false,APBOOT=false;

@@ -599,7 +599,13 @@ function fload(m,cb){ if(m==='all'||m==='sahra'||m==='tv'){ var k=0,d=function()
   var url=(m==='film'?'films':'series')+'.json', tries=0;
   var run=function(){ tries++;
     fetch(url+(tries>1?('?r='+Date.now()):'')).then(function(r){ if(!r.ok) throw 0; return r.json() })
-      .then(function(j){ if(!j||!(j instanceof Array)||!j.length) throw 0; FD[m]=j; FLOAD_FAIL=0; pmap(function(){ papply(m); cb() }) })
+      .then(function(j){ if(!j||!(j instanceof Array)||!j.length) throw 0;
+        /* RULE (٢٠ ديسمبر): الأعمال المعلَّمة foreign:true أعمال أجنبية — مبتظهرش في الرئيسية
+           ولا في قايمة الأفلام المصرية، بس صفحاتها لازم تفتح عشان لينكات فيلموجرافي الفنانين.
+           فبنشيلها من FD.film ونحفظها في CZFXW، وwfind بيرجع لها. */
+        if(m==='film'){ var _fx=[],_kp=[]; for(var _i=0;_i<j.length;_i++){ var _r=j[_i]; if(_r&&_r.foreign===true){ _fx.push(_r) } else { _kp.push(_r) } }
+          if(_fx.length){ window.CZFXW=window.CZFXW||{}; for(var _q=0;_q<_fx.length;_q++){ window.CZFXW[_fx[_q].i]=_fx[_q] } j=_kp } }
+        FD[m]=j; FLOAD_FAIL=0; pmap(function(){ papply(m); cb() }) })
       .catch(function(){ if(tries<2){ setTimeout(run,1200); return } FLOAD_FAIL=1; try{ fapply() }catch(e){} })
   };
   run() }
