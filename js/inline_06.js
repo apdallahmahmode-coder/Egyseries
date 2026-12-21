@@ -851,7 +851,7 @@ var FSORT = 'new';
 function fsrtApply(){
   var a = flist.slice();
   if(FSORT === 'new') a.sort(function(x,y){ var X=fnum(x.y), Y=fnum(y.y); X=X===null?-1:X; Y=Y===null?-1:Y; if(Y!==X) return Y-X;
-    var RX=rateOf(x.i), RY=rateOf(y.i); if(RX===null) RX=-1; if(RY===null) RY=-1; return RY-RX });
+    var RX=rateOf(x.i), RY=rateOf(y.i); if(RX===null) RX=-1; if(RY===null) RY=-1; if(RY!==RX) return RY-RX; return rateV(y.i)-rateV(x.i) });
   else if(FSORT === 'old') a.sort(function(x,y){ var X=fnum(x.y), Y=fnum(y.y); if(X===null&&Y===null) return 0; if(X===null) return 1; if(Y===null) return -1; return X-Y });
   else if(FSORT === 'short') a.sort(function(x,y){ var X=rtmin(x.i), Y=rtmin(y.i); if(X==null&&Y==null) return 0; if(X==null) return 1; if(Y==null) return -1; return X-Y });
   else if(FSORT === 'long') a.sort(function(x,y){ var X=rtmin(x.i), Y=rtmin(y.i); if(X==null&&Y==null) return 0; if(X==null) return 1; if(Y==null) return -1; return Y-X });
@@ -1190,6 +1190,8 @@ function pArea(u){ if(!PD||!u) return -1; var m=/([^\/?#]+)\.(?:jpe?g|png|webp)/
    بيستخدم كفاصل جوّه نفس السنة: الأحدث الأول، وبعدين الأعلى تقييم، وبعدين مقاس البوستر. */
 var RATE={}, RATEL=0, RATEDONE=0;
 function rateOf(id){ var d=RATE[id]; return (d&&typeof d.r==='number')?d.r:null }
+/* عدد المقيّمين بيفصل لما التقييمين متساويين — عمل بتقييم ٨ من ١٠٠٠ صوت أقوى من ٨ من ٣ أصوات. */
+function rateV(id){ var d=RATE[id]; return (d&&typeof d.v==='number')?d.v:0 }
 function rateLoad(cb){
   if(RATEDONE){ cb&&cb(); return } if(cb) RATELIST.push(cb); if(RATEL) return; RATEL=1;
   fetch('ratings_2020_2026.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
@@ -1204,6 +1206,7 @@ function pqs(a){ a=a||[]; var y=[], n=[]; for(var i=0;i<a.length;i++){ (pHasPost
   /* RULE (٢١ ديسمبر، طلب عبدالله): جوّه اللي ليهم بوستر، الأحدث الأول — والمقاس بقى فاصل تاني بس. */
   y.sort(function(x,z){ var X=fnum(x.y), Z=fnum(z.y); X=X===null?-1:X; Z=Z===null?-1:Z; if(Z!==X) return Z-X;
     var RX=rateOf(x.i), RZ=rateOf(z.i); if(RX===null) RX=-1; if(RZ===null) RZ=-1; if(RZ!==RX) return RZ-RX;
+    var VX=rateV(x.i), VZ=rateV(z.i); if(VZ!==VX) return VZ-VX;
     return pArea(z.u)-pArea(x.u) }); return y.concat(n) }
 var FXPREVIEWPOST={Q7847400:'img/Q7847400-drawn-v1.webp',Q47703:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q47703-v2.webp',Q104123:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q104123-v2.webp',Q25188:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q25188-v2.webp',Q42198:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q42198-v2.webp',Q83495:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q83495-v2.webp',Q163872:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q163872-v2.webp',Q128518:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q128518-v2.webp',Q220910:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q220910-v2.webp'};
 /* RULE (١٦ ديسمبر): بوستر أجنبي اتبدّل بنسخة نضيفة بنفس المسار — الرابط الثابت بيفضل يخدم
