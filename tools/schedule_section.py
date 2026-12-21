@@ -164,7 +164,8 @@ def merge_manual(works):
         man = json.load(open(path, encoding='utf-8'))
     except Exception:
         return works
-    out = [dict(w, times=list(w.get('times') or [])) for w in works]
+    ex = set(man.get('exclude') or [])
+    out = [dict(w, times=list(w.get('times') or [])) for w in works if w.get('work_key') not in ex]
     ix = {(w['work_key'], w.get('channel')): i for i, w in enumerate(out)}
     for w in (man.get('works') or []):
         key = w.get('work_key')

@@ -5,6 +5,8 @@ var SCH=null,SCHL=0;
 function schMerge(base, man){
   var out=(base&&base.works)?base.works.slice():[], ix={}, i, j;
   for(i=0;i<out.length;i++){ out[i]={work_key:out[i].work_key,title:out[i].title,channel:out[i].channel,poster:out[i].poster||'',times:(out[i].times||[]).slice()}; ix[out[i].work_key+'|'+out[i].channel]=i }
+  var ex=(man&&man.exclude)||[];
+  if(ex.length){ var keep=[]; for(i=0;i<out.length;i++){ if(ex.indexOf(out[i].work_key)<0) keep.push(out[i]) } out=keep }
   var mw=(man&&man.works)||[];
   for(j=0;j<mw.length;j++){
     var w=mw[j]||{}; if(!w.work_key) continue;
