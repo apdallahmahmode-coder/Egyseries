@@ -1185,7 +1185,8 @@ function pdLoad(cb){ if(PD){cb&&cb();return} if(cb) PDL.push(cb); if(PDL.length>
     .catch(function(){ PD={} }).then(function(){ var q=PDL; PDL=[]; (q||[]).forEach(function(f){ f&&f() }) }) }
 function pArea(u){ if(!PD||!u) return -1; var m=/([^\/?#]+)\.(?:jpe?g|png|webp)/i.exec(String(u)); if(!m) return -1; var d=PD[m[1]]; return d?(d[0]*d[1]):-1 }
 function pqs(a){ a=a||[]; var y=[], n=[]; for(var i=0;i<a.length;i++){ (pHasPoster(a[i])?y:n).push(a[i]) }
-  y.sort(function(x,z){ return pArea(z.u)-pArea(x.u) }); return y.concat(n) }
+  /* RULE (٢١ ديسمبر، طلب عبدالله): جوّه اللي ليهم بوستر، الأحدث الأول — والمقاس بقى فاصل تاني بس. */
+  y.sort(function(x,z){ var X=fnum(x.y), Z=fnum(z.y); X=X===null?-1:X; Z=Z===null?-1:Z; if(Z!==X) return Z-X; return pArea(z.u)-pArea(x.u) }); return y.concat(n) }
 var FXPREVIEWPOST={Q7847400:'img/Q7847400-drawn-v1.webp',Q47703:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q47703-v2.webp',Q104123:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q104123-v2.webp',Q25188:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q25188-v2.webp',Q42198:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q42198-v2.webp',Q83495:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q83495-v2.webp',Q163872:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q163872-v2.webp',Q128518:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q128518-v2.webp',Q220910:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q220910-v2.webp'};
 /* RULE (١٦ ديسمبر): بوستر أجنبي اتبدّل بنسخة نضيفة بنفس المسار — الرابط الثابت بيفضل يخدم
    النسخة القديمة من الكاش، فالأيديهات المستبدلة بتاخد ?v= من ملف جانب (foreign/poster_ver.json)
