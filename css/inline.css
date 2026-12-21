@@ -1550,3 +1550,12 @@ img.wbg,.wbg img{filter:none;transform:none;object-fit:cover;object-position:cen
 
 #czReps .rrow{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}#czReps .rrow button{font:700 12px Alm,sans-serif;border-radius:9px;padding:10px 12px;min-height:44px;border:1px solid #38425a;background:#232c3d;color:#e8e2d6;cursor:pointer}#czReps .rrow button.go{background:#e8b64a;border-color:#e8b64a;color:#1b1f2a}#czReps .rmsg{font:700 11.5px Alm,sans-serif;color:#9aa4b6}
 .wcn .wrole{display:block;font-size:11px;line-height:1.35;color:#9aa4b2;margin-top:2px;font-weight:400}
+
+/* RULE (٢١ ديسمبر): قسم «على القنوات» بقى بياخد أي عدد من الأعمال (إضافات يدوية)،
+   فالشبكة لازم تتوزّع بعرض كارت معقول بدل ما تتضغط في أعمدة رفيعة. auto-fill بتحل أي عدد. */
+body.vf-sched-grid #schrail .nowrow,
+body.vf-sched-grid.vf-sched-small #schrail .nowrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;max-width:none;margin:0;overflow:visible}
+body.vf-sched-grid #schrail .ccard,
+body.vf-sched-grid.vf-sched-small #schrail .ccard{width:auto;min-width:0;flex:none}
+body.vf-sched-grid #schrail .ccard .cb,
+body.vf-sched-grid.vf-sched-small #schrail .ccard .cb{width:100%}
