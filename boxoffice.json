@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T16:21:00+02:00",
+ "updated_at": "2026-12-21T16:25:00+02:00",
  "days": [
   {
    "d": "2026-11-30",
@@ -146,6 +146,14 @@
    "tickets": 27483,
    "films": 5,
    "src": "figures: cinema-track.com (captured 2026-12-20T11:16). corroborated: masrtimes 792560 (19 Dec 14:43) gives four of five daily takes, the day total 4,158,394 and the Hadoota/Leila/Matloub cumulatives exactly; almasryalyoum and egypttelegraph (19 Dec) give Hadoota 3,063,034 with cumulative 218,670,000. Crybto 36,873 and the 27,483 ticket total are tracker only (masrtimes misprints both). Cinemas and week-on-week are tracker only."
+  },
+  {
+   "d": "2026-12-19",
+   "published": true,
+   "total": 2646251,
+   "tickets": 17298,
+   "films": 5,
+   "src": "figures: cinema-track.com (captured 2026-12-20T16:20). corroborated: masrtimes 793011 (20 Dec 17:42) gives Hadoota 1,919,631, Leila 388,695, Wala Kan 167,269, Matloub 152,667, day total 2,646,251, 17,298 tickets and the Hadoota/Leila/Wala Kan cumulatives; almasryalyoum 4443284 (20 Dec) gives Hadoota 1,919,631 with 12.3k tickets. masrtimes misprints Crybto as 15,989 against the tracker's 17,989 - tracker kept, and its cumulative 4,886,166 confirms it. Matloub and Crybto cumulatives are tracker only. Cinemas and week-on-week are tracker only."
   }
  ],
  "rows": [
@@ -1237,6 +1245,61 @@
    "total": 4868177,
    "st": "Now Playing",
    "fetched": "2026-12-20T11:16:13+02:00"
+  },
+  {
+   "d": "2026-12-19",
+   "f": "crybto",
+   "rev": 17989,
+   "tix": 105,
+   "cin": 4,
+   "vs": -76.8,
+   "total": 4886166,
+   "st": "Now Playing",
+   "fetched": "2026-12-20T16:20:00+02:00"
+  },
+  {
+   "d": "2026-12-19",
+   "f": "hadoota",
+   "rev": 1919631,
+   "tix": 12351,
+   "cin": 74,
+   "vs": -41.4,
+   "total": 220590074,
+   "st": "Now Playing",
+   "fetched": "2026-12-20T16:20:00+02:00"
+  },
+  {
+   "d": "2026-12-19",
+   "f": "leila-bazet-khalis",
+   "rev": 388695,
+   "tix": 2612,
+   "cin": 58,
+   "vs": -39.8,
+   "total": 21057721,
+   "st": "Now Playing",
+   "fetched": "2026-12-20T16:20:00+02:00"
+  },
+  {
+   "d": "2026-12-19",
+   "f": "matloub-aaeleyan",
+   "rev": 152667,
+   "tix": 1025,
+   "cin": 37,
+   "vs": -29.4,
+   "total": 83563544,
+   "st": "Now Playing",
+   "fetched": "2026-12-20T16:20:00+02:00"
+  },
+  {
+   "d": "2026-12-19",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 167269,
+   "tix": 1205,
+   "cin": 37,
+   "vs": -32.4,
+   "total": 48870024,
+   "st": "Now Playing",
+   "fetched": "2026-12-20T16:20:00+02:00"
   }
  ],
  "films": {
