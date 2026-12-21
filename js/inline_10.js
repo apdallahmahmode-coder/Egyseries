@@ -431,9 +431,12 @@ function wpanel(k,body){ return '<div class="wtp" data-wtp="'+k+'"'+(k==='cast'?
 function wnote(t){ return '<div class="wnote">'+t+'</div>' }
 var WCHEV='<svg class="wcc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 function wcastE(cast){
+  /* RULE (٢١ ديسمبر): الكاست ممكن ييجي «اسم|شخصية» — بنعرض الشخصية تحت الاسم بس،
+     والبحث/اللينك بيفضل بالاسم لوحده. */
   var parts=String(cast||'').split(/[،,]/),out='';
-  for(var i=0;i<parts.length;i++){ var nm=parts[i].trim(); if(!nm) continue;
-    out+='<a class="wcrl" data-wgo-p="'+esc(nm)+'"><span class="wcp" data-pn="'+esc(nm)+'" style="--h:'+anhue(nm)+'"><i>'+esc(cinit(nm))+'</i></span><span class="wcn"><b>'+esc(nm)+'</b></span>'+WCHEV+'</a>' }
+  for(var i=0;i<parts.length;i++){ var raw=parts[i].trim(); if(!raw) continue;
+    var bits=raw.split('|'), nm=(bits[0]||'').trim(), role=(bits[1]||'').trim(); if(!nm) continue;
+    out+='<a class="wcrl" data-wgo-p="'+esc(nm)+'"><span class="wcp" data-pn="'+esc(nm)+'" style="--h:'+anhue(nm)+'"><i>'+esc(cinit(nm))+'</i></span><span class="wcn"><b>'+esc(nm)+'</b>'+(role?'<span class="wrole">'+esc(role)+'</span>':'')+'</span>'+WCHEV+'</a>' }
   return out;
 }
 function wcastF(list){

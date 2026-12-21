@@ -1549,3 +1549,4 @@ img.wbg,.wbg img{filter:none;transform:none;object-fit:cover;object-position:cen
 #czReps a.ti{color:#f2f5fa;text-decoration:none}
 
 #czReps .rrow{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}#czReps .rrow button{font:700 12px Alm,sans-serif;border-radius:9px;padding:10px 12px;min-height:44px;border:1px solid #38425a;background:#232c3d;color:#e8e2d6;cursor:pointer}#czReps .rrow button.go{background:#e8b64a;border-color:#e8b64a;color:#1b1f2a}#czReps .rmsg{font:700 11.5px Alm,sans-serif;color:#9aa4b6}
+.wcn .wrole{display:block;font-size:11px;line-height:1.35;color:#9aa4b2;margin-top:2px;font-weight:400}
