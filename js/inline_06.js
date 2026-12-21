@@ -850,7 +850,9 @@ function durNote(base, shown){
 var FSORT = 'new';
 function fsrtApply(){
   var a = flist.slice();
-  if(FSORT === 'old') a.sort(function(x,y){ var X=fnum(x.y), Y=fnum(y.y); if(X===null&&Y===null) return 0; if(X===null) return 1; if(Y===null) return -1; return X-Y });
+  if(FSORT === 'new') a.sort(function(x,y){ var X=fnum(x.y), Y=fnum(y.y); X=X===null?-1:X; Y=Y===null?-1:Y; if(Y!==X) return Y-X;
+    var RX=rateOf(x.i), RY=rateOf(y.i); if(RX===null) RX=-1; if(RY===null) RY=-1; return RY-RX });
+  else if(FSORT === 'old') a.sort(function(x,y){ var X=fnum(x.y), Y=fnum(y.y); if(X===null&&Y===null) return 0; if(X===null) return 1; if(Y===null) return -1; return X-Y });
   else if(FSORT === 'short') a.sort(function(x,y){ var X=rtmin(x.i), Y=rtmin(y.i); if(X==null&&Y==null) return 0; if(X==null) return 1; if(Y==null) return -1; return X-Y });
   else if(FSORT === 'long') a.sort(function(x,y){ var X=rtmin(x.i), Y=rtmin(y.i); if(X==null&&Y==null) return 0; if(X==null) return 1; if(Y==null) return -1; return Y-X });
   flist = pfirst(a, pHasPoster);
@@ -1184,9 +1186,25 @@ function pdLoad(cb){ if(PD){cb&&cb();return} if(cb) PDL.push(cb); if(PDL.length>
   fetch('pdim.json?v='+BUILD).then(function(r){ return r.json() }).then(function(j){ PD=j||{} })
     .catch(function(){ PD={} }).then(function(){ var q=PDL; PDL=[]; (q||[]).forEach(function(f){ f&&f() }) }) }
 function pArea(u){ if(!PD||!u) return -1; var m=/([^\/?#]+)\.(?:jpe?g|png|webp)/i.exec(String(u)); if(!m) return -1; var d=PD[m[1]]; return d?(d[0]*d[1]):-1 }
+/* RULE (٢١ ديسمبر، طلب عبدالله): تقييمات elcinema للأعمال ٢٠٢٠–٢٠٢٦ في ملف صغير جانب (ratings_2020_2026.json).
+   بيستخدم كفاصل جوّه نفس السنة: الأحدث الأول، وبعدين الأعلى تقييم، وبعدين مقاس البوستر. */
+var RATE={}, RATEL=0, RATEDONE=0;
+function rateOf(id){ var d=RATE[id]; return (d&&typeof d.r==='number')?d.r:null }
+function rateLoad(cb){
+  if(RATEDONE){ cb&&cb(); return } if(cb) RATELIST.push(cb); if(RATEL) return; RATEL=1;
+  fetch('ratings_2020_2026.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
+    .then(function(j){ if(j&&typeof j==='object'){ for(var k in j){ if(!j.hasOwnProperty(k)||k.charAt(0)==='_') continue; RATE[k]=j[k] } } })
+    .catch(function(){}).then(function(){ RATEDONE=1; RATEL=0; var q=RATELIST; RATELIST=[];
+      for(var i=0;i<q.length;i++){ try{ q[i]&&q[i]() }catch(e){} }
+      try{ if(document.body.getAttribute('data-view')==='clas') clRender() }catch(e){}
+      try{ if(document.getElementById('fgrid')) fapply() }catch(e){} })
+}
+var RATELIST=[];
 function pqs(a){ a=a||[]; var y=[], n=[]; for(var i=0;i<a.length;i++){ (pHasPoster(a[i])?y:n).push(a[i]) }
   /* RULE (٢١ ديسمبر، طلب عبدالله): جوّه اللي ليهم بوستر، الأحدث الأول — والمقاس بقى فاصل تاني بس. */
-  y.sort(function(x,z){ var X=fnum(x.y), Z=fnum(z.y); X=X===null?-1:X; Z=Z===null?-1:Z; if(Z!==X) return Z-X; return pArea(z.u)-pArea(x.u) }); return y.concat(n) }
+  y.sort(function(x,z){ var X=fnum(x.y), Z=fnum(z.y); X=X===null?-1:X; Z=Z===null?-1:Z; if(Z!==X) return Z-X;
+    var RX=rateOf(x.i), RZ=rateOf(z.i); if(RX===null) RX=-1; if(RZ===null) RZ=-1; if(RZ!==RX) return RZ-RX;
+    return pArea(z.u)-pArea(x.u) }); return y.concat(n) }
 var FXPREVIEWPOST={Q7847400:'img/Q7847400-drawn-v1.webp',Q47703:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q47703-v2.webp',Q104123:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q104123-v2.webp',Q25188:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q25188-v2.webp',Q42198:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q42198-v2.webp',Q83495:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q83495-v2.webp',Q163872:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q163872-v2.webp',Q128518:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q128518-v2.webp',Q220910:'https://apdallahmahmode-coder.github.io/cz-assets/foreign/posters/Q220910-v2.webp'};
 /* RULE (١٦ ديسمبر): بوستر أجنبي اتبدّل بنسخة نضيفة بنفس المسار — الرابط الثابت بيفضل يخدم
    النسخة القديمة من الكاش، فالأيديهات المستبدلة بتاخد ?v= من ملف جانب (foreign/poster_ver.json)
@@ -2639,3 +2657,4 @@ function fmoreDone(m){
     }
   }catch(e){}
 }
+try{ rateLoad() }catch(e){}
