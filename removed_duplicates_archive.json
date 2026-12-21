@@ -1,0 +1,66 @@
+{
+ "at": "2026-12-21",
+ "reason": "duplicate series records created by the elcinema import: same title, same year, same cast as an existing record that already carries the episode count. Merged into the keeper; nothing deleted.",
+ "works": [
+  {
+   "row": {
+    "i": "s2091738",
+    "t": "البطل",
+    "y": "2025",
+    "k": "series",
+    "c": "بسام كوسا، محمود نصر، نور علي، خالد شباط، نانسي خوري، وسام رضا",
+    "e": 0,
+    "yt": "",
+    "u": "https://apdallahmahmode-coder.github.io/cz-assets/p/s2091738.webp",
+    "v": "https://apdallahmahmode-coder.github.io/cz-assets/p/s2091738.webp",
+    "co": [
+     "Q858"
+    ],
+    "source": "elcinema",
+    "is_bw": null,
+    "runtime": null,
+    "rating": null,
+    "rating_count": 0,
+    "parts": [],
+    "dd": 1
+   },
+   "kept": "sy28",
+   "merged": [
+    "cast +2",
+    "source"
+   ],
+   "why": "duplicate"
+  },
+  {
+   "row": {
+    "i": "s2046512",
+    "t": "رصيف الغرباء",
+    "y": "2020",
+    "k": "series",
+    "c": "عمار شلق، كارمن لبس، علي منيمنة، رهف عبدالله، حسين فنيش، فادي إبراهيم",
+    "e": 0,
+    "yt": "",
+    "u": "https://apdallahmahmode-coder.github.io/cz-assets/p/s2046512.webp",
+    "v": "https://apdallahmahmode-coder.github.io/cz-assets/p/s2046512.webp",
+    "co": [
+     "Q822"
+    ],
+    "source": "elcinema",
+    "is_bw": null,
+    "runtime": null,
+    "rating": null,
+    "rating_count": 0,
+    "parts": [],
+    "dd": 1
+   },
+   "kept": "lb49",
+   "merged": [
+    "cast +3",
+    "co",
+    "source"
+   ],
+   "why": "duplicate"
+  }
+ ],
+ "count": 2
+}
