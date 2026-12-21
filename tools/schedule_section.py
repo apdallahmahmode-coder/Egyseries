@@ -148,10 +148,42 @@ def build():
                       'channel': ' · '.join(e['ch']),
                       'poster': BASE + key + '.webp',
                       'times': sorted(e['times'])})
+    works = merge_manual(works)
     return {'v': FORMAT, 'updated': now.replace(microsecond=0).isoformat(),
             'src': 'live-elcinema',
             'note': 'المواعيد من جدول elcinema الحيّ بتوقيت القاهرة؛ الأعمال اللي مش معروضة النهاردة مش موجودة.',
             'works': works}
+
+
+def merge_manual(works):
+    """RULE (٢١ ديسمبر، طلب عبدالله): المواعيد اللي بيبعتها بتتحفظ في schedule_manual.json
+    وبتتدمج مع المولّد كل تشغيل — المولّد بيبني فوقها مش بدلها، ومفيش تكرار: نفس العمل
+    بنفس القناة بتتضاف ساعاته الناقصة بس، والجديد بيتضاف في آخر القايمة."""
+    path = os.path.join(PREV, 'schedule_manual.json')
+    try:
+        man = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        return works
+    out = [dict(w, times=list(w.get('times') or [])) for w in works]
+    ix = {(w['work_key'], w.get('channel')): i for i, w in enumerate(out)}
+    for w in (man.get('works') or []):
+        key = w.get('work_key')
+        if not key:
+            continue
+        ch = w.get('channel') or ''
+        at = ix.get((key, ch))
+        if at is None:
+            out.append({'work_key': key, 'title': w.get('title') or key, 'channel': ch,
+                        'poster': w.get('poster') or (BASE + key + '.webp'),
+                        'times': sorted(w.get('times') or [])})
+            ix[(key, ch)] = len(out) - 1
+        else:
+            t = set(out[at].get('times') or [])
+            t.update(w.get('times') or [])
+            out[at]['times'] = sorted(t)
+            if not out[at].get('poster') and w.get('poster'):
+                out[at]['poster'] = w['poster']
+    return out
 
 
 def verify(now):

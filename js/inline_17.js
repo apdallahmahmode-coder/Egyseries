@@ -1,9 +1,37 @@
 var SCH=null,SCHL=0;
+/* RULE (٢١ ديسمبر، طلب عبدالله): المواعيد اللي هو بيبعتها بتتحفظ في schedule_manual.json،
+   والملف ده بيتدمج مع جدول القنوات كل مرة — بيبني فوقه مش بدله. لو العمل رجع من المصدر
+   بنفس القناة بتتضاف الساعات الناقصة بس (مفيش تكرار)، ولو مش موجود خالص بيتضاف في الآخر. */
+function schMerge(base, man){
+  var out=(base&&base.works)?base.works.slice():[], ix={}, i, j;
+  for(i=0;i<out.length;i++){ out[i]={work_key:out[i].work_key,title:out[i].title,channel:out[i].channel,poster:out[i].poster||'',times:(out[i].times||[]).slice()}; ix[out[i].work_key+'|'+out[i].channel]=i }
+  var mw=(man&&man.works)||[];
+  for(j=0;j<mw.length;j++){
+    var w=mw[j]||{}; if(!w.work_key) continue;
+    var k=w.work_key+'|'+w.channel, at=ix[k];
+    if(at===undefined){ out.push({work_key:w.work_key,title:w.title,channel:w.channel,poster:w.poster||'',times:(w.times||[]).slice()}); ix[k]=out.length-1 }
+    else {
+      var t=out[at].times||[];
+      for(var q=0;q<(w.times||[]).length;q++){ if(t.indexOf(w.times[q])<0) t.push(w.times[q]) }
+      t.sort(); out[at].times=t;
+      if(!out[at].poster && w.poster) out[at].poster=w.poster;
+    }
+  }
+  return out;
+}
 function schBuild(){
   var host=document.getElementById('schrail'); if(!host) return;
   if(SCHL) return; SCHL=1;
+  var base=null;
   fetch('schedule_section.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() })
-    .then(function(j){ SCH=(j&&j.works&&j.works.length)?j:null; schPaint() })
+    .then(function(j){ base=j||null })
+    .catch(function(){ base=null })
+    .then(function(){ return fetch('schedule_manual.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).catch(function(){ return null }) })
+    .then(function(man){
+      var works=schMerge(base, man);
+      SCH=works.length?{works:works,updated:(base&&base.updated)||'',src:(base&&base.src)||''}:null;
+      schPaint();
+    })
     .catch(function(){ SCH=null; schPaint() });
 }
 /* RULE (١٨ ديسمبر، بطلب عبدالله): «على القنوات» = الستة اللي حدّدهم بالترتيب اللي في مرجعه،
