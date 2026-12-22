@@ -300,6 +300,10 @@ function czColdRoute(){
         try{ FX.sort='fame' }catch(e){}
         try{ document.querySelectorAll('#fxsrt button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-fxs')==='fame') }) }catch(e){}
         try{ ctyset('الهند') }catch(e){}
+        /* RULE (٢٢ ديسمبر): على كولد لود أحيانًا fxload بيصفّر الفلتر بعد ctyset،
+           فبنعيد تأكيده مرتين بعد ما الشبكة ترسى. */
+        try{ setTimeout(function(){ try{ if(fcty!=='الهند') ctyset('الهند') }catch(e){} },1200) }catch(e){}
+        try{ setTimeout(function(){ try{ if(fcty!=='الهند') ctyset('الهند') }catch(e){} },2600) }catch(e){}
         try{ hiLoad().then(function(){ try{ fxgrid(1) }catch(e){} }) }catch(e){}
       };
       if(typeof cload==='function'){ cload().then(_hi).catch(_hi) } else _hi();
