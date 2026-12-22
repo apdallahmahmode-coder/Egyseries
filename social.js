@@ -1259,7 +1259,7 @@ function renderAcct() {
     h += '<div class="syn" id="czSync">مكتبتك على الجهاز بس</div>';
     h += '<label for="czEmail">البريد الإلكتروني</label><input id="czEmail" type="email" dir="ltr" autocomplete="email">';
     h += '<label for="czPass">كلمة السر</label><input id="czPass" type="password" dir="ltr" autocomplete="current-password">';
-    h += '<p class="czpp">بإنشاء حساب أنت موافق على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>. وتقدر تمسح حسابك وكل بياناتك في أي وقت من <a href="delete-account.html" target="_blank" rel="noopener">هنا</a>.</p>';
+    h += '<p class="czpp">بإنشاء حساب أنت موافق على <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> و<a href="rules.html" target="_blank" rel="noopener">شروط الاستخدام</a>. وتقدر تمسح حسابك وكل بياناتك في أي وقت من <a href="delete-account.html" target="_blank" rel="noopener">هنا</a>.</p>';
     h += '<div class="row"><button class="btn2" id="czIn">تسجيل الدخول</button><button class="btn2" id="czUp">إنشاء حساب</button><button class="btn2" id="czRp">نسيت كلمة السر</button></div>';
     h += '<button class="g" id="czGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.3 0 20 0 24s.9 7.7 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.9l-7.6-5.9c-2.1 1.4-4.8 2.4-8.2 2.4-6.4 0-11.7-3.7-13.6-8.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>الدخول بحساب جوجل</button>';
     if (S.pub === false) h += '<div class="err">المراجعات المشتركة لسه متفعّلتش على السيرفر، فمش هتظهر لحد تاني دلوقتي.</div>';
@@ -1291,6 +1291,9 @@ function renderAcct() {
   h += '<div class="row">'
     + (S.libIncomplete ? '<button class="btn2" id="czLibRetry">إعادة المحاولة</button>' : '')
     + '<button class="btn2 on" id="czNickSave">حفظ الاسم</button><button class="btn2" id="czOut">تسجيل الخروج</button></div>';
+  /* RULE (٢٢ ديسمبر، شرط جوجل بلاي): شروط الاستخدام لازم تكون متاحة من جوه التطبيق —
+     رابط ثابت في «حسابي» مش بس في الفوتر. */
+  h += '<div class="czpp" style="margin-top:10px"><a href="rules.html" target="_blank" rel="noopener">شروط الاستخدام وقواعد المجتمع</a> · <a href="privacy.html" target="_blank" rel="noopener">الخصوصية والحقوق</a> · <a href="delete-account.html" target="_blank" rel="noopener">حذف الحساب</a></div>';
   h += '</div>';
   /* b489: الرسالة كانت بتترسم مرتين (جوه الكارت وتحته) — اتشال التكرار */
   h += '</div>';

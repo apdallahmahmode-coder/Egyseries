@@ -202,7 +202,11 @@
       + '<button data-cmcmt="' + esc(p.id) + '">💬 <b>' + arNum(p.cm || 0) + '</b></button>'
       + (canDel(p) ? '<button class="rep" data-cmdel="' + esc(p.id) + '">حذف</button>' : '')
       + '<button class="rep" data-cmrep="' + esc(p.id) + '">بلاغ</button>'
-        + '<button class="rep" data-cmrepu="' + esc(p.uid || "") + '">بلاغ على صاحب البوست</button></div></div>';
+        + '<button class="rep" data-cmrepu="' + esc(p.uid || "") + '">بلاغ على صاحب البوست</button>'
+        /* RULE (٢٢ ديسمبر، شرط جوجل بلاي): زرار حجب على كل بوست — الحجب كان بينفّذ
+           في الفلترة بس ماكانش ليه زرار هنا. نفس الزرار بيفكّ الحجب كمان. */
+        + (p.uid && p.uid !== (me() && me().uid) ? '<button class="rep" data-cmblk="' + esc(p.uid) + '" data-cmnm="' + esc(p.nm || "") + '">' + (window.czBlocked && window.czBlocked(p.uid) ? 'إلغاء الحجب' : 'احجب') + '</button>' : '')
+        + '</div></div>';
   }
 
   function renderFeed() {
@@ -499,6 +503,14 @@
       if (t.closest && t.closest("[data-cmcmt]")) { openComments(t.closest("[data-cmcmt]").getAttribute("data-cmcmt")); return; }
       if (t.closest && t.closest("[data-cmdel]")) { delPost(t.closest("[data-cmdel]").getAttribute("data-cmdel")); return; }
       if (t.closest && t.closest("[data-cmrepu]")) { report("author", t.closest("[data-cmrepu]").getAttribute("data-cmrepu")); return; }
+      if (t.closest && t.closest("[data-cmblk]")) {
+        const _b = t.closest("[data-cmblk]"), _u = _b.getAttribute("data-cmblk"), _n = _b.getAttribute("data-cmnm");
+        if (!_u) return;
+        if (window.czBlocked && window.czBlocked(_u)) { if (window.czUnblock) window.czUnblock(_u) }
+        else if (window.czBlock) window.czBlock(_u, _n);
+        try { renderFeed() } catch (e) {}
+        return;
+      }
     if (t.closest && t.closest("[data-cmrep]")) { report("post", t.closest("[data-cmrep]").getAttribute("data-cmrep")); return; }
       if (t.closest && t.closest("[data-cmcrep]")) { report("comment", t.closest("[data-cmcrep]").getAttribute("data-cmcrep")); return; }
       if (t.closest && t.closest("#czMore")) { loadFeed(false); return; }
