@@ -2127,7 +2127,13 @@ function fxitems(){
     });
   }
   var sort=FX.sort||'new';
+  /* RULE (٢٢ ديسمبر، طلب عبدالله): «المشهور الأول» — درجة الشهرة = عدد الويكيات من Wikidata،
+     ومخزّنة في foreign/indian.json. اللي مش في الملف بيروح آخر القايمة. */
+  if(sort==='fame'&&!HIFAME){ try{ hiLoad().then(function(){ try{ fxgrid(1) }catch(e){} }) }catch(e){} }
   a=a.slice().sort(function(p,q){
+    if(sort==='fame'){ var sp=hiF(p[0]), sq=hiF(q[0]); if(sq!==sp) return sq-sp;
+      var fy=p[2]||0, gy=q[2]||0; if(gy!==fy) return gy-fy;
+      return String(p[1]).localeCompare(String(q[1]),'en'); }
     if(sort==='short'||sort==='long'){
       var mp=rtmin(p[0]), mq=rtmin(q[0]);
       if(mp==null&&mq==null) return String(p[1]).localeCompare(String(q[1]),'en');
@@ -2217,6 +2223,12 @@ function fxopen(on){
 }
 
 /* ---- one work ---- */
+var HIFAME=null, HIP=null;
+function hiLoad(){ if(HIFAME) return Promise.resolve(HIFAME); if(HIP) return HIP;
+  HIP=fetch(AZ('foreign/indian.json')).then(function(r){ return r.ok?r.json():null }).then(function(j){ HIFAME=(j&&j.m)||{}; return HIFAME })
+    .catch(function(){ HIFAME={}; return HIFAME }); return HIP }
+function hiF(q){ return (HIFAME&&HIFAME[q])||0 }
+
 function fxshard(kind,id,cb){
   var nf=(FX.idx&&FX.idx.nf)||64, np=(FX.idx&&FX.idx.np)||256;
   var n=parseInt(String(id).replace(/^Q/,''),10)%(kind==='f'?nf:np);

@@ -295,7 +295,13 @@ function czColdRoute(){
     /* RULE (٢٢ ديسمبر): لازم نستنى countries.json الأول، وإلا الفلتر يتطبق على CT فاضي
        والقسم يطلع فاضي أو بكل الأعمال. */
     try{
-      var _hi=function(){ try{ ctyset('الهند') }catch(e){} };
+      var _hi=function(){
+        /* RULE (٢٢ ديسمبر): القسم بيفتح مرتّب بالشهرة تنازليًا، وأزرار الترتيب بتشتغل عادي بعده */
+        try{ FX.sort='fame' }catch(e){}
+        try{ document.querySelectorAll('#fxsrt button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-fxs')==='fame') }) }catch(e){}
+        try{ ctyset('الهند') }catch(e){}
+        try{ hiLoad().then(function(){ try{ fxgrid(1) }catch(e){} }) }catch(e){}
+      };
       if(typeof cload==='function'){ cload().then(_hi).catch(_hi) } else _hi();
     }catch(e){}
     return true
