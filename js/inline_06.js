@@ -289,6 +289,9 @@ function czColdRoute(){
   m=h.match(/^#\/album\/(.+)$/);
   if(m){ try{ czAlbumOpen(decodeURIComponent(m[1]),0) }catch(e){} return true }
   /* RULE (مراجعة): تاب «مجتمع» كان مالوش راوت خالص — أي رابط ليه كان بيرجع للرئيسية */
+  /* RULE (٢٢ ديسمبر): #/hindi بيفتح قسم الأفلام الهندية على كولد لود */
+  m=h.match(/^#\/(?:hindi|india|bollywood)$/);
+  if(m){ try{ ctyset('الهند') }catch(e){} return true }
   m=h.match(/^#\/(?:community|cmty|social)$/);
   if(m){ try{ if(window.czComm) window.czComm.open() }catch(e){} return true }
   /* RULE (مراجعة): صفحة الأغنية لازمالها رابط بالـid — #/trk/<id> تفتح كارت الأغنية
@@ -678,6 +681,10 @@ document.addEventListener('click',function(e){
   if(b){ e.preventDefault(); e.stopPropagation(); ctyset(b.getAttribute('data-cty')); return }
   var c=(t&&t.closest)?t.closest('#fctychip'):null;
   if(c){ e.preventDefault(); e.stopPropagation(); ctyset(null) }
+  /* RULE (٢٢ ديسمبر): قسم «هندي» — نفس شبكة الأعمال الأجنبية مفلترة على بلد الإنتاج الهند،
+     عشان مفيش مسار عرض تاني يتفرّع ويبوظ. */
+  var hc=(t&&t.closest)?t.closest('#hichip'):null;
+  if(hc){ e.preventDefault(); e.stopPropagation(); ctyset('الهند') }
 },true);
 
 
