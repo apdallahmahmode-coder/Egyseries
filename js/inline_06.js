@@ -291,7 +291,15 @@ function czColdRoute(){
   /* RULE (مراجعة): تاب «مجتمع» كان مالوش راوت خالص — أي رابط ليه كان بيرجع للرئيسية */
   /* RULE (٢٢ ديسمبر): #/hindi بيفتح قسم الأفلام الهندية على كولد لود */
   m=h.match(/^#\/(?:hindi|india|bollywood)$/);
-  if(m){ try{ ctyset('الهند') }catch(e){} return true }
+  if(m){
+    /* RULE (٢٢ ديسمبر): لازم نستنى countries.json الأول، وإلا الفلتر يتطبق على CT فاضي
+       والقسم يطلع فاضي أو بكل الأعمال. */
+    try{
+      var _hi=function(){ try{ ctyset('الهند') }catch(e){} };
+      if(typeof cload==='function'){ cload().then(_hi).catch(_hi) } else _hi();
+    }catch(e){}
+    return true
+  }
   m=h.match(/^#\/(?:community|cmty|social)$/);
   if(m){ try{ if(window.czComm) window.czComm.open() }catch(e){} return true }
   /* RULE (مراجعة): صفحة الأغنية لازمالها رابط بالـid — #/trk/<id> تفتح كارت الأغنية
