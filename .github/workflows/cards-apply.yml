@@ -1,0 +1,60 @@
+name: cards-apply
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: cards-apply
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: add poster entries and bump
+        run: |
+          cat > /tmp/apply.py <<'PY'
+          import json, datetime, re
+
+          IDS = ["f1426483", "f2019516", "f2024775", "f2026532", "f2028769", "f2035184", "f2035201", "f2046367", "f2056121", "f2064873", "tt0033350", "tt0098293", "tt0237487", "tt0262459", "tt0271634", "tt0280466", "tt0281959", "tt0300436", "tt0315268", "tt0332446", "tt0342582", "tt0344930", "tt0359623", "tt0376662", "tt0416465", "tt0947024", "tt10151260", "tt1056244", "tt11112784", "tt13163048", "tt1400508", "tt1920997", "tt1924286", "tt19394048", "tt19395202", "tt19395276", "tt19395684", "tt1982848", "tt2041460", "tt21819742", "tt2327760", "tt23745702", "tt2408914", "tt2689874", "tt27907966", "tt28457018", "tt30784112", "tt3104110", "tt3125028", "tt32397283", "tt3275286", "tt3442844", "tt35512499", "tt3753208", "tt37645474", "tt5654116", "tt5799338", "tt6855752", "tt7085732", "tt7616358"]
+
+          p = json.load(open('posters.json', encoding='utf-8'))
+          base = 'https://apdallahmahmode-coder.github.io/cz-assets/p/'
+          added = 0
+          for i in IDS:
+              if i in p:
+                  continue
+              p[i] = base + i + '.webp?v=1'
+              added += 1
+          print('poster entries added', added, 'of', len(IDS))
+          with open('posters.json', 'w', encoding='utf-8') as f:
+              json.dump(p, f, ensure_ascii=False, separators=(',', ':'))
+
+          now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
+          stamp = now.strftime('%Y-%m-%d-%H%M')
+          ver = 'cz2-' + now.strftime('%Y%m%d%H%M')
+
+          s = open('js/inline_01.js', encoding='utf-8').read()
+          s2 = re.sub(r"BUILD='[^']*'", "BUILD='%s'" % stamp, s, count=1)
+          open('js/inline_01.js', 'w', encoding='utf-8').write(s2)
+          print('BUILD', stamp, s2 != s)
+
+          s = open('sw.js', encoding='utf-8').read()
+          s2 = re.sub(r"VER='cz2-[^']*'", "VER='%s'" % ver, s, count=1)
+          open('sw.js', 'w', encoding='utf-8').write(s2)
+          print('VER', ver, s2 != s)
+          PY
+          python3 /tmp/apply.py
+
+      - name: commit
+        run: |
+          git config user.name "cinemazika-bot"
+          git config user.email "cinemazika-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "posters: add 60 cards for egyptian works with no poster"
+          git push
