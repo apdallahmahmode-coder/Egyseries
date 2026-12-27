@@ -325,7 +325,7 @@ function czColdRoute(){
            if(_tn) trkOpen(_tn.a||'',_tn.t||'','', ''); else czErr('coldTrk:noname',_tid); }catch(e){ czErr('coldTrk',e) }
       return true;
     }
-    /* RULE (١٥ ديسمبر، من جولة عبدالله): رابط #/trk/<id> كان بيفتح صامت لو الـid مش أغنية
+    /* RULE (١٥ ديسمبر، من جولة المالك): رابط #/trk/<id> كان بيفتح صامت لو الـid مش أغنية
        بالشكل cz_song_… — والمستخدم جرّب it1745375268 وهو id ألبوم في albums_v10.
        بقى: أغنية لو موجودة، وإلا ألبوم لو الشكل ألبوم، وإلا رسالة واضحة بدل السكون. */
     try{ czOpenSongById(_tid,function(ok){
@@ -406,7 +406,7 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
       /* RULE (مراجعة): الشيب مايظهرش غير لما فيه نسخة أحدث منشورة — رقم build ثابت في وش
          التطبيق بيبان زي حاجة ناقصة. الحالة الوحيدة اللي يظهر فيها: «نسخة جديدة». */
       function start(){
-        /* RULE (٢٠ ديسمبر، طلب عبدالله): مفيش «نسخة جديدة — دوس للتحديث». لو السيرفر عليه
+        /* RULE (٢٠ ديسمبر، طلب المالك): مفيش «نسخة جديدة — دوس للتحديث». لو السيرفر عليه
            بناء أحدث، التطبيق يحدّث نفسه لوحده في الخلفية من غير أي زرار أو شيب. */
         setTimeout(function(){
           try{
@@ -419,7 +419,7 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ czBlankPa
       }
       if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
     })();
-    /* RULE (١٧ ديسمبر b744، بلاغ عبدالله: بانر «فيه نسخة جديدة» فاضل ظاهر والبناء هو هو):
+    /* RULE (١٧ ديسمبر b744، بلاغ المالك: بانر «فيه نسخة جديدة» فاضل ظاهر والبناء هو هو):
        البانر بقى بيتأكد الأول إن بناء السيرفر مختلف عن بناء الصفحة، ومايظهرش لو الاتنين واحد
        (بانر قديم من service worker قديم كان بيفضل معلّق على الشاشة). */
     window.czShowUpdate=function(){ window.czSilentUpdate() };
@@ -802,7 +802,7 @@ function fpersist(){
     set('g', fgen || '');
     set('du', fdur || '');
     set('so', (FSORT && FSORT!=='new') ? FSORT : '');
-    /* RULE (١٧ ديسمبر، طلب عبدالله): لينك يفتح سنة بعينها. الفلتر بالنص (fq) مكانش بيتحفظ
+    /* RULE (١٧ ديسمبر، طلب المالك): لينك يفتح سنة بعينها. الفلتر بالنص (fq) مكانش بيتحفظ
        في اللينك، فالسنة كانت بتضيع عند المشاركة. لو خانة البحث فيها سنة ٤ أرقام بنحفظها كـy. */
     try{ var _qy=String((document.getElementById('fq')||{}).value||'').trim(); set('y', /^\d{4}$/.test(_qy)?_qy:'') }catch(e){}
     set('s', (window.FX && FX.sort && FX.sort!=='new') ? FX.sort : '');
@@ -935,7 +935,7 @@ function fapply(){
     if(fmode==='all') base=base.concat(cartItems());
   }
   if(fcty||fgen) base=base.filter(function(x){ return !x.ct && !x.pl });
-  /* RULE (١٥ ديسمبر، من جولة عبدالله): البحث باسم ممثل في «أعمال» كان بيرجّع صفر — الفلتر
+  /* RULE (١٥ ديسمبر، من جولة المالك): البحث باسم ممثل في «أعمال» كان بيرجّع صفر — الفلتر
      كان بيبص على العنوان والسنة بس، مع إن البحث العام بيلاقي الاسم من البطالة. بقى يبص
      على البطالة كمان، وبمفتاح مطبَّع متخزّن على العمل عشان مايتحسبش مع كل ضغطة زرار. */
   flist=base.filter(function(x){ if(!fq) return true;
@@ -947,7 +947,7 @@ function fapply(){
   if(fdec){ flist=flist.filter(function(x){ var n=fnum(x.y); return n!==null && n>=fdec && n<fdec+10 }) }
   if(fdur && RT){ flist=flist.filter(function(x){ return durok(rtmin(x.i)) }) }
   if(window.BWF && BWF.length){ flist=flist.filter(function(x){ return BWF.indexOf(x.i)>=0 }) }
-  /* RULE (١٩ ديسمبر، من جولة عبدالله): البحث في «أعمال» كان بيبص على الكتالوج المصري بس،
+  /* RULE (١٩ ديسمبر، من جولة المالك): البحث في «أعمال» كان بيبص على الكتالوج المصري بس،
      فأي اسم لاتيني (SPY×FAMILY، Band of Brothers) كان بيرجّع «مفيش نتائج» مع إن العمل موجود
      في الأنمي أو الأجنبي. لو مفيش نتيجة مصرية والاسم ٣ حروف أو أكتر، بنحوّل على القسم اللي
      فيه نتايج بنفس الكلمة — بدل ما نقول للمستخدم إن العمل مش موجود. */
@@ -1211,7 +1211,7 @@ function pdLoad(cb){ if(PD){cb&&cb();return} if(cb) PDL.push(cb); if(PDL.length>
   fetch('pdim.json?v='+BUILD).then(function(r){ return r.json() }).then(function(j){ PD=j||{} })
     .catch(function(){ PD={} }).then(function(){ var q=PDL; PDL=[]; (q||[]).forEach(function(f){ f&&f() }) }) }
 function pArea(u){ if(!PD||!u) return -1; var m=/([^\/?#]+)\.(?:jpe?g|png|webp)/i.exec(String(u)); if(!m) return -1; var d=PD[m[1]]; return d?(d[0]*d[1]):-1 }
-/* RULE (٢١ ديسمبر، طلب عبدالله): تقييمات elcinema للأعمال ٢٠٢٠–٢٠٢٦ في ملف صغير جانب (ratings_2020_2026.json).
+/* RULE (٢١ ديسمبر، طلب المالك): تقييمات elcinema للأعمال ٢٠٢٠–٢٠٢٦ في ملف صغير جانب (ratings_2020_2026.json).
    بيستخدم كفاصل جوّه نفس السنة: الأحدث الأول، وبعدين الأعلى تقييم، وبعدين مقاس البوستر. */
 var RATE={}, RATEL=0, RATEDONE=0;
 function rateOf(id){ var d=RATE[id]; return (d&&typeof d.r==='number')?d.r:null }
@@ -1228,7 +1228,7 @@ function rateLoad(cb){
 }
 var RATELIST=[];
 function pqs(a){ a=a||[]; var y=[], n=[]; for(var i=0;i<a.length;i++){ (pHasPoster(a[i])?y:n).push(a[i]) }
-  /* RULE (٢١ ديسمبر، طلب عبدالله): جوّه اللي ليهم بوستر، الأحدث الأول — والمقاس بقى فاصل تاني بس. */
+  /* RULE (٢١ ديسمبر، طلب المالك): جوّه اللي ليهم بوستر، الأحدث الأول — والمقاس بقى فاصل تاني بس. */
   y.sort(function(x,z){ var X=fnum(x.y), Z=fnum(z.y); X=X===null?-1:X; Z=Z===null?-1:Z; if(Z!==X) return Z-X;
     var RX=rateOf(x.i), RZ=rateOf(z.i); if(RX===null) RX=-1; if(RZ===null) RZ=-1; if(RZ!==RX) return RZ-RX;
     var VX=rateV(x.i), VZ=rateV(z.i); if(VZ!==VX) return VZ-VX;
@@ -1474,7 +1474,7 @@ function spicSrc(id){ var P=window.__PICS||{}; var v=P[id]; return (typeof v==='
   var _nm=String(x.name||''), _fs=_nm.length<=8?30:(_nm.length<=16?24:20); return '<div class="'+cls+' ph" style="--h:'+anhue(x.id||_nm)+'"><span class="l" style="font-size:'+_fs+'px">'+esc(x.initial)+'</span></div>';
 }
 var LATIN_INITIALS={'Tul8te':'T','Uzu':'U','Dizzy DROS':'D','Siilawy':'S','Ahmed Figo':'F','Massari':'M','Bosaina':'B','Zeyne':'Z'};
-/* RULE (عبدالله): «ال» بتتشال بس لو الباقي كلمة قائمة بذاتها. الأسماء اللي «ال» جزء من
+/* RULE (المالك): «ال» بتتشال بس لو الباقي كلمة قائمة بذاتها. الأسماء اللي «ال» جزء من
    اسمها بتتسجّل هنا صراحةً بأول حرفها الصح بدل أي تخمين. */
 var AL_INITIALS={'اليسا':'إ','إليسا':'إ','اليانا':'إ','إليانا':'إ'};
 function initialOf(n,en){ if(en&&LATIN_INITIALS[en]) return LATIN_INITIALS[en];
@@ -1491,7 +1491,7 @@ function srender(){
   if(!SD){ sdLoad(srender); return }
   var q=norm(document.getElementById('sq').value), g=document.getElementById('sgrid'), out=[];
   var arr=SD.singers.filter(function(x){ return !q || (window.czNameHit?czNameHit(document.getElementById('sq').value,[x.name,x.en]):(norm(x.name).indexOf(q)>=0||norm(x.en).indexOf(q)>=0)) });
-  /* RULE (عبدالله): «مصري» = المتأكد إنه مصري من مصدر (singer_country.json) بس. «عربي» = كل اللي مش أجنبي،
+  /* RULE (المالك): «مصري» = المتأكد إنه مصري من مصدر (singer_country.json) بس. «عربي» = كل اللي مش أجنبي،
      بما فيهم اللي جنسيته لسه مش متأكدة — فمحدش بيختفي من الفلتر ومحدش بيتقال عليه غلط. */
   if(SFGROUP==='eg'){ if(!SC) scLoad(function(){ srender() }); arr=arr.filter(function(x){ return !x.fx && SC && SC[x.id]==='EG' }) }
   else if(SFGROUP==='ar') arr=arr.filter(function(x){ return !x.fx });
@@ -1898,7 +1898,7 @@ function albPaint(x){
   if(ch) ch.innerHTML='<button data-albf="all" class="'+(ALBF==='all'?'on':'')+'">الكل '+all.length+'</button>'
     +'<button data-albf="studio" class="'+(ALBF==='studio'?'on':'')+'">ستوديو '+(all.length-live)+'</button>'
     +'<button data-albf="live" class="'+(ALBF==='live'?'on':'')+'">حفلات '+live+'</button>';
-  /* RULE (١٨ ديسمبر، طلب عبدالله): الألبومات اللي ليها غلاف الأول، واللي من غير غلاف آخر الشريطة. */
+  /* RULE (١٨ ديسمبر، طلب المالك): الألبومات اللي ليها غلاف الأول، واللي من غير غلاف آخر الشريطة. */
   try{ if(typeof pfirst==='function') all=pfirst(all,function(r){ return !!(r&&r.cover) }); }catch(e){}
   var h='';
   for(var k=0;k<all.length;k++){ var r=all[k];
@@ -2152,7 +2152,7 @@ function fgnPage(x){
   try{ if(window.czViewPaint) window.czViewPaint() }catch(e){}
   go('singer');
 }
-/* RULE (١٥ ديسمبر، من جولة عبدالله): صفحة المطرب كانت أغاني بس، وصفحة «الفنان» (#/a/)
+/* RULE (١٥ ديسمبر، من جولة المالك): صفحة المطرب كانت أغاني بس، وصفحة «الفنان» (#/a/)
    فيها الأعمال. بقى في صفحة المطرب قسم «أعمال» من نفس كتالوج البطالة (aidx) + رابط
    لصفحة الفنان، وفي صفحة الفنان قسم «أغاني وألبومات» — الاتنين بقى فيهم الاتنين. */
 function singerWorks(x){
@@ -2317,7 +2317,7 @@ document.addEventListener('click',function(e){
   if(am){ e.preventDefault(); var aid=am.getAttribute('data-albm'); if(aid&&typeof czAlbumOpen==='function'){ try{ czAlbumOpen(aid,0) }catch(_e){} } return }
   var st=t.closest&&t.closest('[data-st]');
   if(st){
-    /* قرار عبدالله ٦ ديسمبر: ٥ نجوم × نصين = ١٠ مستويات، ضغطة واحدة تحدد المستوى، والسحب بيفيّر.
+    /* قرار المالك ٦ ديسمبر: ٥ نجوم × نصين = ١٠ مستويات، ضغطة واحدة تحدد المستوى، والسحب بيفيّر.
        اللمس/الماوس بيتعالج في pointerdown/move/up؛ ده fallback للكيبورد والبيئات القديمة. */
     if(st._pd) return;
     stApply(st, e.clientX, true); return }
@@ -2413,7 +2413,7 @@ function sdLoad(cb){
       var al=[];
       (s.al||[]).forEach(function(a){ al.push({id:a[0],title:a[1],year:a[4],type:a[3],various:(ALC[a[0]]>1||VARRE.test(a[1]||'')),tracks:czAlbTracks(ss,a[5])}) });
       var nm=sDisp(s.a), en=sEnOf(s.e,s.a);
-      /* RULE (عبدالله): كلاسيكي/حديث بالسنة مش بقاعدة عشوائية — بنحسب أول سنة عمل للمطرب من أعماله
+      /* RULE (المالك): كلاسيكي/حديث بالسنة مش بقاعدة عشوائية — بنحسب أول سنة عمل للمطرب من أعماله
          (wk + سنين الألبومات) واللي بدأ قبل ١٩٩٠ يبقى كلاسيكي، وإلا حديث. لو مفيش ولا سنة، بنرجع للقيمة المخزّنة. */
       var ey=[]; (s.wk||[]).forEach(function(w){ if(w&&w.y){ var v=parseInt(String(w.y),10); if(v>=1900&&v<=2026) ey.push(v) } });
       al.forEach(function(a){ var v=parseInt(String(a.year||''),10); if(v>=1900&&v<=2026) ey.push(v) });

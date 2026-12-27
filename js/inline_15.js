@@ -46,7 +46,7 @@
     G.loading=1; var left=3;
     function tick(){ if(--left>0) return; build(); G.ready=1; G.loading=0; var q=G.wait; G.wait=[]; for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} } }
     try{ fload('all',tick) }catch(e){ tick() }
-    /* RULE (١٥ ديسمبر، بطلب عبدالله): songs.json (٨.٨ ميجا) وalbums_v10.json (٢٧ ميجا)
+    /* RULE (١٥ ديسمبر، بطلب المالك): songs.json (٨.٨ ميجا) وalbums_v10.json (٢٧ ميجا)
        مايتحمّلوش في المسار الحرج. كانوا بيتنزّلوا مع أول فتح وبيزاحموا films.json/series.json،
        فتاب «أعمال» كان يقعد فاضي دقيقة. بقوا في loadMusic() بعد أول رسم أو عند فتح البحث/المزيكا. */
     musicLater();
@@ -86,7 +86,7 @@
     var res=[]; for(var j=0;j<out.length;j++) res.push(out[j].x);
     return res;
   }
-  /* RULE (١٥ ديسمبر، بطلب عبدالله): البحث العام ماكانش بيشمّل الأنمي خالص — المستخدم بيكتب
+  /* RULE (١٥ ديسمبر، بطلب المالك): البحث العام ماكانش بيشمّل الأنمي خالص — المستخدم بيكتب
      اسم عمل ومايتوقعش إن الأنمي قسم لوحده. الفهرس صفوف [id, title, year, kind, eps, countries, poster, ar]. */
   function anSearch(q,toks){
     var a=(window.AN&&AN.idx&&AN.idx.films)||[], out=[];
@@ -179,7 +179,7 @@
         if(T==='all'||T==='list') R.list=gmatch(G.lists||[],function(z){return (z.t||'')+' '+(z.d||'')},function(z){return z.t||''},q,toks,'list');
         if(T==='all'||T==='crew') R.cast=gmatch(G.cast||[],function(z){return z.n},function(z){return z.n},q,toks,'cast');
         if(T==='all'||T==='crew') R.crew=gmatch(G.crew||[],function(z){return z.n||''},function(z){return z.n||''},q,toks,'crew');
-        /* RULE (١٥ ديسمبر، من جولة عبدالله): البحث العام ماكانش بيشمّل الأجنبي خالص —
+        /* RULE (١٥ ديسمبر، من جولة المالك): البحث العام ماكانش بيشمّل الأجنبي خالص —
            «Band of Brothers» كان بيرجّع «مفيش نتائج» مع إن ١٦٬٤٧٧ عمل أجنبي في الكتالوج.
            الفهرس بيتحمّل مرة واحدة، والبحث بيطابق العنوان الأصلي بالحروف اللاتينية. */
         if((T==='all'||T==='work')&&window.FX&&FX.idx){
@@ -218,7 +218,7 @@
     host.innerHTML=h;
     tryAccounts();
   }
-  /* RULE (عبدالله، 19 Dec): البحث يلاقي حسابات المستخدمين بالاسم — قسم «حسابات» فوق
+  /* RULE (المالك، 19 Dec): البحث يلاقي حسابات المستخدمين بالاسم — قسم «حسابات» فوق
      النتايج، والدوسة على الحساب بتفتح بروفايله (#/u/{uid}). بيظهر كمان لما مفيش
      نتايج في الكتالوج، لأن الاسم ممكن يكون اسم حساب مستخدم مش عمل. */
   function tryAccounts(){
@@ -266,7 +266,7 @@
     var render=function(ids){ var h=''; for(var j=0;j<ids.length && j<40;j++){ var w=G.byId[ids[j]]; if(w) h+=rw(w) }
       box.innerHTML=h||'<div class="gempty">مفيش أعمال مربوطة بالمخرج ده في الكتالوج.</div>' };
     if(c.w && c.w.length) return render(c.w);
-    /* RULE (عبدالله، 19 Dec): الفهرس بقى خفيف (عدد الأعمال بس) — الأعمال نفسها
+    /* RULE (المالك، 19 Dec): الفهرس بقى خفيف (عدد الأعمال بس) — الأعمال نفسها
        بتتجاب من ملف الـcrew وقت الفتح، عشان تحميل البحث مايكبرش. */
     box.innerHTML='<div class="gempty">بيتحمّل…</div>';
     fetch('crew/'+(c.i||'')+'.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){
@@ -274,7 +274,7 @@
     }).catch(function(){ box.innerHTML='<div class="gempty">مفيش أعمال مربوطة بالمخرج ده في الكتالوج.</div>' });
   }
   document.addEventListener('click',function(e){
-    /* RULE (عبدالله، 19 Dec): كل واحد خلف الكاميرا بقى ليه صفحة — الدوسة على الاسم
+    /* RULE (المالك، 19 Dec): كل واحد خلف الكاميرا بقى ليه صفحة — الدوسة على الاسم
        بتفتح الصفحة، والدوسة على باقي الصف بتفرد أعماله زي الأول. */
     try{
       var gcw=e.target&&e.target.closest?e.target.closest('[data-gcrew]'):null;
