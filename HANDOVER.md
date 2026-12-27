@@ -1,200 +1,175 @@
 # HANDOVER — Cinemazika / Egyseries
 
-**Last updated:** 2026-12-15 (Cairo time)
+**Last updated:** 2026-12-27 (Cairo time). This replaces the 2026-12-15 version, which described an
+app inside `preview/`. That was wrong: the app lives at the repo root.
 
-This document is meant to let any developer or AI agent continue this project without
-asking anyone. Read it top to bottom before touching anything.
+This document lets a developer or an AI agent continue the project without asking anyone.
+Read it top to bottom before touching anything.
 
-Live app: `https://apdallahmahmode-coder.github.io/Egyseries/preview/`
+Live app: `https://apdallahmahmode-coder.github.io/Egyseries/` (repo root, served from `main`).
 
 ---
 
 ## 1. What this project is
 
 Cinemazika is an Arabic cinema catalogue: Egyptian and foreign films, series, cartoons,
-theatre, songs, albums and artists, plus reviews, ratings, user lists and accounts.
-It is a static web app served from GitHub Pages — no server, no build step, no framework.
-Firebase is used only for per-user data (auth, reviews, ratings, lists, profile) and the
-community feed. Everything else is JSON files on Pages.
+theatre, songs, albums and artists, plus reviews, ratings, user lists, favourites, accounts and a
+community feed. It is a static web app on GitHub Pages: no server, no bundler, no framework.
 
-Two surfaces exist:
-
-- `preview/` — the current app (this is the one that matters).
-- `/` (repo root `index.html`) — an older prototype kept for reference; do not develop here.
+Firebase (Auth + Firestore) is used only for per-user data (profile, library/favourites, reviews,
+ratings, likes), the community feed, reports and admin tools. Everything else is JSON files
+served by Pages.
 
 ---
 
 ## 2. Structure
 
-Repo `Egyseries` (the app + all JSON data). Assets live in two separate repos to stay under
-the Pages size limit: `cz-assets` (`p/`, `a/`, `art/`, `foreign/`, `cinema/`, `sg/`) and
-`cz-assets2` (`alb/`).
-
 | Path | What it is |
 | --- | --- |
-| `preview/index.html` | The whole app shell: router, views, renderers, work pages, lists, ratings UI. ~925 KB, one file, inline scripts. **Most changes land here.** |
-| `preview/films.json` | Egyptian films: `{i,t,y,d,c,...}`. Source of truth for film records. |
-| `preview/series.json` | Egyptian series, same shape. |
-| `preview/songs.json` | Singers + their songs: `{singers:[{i,a,e,y,s:[[songId,title,titleAlt,dur,albums,n],...]}]}`. |
-| `preview/albums_v10.json` | Albums: 43,736 rows, tracks as **objects** `{order,title,artist,duration,title_ar,title_lat}`. Rows can repeat for the same `album_id` under different singers — any per-album edit must touch every row for that id. |
-| `preview/posters.json` | Map `workId -> poster URL`. If a work is not in here it has no poster. |
-| `preview/artist_ids.json` | Map `compactedArabicName -> Deezer artist id`. **URL slugs only** — nothing fetches Deezer with it. Additive changes only: never change an existing key (shared links `#/a/<id>` would break). |
-| `preview/artists_extra.json` | Per-artist extras keyed by compacted name: `{bio,nationality,g,photo,w}`. `photo` points into `cz-assets` (`a/…`, `art/…`). |
-| `preview/foreign/index.json` | Foreign catalogue: 16,477 rows `[qid, title, year, kind, popularity, countries, hasPosterFlag]`. `kind` is index **3** (`film`/`series`); poster flag is index **6**. |
-| `preview/foreign/poster_ids.json` | Q-ids that have a poster file. |
-| `preview/foreign/f/<n>.json`, `p/<n>.json` | Shards by `id % 64`: full work records (`po`, `ds`, `cast`, `dir`…) and people records. |
-| `preview/anime/index.json` | Anime catalogue (1,020 entries) + `anime/f/`, `anime/p/` shards. |
-| `preview/lists.json` | Editorial lists (`id,t,d,items[{i,t,y}]`). User lists are local + Firestore, not here. |
-| `preview/schedule_section.json` | TV schedule («على القنوات»). Built by `tools/schedule_section.py` only: each day comes from elcinema's own date header, times are elcinema's America/New_York clock converted to Africa/Cairo. «فات»/«الجاي» are computed in the browser (`preview/js/inline_17.js`), not stored. |
-| `preview/now.json` | «يعرض الآن» cinema rail (felcinema). |
-| `preview/trending.json`, `trending_now.json` | Trending music rails. |
-| `preview/sn/<0-63>.json` | Compact song-name index (`id -> [title, singerName, singerId]`) used by the favourites shelf. |
-| `preview/social.js` | Firebase module: auth, reviews, ratings mirror, profile, library sync, likes. |
-| `preview/community.js` | Community feed panel (posts, comments, reports, blocks). |
-| `preview/notifications.js` | Notification bell. |
-| `preview/cz-cache.js` | JSON cache layer (IndexedDB) that wraps `window.fetch` for `*.json`. |
-| `preview/sw.js` | Service worker. `VER` must be bumped on every deploy. |
-| `preview/legacy.json` | Old id → new id map; `wlid()` translates at read time. |
-| `tools/` | Python generators (cinema_now, schedule_section, song_names, load_tracks, merge_and_clean). |
+| `index.html` | The whole app shell. Script tags carry `?v=<BUILD>`. |
+| `js/inline_01.js` … `js/inline_24.js` | Inline app code split into parts. `js/inline_01.js` holds `var BUILD=...`. |
+| `social.js` | ES module: auth, profile, library and favourites sync, reviews, ratings, reports. |
+| `fav-sync.js` | Pure functions for favourites sync (restore from server, pick items to push, retry delay). No Firebase, no DOM. Loaded before `social.js`. |
+| `community.js` | Community feed (posts, comments, likes, reports). |
+| `notifications.js`, `i18n.js`, `numerals.js`, `profile-public.js`, `list-store.js`, `singer_filters.js`, `cz-cache.js` | Supporting modules. |
+| `sw.js` | Service worker. `VER` and the shell file list live here. |
+| `firestore.rules` | Firestore security rules (see section 6). Not deployed automatically. |
+| `*.json` (root) | Catalogue data: `data.json`, `albums_v10.json`, `songs.json`, `cartoons.json`, `now.json`, `schedule_section.json`, `recent.json`, `latest.json`, and others. |
+| `preview/` | Compatibility copies of some data files for devices that still run the pre-18-Dec shell. `preview/index.html` redirects to the root app. **Do not delete. Do not edit these by hand;** see `preview/README-compat.txt`. |
+| `tools/` | Python generators (`cinema_now.py`, `schedule_section.py`, `recent_gen.py`, ...). |
+| `.github/workflows/daily-data.yml` | Regenerates `now.json`, `schedule_section.json`, `recent.json` twice a day (07:20 and 19:20 Cairo) and commits them straight to `main`. |
+| `tests/fav-sync.test.js` | Node tests for `fav-sync.js`. Run: `node --test tests/fav-sync.test.js` (Node 18+). |
 
-Rules of thumb for "source of truth": catalogue facts live in the JSON files above, never in
-Firestore. User data lives in Firestore, never in the JSON files.
+Data files are single-line minified JSON. `albums_v10.json` (~27 MB), `data.json` (~24 MB) and
+`songs.json` (~11 MB) are already compact; there is no lossless size gain from re-serialising them.
+Size reduction needs a format change (split files or a different shape), which is a separate task.
 
 ---
 
-## 3. Data sources
+## 3. Data rules
 
-- **Egyptian works, people, posters, TV schedule:** elcinema.com (`/now/`, `/tvguide/<channel>/`)
-  and felcinema.com (`/area/cairo`, `/film/<slug>`, `/poster/<slug>` — posters are 460×690).
-- **Music (albums, tracks, durations):** Deezer and iTunes lookup APIs, matched by explicit
-  album/artist id. Every applied batch arrives as a CSV manifest
-  (`album_id,singer,album,year,n,track_title,duration_sec`); the manifests are the audit trail.
-- **Foreign works and people:** Wikidata Q-ids as the primary key, with UniFrance/TMDB-style
-  metadata already merged into `foreign/index.json` and the shards.
-- **Artist photos:** Deezer artist images, stored as 400×400 webp under `cz-assets/art/`.
-
-**Hard data rules**
-
-- Never invent data. No placeholder titles, no guessed years, no fabricated posters.
-- Posters must come from a real source. A work with no real poster keeps its generated
-  cover — never a fake photo.
-- Never fill a missing field with a plausible guess; leave it out and note it.
+- Catalogue facts live in the JSON files. User data lives in Firestore. Never mix them.
+- Never invent data: no placeholder titles, no guessed years, no fabricated posters.
+- Posters come from a real source only. A work with no real poster keeps its generated cover.
+- The owner's personal name must not appear in data files, images or public pages. In code it
+  appears only as «المالك» in comments.
+- `now.json` (cinema «يعرض الآن») and `schedule_section.json` are rewritten by the daily workflow.
+  Manual edits to them are overwritten on the next run. Fix the generator in `tools/` instead.
 
 ---
 
 ## 4. Build & deploy
 
-There is no bundler. A "build" is a version bump plus a push.
+There is no bundler. A release is a version bump plus a push.
 
-1. **`BUILD`** — `preview/index.html`, near the top: `var BUILD='YYYY-MM-DD bNNN';`.
-   Bump it for **any** change to app code **or data**.
-2. **`VER`** — `preview/sw.js`: `var VER='cz2-NNN';`. Bump on every deploy, or browsers keep
-   serving the old service worker.
-3. **Asset/script cache busting** — every `<script src="...">` in `preview/index.html` carries
-   `?v=YYYY-MM-DD-N`. Bump the tag of any file you edited.
-4. **JSON fetches must carry `?v=` + BUILD.** `cz-cache.js` keys its IndexedDB entries by
-   path **plus** the `v` query param; a fetch without `?v=` serves a stale cached file.
-   Check with: `grep "fetch('.*\.json" preview/index.html | grep -v "?v="`.
-5. Commit with explicit paths (`git add preview/index.html preview/sw.js`), never `git add -A`.
-   Author must be `Egyseries <egyseries-app@users.noreply.github.com>`. No credit/source lines
-   anywhere, and the owner's name must never appear in any file, image or page.
-6. Push to `main`. Pages deploys automatically (one Actions run per push, ~1 minute for the
-   app repo, 4–7 minutes for the asset repos).
-7. **A commit is not live until** the Actions run concludes `success` **and** the served file
-   matches: `git show HEAD:preview/index.html | md5sum` vs
-   `curl -s "https://apdallahmahmode-coder.github.io/Egyseries/preview/index.html?cb=$RANDOM" | md5sum`.
-8. Verify in a browser with the service worker unregistered, caches cleared **and** the
-   `czcache` IndexedDB deleted — otherwise the app serves the previous build from its own cache.
-9. Never push two repos at the same moment. If `main` moved, `git fetch` + rebase; never
-   `git reset --hard`. A real conflict in `index.html` means stop and ask.
+1. **`BUILD`**: `js/inline_01.js`, line 5: `var BUILD='YYYY-MM-DD-HHMM';`. Bump it for any change to
+   app code or data. (Older notes that said BUILD lives in `preview/index.html` are out of date.)
+2. **`VER`**: `sw.js`: `var VER='cz2-YYYYMMDDHHMM';` (the BUILD digits without dashes). Bump on every
+   release so browsers fetch the new service worker.
+3. **Script cache busting**: every `<script src="...?v=">` in `index.html` carries the BUILD value.
+   Bump the tags of any file you edited. A new script (like `fav-sync.js`) needs a tag and an entry
+   in the `sw.js` shell list.
+4. **JSON fetches** carry `?v=` + BUILD. `cz-cache.js` keys its cache by path plus the `v` param.
+5. Commit with explicit paths (`git add <file> ...`), never `git add -A`. Author:
+   `Egyseries <egyseries-app@users.noreply.github.com>`.
+6. Push to `main`: GitHub Pages deploys automatically. A commit is live when the Actions run is
+   `success` and the served file matches the committed one (compare md5 of `git show HEAD:index.html`
+   with the served page).
+7. Verify in a browser with the service worker unregistered, caches cleared and the `czcache`
+   IndexedDB deleted. Otherwise the old build is served from the app's own cache.
+8. If `main` moved (the daily workflow commits to it), fetch and rebase. Never `git reset --hard`.
+   A real conflict in `index.html` or `js/inline_01.js` means stop and ask.
 
 ---
 
-## 5. Content rules (mandatory for anyone continuing)
+## 5. Favourites and library sync (how it works)
 
-These come from the owner and are not negotiable:
-
-- No documentaries, no short films.
-- No source/credit lines anywhere (no "source:", no "thanks to").
-- The owner's own posters win over any other poster for the same work.
-- Black-and-white works stay black and white — never colourise.
-- No artist without a photo; never replace an existing photo with a different one.
-- No song links (no YouTube/Spotify links on songs).
-- No visual or textual similarity to elcinema: own layout, own poster treatment, own copy.
-- The owner's real name must never appear in any public file, page, image or commit message.
-- No paid services: everything must run on free tiers.
-- Poster-first ordering: works that have a real poster come first **inside** the order the
-  user chose; an explicit user sort is never overridden.
+- Local store: `localStorage` key `cz_user_v1`. A favourite is an entry with `l: true`.
+  Each entry has `ts` (local change time). The shelf reads favourites from this store.
+- Server: `users/{uid}.lib` (map of items with `u` = server-side timestamp) and the mirror
+  `users/{uid}.favs` (`film`, `series`, `song` id lists) written from the local store.
+- On sign-in, `social.js` (`onUser`) loads the library. Items where the device is newer than the
+  server are pushed (`pushNewer`). Items only on the server with no library entry are restored into
+  the device (`restoreServerFavs`, using `fav-sync.js`). An item with a library entry is never
+  resurrected from the mirror, so a removal on one device sticks.
+- While the library is not loaded (or the read failed, e.g. quota 429), changes stay on the device
+  and show «محفوظة على الجهاز بس». They upload once the library loads. Failed pushes retry with
+  backoff (4 s, 8 s, … up to 2 min, at most 5 tries).
 
 ---
 
-## 6. Status (2026-12-15)
+## 6. Owner setup (Firebase and admin)
 
-**Live build:** `b440` — service worker `cz2-152`.
-
-**Catalogue numbers**
-
-- Egyptian films 5,127 · series 3,934 — 100% have posters.
-- Songs: 1,453 singers; albums 43,736 rows (~84k distinct tracks).
-- Foreign catalogue 16,477 works; 2,298 have a poster (13.9%) — the remaining 14,179 genuinely
-  have no poster yet and are being filled batch by batch.
-- Anime 1,020 · editorial lists 10 · articles 31.
-- `artist_ids.json` 5,555 keys · `artists_extra.json` 12,032 keys · 805 artist photos.
-
-**Working:** work pages (Egyptian/foreign/anime) with ratings and reviews, favourites shelf,
-user lists (create, description, add/remove works), account page with profile photo, community
-panel, TV schedule, cinema rail, search, dark UI at 390px.
-
-**Known broken / open**
-
-- Firebase free-tier daily quota is exhausted most days around the clock (`RESOURCE_EXHAUSTED`
-  / HTTP 429). While it lasts, every cloud read and write fails: reviews under a work, community
-  feed, profile sync. The app now shows an explicit message instead of a blank screen, and stops
-  calling Firebase for 60 seconds after the first 429. Read reduction is in progress (see below).
-- Read reduction done in `b435`: the user library moved from one Firestore document per work
-  (up to 301 reads per app open) to a single `users/{uid}.lib` map read with the profile document.
-  Still to do: gallery photos (80 reads per work page) should load only when the photos tab is
-  opened; review-like state should be read once per review list.
-- Foreign works with no poster render a letter tile — that is correct behaviour, not a bug.
-- One favourite song id (`cz_song_ffffffffffff`) has no record in any catalogue file; it renders
-  as «أغنية مش في الكتالوج».
+- The owner is identified by Firebase Auth **uid**, not by email. The uid is hard-coded in:
+  `firestore.rules` (`ownerUid()`), `social.js` (`ADMIN`), `community.js` (`ADMIN_UID`),
+  `js/inline_23.js` (`OWNER_UID`), `js/inline_24.js` (`ADMIN`). All five must hold the same uid.
+  If the owner account changes, update all five and redeploy the rules.
+- The personal email that used to be in `firestore.rules` was removed. Nothing in the repo now
+  contains the owner's email.
+- Deploy the rules yourself, after review: `firebase deploy --only firestore:rules` from a machine
+  with the Firebase CLI and project access. The repo does not deploy rules.
+- Firestore quota: the free tier has a daily read/write limit. When it runs out, every cloud call
+  returns 429 and the app stops calling Firebase for 10 minutes (`FS_COOL` in `social.js`).
 
 ---
 
-## 7. Running it locally
+## 7. Known risks and open items (2026-12-27)
 
-No toolchain needed.
+- **Cartoons**: `cartoons.json` has 22 works and 1,591 episodes, each with a YouTube video id. The
+  22 cartoon poster links were reported as dead in an earlier check; they were not re-checked in
+  this pass. Not removed yet; the owner decides.
+- **Now showing** (`now.json`): film entries with a release date from October to December 2026 and
+  series entries are kept by the generator while the source still lists them. Undated «يعرض الآن»
+  entries cannot be checked for end dates from the data. A cleanup rule belongs in `tools/cinema_now.py`.
+- **Schedule** (`schedule_section.json`): a recurring list with no expiry field. It is refreshed by the
+  daily workflow.
+- **Firestore rules**: the new validation for posts, reviews, comments, reports and likes is written
+  but not deployed, and not tested against the Firestore emulator. Check the app's write paths
+  (reviews, reports, community posts) after deploy.
+- **Merge conflicts**: the daily workflow and other automated commits change `now.json`,
+  `schedule_section.json`, `recent.json` and the BUILD line on `main`. Expect conflicts on
+  `js/inline_01.js` and `sw.js` when merging a release branch; resolve by taking the newest BUILD.
+- **Quota**: favourites sync depends on the Firestore quota. A quota outage shows the
+  «محفوظة على الجهاز بس» message and retries; it does not lose changes.
+- One favourite song id (`cz_song_ffffffffffff`) has no catalogue record; it shows «أغنية مش في الكتالوج».
+
+---
+
+## 8. Running it locally
 
 ```bash
 git clone https://github.com/apdallahmahmode-coder/Egyseries.git
 cd Egyseries
 python3 -m http.server 8080
-# open http://localhost:8080/preview/
+# open http://localhost:8080/
 ```
 
-Serving over `file://` breaks fetch and the service worker. Most features work without
-Firebase; sign-in, reviews and the community panel need it.
+Serve over HTTP, not `file://`: fetch and the service worker need it. Sign-in, reviews and the
+community panel need Firebase. Unit tests: `node --test tests/fav-sync.test.js`.
 
 ---
 
-## 8. Accounts & repos
+## 9. Content rules (owner decisions, not negotiable)
 
-- GitHub user: `apdallahmahmode-coder`
-- Repos: `Egyseries` (app + JSON), `cz-assets` (images: `p/ a/ art/ foreign/ cinema/ sg/`),
-  `cz-assets2` (album covers: `alb/`)
-- Hosting: GitHub Pages on `main` for all three.
-- Firebase project: Firestore + Auth (email/password + Google) used for users, reviews,
-  ratings, likes, reports, community posts and comments.
-
-**No credentials belong in this file.** Tokens, passwords and keys are supplied at run time by
-whoever operates the deployment; never commit them, never paste them into an issue or a page.
+- No documentaries and no short films.
+- No source or credit lines anywhere.
+- The owner's own posters win over any other poster for the same work.
+- Black-and-white works stay black and white.
+- No artist without a photo; never replace an existing photo with a different one.
+- No song links (no YouTube or Spotify links on songs).
+- No visual or textual copying from elcinema: own layout, own poster treatment, own copy.
+- The owner's personal name must not appear in any public file, page, image or commit message.
+- No paid services: everything runs on free tiers.
+- Poster-first ordering applies inside the order the user chose; an explicit user sort is never overridden.
 
 ---
 
-## 9. Quick reference
+## 10. Accounts and repos
 
-- Bump order for a normal change: `BUILD` → `sw.js VER` → `?v=` on edited scripts → push →
-  wait for Actions `success` → md5 check → visual check at 390 px.
-- Any change to `preview/*.js` needs its `<script src=...?v=` bumped in `preview/index.html`.
-- Any change to a JSON file needs `BUILD` bumped (the cache key includes it).
-- A failed Pages deploy gets one retry, then stop and report; never re-push in a loop.
+- GitHub user: `apdallahmahmode-coder`. Repo: `Egyseries` (app and JSON).
+- Asset repos: `cz-assets` (`p/ a/ art/ foreign/ cinema/ sg/`), `cz-assets2` (`alb/`).
+- Hosting: GitHub Pages on `main`.
+- Firebase project: Firestore + Auth (email/password and Google).
+
+No credentials belong in this file or in the repo. Tokens, passwords and keys are supplied at run time
+by whoever operates the deployment.

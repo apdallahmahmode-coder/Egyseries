@@ -63,7 +63,7 @@ function libKeep(r,f){
 
 /* ---------- إحصائيات حسابي: أفلام/مسلسلات + أكتر ممثلين ومخرجين ---------- */
 var CZST={crew:null,loading:false,busy:false};
-/* RULE (١٥ ديسمبر، من جولة عبدالله): حالة الحساب صريحة قبل أي رقم — عشان المستخدم
+/* RULE (١٥ ديسمبر، من جولة المالك): حالة الحساب صريحة قبل أي رقم — عشان المستخدم
    المسجّل مايشوفش «سجّل دخولك» ولا عدّادات صفر وهو لسه مستني قراءة حسابه. */
 /* زرار الخروج المستقل: بيظهر لو العلامة موجودة أو فيه مستخدم، وبيخرج بنفس مسار social.js */
 function czOutSync(){
@@ -242,7 +242,7 @@ function libRender(){
     /* RULE (١٥ ديسمبر): الأرقام بتتحسب من نفس المصدر اللي الكروت بترسم منه (_pool = السجلات
        اللي ليها صفحة/اسم)، مش من cz_user_v1 كله — كان فيه سجلات لمعرّفات مش في الكتالوج
        فالأرقام تطلع أكبر من عدد الكروت اللي المستخدم شايفها. */
-    /* RULE (١٥ ديسمبر b471، من مراجعة عبدالله: «مصدر واحد للعدّ، وأي عنصر بيتحسب مرة واحدة»):
+    /* RULE (١٥ ديسمبر b471، من مراجعة المالك: «مصدر واحد للعدّ، وأي عنصر بيتحسب مرة واحدة»):
        الأربعة أرقام كلهم من cz_user_v1 وبس — مفتاح واحد = عمل واحد = عدّة واحدة.
        قبل كده «شاهدته» و«قائمتي» و«المفضلة» كانوا بيستثنوا أي سجل معرّفه مش محلول في الكتالوج
        (شرط _known) فالمستخدم اللي معلّم ٩ أعمال كان يشوف ٦، والتقييمات كانت بتتعدّ من _pool
@@ -257,7 +257,7 @@ function libRender(){
     var tile=function(n,lab,sk){ return '<div style="flex:1 1 0;min-width:0;background:#283042;border:1px solid #3a4358;border-radius:14px;padding:12px 6px;text-align:center">'
       +'<div style="font-size:20px;font-weight:800;color:'+(sk?'#5a6377':'#e8b64a')+';line-height:1.15">'+n+'</div>'
       +'<div style="font-size:11px;color:#b3b9c6;margin-top:5px;white-space:nowrap">'+lab+'</div></div>' };
-    /* RULE (١٧ ديسمبر، مراجعة عبدالله: «المستخدم بيشوف رقم غلط وبيتصدم لما يتغيّر»):
+    /* RULE (١٧ ديسمبر، مراجعة المالك: «المستخدم بيشوف رقم غلط وبيتصدم لما يتغيّر»):
        في حالة التحميل الأرقام شرطة رمادية (skeleton) مش قيمة الكاش — القيمة الكاش تنزل بس
        لما الجلسة ترجع (in) أو لما يبقى مفيش حساب أصلاً (out/none). */
     var _skel=(_acs==='pending');
@@ -645,7 +645,7 @@ function wrate(id){
 }
 /* RULE (قرار ٦ ديسمبر): التقييم بنص نجمة — بنعدّ ٠.٥ كتقييم صحيح ونحسب المتوسط بالنص.
    الأرقام بقت في دالة واحدة عشان نقدر نحدّثها فورًا بعد الحفظ قبل ما السيرفر يرد. */
-/* RULE (b492، من مراجعة عبدالله): نفس العمل ممكن يظهر بمعرّفين (n189 «يعرض الآن» وf2088989
+/* RULE (b492، من مراجعة المالك): نفس العمل ممكن يظهر بمعرّفين (n189 «يعرض الآن» وf2088989
    الكتالوج)، فكان ممكن يتعمل للمستخدم مستندين (تقييم تحت واحد ومراجعة تحت التاني).
    بنوحّد المعرّف قبل بناء rid — من غير أي لمس لبيانات قديمة. */
 function canonWid(id){ try{ var h=window.wfind?wfind(id):null; var w=h&&(h.w||h); return (w&&w.i)?String(w.i):String(id||'') }catch(e){ return String(id||'') } }
@@ -865,7 +865,7 @@ function czQSheet(id,mode){
   try{ cur=+(window._czMine||{})[id]||+rec(id).r||0 }catch(e){ cur=0 }
   try{ rv=String(rec(id).rv||rec(id).t||'') }catch(e){}
   var ov=document.createElement('div'); ov.id='czQSheet';
-  /* RULE (١٥ ديسمبر ١١:٢٤، طلب عبدالله): نص النجمة رجع كاختيار واضح — صف نجوم كاملة
+  /* RULE (١٥ ديسمبر ١١:٢٤، طلب المالك): نص النجمة رجع كاختيار واضح — صف نجوم كاملة
      (١..٥) وصف تحته خانات نص صريحة (٠٫٥ · ١٫٥ · ٢٫٥ · ٣٫٥ · ٤٫٥) بعرض لمس ٤٤px،
      فالقيمة بتيجي من العنصر نفسه مش من مكان الضغطة بالبكسل (اللي كان بيسجّل غلط في b489). */
   var stars=''; for(var i=1;i<=5;i++) stars+='<button type="button" class="qst" data-qs="'+i+'" aria-label="'+i+' نجمة">★</button>';
@@ -887,7 +887,7 @@ function czQSheet(id,mode){
      * بعد القديم («من السحابةمراجعة على b423: …»). الخانة بقت فاضية، والقديمة بتتعرض فوقها
      * كملاحظة، والنشر بيستبدل. */
   var ta=document.getElementById('czQText'); if(ta) ta.value='';
-  /* RULE (١٥ ديسمبر b489، من مراجعة عبدالله): التقييم كان بيتحدد من **مكان الضغطة بالبكسل**،
+  /* RULE (١٥ ديسمبر b489، من مراجعة المالك): التقييم كان بيتحدد من **مكان الضغطة بالبكسل**،
      فدوسة على مركز النجمة ١ كانت تسجّل ٠٫٥، والنجمة ٣ تسجّل ٢٫٥، والنجمة ٤ تسجّل ٤.
      دلوقتي كل نجمة عنصر واحد، والقيمة = رقمها بالظبط (١..٥)، والمساحة ٤٤×٤٤ على الأقل للمس.
      ده بيستبدل قاعدة «نص النجمة» القديمة — الواجهة كلها نجوم كاملة. */
@@ -916,7 +916,7 @@ function czQSheet(id,mode){
     var rid=czRid(U.uid,id);
     msg.textContent='بيتحفظ…';
     var go=document.getElementById('czQGo'); if(go) go.disabled=true;
-    /* RULE (١٧ ديسمبر b744، بلاغ عبدالله: «امسح تقييمي» بيمسح النجوم بس والنص فضل على السيرفر):
+    /* RULE (١٧ ديسمبر b744، بلاغ المالك: «امسح تقييمي» بيمسح النجوم بس والنص فضل على السيرفر):
        الحفظ PATCH بـupdateMask، فحقل النص t ماكانش بيتلمس ولو المسح كان بنجوم صفر — المستند كان
        يفضل بالنص ويظهر للناس. المسح بقى DELETE للمستند نفسه، مش PATCH. */
     if(!(stars>0) && !text){
@@ -955,7 +955,7 @@ function czQSheet(id,mode){
       try{ window._czMine=window._czMine||{}; window._czMine[id]=stars }catch(e){}
       try{ czRatBump(id,stars) }catch(e){}
       try{ if(window.czRvCache) window.czRvCache.clear(id) }catch(e){}
-      /* RULE (١٥ ديسمبر، من مراجعة عبدالله): كاش مستند المستخدم (١٠ دقايق) كان بيرجّع التقييم
+      /* RULE (١٥ ديسمبر، من مراجعة المالك): كاش مستند المستخدم (١٠ دقايق) كان بيرجّع التقييم
          القديم بعد الحفظ، فالمستخدم يشوف قيمته القديمة بعد تحديث كامل ويفتكر إن الحفظ فشل.
          بعد أي حفظ ناجح بنمسح الكاش، والتحميل الجاي بيقرا من السيرفر. */
       try{ if(M2&&M2.udocDrop) M2.udocDrop(U.uid) }catch(e){}
@@ -1388,7 +1388,7 @@ function artxLoad(cb){
   if(ARTXDONE) return cb();
   fetch('artists_extra.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ ARTX=(j&&typeof j==='object'&&!(j instanceof Array))?j:{}; ARTXN=null; ARTXDONE=true; cb() }).catch(function(){ ARTX={}; ARTXN=null; ARTXDONE=true; cb() });
 }
-/* ---------- v21: الفيلموغرافيا الكاملة من actors/<id>.json (عبدالله، 19 Dec) ----------
+/* ---------- v21: الفيلموغرافيا الكاملة من actors/<id>.json (المالك، 19 Dec) ----------
    actors_index.json: اسم الفنان (عربي/إنجليزي) → رقم إلسينما. actors/<id>.json فيه w =
    [[العنوان, السنة, النوع, دور/عنوان عربي], ...] لكل عمل معروف للفنان، مش بس اللي في الكتالوج. */
 var AIDXM=null, AIDXP=null;
@@ -1400,7 +1400,7 @@ function actorsIndex(cb){
   fetch('actors_index.json?v='+BUILD).then(function(r){ return r.ok?r.json():null }).then(function(j){ AIDXM=(j&&typeof j==='object')?j:{}; fire() }).catch(function(){ AIDXM={}; fire() });
 }
 var AROW={}, AEID={}, AFX=null, AFXP=null, AFXQ=[], CATBY=null;
-/* ---------- crew/<id>.json: فيلموغرافيا خلف الكاميرا، سطر لكل دور (عبدالله، 19 Dec) ---------- */
+/* ---------- crew/<id>.json: فيلموغرافيا خلف الكاميرا، سطر لكل دور (المالك، 19 Dec) ---------- */
 var CREW={}, CPEND=null, CQUEUE=[];
 var CNAMES=null, CNP=null, CNQ=[];
 function crewNames(cb){
@@ -1409,9 +1409,9 @@ function crewNames(cb){
   CNP=1;
   fetch('crew_index_names.json?v='+BUILD).then(function(r){ if(!r.ok) throw 0; return r.json() }).then(function(j){ CNAMES=(j&&typeof j==='object')?j:null }).catch(function(){ CNAMES=null }).then(function(){ CNP=0; var q=CNQ; CNQ=[]; for(var i=0;i<q.length;i++){ try{ q[i]() }catch(e){} } });
 }
-/* RULE (عبدالله، 19 Dec): الفيلموغرافيا لازم تظهر دايمًا — طلب واحد مكرر مش اتنين،
+/* RULE (المالك، 19 Dec): الفيلموغرافيا لازم تظهر دايمًا — طلب واحد مكرر مش اتنين،
    ومحاولة تانية لو الشبكة زلّت، ومفيش تخزين لنتيجة فاشلة على إنها «مفيش ملف». */
-/* RULE (عبدالله، 19 Dec): الفيلموغرافيا لازم تظهر دايمًا — مسار واحد مباشر من غير
+/* RULE (المالك، 19 Dec): الفيلموغرافيا لازم تظهر دايمًا — مسار واحد مباشر من غير
    طابور مشترك (الطابور كان ممكن يعلّق للأبد)، ومحاولة تانية لو الشبكة زلّت،
    وحاجز زمني ٧ ثواني عشان الصفحة ماتفضلش «بيتحمّل» على نت بطيء. */
 function crewRows(key,cb){
@@ -1520,7 +1520,7 @@ function apic(key,e){
   return '<div class="apfig"><div class="apic ph"><span>'+esc((e.n||'?').charAt(0))+'</span></div></div>';
 }
 function arows(list){
-  /* RULE (عبدالله, 19 Dec): الترتيب الزمني هو اللي بيحدد مكان الكارت — العمل اللي من غير
+  /* RULE (المالك, 19 Dec): الترتيب الزمني هو اللي بيحدد مكان الكارت — العمل اللي من غير
      بوستر بياخد كارت بكارت مصمم في نفس مكانه، بدل ما يتزحزح لآخر القايمة. */
   var h='';
   for(var i=0;i<list.length;i++){
@@ -1544,7 +1544,7 @@ function pdraw(key){
   if(!CATBY){ CATBY={}; try{ var _cf0=(FD.film||[]).concat(FD.series||[]);
     for(var _ci0=0;_ci0<_cf0.length;_ci0++){ var _cw0=_cf0[_ci0], _ck0=norm(_cw0.t); if(_ck0&&!CATBY[_ck0]) CATBY[_ck0]=_cw0 } }catch(e){} }
   var ix=aidx(), e=ix[key], host=document.getElementById('personView');
-  /* RULE (عبدالله، 19 Dec): كل واحد خلف الكاميرا ليه ملف crew لازم صفحته تفتح،
+  /* RULE (المالك، 19 Dec): كل واحد خلف الكاميرا ليه ملف crew لازم صفحته تفتح،
      حتى لو اسمه مش في سطور التمثيل — الريكورد في artists_extra بيحمل الاسم والـid. */
   if(!e){ var an0=artxNorm()[key]; if(an0 && (an0.n || an0.crew || (an0.bio&&String(an0.bio).trim()) || (an0.w&&an0.w.length))){ e={n:String(an0.n||an0.name||key),w:[]} } }
   /* RULE (٢٠ ديسمبر): فنان/مخرج عنده crew/<id>.json لكنه مش في كاست الكتالوج ولا في
@@ -1566,7 +1566,7 @@ function pdraw(key){
       for(var q=0;q<e.w.length;q++) seen[norm(e.w[q].t)]=1;
       var fl=(p&&p.fl)||[];
       for(var q=0;q<fl.length;q++){ var r=fl[q], k=norm(r[1]); if(seen[k]) continue; seen[k]=1;
-        /* RULE (٢٠ ديسمبر، شكوى عبدالله): الفيلموغرافيا الجاية من ويكي‌داتا كانت بتترسم ببوستر
+        /* RULE (٢٠ ديسمبر، شكوى المالك): الفيلموغرافيا الجاية من ويكي‌داتا كانت بتترسم ببوستر
            الأجنبي بس، فالعمل العربي اللي ليه بوستر في الكتالوج كان بيطلع كارت فاضي. بنطابق
            السطر مع الكتالوج بالعنوان+السنة (وبالعنوان لوحده لو السنة مش مؤكدة) وناخد معرّفه
            وبوستره من نفس مصدر التطبيق، ويفتح صفحة العمل العربي. */
@@ -1586,12 +1586,12 @@ function pdraw(key){
   var cin=[], tv=[], th=[], cw=[], shown=0, dy=0, by=0;
   if(x&&x.death){ var dm=String(x.death).match(/^(\d{4})/); if(dm) dy=parseInt(dm[1],10) }
   if(x&&x.birth){ var bm=String(x.birth).match(/^(\d{4})/); if(bm) by=parseInt(bm[1],10) }
-  /* RULE (عبدالله، 19 Dec): لو الفنان عنده actors/<id>.json، هو المصدر الوحيد للفيلموغرافيا
+  /* RULE (المالك، 19 Dec): لو الفنان عنده actors/<id>.json، هو المصدر الوحيد للفيلموغرافيا
      — الكتالوج بيضيف البوستر والمعرّف بس، ومفيش أعمال زيادة من مسار تاني. */
   var crewL=CREW[key];
   var stillHere=function(){ try{ return document.body.getAttribute('data-view')==='person' || (location.hash||'').indexOf(encodeURIComponent(key))>=0 }catch(e){ return false } };
   if(crewL===undefined){
-    /* RULE (عبدالله، 19 Dec): صفحة الفنان تستنى crew/<id>.json قبل أول رسم، وتوري «بيتحمّل»
+    /* RULE (المالك، 19 Dec): صفحة الفنان تستنى crew/<id>.json قبل أول رسم، وتوري «بيتحمّل»
        بدل رسمة الممثل القديمة، وبعدها رسمة واحدة كاملة — مش رسمة أولى وبعدين تصحيح. */
     host.innerHTML=h+'<div class="wempty" id="pwait">بيتحمّل…</div>';
     var _wdone=0;
@@ -1657,13 +1657,13 @@ function pdraw(key){
     }
   }
   /* ---- v21: أعمال actors/<id>.json — الفيلموغرافيا الكاملة (عربي + أجنبي) ----
-     RULE (عبدالله، 19 Dec): العمل اللي في الكتالوج العربي يظهر عربي ببوستره؛ اللي مش في
+     RULE (المالك، 19 Dec): العمل اللي في الكتالوج العربي يظهر عربي ببوستره؛ اللي مش في
      الكتالوج وليه مقابل أجنبي (actor_foreign) يظهر بالعنوان الأجنبي وبوستر الأجنبي ويفتح
      صفحة العمل الأجنبي؛ والباقي سطر عنوان + سنة + نوع. مفيش تكرار بنفس العنوان والسنة. */
   if(!CATBY){ CATBY={}; var _cf=(FD.film||[]).concat(FD.series||[]);
     for(var _ci=0;_ci<_cf.length;_ci++){ var _cw=_cf[_ci], _ck=norm(_cw.t); if(_ck&&!CATBY[_ck]) CATBY[_ck]=_cw } }
   var arowsL=AROW[key];
-  /* RULE (عبدالله، 19 Dec): السطور الأجنبية لازم تظهر دايمًا — الفيلموغرافيا ما بتترسمش
+  /* RULE (المالك، 19 Dec): السطور الأجنبية لازم تظهر دايمًا — الفيلموغرافيا ما بتترسمش
      غير لما الملفين يوصلوا مع بعض، وبعدها إعادة رسم واحدة مضمونة. */
   var actorRedraw=function(){ try{ if(document.body.getAttribute('data-view')==='person') pdraw(key) }catch(e){} };
   if(arowsL===undefined){ actorRows(key,actorRedraw) }
@@ -1709,7 +1709,7 @@ function pdraw(key){
      one page. When the artist's own dates contradict the works on the page we mark the page
      «اسم متكرر»; when most of the works predate the artist's birth the page carries two
      different people and cannot be separated, so the face and the bio are hidden
-     (عبدالله, 10 Dec: «الوش الغلط أسوأ من مفيش وش»). A single stray work never hides a
+     (المالك, 10 Dec: «الوش الغلط أسوأ من مفيش وش»). A single stray work never hides a
      real star's photo. */
   var ambE=0, ambL=0, visN=0; if(actorMode){ ambE=0; ambL=0 }
   for(var i=0;i<allw.length;i++){ var r=allw[i];
@@ -1719,7 +1719,7 @@ function pdraw(key){
     }
     visN++; shown++;
     if(r.role) cw.push(r); else if(r.m==='cinema') cin.push(r); else if(r.m==='tv') tv.push(r); else if(r.m==='theatre') th.push(r) }
-  /* RULE (عبدالله, 19 Dec): الفيلموغرافيا ترتيب زمني تنازلي — الأحدث الأول، وبدون ما
+  /* RULE (المالك, 19 Dec): الفيلموغرافيا ترتيب زمني تنازلي — الأحدث الأول، وبدون ما
      البوسترات تتقدّم على غيرها. كل مجموعة بتترتب لوحدها بنفس المقارنة. */
   function abyYear(a,b){ var ay=parseInt(a.y,10)||0, by=parseInt(b.y,10)||0; return by-ay || String(a.t).localeCompare(String(b.t),'ar') }
   cin.sort(abyYear); tv.sort(abyYear); th.sort(abyYear); cw.sort(abyYear);
@@ -1740,8 +1740,8 @@ function pdraw(key){
   /* RULE: the theatre group is hidden until the catalogue actually carries plays.
      An empty «مسرح 0» block on every artist page reads as a broken section, so it is
      left out entirely rather than shown with a zero. */
-  /* RULE (١٥ ديسمبر، طلب عبدالله): قسم المسرحيات اتشال من الواجهة — السجلات والتقييمات باقية، بس مش بتتعرض. */
-  /* RULE (عبدالله، 19 Dec): صفحة الشخص خلف الكاميرا بتتقسم بالدور — إخراج/إنتاج/تأليف/تصوير/
+  /* RULE (١٥ ديسمبر، طلب المالك): قسم المسرحيات اتشال من الواجهة — السجلات والتقييمات باقية، بس مش بتتعرض. */
+  /* RULE (المالك، 19 Dec): صفحة الشخص خلف الكاميرا بتتقسم بالدور — إخراج/إنتاج/تأليف/تصوير/
      مونتاج/موسيقى — وكل قسم أعماله تنازلي بالسنة. أي دور تاني بيروح «أعمال أخرى». */
   function arole(role){
     var r=String(role||'').trim();
@@ -1775,7 +1775,7 @@ function pdraw(key){
       h+='<div class="agrp"><div class="agh"><h2>'+_gn+'</h2><span class="agc">'+_gl.length+'</span></div>'+arows(_gl)+'</div>';
     }
   }
-  /* RULE (١٥ ديسمبر، من جولة عبدالله): صفحة «الفنان» كانت أعمال بس — صفحة «المطرب»
+  /* RULE (١٥ ديسمبر، من جولة المالك): صفحة «الفنان» كانت أعمال بس — صفحة «المطرب»
      فيها الأغاني. بقى هنا قسم «أغاني وألبومات» من سجل المطرب، والصف بيفتح الألبوم. */
   if(sg&&sg.albums&&sg.albums.length){
     var _albh='';
@@ -1804,7 +1804,7 @@ function artIdLoad(cb){
 function artIdOf(key){ return (ARTIDM&&ARTIDM[key])?String(ARTIDM[key]):'' }
 function artNameOf(id){ return (ARTIDR&&ARTIDR[String(id)])?ARTIDR[String(id)]:'' }
 czLater(function(){ try{ artIdLoad() }catch(e){} })
-/* RULE (عبدالله، 19 Dec): فهرس أسماء الـcrew يتسخّن من بدري عشان صفحة الفنان
+/* RULE (المالك، 19 Dec): فهرس أسماء الـcrew يتسخّن من بدري عشان صفحة الفنان
    تلاقيه جاهز، بدل ما أول طلب يضيع وقت الإقلاع. */
 czLater(function(){ try{ crewNames(function(){}) }catch(e){} })
 function popen(name,push){
@@ -2010,7 +2010,7 @@ function fxpLoad(){
     if(PPL && PPL_ARTX===_an) return PPL;
     PPL_ARTX=_an; PPL=[];
     try{ var ix=aidx(); for(var k in ix){ if(!ix.hasOwnProperty(k)) continue; var e=ix[k]; PPL.push({n:e.n,k:k,c:(e.w||[]).length,t:'a'}) } }catch(e){}
-    /* RULE (عبدالله، 19 Dec): اللي خلف الكاميرا لازم يطلع في البحث — ريكورداتهم
+    /* RULE (المالك، 19 Dec): اللي خلف الكاميرا لازم يطلع في البحث — ريكورداتهم
        في artists_extra (crew:1) بتتضاف لقائمة الأشخاص حتى لو مش في سطور التمثيل. */
     try{
       if(ARTXDONE){ var seen0={};
@@ -2127,7 +2127,7 @@ function fxitems(){
     });
   }
   var sort=FX.sort||'new';
-  /* RULE (٢٢ ديسمبر، طلب عبدالله): «المشهور الأول» — درجة الشهرة = عدد الويكيات من Wikidata،
+  /* RULE (٢٢ ديسمبر، طلب المالك): «المشهور الأول» — درجة الشهرة = عدد الويكيات من Wikidata،
      ومخزّنة في foreign/indian.json. اللي مش في الملف بيروح آخر القايمة. */
   if(sort==='fame'&&!HIFAME){ try{ hiLoad().then(function(){ try{ fxgrid(1) }catch(e){} }) }catch(e){} }
   a=a.slice().sort(function(p,q){
@@ -2387,7 +2387,7 @@ function fxperson(id,push){
   go('person'); window.scrollTo(0,0);
   if(push!==false){ try{ history.pushState({fxp:id,d:(navState().d||0)+1},'','#/fxp/'+encodeURIComponent(id)) }catch(e){} }
   if(!AWD){ awload(function(){ try{ if(document.body.getAttribute('data-view')==='person') fxperson(id,false) }catch(e){} }) }
-  /* RULE (عبدالله، 19 Dec): البوستر بييجي من صف العمل في foreign/index.json، فلازم
+  /* RULE (المالك، 19 Dec): البوستر بييجي من صف العمل في foreign/index.json، فلازم
      الفهرس يكون محمّل قبل رسم الشبكة — وإلا كل الأعمال تطلع كروت حروف. */
   fxload(function(){ fpxLoad(function(){ fxposterLoad(function(){
     fxshard('p',id,function(p){
@@ -2397,7 +2397,7 @@ function fxperson(id,push){
       var ph=(x&&x.photo)?x.photo:((p&&p.ph)?(AZ('foreign/img/'+id+'.webp')):'');
       var ax={name:nm,nationality:(x&&x.nationality)||'',birth:(x&&x.birth)||(p&&p.b)||'',death:(x&&x.death)||(p&&p.dd)||'',g:(x&&x.g)||''};
       var mt=ameta(ax), bio=String((x&&x.bio)||'').trim();
-      /* RULE (عبدالله، 19 Dec): الفيلموغرافيا الأجنبية تتقسّم بالأدوار زي المصرية —
+      /* RULE (المالك، 19 Dec): الفيلموغرافيا الأجنبية تتقسّم بالأدوار زي المصرية —
          كل عمل بيظهر في كل قسم دوره فيه، وكل قسم تنازلي بالسنة.
          الحروف جاية من foreign/p/<n>.json → fl[3]: a تمثيل · d إخراج · w تأليف · m موسيقى. */
       var fl=(p&&p.fl)||[];
@@ -2514,13 +2514,13 @@ function nowBuild(){
      لآخر يوم منشور. now.json بيفضل مسؤول عن صور البوسترات وعن مجموعة المنصات بس. */
   try{ if(typeof boLoad==='function') boLoad().then(function(){ nowPaint() }).catch(function(){}) }catch(e){}
 }
-/* RULE (١٥ ديسمبر، بطلب عبدالله: الشاشة تحت ثانيتين): «يعرض الآن» مالوش أي علاقة بالكتالوج
+/* RULE (١٥ ديسمبر، بطلب المالك: الشاشة تحت ثانيتين): «يعرض الآن» مالوش أي علاقة بالكتالوج
    (films.json ٣٫٤ ميجا وseries.json ٢٫٨ ميجا). قبل كده nowBuild كان بيتنادى جوّه سلسلة الإقلاع
    بعد ما الكتالوجين يخلصوا، فالرف كان بيستنى ~٦ ميجا مش محتاجها أصلًا. بقى بيبدأ فورًا
    بالتوازي مع تحميل الكتالوج (now.json + boxoffice.json صغيرين)، والكتالوج لما يوصل بيرسم
    باقي الصفحة زي الأول. مفيش حاجة بتتشال من الشاشة — الرف نفسه هو الرف. */
 try{ nowBuild() }catch(e){}
-/* RULE (15 ديسمبر، بطلب عبدالله: الشاشة تحت ثانيتين): صور كولاج البلاطات في أول الصفحة كانت
+/* RULE (15 ديسمبر، بطلب المالك: الشاشة تحت ثانيتين): صور كولاج البلاطات في أول الصفحة كانت
    بتتحمل مع الـHTML نفسه وبتاكل النت من المستند ومن الرف. بقت data-bg وتتطبق بعد أول رسم. */
 function czTileBg(){
   try{ var els=document.querySelectorAll('[data-bg]'); for(var i=0;i<els.length;i++){ var e=els[i]; if(e.style.backgroundImage) continue; e.style.backgroundImage='url("'+e.getAttribute('data-bg')+'")' } }catch(e){}
@@ -2533,14 +2533,14 @@ function nowCard(x){
   var plat=(x.pl||'').split('·')[0].trim()||'منصة';
   var bad=cine?'دور العرض':plat;
   var sub=cine?'':esc(x.pl||'');
-  /* RULE (١٥ ديسمبر، بطلب عبدالله): كروت «يعرض الآن» كانت **ميتة كلها** — مفيش أي ربط
+  /* RULE (١٥ ديسمبر، بطلب المالك): كروت «يعرض الآن» كانت **ميتة كلها** — مفيش أي ربط
      بالكتالوج، فدوسة المستخدم مش بتعمل حاجة. الكارت بقى شايل id، واللي معندوش id
      بيفتح بحث بالعنوان (وشوف nwOpen). */
   return '<div class="ccard" data-nwid="'+esc(x.id||'')+'" data-nwt="'+esc(x.t||'')+'"><div class="cb"><span class="cbad">'+esc(bad)+'</span>'+art+'</div><div class="ct">'+esc(x.t)+'</div>'
     +(sub?'<div class="cy">'+sub+'</div>':'')
     +'<div class="cy" style="opacity:.65">'+esc(x.dl||'')+'</div></div>';
 }
-/* RULE (١٥ ديسمبر، بطلب عبدالله): كل كارت «يعرض الآن» بقى بيعمل حاجة:
+/* RULE (١٥ ديسمبر، بطلب المالك): كل كارت «يعرض الآن» بقى بيعمل حاجة:
    عنده id → بيفتح العمل. من غير id → بيفتح البحث بالعنوان، ولو مفيش نتايج
    بيقول صريح إن العمل مش في الكتالوج وبيسمح للمستخدم يطلب إضافته. */
 function nwOpen(id,title){
@@ -2635,7 +2635,7 @@ try{ document.addEventListener('click',function(e){
   var left=all.length-next;
   if(left>0) b.textContent='المزيد ('+left+')'; else b.parentNode.removeChild(b);
 },true) }catch(e){}
-/* b763 (بطلب عبدالله): رف «في دور العرض» يعرض اللي في سينمات مصر بس.
+/* b763 (بطلب المالك): رف «في دور العرض» يعرض اللي في سينمات مصر بس.
    now.json بيجي فيه عناوين أجنبية (قادم/عالمي) مش من دور العرض المصري، وكانت بتظهر في الرف.
    علامة المصري: معرّف من كتالوجنا المصري (f…/n…) أو بوستر من مجلد البوسترات المصري
    أو اسم موجود في أفلام شباك التذاكر. */
@@ -2652,7 +2652,7 @@ function isEgCinema(x){
 function nowPaint(){
   var host=document.getElementById('newrail'), rh=document.getElementById('rhnew'); if(!host) return;
   var a=NOW||[], cine=[], plat=[], fxnow=[];
-  /* RULE (١٨ ديسمبر، طلب عبدالله): الأفلام الأجنبية اللي بتعرض في السينمات المصرية
+  /* RULE (١٨ ديسمبر، طلب المالك): الأفلام الأجنبية اللي بتعرض في السينمات المصرية
      بتظهر في القسم ده كمان، في مجموعة لوحدها، مش مخلوطة بالمصري. */
   for(var i=0;i<a.length;i++){ if((a[i].pl||'')==='السينما'){
     if(/[A-Za-z]/.test(String(a[i].t||''))) fxnow.push(a[i]);
@@ -2664,10 +2664,10 @@ function nowPaint(){
   var fromBO=nowCineBO();
   if(fromBO){ var _seen={}; for(var _i=0;_i<cine.length;_i++) _seen[nowKey(cine[_i].t)]=1;
     for(var _j=0;_j<fromBO.length;_j++){ if(!_seen[nowKey(fromBO[_j].t)]) cine.push(fromBO[_j]) } }
-  /* RULE (15 ديسمبر، بطلب عبدالله: الشاشة تحت ثانيتين): الرف كان بيرسم ٤١ كارت مرة واحدة،
+  /* RULE (15 ديسمبر، بطلب المالك: الشاشة تحت ثانيتين): الرف كان بيرسم ٤١ كارت مرة واحدة،
      يعني ٤١ صورة بتتحمّل قبل ما الصفحة تخلص تحميل وبتزاحم السكربتات. بقى ٨ كروت + «المزيد».
      اللي مش معروض مش مختفي: زرار المزيد بيضيف الباقي، والعدد مكتوب عليه. */
-  /* RULE (١٨ ديسمبر، طلب عبدالله): اللي ليه بوستر الأول، واللي من غير بوستر آخر القايمة. */
+  /* RULE (١٨ ديسمبر، طلب المالك): اللي ليه بوستر الأول، واللي من غير بوستر آخر القايمة. */
   try{ if(typeof pfirst==='function'){ cine=pfirst(cine,function(x){ return !!(x&&x.u) }); fxnow=pfirst(fxnow,function(x){ return !!(x&&x.u) }); plat=pfirst(plat,function(x){ return !!(x&&x.u) }); } }catch(e){}
   var NOWSTEP=8, nowAll={cine:cine, fx:fxnow, plat:plat};
   try{ window.__nowCine=cine; window.__nowPlat=plat }catch(e){}
@@ -2809,7 +2809,7 @@ function anitems(){
     else if(sort!=='pop'){ if(qy!==py) return qy-py }
     return String(p[1]).localeCompare(String(q[1]),'en');
   });
-  /* RULE (b546، طلب عبدالله): الأنمي اللي ليه بوستر حقيقي يظهر الأول، وترتيب الاختيار
+  /* RULE (b546، طلب المالك): الأنمي اللي ليه بوستر حقيقي يظهر الأول، وترتيب الاختيار
      (الأحدث/الأقدم/الأكثر شعبية) بيفضل زي ما هو جوه كل مجموعة. البوستر الحقيقي = خانة
      الفهرس رقم ٧ = ١ (اللي anpost بيرسم لها <img>)؛ الباقي بطاقة مولدة ancover. */
   var withP=[], without=[];
@@ -3249,7 +3249,7 @@ function paintNowTotals(){
     if(!e) return;
     hit++; c.insertAdjacentHTML('beforeend',boTotLine(e));
   });
-  /* b763 (بطلب عبدالله): مفيش كارت بأرقام «—». أي كارت من غير رقم حقيقي بيتشال من العرض
+  /* b763 (بطلب المالك): مفيش كارت بأرقام «—». أي كارت من غير رقم حقيقي بيتشال من العرض
      خالص — كارت فاضي أسوأ من كارت مش موجود. */
   [].slice.call(host.querySelectorAll('.ncw')).forEach(function(c){
     [].slice.call(c.querySelectorAll('.bocc')).forEach(function(row){
@@ -3331,7 +3331,7 @@ function boRevHtml(){
        '<div class="bortot">الإجمالي المعلن <span dir="ltr">'+boNum(r.total)+' ج.م</span></div></div>'+
        '<div class="bornum">'+boNum(r.rev)+' ج.م</div></div>';
   });
-  /* RULE (بطلب عبدالله): سطر «أيام لسه مش منشورة… هننشرها أول ما تتأكد أرقامها» كان بيتعرض
+  /* RULE (بطلب المالك): سطر «أيام لسه مش منشورة… هننشرها أول ما تتأكد أرقامها» كان بيتعرض
      للمستخدم وده كلام داخلي بيخلي التطبيق يبان ناقص. اتشال من العرض نهائيًا.
      المعلومة نفسها موجودة في BO.days (كل يوم ليه published) لو احتجناها في لوج أو مراجعة داخلية:
      held = (BO.days||[]).filter(function(d){ return !d.published }) */
@@ -3345,7 +3345,7 @@ function boNowHtml(){
   var last3=ds.slice(-3), films=[];
   Object.keys(F).forEach(function(k){
     var f=F[k]; if((f.status||'')!=='now') return;
-    /* RULE (١٥ ديسمبر، بطلب عبدالله): الفيلم يظهر في تاب الإيراد بس لو ليه صف بأرقام في آخر يوم
+    /* RULE (١٥ ديسمبر، بطلب المالك): الفيلم يظهر في تاب الإيراد بس لو ليه صف بأرقام في آخر يوم
        منشور. قبل كده كان أي فيلم ليه صف في آخر ٣ أيام بيتعرض ولو مالوش رقم النهاردة، ويتكتب
        مكان الرقم «لسه مفيش أرقام منشورة للفيلم ده» — وده كلام داخلي بيخلي التطبيق يبان ناقص.
        نفس القاعدة اللي كروت «في دور العرض» بتمشي عليها في paintNowTotals. */
@@ -3501,7 +3501,7 @@ function boNowHtml(){
 /* ---------- مقالات: data is local (articles.json + art/*.webp) ---------- */
 var AR=null, ARL=null;
 var ARM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-/* RULE (بطلب عبدالله): تواريخ نشر المقالات اتشالت من العرض — مقال عن ألبوم قديم كان بيبان
+/* RULE (بطلب المالك): تواريخ نشر المقالات اتشالت من العرض — مقال عن ألبوم قديم كان بيبان
    كأنه خبر قديم. حقل d فضل في articles.json زي ما هو، بس مفيش مكان بيعرضه للمستخدم. */
 function ardate(){ return '' }
 function arload(cb){

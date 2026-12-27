@@ -15,7 +15,7 @@
     el('czSignX').onclick=function(){ d.remove() };
     try{ localStorage.setItem(K,'1') }catch(e){}
   }
-  /* RULE (١٧ ديسمبر، مراجعة عبدالله): وقت التحميل مفيش «سجّل الدخول» — الجلسة لسه بترجع
+  /* RULE (١٧ ديسمبر، مراجعة المالك): وقت التحميل مفيش «سجّل الدخول» — الجلسة لسه بترجع
      فـsignedIn() لسه false، والشريط كان بيطلع لحد للمسجّلين. بنستنى الحالة تتحسم الأول. */
   function pending(){ try{ return typeof czAcctState==='function' && czAcctState()==='pending' }catch(e){ return false } }
   function tick(n){

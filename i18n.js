@@ -7,7 +7,7 @@
   var KEY='cz_lang', root=document.documentElement;
   function saved(){ try{ var v=localStorage.getItem(KEY); return (v==='ar'||v==='en')?v:'' }catch(e){ return '' } }
   function device(){ var l=((navigator.languages&&navigator.languages[0])||navigator.language||'ar')+''; return /^en/i.test(l)?'en':'ar' }
-  var LANG=saved()||'ar'; /* RULE (قرار عبدالله 2026-12-13): العربي هو الافتراضي دايماً؛ الإنجليزي بالاختيار بس */
+  var LANG=saved()||'ar'; /* RULE (قرار المالك 2026-12-13): العربي هو الافتراضي دايماً؛ الإنجليزي بالاختيار بس */
   window.czLang=function(){ return LANG };
   window.czLangChoice=function(){ return saved()||'auto' };
   window.czSetLang=function(v){ try{ if(v==='auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY,v) }catch(e){} location.reload() };
