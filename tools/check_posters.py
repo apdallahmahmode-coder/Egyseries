@@ -88,8 +88,13 @@ def main():
     P = load('posters.json')
     F = load('films.json')
     S = load('series.json')
-    bad_u = [(x['i'], fname(x.get('u'))) for x in F + S if x.get('u') and not exists(x.get('u'))]
-    bad_map = [(k, fname(v)) for k, v in P.items() if not exists(v)]
+    R = set(load('posters_removed.json'))
+    # معرّف في posters_removed.json عمره ما بيعرض بوستر: papply بيمسح u بتاعه وقت التشغيل،
+    # فالملف الميت عنده مش مشكلة أصلًا ومش المفروض يفشّل الحارس
+    bad_u = [(x['i'], fname(x.get('u'))) for x in F + S
+             if x.get('u') and x['i'] not in R and not exists(x.get('u'))]
+    bad_map = [(k, fname(v)) for k, v in P.items()
+               if k not in R and not exists(v)]
     if bad_u:
         problems.append('u points at a missing file: %s' % bad_u[:10])
     if bad_map:
