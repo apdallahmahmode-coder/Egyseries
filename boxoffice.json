@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T16:25:00+02:00",
+ "updated_at": "2026-12-27T17:41:00+02:00",
  "days": [
   {
    "d": "2026-11-30",
@@ -154,6 +154,54 @@
    "tickets": 17298,
    "films": 5,
    "src": "figures: cinema-track.com (captured 2026-12-20T16:20). corroborated: masrtimes 793011 (20 Dec 17:42) gives Hadoota 1,919,631, Leila 388,695, Wala Kan 167,269, Matloub 152,667, day total 2,646,251, 17,298 tickets and the Hadoota/Leila/Wala Kan cumulatives; almasryalyoum 4443284 (20 Dec) gives Hadoota 1,919,631 with 12.3k tickets. masrtimes misprints Crybto as 15,989 against the tracker's 17,989 - tracker kept, and its cumulative 4,886,166 confirms it. Matloub and Crybto cumulatives are tracker only. Cinemas and week-on-week are tracker only."
+  },
+  {
+   "d": "2026-12-20",
+   "published": true,
+   "total": 2142049,
+   "tickets": 14060,
+   "films": 5,
+   "src": "figures: cinema-track.com dated page (/daily/?date=2026-12-20) read 2026-12-27. Daily takes, admissions, cinemas and week-on-week are tracker only; the day total equals the sum of the film rows. Cumulative totals left null: the tracker shows identical running totals on 20-23 and 25 Dec and different ones on the 24 Dec capture, so no as-of total can be recorded. corroboration: no outlet found by 27 Dec; single source."
+  },
+  {
+   "d": "2026-12-21",
+   "published": true,
+   "total": 2026827,
+   "tickets": 14982,
+   "films": 5,
+   "src": "figures: cinema-track.com dated page (/daily/?date=2026-12-21) read 2026-12-27. Daily takes, admissions, cinemas and week-on-week are tracker only; the day total equals the sum of the film rows. Cumulative totals left null: the tracker shows identical running totals on 20-23 and 25 Dec and different ones on the 24 Dec capture, so no as-of total can be recorded. corroboration: no outlet found by 27 Dec; single source."
+  },
+  {
+   "d": "2026-12-22",
+   "published": true,
+   "total": 1745851,
+   "tickets": 12188,
+   "films": 5,
+   "src": "figures: cinema-track.com dated page (/daily/?date=2026-12-22) read 2026-12-27. Daily takes, admissions, cinemas and week-on-week are tracker only; the day total equals the sum of the film rows. Cumulative totals left null: the tracker shows identical running totals on 20-23 and 25 Dec and different ones on the 24 Dec capture, so no as-of total can be recorded. corroboration: no outlet found by 27 Dec; single source."
+  },
+  {
+   "d": "2026-12-23",
+   "published": true,
+   "total": 1904587,
+   "tickets": 11972,
+   "films": 5,
+   "src": "figures: cinema-track.com dated page (/daily/?date=2026-12-23) read 2026-12-27. Daily takes, admissions, cinemas and week-on-week are tracker only; the day total equals the sum of the film rows. Cumulative totals left null: the tracker shows identical running totals on 20-23 and 25 Dec and different ones on the 24 Dec capture, so no as-of total can be recorded. corroboration: no outlet found by 27 Dec; single source."
+  },
+  {
+   "d": "2026-12-24",
+   "published": true,
+   "total": 2458666,
+   "tickets": 15640,
+   "films": 6,
+   "src": "figures: cinema-track.com dated page (/daily/?date=2026-12-24) read 2026-12-27. Daily takes, admissions, cinemas and week-on-week are tracker only; the day total equals the sum of the film rows. Cumulative totals left null: the tracker shows identical running totals on 20-23 and 25 Dec and different ones on the 24 Dec capture, so no as-of total can be recorded. corroboration: vetogate (24 Dec, quoting Cinema Track) gives the same Hadoota daily take 1,781,856 and 11,096 tickets; same source, not an independent count."
+  },
+  {
+   "d": "2026-12-25",
+   "published": true,
+   "total": 3313030,
+   "tickets": 21450,
+   "films": 6,
+   "src": "figures: cinema-track.com dated page (/daily/?date=2026-12-25) read 2026-12-27. Daily takes, admissions, cinemas and week-on-week are tracker only; the day total equals the sum of the film rows. Cumulative totals left null: the tracker shows identical running totals on 20-23 and 25 Dec and different ones on the 24 Dec capture, so no as-of total can be recorded. corroboration: no outlet found by 27 Dec; single source."
   }
  ],
  "rows": [
@@ -1300,6 +1348,358 @@
    "total": 48870024,
    "st": "Now Playing",
    "fetched": "2026-12-20T16:20:00+02:00"
+  },
+  {
+   "d": "2026-12-20",
+   "f": "hadoota",
+   "rev": 1505966,
+   "tix": 9702,
+   "cin": 74,
+   "vs": -36.6,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-20",
+   "f": "leila-bazet-khalis",
+   "rev": 317478,
+   "tix": 2107,
+   "cin": 56,
+   "vs": -36.4,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-20",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 159538,
+   "tix": 1167,
+   "cin": 32,
+   "vs": -25.8,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-20",
+   "f": "matloub-aaeleyan",
+   "rev": 141844,
+   "tix": 981,
+   "cin": 30,
+   "vs": -12.9,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-20",
+   "f": "crybto",
+   "rev": 17223,
+   "tix": 103,
+   "cin": 3,
+   "vs": -72.1,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-21",
+   "f": "hadoota",
+   "rev": 1414983,
+   "tix": 10144,
+   "cin": 74,
+   "vs": -27.2,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-21",
+   "f": "leila-bazet-khalis",
+   "rev": 331813,
+   "tix": 2728,
+   "cin": 56,
+   "vs": -29.9,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-21",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 139599,
+   "tix": 1088,
+   "cin": 32,
+   "vs": -29.7,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-21",
+   "f": "matloub-aaeleyan",
+   "rev": 124656,
+   "tix": 875,
+   "cin": 30,
+   "vs": -19.9,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-21",
+   "f": "crybto",
+   "rev": 15776,
+   "tix": 147,
+   "cin": 3,
+   "vs": -73.7,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-22",
+   "f": "hadoota",
+   "rev": 1296998,
+   "tix": 8262,
+   "cin": 74,
+   "vs": -27.7,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-22",
+   "f": "leila-bazet-khalis",
+   "rev": 302677,
+   "tix": 2040,
+   "cin": 56,
+   "vs": -28.1,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-22",
+   "f": "matloub-aaeleyan",
+   "rev": 122852,
+   "tix": 858,
+   "cin": 30,
+   "vs": -18.3,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-22",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 14152,
+   "tix": 975,
+   "cin": 32,
+   "vs": -92.0,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-22",
+   "f": "crybto",
+   "rev": 9172,
+   "tix": 53,
+   "cin": 3,
+   "vs": -84.7,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-23",
+   "f": "hadoota",
+   "rev": 1307103,
+   "tix": 8057,
+   "cin": 74,
+   "vs": -14.0,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-23",
+   "f": "leila-bazet-khalis",
+   "rev": 311393,
+   "tix": 1993,
+   "cin": 56,
+   "vs": -9.6,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-23",
+   "f": "matloub-aaeleyan",
+   "rev": 138023,
+   "tix": 910,
+   "cin": 30,
+   "vs": 5.3,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-23",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 134052,
+   "tix": 931,
+   "cin": 32,
+   "vs": -11.3,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-23",
+   "f": "crybto",
+   "rev": 14016,
+   "tix": 81,
+   "cin": 3,
+   "vs": -42.3,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-24",
+   "f": "hadoota",
+   "rev": 1781856,
+   "tix": 11096,
+   "cin": 74,
+   "vs": -23.0,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-24",
+   "f": "leila-bazet-khalis",
+   "rev": 346812,
+   "tix": 2314,
+   "cin": 56,
+   "vs": -29.4,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-24",
+   "f": "matloub-aaeleyan",
+   "rev": 140924,
+   "tix": 899,
+   "cin": 30,
+   "vs": -28.4,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-24",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 137855,
+   "tix": 989,
+   "cin": 32,
+   "vs": -24.7,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-24",
+   "f": "al-daif-11",
+   "rev": 40003,
+   "tix": 277,
+   "cin": 19,
+   "vs": null,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-24",
+   "f": "crybto",
+   "rev": 11216,
+   "tix": 65,
+   "cin": 3,
+   "vs": -63.5,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-25",
+   "f": "hadoota",
+   "rev": 2398813,
+   "tix": 15402,
+   "cin": 74,
+   "vs": -21.7,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-25",
+   "f": "leila-bazet-khalis",
+   "rev": 471964,
+   "tix": 3132,
+   "cin": 56,
+   "vs": -17.4,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-25",
+   "f": "matloub-aaeleyan",
+   "rev": 176818,
+   "tix": 1130,
+   "cin": 30,
+   "vs": -31.0,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-25",
+   "f": "wala-kan-ala-el-bal",
+   "rev": 175678,
+   "tix": 1248,
+   "cin": 32,
+   "vs": -23.8,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-25",
+   "f": "al-daif-11",
+   "rev": 50061,
+   "tix": 316,
+   "cin": 19,
+   "vs": null,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
+  },
+  {
+   "d": "2026-12-25",
+   "f": "crybto",
+   "rev": 39696,
+   "tix": 222,
+   "cin": 3,
+   "vs": 7.7,
+   "total": null,
+   "st": "Now Playing",
+   "fetched": "2026-12-27T17:37:00+02:00"
   }
  ],
  "films": {
@@ -1351,6 +1751,12 @@
    "release": "22/07/2026",
    "status": "now",
    "release_ar": "22 يوليو 2026"
+  },
+  "al-daif-11": {
+   "en": "Al Daif 11",
+   "release": "24/12/2026",
+   "status": "now",
+   "release_ar": "24 ديسمبر 2026"
   }
  }
 }
