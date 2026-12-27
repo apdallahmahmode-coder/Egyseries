@@ -1,0 +1,68 @@
+name: patch-inline06
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: patch-inline06
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply the library save patch
+        run: |
+          cat > /tmp/patch.py <<'PY'
+          import json
+          pairs = [
+           [
+            "var UST={};\ntry{ UST=JSON.parse(localStorage.getItem('cz_user_v1')||'{}') }catch(e){ UST={} }",
+            "var UST={}, UREAD_FAIL=false, USAVE_FAIL=false;\ntry{\n  var _uraw=localStorage.getItem('cz_user_v1');\n  if(_uraw) UST=JSON.parse(_uraw)||{};\n}catch(e){\n  /* قراءة فاشلة لا تعني مكتبة فاضية: بنحتفظ بالخام في مفتاح منفصل قبل أي كتابة. */\n  UREAD_FAIL=true; UST={};\n  try{ var _uraw2=localStorage.getItem('cz_user_v1');\n    if(_uraw2&&!localStorage.getItem('cz_user_v1_corrupt')) localStorage.setItem('cz_user_v1_corrupt',_uraw2); }catch(e2){}\n}\n/* كتابة واحدة للمكتبة: لو فشلت (حصة localStorage مثلًا) بنقول للمستخدم مرة واحدة بدل البلع. */\nfunction usave(){\n  try{ localStorage.setItem('cz_user_v1', JSON.stringify(UST)); return true }\n  catch(e){\n    if(!USAVE_FAIL){\n      USAVE_FAIL=true;\n      try{ toast('مساحة التخزين اتملّت — آخر تغيير مش اتحفظ. امسح كام حاجة من «قائمتي» وجرّب تاني.') }catch(e3){}\n    }\n    return false;\n  }\n}"
+           ],
+           [
+            "if(_mig){ try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e2){} }",
+            "if(_mig){ usave() }"
+           ],
+           [
+            "  if(_pr) localStorage.setItem('cz_user_v1', JSON.stringify(UST));",
+            "  if(_pr) usave();"
+           ],
+           [
+            "      try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){}\n      try{ localStorage.setItem('cz_mig2',JSON.stringify(WM)) }catch(e){}",
+            "      usave();\n      try{ localStorage.setItem('cz_mig2',JSON.stringify(WM)) }catch(e){}"
+           ],
+           [
+            "    if(n) localStorage.setItem('cz_user_v1',JSON.stringify(UST)); try{ localStorage.setItem('cz_oldmerge_done','1') }catch(e){}",
+            "    if(n) usave(); try{ localStorage.setItem('cz_oldmerge_done','1') }catch(e){}"
+           ],
+           [
+            "if(k==='r') r.rts=r.ts; try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){}",
+            "if(k==='r') r.rts=r.ts; usave();"
+           ]
+          ]
+          p = 'js/inline_06.js'
+          s = open(p, encoding='utf-8').read()
+          for o, n in pairs:
+              if o not in s:
+                  print('MISS', o[:50]); raise SystemExit(1)
+              s = s.replace(o, n, 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched, raw setItem left:', s.count("localStorage.setItem('cz_user_v1'"))
+
+          PY
+          python3 /tmp/patch.py
+          node --check js/inline_06.js && echo "syntax ok"
+
+      - name: Commit
+        run: |
+          git config user.name  "Egyseries"
+          git config user.email "egyseries-app@users.noreply.github.com"
+          git add js/inline_06.js
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "lib: report a failed save instead of swallowing it; never wipe on a failed read"
+          git push
