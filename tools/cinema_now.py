@@ -107,6 +107,32 @@ def cinema_url(title, slug=None):
     return None
 
 
+AR_MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ابريل': 4, 'مايو': 5, 'يونيو': 6,
+             'يوليو': 7, 'أغسطس': 8, 'اغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'اكتوبر': 10,
+             'نوفمبر': 11, 'ديسمبر': 12}
+AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+
+
+def ended(item, today):
+    """True لو البند فيه تاريخ نهاية صريح في النص («النهاية ١٧ ديسمبر») وعدّى.
+
+    بنقرأ النص بس، من غير ما نخمّن تاريخ. السنة من حقل d لو موجود، غير كده السنة الحالية.
+    """
+    txt = str(item.get('dl') or '').translate(AR_DIGITS)
+    m = re.search(r'النهاية\s+(\d{1,2})\s+(\S+)', txt)
+    if not m:
+        return False
+    month = AR_MONTHS.get(m.group(2))
+    if not month:
+        return False
+    year = int(str(item.get('d') or '')[:4] or today.year)
+    try:
+        end = datetime.date(year, month, int(m.group(1)))
+    except ValueError:
+        return False
+    return end < today
+
+
 def poster_eg(x):
     p = x.get('u') or x.get('v') or ''
     if p.startswith('http'):
@@ -215,6 +241,13 @@ def main():
         st.setdefault(k, {})['last_seen'] = today
         st[k]['miss'] = 0
     items = items + carried
+    # بنود المنصات بتتحفظ من الملف القديم كل يوم، فمكانش فيه حاجة بتشيل «النهاية» اللي عدّت.
+    # دلوقتي أي بند تاريخ نهايته اتعدّى بيتشال (زي «عنبر الموت» نهايتها ١٧ ديسمبر).
+    _today = datetime.date.today()
+    expired = [i.get('t') for i in items if ended(i, _today)]
+    items = [i for i in items if not ended(i, _today)]
+    if expired:
+        print('expired (النهاية عدّت): %s' % expired)
     # ---- وقائع المصادر: مين قال إن العمل بيعرض + إمتى (إثبات مش للعرض في الشاشة) ----
     prov_path = os.path.join(ROOT, 'tools', 'cinema_now_sources.json')
     prov = {'checked_at': datetime.datetime.now().isoformat(timespec='seconds'),
