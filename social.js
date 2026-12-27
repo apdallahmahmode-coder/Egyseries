@@ -26,14 +26,14 @@ const CFG = {
 const FSR_EMU = "http://127.0.0.1:8090/v1/projects/" + CFG.projectId + "/databases/(default)/documents";
 const FBV = "https://www.gstatic.com/firebasejs/12.6.0/";
 
-const FAVMAX = 100000; /* RULE: المفضلة من غير حد أقصى (رجوع لقرار عبدالله) */
+const FAVMAX = 100000; /* RULE: المفضلة من غير حد أقصى (رجوع لقرار المالك) */
 const AVN = 6;
 const FAVKINDS = ["film", "series", "song"];
 const FAVTITLE = { film: "أفلامي المفضلة", series: "مسلسلاتي المفضلة", song: "أغانيّ المفضلة" };
 const LSK = "cz_profile_v1";
 const LSK_ON = "cz_acct_on";
 /* ---------------------------------------------------------------- ملكية المكتبة المحلية
-   RULE (١٥ ديسمبر b474، من مراجعة عبدالله): المكتبة المحلية كانت بتترفع على أي حساب يدخل،
+   RULE (١٥ ديسمبر b474، من مراجعة المالك): المكتبة المحلية كانت بتترفع على أي حساب يدخل،
    فكل حساب جديد على نفس الجهاز كان بيورث مكتبة اللي قبله (١٩ عمل، ١٤٥ عنصر، ٩ شاهدته).
    دلوقتي كل مكتبة على الجهاز ليها مالك: `cz_lib_owner` = uid أو "local" (اتعملت من غير حساب).
    والرفع ميتنفذش غير لما المالك يطابق الحساب الداخل. */
@@ -57,7 +57,7 @@ function libWipeLocal() {
   try { if (typeof window.libRender === "function") window.libRender() } catch (e) {}
   try { if (typeof czFavRender === "function") czFavRender() } catch (e) {}
 }
-/* RULE (١٨ ديسمبر، بلاغ خصوصية من عبدالله): مكتبة الزائر كانت بتفضل على الجهاز بعد تسجيل
+/* RULE (١٨ ديسمبر، بلاغ خصوصية من المالك): مكتبة الزائر كانت بتفضل على الجهاز بعد تسجيل
    الخروج، وأول حساب جديد على نفس الجهاز كان يشوف مفضلة اللي قبله. أول خروج (أو أول دخول
    بحساب مختلف) بيمسح كل حاجة خاصة على الجهاز: المكتبة + البروفايل المحلي + القوايم +
    كاشات الحساب. بيانات الحساب نفسه على السيرفر ما بتتمسش. */
@@ -74,7 +74,7 @@ function deviceWipePrivate(prevUid) {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (!k) continue;
-      /* القوايم مش هنا: عبدالله قال إنها سليمة ومتلمسهاش — هي أصلًا بمفتاح فيه الـuid
+      /* القوايم مش هنا: المالك قال إنها سليمة ومتلمسهاش — هي أصلًا بمفتاح فيه الـuid
          فمفيش حساب تاني بيشوفها، ومسحها ممكن يضيّع قوايم صاحبها. */
       if (k.indexOf("cz_udoc_") === 0 || k.indexOf("cz_rvc_") === 0 || k.indexOf("cz_lkc_") === 0) del.push(k);
     }
@@ -142,7 +142,7 @@ function toast(m) {
   let t = document.getElementById("favtoast");
   if (!t) { t = document.createElement("div"); t.id = "favtoast"; document.body.appendChild(t); }
   t.textContent = m;
-  /* RULE (b648، ملاحظة عبدالله): التوست كان بيطلع فوق شريط «مكتبتك محفوظة على الجهاز بس»
+  /* RULE (b648، ملاحظة المالك): التوست كان بيطلع فوق شريط «مكتبتك محفوظة على الجهاز بس»
      ويغطّي كلامه. بنرفعه فوق الشريط طول ما الشريط ظاهر، وبيرجع لمكانه لما الشريط يختفي. */
   try {
     const bar = document.getElementById("czSignBar");
@@ -613,7 +613,7 @@ async function fsRunQuery(collectionId, field, value, lim) {
   });
   return out;
 }
-/* RULE (عبدالله، 19 Dec): البحث لازم يلاقي حسابات المستخدمين بالاسم.
+/* RULE (المالك، 19 Dec): البحث لازم يلاقي حسابات المستخدمين بالاسم.
    استعلام مدى على حقل الاسم n في profiles — من غير فهرس مركّب (حقل واحد).
    لو القواعد رفضت، بيرجع فاضي بهدوء ومفيش أي رسالة خطأ للمستخدم. */
 async function fsQueryNameRange(collectionId, field, q, lim) {
@@ -666,7 +666,7 @@ async function fsSave(path, obj) {
 }
 async function fsDel(path) { return fsReq("/" + path, { method: "DELETE", auth: true }) }
 
-/* RULE (١٥ ديسمبر b473، من مراجعة عبدالله: «خفّف قراءات Firebase»): كل فتحة صفحة عمل كانت
+/* RULE (١٥ ديسمبر b473، من مراجعة المالك: «خفّف قراءات Firebase»): كل فتحة صفحة عمل كانت
    بتقرا المراجعات من القاعدة (حتى ١٢ مستند) كل مرة، والإعجابات كانت متخزنة ٦ ساعات بس
    المراجعات لأ. دلوقتي المراجعات متخزنة على الجهاز بنفس المدة، وبتتمسح فورًا لما المستخدم
    يكتب أو يمسح مراجعة، فالقراءة بتحصل مرة واحدة كل ٦ ساعات لكل عمل بدل كل فتحة. */
@@ -816,7 +816,7 @@ async function onUser(u) {
       }
       if (dOK && d) udocPut(u.uid, d);
     }
-    /* RULE (١٥ ديسمبر b477، من مراجعة عبدالله): قراءة فاشلة (429/شبكة) **مش** معناها إن
+    /* RULE (١٥ ديسمبر b477، من مراجعة المالك): قراءة فاشلة (429/شبكة) **مش** معناها إن
        الحساب فاضي. قبل كده كان التطبيق يكمل ببيانات فاضية فيمسح المحلي ويرسم صفر ويكتب
        فوق السيرفر — يعني المستخدم يفقد مكتبته من مجرد فتح التطبيق والكوتة مشدودة.
        دلوقتي: مفيش أي كتابة ولا مسح، والحالة بتتعلّم libIncomplete والشاشة تقول
@@ -884,6 +884,12 @@ async function onUser(u) {
     if (!_mine) libWipeLocal();
     libSetOwner(S.user.uid);
     try { applyLibMap(d.lib); S.libServer = true; S.libLoaded = true; try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {} try { if (typeof window.libRender === "function") window.libRender() } catch (e) {} try { czFavRender() } catch (e) {} } catch (e) {}
+    /* RULE (مفضلات): المفضلات اللي على السيرفر من غير سجل في المكتبة بترجع للجهاز الأول،
+       وبعدين المرآة بتتبني من الجهاز — كده مفضلة من جهاز تاني ماتتمسحش عند أول تغيير هنا. */
+    restoreServerFavs(d.lib, d.favs);
+    /* RULE (مفضلات): تغييرات الجهاز اللي اتعملت والمكتبة لسه مش محمّلة (أو اتفشلت) بتترفع دلوقتي */
+    S.libRemote = d.lib;
+    pushNewer(d.lib);
   } else if (libHasData() && _own && _own !== "local" && !_mine) {
     libWipeLocal(); libSetOwner(S.user.uid); S.libOther = true;
   } else {
@@ -894,7 +900,7 @@ async function onUser(u) {
     /* RULE (مراجعة): قراءة المكتبة من السيرفر بقت على REST كمان (الـSDK كان بيفشل في الصامت
        فالعدّادات كانت بتفضل صفر على أي جهاز تاني). لو REST فشل بنرجع للـSDK. */
     try {
-      /* RULE (b491، من مراجعة عبدالله): القراءة كانت بتاخد **أول ٣٠٠ مستند بس** وبتتجاهل
+      /* RULE (b491، من مراجعة المالك): القراءة كانت بتاخد **أول ٣٠٠ مستند بس** وبتتجاهل
          nextPageToken — فمستخدم عنده ٥٠٠ عنصر كان يشوف جزء مكتبته. بقت تكمّل على صفحات
          لحد ما تخلص (بحد أقصى ٢٠ صفحة = ٦٠٠٠ عنصر أمان)، والنتيجة بتحمل علامة «كاملة». */
       map = {};
@@ -948,6 +954,8 @@ async function onUser(u) {
         for (const id in map) { const it = map[id] || {}; const ts = (typeof it.ts === "number") ? it.ts : (it.u || 0); all[id] = Object.assign({}, itemPayload(id), { ts: ts, u: (typeof it.u === "number") ? it.u : ts }) }
         if (Object.keys(all).length) await fsSave("users/" + encodeURIComponent(u.uid), { lib: all });
       } catch (e) {}
+      restoreServerFavs(map, d && d.favs);
+      S.libRemote = map;
       try { await pushNewer(map); } catch (e) {}
       /* RULE (مراجعة): زرار «★ قيّم» والعدّادات ورف المفضلة لازم يعيدوا الرسم بعد ما
          المكتبة توصل من السيرفر — الرف كان بيرسم وهو فاضي وبيفضل فاضي والعدّاد بيعدّ. */
@@ -956,7 +964,7 @@ async function onUser(u) {
       try { czFavRender(); } catch (e) {}
     }
   }
-  /* RULE (١٥ ديسمبر، من جولة عبدالله): بعد مسح الكاش، المستخدم المسجّل كان يشوف «سجّل دخولك»
+  /* RULE (١٥ ديسمبر، من جولة المالك): بعد مسح الكاش، المستخدم المسجّل كان يشوف «سجّل دخولك»
      وعدّادات صفر وهو داخل بالفعل. الحالة بقت صريحة: لحد ما مكتبته تتحل، الشاشة بتقول
      «بنجيب بياناتك» مش صفر — والقراءة لو فشلت بتتحول لحالة خطأ مع إعادة محاولة. */
   S.libLoaded = true;
@@ -1029,6 +1037,7 @@ function syncLabel() {
   if (!S.user) return "مكتبتك على الجهاز بس";
   if (S.libIncomplete) return "تعذّر تحميل المكتبة";
   if (!S.libLoaded) return "بنحمّل مكتبتك…";
+  if (S.syncHeld && SYNCSTATE !== "pending") return "محفوظة على الجهاز بس، هترفع لما الاتصال يرجع";
   if (SYNCSTATE === "error") return "تعذّرت المزامنة، محفوظة على الجهاز";
   if (SYNCSTATE === "pending") return "بيزامن…";
   /* RULE (مراجعة): داخل بحساب؟ مفيش «على الجهاز بس» — ده كان بيظهر جنب «محفوظة في حسابك» */
@@ -1125,7 +1134,9 @@ function applyLibMap(map) {
 window.czApplyLibMap = applyLibMap;
 window.czCloudPush = function (id) {
   if (!S.user || !S.db) { syncState("local"); return; }
-  if (!libMayPush()) { syncState("local"); return; }
+  /* RULE (مفضلات): المكتبة لسه مش محمّلة؟ التغيير بيتعلّم «محفوظ على الجهاز» ويترفع أول ما تتحمّل
+     (pushNewer بيقارن كل العناصر المحلية بالسيرفر). قبل كده كان بيتسكت وضاع. */
+  if (!libMayPush()) { S.syncHeld = true; syncState("local"); return; }
   const uid = S.user.uid;
   syncState("pending");
   clearTimeout(ITEMD[id]);
@@ -1133,30 +1144,62 @@ window.czCloudPush = function (id) {
     delete ITEMD[id];
     if (!S.user || S.user.uid !== uid) return;
     try { if (await window.czCloudPushNow(id)) syncState("synced"); }
-    catch (e) { syncState("error"); }
+    catch (e) { syncState("error"); libRetrySchedule(); }
   }, 1200);
 };
+/* إعادة محاولة الرفع: تأخير بيتضاعف (4 ث، 8، 16…) ومحدود بـ٥ محاولات، ومن غير حلقة لا نهائية */
+let LIB_RETRY_T = null;
+function libRetrySchedule() {
+  if (!S.user) return;
+  S.libRetry = (S.libRetry || 0) + 1;
+  if (S.libRetry > 5) return;
+  const delay = (window.CZFavSync && window.CZFavSync.retryDelayMs)
+    ? window.CZFavSync.retryDelayMs(S.libRetry - 1, 4000, 120000)
+    : 4000 * S.libRetry;
+  clearTimeout(LIB_RETRY_T);
+  LIB_RETRY_T = setTimeout(function () {
+    LIB_RETRY_T = null;
+    if (S.user && S.libRemote && libMayPush()) pushNewer(S.libRemote);
+  }, delay);
+}
+/* مفضلات السيرفر اللي ملهاش سجل في المكتبة ترجع للجهاز (من غير ما تتعمل مسح لأي حاجة تانية) */
+function restoreServerFavs(lib, favs) {
+  try {
+    if (!window.CZFavSync || !favs) return;
+    const r = window.CZFavSync.planServerRestore(favStoreGet(), lib || {}, favs, Date.now());
+    if (r.restored.length) { favStoreSet(r.store); if (typeof czFavRender === "function") czFavRender(); }
+    favsMirrorFromStore();
+  } catch (e) {}
+}
 async function pushNewer(map) {
   if (!libMayPush()) return;
+  const uid = S.user.uid;
+  /* rem: نسخة من خريطة السيرفر بتتحدّث مع كل عنصر اترفع، عشان الدفعات الجاية والمحاولات
+     مايعيدوش رفع اللي اتعمل خلاص */
+  const rem = Object.assign({}, map || {});
+  S.libRemote = rem;
   try {
     const U = window.UST || {};
-    const ids = Object.keys(U);
+    let picked;
+    if (window.CZFavSync && window.CZFavSync.selectNewer) picked = window.CZFavSync.selectNewer(U, rem, 200);
+    else {
+      const ids = Object.keys(U).filter(function (id) { const lts = (typeof (U[id] || {}).ts === "number") ? U[id].ts : 0; const ru = (typeof ((rem[id] || {}).u) === "number") ? rem[id].u : 0; return lts > ru; });
+      picked = { ids: ids.slice(0, 200), more: Math.max(0, ids.length - 200) };
+    }
     let n = 0, failed = 0;
-    for (const id of ids) {
-      const loc = U[id] || {};
-      const lts = (typeof loc.ts === "number") ? loc.ts : 0;
-      const rem = map[id] || {};
-      const ru = (typeof rem.u === "number") ? rem.u : 0;
-      if (!(lts > ru)) continue;
-      if (n >= 200) break;
-      n++;
-      /* RULE (مراجعة): فشل عنصر واحد مايوقفش رفع الباقي — قبل كده أول فشل كان بيرجّع
-         من الدالة، فـ٧٢ عنصر من ٨٩ عمروا ما وصلوا للسيرفر. */
-      try { await window.czCloudPushNow(id); }
+    for (const id of picked.ids) {
+      if (!S.user || S.user.uid !== uid) return;
+      const lts = (typeof (U[id] || {}).ts === "number") ? U[id].ts : 0;
+      /* RULE (مراجعة): فشل عنصر واحد مايوقفش رفع الباقي */
+      try { await window.czCloudPushNow(id); rem[id] = Object.assign({}, rem[id] || {}, { u: lts }); n++; }
       catch (e) { failed++; }
     }
-    if (failed) syncState("error");
-    else if (n) syncState("synced");
+    if (failed) { syncState("error"); libRetrySchedule(); }
+    else {
+      S.libRetry = 0; S.syncHeld = false;
+      if (n) syncState("synced");
+      if (picked.more > 0 && S.user && S.user.uid === uid) pushNewer(rem);
+    }
   } catch (e) {}
 }
 window.czPushNewer = pushNewer;
@@ -1250,7 +1293,7 @@ function renderAcct() {
   }
   if (!u) {
     h += '<div class="ah">الحساب</div>';
-    /* RULE (١٥ ديسمبر b471، من مراجعة عبدالله): رسالة الخطأ كانت بتترسم آخر الكارت — قياس
+    /* RULE (١٥ ديسمبر b471، من مراجعة المالك): رسالة الخطأ كانت بتترسم آخر الكارت — قياس
        حقيقي: top=1433 والشاشة 720، يعني تحت الشاشة بـ٧١٣px، والمستخدم يقول «مفيش أي رسالة».
        بقت أول حاجة تحت العنوان، ومعاها id عشان تتسحب لوسط الشاشة. */
     if (S.err) h += '<div class="err" id="czErr" role="alert">' + ea(S.err) + '</div>';
@@ -1282,7 +1325,7 @@ function renderAcct() {
   if (S.err) h += '<div class="err" id="czErr" role="alert">' + ea(S.err) + '</div>';
   if (S.msg) h += '<div class="ok" id="czOk" role="status">' + ea(S.msg) + '</div>';
   h += '<div class="who">مسجّل الدخول: <b dir="ltr">' + ea(S.nick || u.email || "") + '</b></div>';
-  /* RULE (١٥ ديسمبر، طلب عبدالله): مفيش أي حاجة في «حسابي» كانت بتوصل لصفحة البروفايل.
+  /* RULE (١٥ ديسمبر، طلب المالك): مفيش أي حاجة في «حسابي» كانت بتوصل لصفحة البروفايل.
      زرار «بروفايلي» بيفتح #/u/{uid}، وجانبه زرار بينسخ نفس اللينك للشير. */
   h += '<div class="row"><button class="btn2 on" id="czMyProf">بروفايلي</button><button class="btn2" id="czCopyProf">انسخ لينك البروفايل</button></div>';
   h += '<div class="syn" id="czSync">' + syncLabel() + '</div>';
@@ -1394,7 +1437,7 @@ async function deleteMyData() {
   S.busy = true;
   const btn = $("#czDelGo");
   if (btn) { btn.disabled = true; btn.textContent = "بنمسح…"; }
-  /* RULE (١٥ ديسمبر b481، من مراجعة عبدالله: «امسح بياناتي مش بيمسح والبيانات بترجع»):
+  /* RULE (١٥ ديسمبر b481، من مراجعة المالك: «امسح بياناتي مش بيمسح والبيانات بترجع»):
      المسح بقى على مراحل، وكل مرحلة فشلها مايوقفش الباقي (كان أي 429 في المراجعات بيوقف
      كل حاجة من غير رسالة). ومهما حصل: بنمسح نسخة الجهاز وبنعمل خروج، عشان مفيش دورة
      دخول تانية ترجّع البيانات. */
@@ -1542,7 +1585,7 @@ async function authGo(kind) {
   S.err = ""; S.msg = "";
   if (!e.trim() || !p) { S.err = "اكتب البريد وكلمة السر."; renderAcct(); return; }
   S.busy = true;
-  /* RULE (١٥ ديسمبر b471، من مراجعة عبدالله): «مفيش أي رسالة خطأ ظاهرة» — السبب كان إن
+  /* RULE (١٥ ديسمبر b471، من مراجعة المالك): «مفيش أي رسالة خطأ ظاهرة» — السبب كان إن
      الرسالة بتترسم آخر الكارت تحت الشاشة، والفورم بيتفضّى فالمستخدم يشوف «مفيش حاجة حصلت».
      دلوقتي: الزرار بيقول إن الطلب شغال، وبعد الفشل البريد والباسورد بيفضلوا، والخطأ بيتسحب
      لوسط الشاشة. */
@@ -2205,7 +2248,7 @@ window.czAskTerms = function (cb) {
   try { const old = document.getElementById("czTerms"); if (old) old.remove(); } catch (e) {}
   const ov = document.createElement("div");
   ov.id = "czTerms";
-  /* RULE (١٧ ديسمبر b738، من بلاغ عبدالله: «انشر المراجعة» مش بيحفظ ومفيش رسالة):
+  /* RULE (١٧ ديسمبر b738، من بلاغ المالك: «انشر المراجعة» مش بيحفظ ومفيش رسالة):
    ديالوج قواعد المجتمع كان z-index 400 وورقة التقييم #czQSheet فوقه بـ420، فزرار
    «موافق، كمّل» كان مستخبي ورا الورقة — مفيش موافقة، فالكولباك ما بيشتغلش والنشر
    بيقف في صمت. الديالوج بقى 450: فوق الورقة (420) وفوق طبقات 430/440، وتحت التوست. */
@@ -2638,7 +2681,7 @@ async function paintUser(uid) {
     /* مفيش مستند عام: بنقولها بصراحة، ومفيش أي قراءة للمستند الخاص كبديل. */
     if (isMe) { try { pubProfileSync() } catch (e) {} }
     /* قراءة فشلت ≠ بروفايل مش موجود: بنقول الحقيقة بدل ما ندّعي إنه مش فاتح بروفيله. */
-    /* RULE (١٥ ديسمبر، من مراجعة عبدالله): فشل القراءة كان بيظهر لصاحب الحساب كأنه «بنجهّز
+    /* RULE (١٥ ديسمبر، من مراجعة المالك): فشل القراءة كان بيظهر لصاحب الحساب كأنه «بنجهّز
        بروفايلك العام» — ادعاء إن مفيش بروفايل وهو موجود ومش مقروء. الرسالتين بقوا منفصلين. */
     if (readErr) {
       host.innerHTML = head + '<div class="czrq">' + (isMe
@@ -2646,7 +2689,7 @@ async function paintUser(uid) {
         : "مقدرناش نحمّل البروفايل دلوقتي. حدّث الصفحة وجرّب تاني.") + '</div>';
       return
     }
-    /* RULE (١٧ ديسمبر b744، بلاغ عبدالله: حساب جديد مالوش اسم بيفضل «بنجهّز بروفايلك العام» للأبد):
+    /* RULE (١٧ ديسمبر b744، بلاغ المالك: حساب جديد مالوش اسم بيفضل «بنجهّز بروفايلك العام» للأبد):
        لو صاحب الحساب نفسه ومفيش اسم، بنقول السبب صريح ونحط زرار يوديه على تحديد الاسم،
        بدل رسالة انتظار مالهاش نهاية. */
     if (isMe && !String(S.nick || "").trim()) {
@@ -2937,7 +2980,7 @@ function czFavMount() {
   const el = $("#czFavHost"); if (!el) return;
   /* b558: لو الدخول واقع في الخطأ، الرفوف اللي على الجهاز مش بيانات الحساب — منعرضهاش
      كأنها حقيقية. بنقول الحقيقة وبنرجّع طريق إعادة المحاولة. */
-  /* RULE (١٧ ديسمبر، مراجعة عبدالله: «وقت التحميل مفيش أي كلام عن مش قادرين نتحقق»):
+  /* RULE (١٧ ديسمبر، مراجعة المالك: «وقت التحميل مفيش أي كلام عن مش قادرين نتحقق»):
      التحذير بيتقرر من حالة الحساب المحسومة (czAcctState)، مش من S.auth الخام — عشان
      ما يطلعش وقت ما الجلسة لسه بترجع. pending = تحميل، مفيش تحذير. */
   try {
@@ -3363,7 +3406,7 @@ window.czSocial = {
   libReady: () => !!(S.libLoaded && S.libServer),
   authState: () => S.auth
 };
-/* RULE (b655، قرار عبدالله ١٧ ديسمبر): تسريع التعافي — كان الـSDK بيتحمّل عند الطلب (٢٫١٧ ثانية)
+/* RULE (b655، قرار المالك ١٧ ديسمبر): تسريع التعافي — كان الـSDK بيتحمّل عند الطلب (٢٫١٧ ثانية)
    وفحص المراجعات العامة بيبدأ بعد كده. الاتنين بقوا يبدأوا مع تحميل التطبيق. مفيش تغيير في
    منطق المزامنة ولا في الطابور ولا في الحالة — بس بداية أبكر. */
 try { fb().catch(function () {}) } catch (e) {}
