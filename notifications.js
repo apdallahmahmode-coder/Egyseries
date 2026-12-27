@@ -63,6 +63,7 @@
     const u = me();
     if (!u) { C.items = []; paintBadge(); paintList(); return }
     C.busy = true;
+    C.lastAt = Date.now();
     try {
       const posts = await myPosts();
       const seen = seenGet();
@@ -211,7 +212,13 @@
     let n = 0;
     const tick = () => { paintBadge(); if (me()) { refresh(); return } if (++n < 12) setTimeout(tick, 1500) };
     setTimeout(tick, 2500);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden && me()) refresh() });
+    /* RULE (٢٧ ديسمبر، القراءات): الرجوع للتطبيق كان بيعمل استعلام كامل كل مرة (قراءة لكل بوست).
+       دلوقتي مرة كل ٣ دقايق بالكتير؛ فتح الجرس نفسه بيحدّث على طول زي الأول. */
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden || !me()) return;
+      const ok = (window.CZLibCache && window.CZLibCache.throttleOk) ? window.CZLibCache.throttleOk(C.lastAt, Date.now(), 180000) : true;
+      if (ok) refresh();
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

@@ -80,6 +80,8 @@ function deviceWipePrivate(prevUid) {
     }
     del.forEach(k => { try { localStorage.removeItem(k) } catch (e) {} });
   } catch (e) {}
+  /* RULE (٢٧ ديسمبر): كاش المكتبة القديمة (lib-cache.js) خاص بالحساب — بيتمسح مع الباقي */
+  try { if (window.CZLibCache) window.CZLibCache.clear() } catch (e) {}
   try { const sb = document.getElementById("czSignBar"); if (sb) sb.remove() } catch (e) {}
   try { if (typeof window.paintAllQA === "function") window.paintAllQA() } catch (e) {}
   try { if (typeof window.libRender === "function") window.libRender() } catch (e) {}
@@ -563,6 +565,8 @@ async function fsTok() {
    المشكلة. بنوقف أي طلب ٦٠ ثانية بعد أول 429 وبنرجّع خطأ فوري من غير شبكة. */
 let FS_COOL = 0;
 window.czFsCool = function () { return Math.max(0, Math.round((FS_COOL - Date.now()) / 1000)) };
+/* RULE (٢٧ ديسمبر): بعد 429 الـSDK كمان مايحاولش — قبل كده الرجوع للـSDK كان بيتخطى فترة التهدئة */
+function fsCooling() { return !!(FS_COOL && Date.now() < FS_COOL) }
 async function fsReq(path, opt) {
   opt = opt || {};
   if (FS_COOL && Date.now() < FS_COOL) { const e = new Error("RESOURCE_EXHAUSTED"); e.status = 429; throw e }
@@ -648,7 +652,9 @@ async function searchProfiles(q) {
   /* فايرستور مابيعملش بحث جوه النص، فالاسم اللي في النص (مش في الأول) كان مايتلاقاش.
      لو البادئة رجعت فاضي: نقرا صفحة من البروفايلات (٢٠٠) ونفلتر جوه النص. */
   try {
-    const r = await fsReq("/profiles?pageSize=200&mask.fieldPaths=nick&mask.fieldPaths=av", {});
+    /* RULE (٢٧ ديسمبر): الصفحة دي = ٢٠٠ قراءة. كانت بتتقري مع كل بحث؛ دلوقتي مرة كل ١٠ دقايق */
+    let r = (S._profPage && (Date.now() - S._profPage.t) < 600000) ? S._profPage.r : null;
+    if (!r) { r = await fsReq("/profiles?pageSize=200&mask.fieldPaths=nick&mask.fieldPaths=av", {}); S._profPage = { t: Date.now(), r: r }; }
     const rows = [];
     (r.documents || []).forEach(d => {
       const f = fsDecFields(d.fields || {});
@@ -736,8 +742,10 @@ window.czRvCache = {
   clear: function (id) { try { localStorage.removeItem("cz_rvc_" + id) } catch (e) {} }
 };
 
-async function onUser(u) {
+async function onUser(u, isRetry) {
   const prevUid = (S.user && S.user.uid) || "";
+  /* عدّاد إعادة قراءة مستند المستخدم بيبدأ من الأول مع أي دخول جديد (مش مع الإعادة نفسها) */
+  if (isRetry !== true) { try { S._udRetry = 0 } catch (e) {} }
   /* RULE (١٨ ديسمبر): حساب مختلف بيدخل على نفس الجهاز — بيانات اللي قبله بتتمسح قبل تحميل
      الجديد، عشان مفيش وراثة. (الزائر اللي مالوش حساب ما بيتمسحش.) */
   if (prevUid && u && u.uid !== prevUid) { try { deviceWipePrivate(prevUid) } catch (e) {} }
@@ -807,7 +815,7 @@ async function onUser(u) {
         const j = await fsReq("/users/" + encodeURIComponent(u.uid), { auth: true });
         if (j && (j.fields || j.name)) { d = j.fields ? fsDecFields(j.fields) : {}; dOK = true }
       } catch (e0) { d = null; }
-      if (!dOK) {
+      if (!dOK && !fsCooling()) {
         try {
           const { doc, getDoc } = await fb();
           const snap = await getDoc(doc(S.db, "users", u.uid));
@@ -828,9 +836,12 @@ async function onUser(u) {
          تلقائيتين قصيرتين، والبوابة (watchedGate) بتفكّ الانتظار بعد ١٥ ثانية. */
       S.libIncomplete = true; S.libLoaded = false;
       renderAcct(); profRender();
+      /* RULE (٢٧ ديسمبر): العدّاد كان بيتنقص قبل كل إعادة فعمره ما وصل ٢ — يعني إعادة كل ٢٫٥
+         ثانية للأبد (ومعاها سحب القوايم كل مرة). دلوقتي إعادتين بالظبط: ٢٫٥ ثم ٥ ثواني وبس. */
       try {
         S._udRetry = (S._udRetry || 0) + 1;
-        if (S._udRetry <= 2) setTimeout(function () { try { if (S.user === u) { S._udRetry = (S._udRetry || 1) - 1; onUser(u) } } catch (e) {} }, 2500 * S._udRetry);
+        const _wait = (window.CZLibCache && window.CZLibCache.udocRetryDelay) ? window.CZLibCache.udocRetryDelay(S._udRetry) : (S._udRetry <= 2 ? 2500 * S._udRetry : -1);
+        if (_wait > 0 && !fsCooling()) setTimeout(function () { try { if (S.user === u) onUser(u, true) } catch (e) {} }, _wait);
       } catch (e) {}
       return;
     }
@@ -897,6 +908,30 @@ async function onUser(u) {
   }
   if (window.czApplyRemote && !_srvLib && !S.libOther) {
     let map = null;
+    /* RULE (٢٧ ديسمبر، القراءات): السحب القديم كان بيتكرر في كل فتحة (N قراءة لمكتبة فيها N
+       عنصر). users/{uid}/items مابقاش بيتكتب فيه، فبنستخدم نسخة الجهاز (أسبوع) بعد قراءة
+       واحدة تتأكد إن المجموعة لسه موجودة. أي فشل في الكاش = السحب الكامل زي الأول. */
+    const LC = window.CZLibCache || null;
+    let _lrec = null, _fromLC = false;
+    try { if (LC) _lrec = LC.pickUsable(await LC.load(u.uid), u.uid, Date.now()); } catch (e) { _lrec = null }
+    if (S.user !== u) return;
+    if (_lrec) {
+      let _ok = true;
+      if (LC.needsProbe(_lrec)) {
+        try {
+          const jp = await fsReq("/users/" + encodeURIComponent(u.uid) + "/items?pageSize=1&mask.fieldPaths=u", { auth: true });
+          if (!(jp && jp.documents && jp.documents.length)) _ok = false;   /* المجموعة اتمسحت: نسحب من جديد */
+        } catch (e) { /* فشل شبكة/429: نسخة الجهاز أحسن من «مقدرناش نحمّل» */ }
+      }
+      if (S.user !== u) return;
+      if (_ok) {
+        map = Object.assign({}, _lrec.map);
+        S.libPullComplete = _lrec.complete ? true : false;
+        S.libTooBig = !!_lrec.tooBig;
+        _fromLC = true;
+      } else { _lrec = null; try { LC.clear() } catch (e) {} }
+    }
+    if (!_fromLC) {
     /* RULE (مراجعة): قراءة المكتبة من السيرفر بقت على REST كمان (الـSDK كان بيفشل في الصامت
        فالعدّادات كانت بتفضل صفر على أي جهاز تاني). لو REST فشل بنرجع للـSDK. */
     try {
@@ -918,13 +953,17 @@ async function onUser(u) {
       S.libPullComplete = complete;
       S.libTooBig = (pages >= 20 && !!token);
     } catch (e) { map = null; }
-    if (!map) {
+    if (!map && !fsCooling()) {
       try {
         const { collection, getDocs } = await fb();
         const its = await getDocs(collection(S.db, "users", u.uid, "items"));
         map = {};
         its.forEach(x => { map[x.id] = x.data() || {}; });
       } catch (e) { map = null; }
+    }
+    if (map && LC && S.user === u) {
+      try { _lrec = LC.makeRecord(u.uid, map, S.libPullComplete !== false, S.libTooBig, Date.now()); LC.save(_lrec); } catch (e) { _lrec = null }
+    }
     }
     /* b477/b491: لو السحب لسه مقطوع (توكن متبقي) ممنوع نكتبه على السيرفر أو نعتبره المكتبة
        الكاملة. لو اكتمل (nextPageToken خلص) يبقى مكتبة كاملة عادي. */
@@ -949,10 +988,19 @@ async function onUser(u) {
       S.libLoaded = true;
       /* هجرة لمرة واحدة: بعد السحب القديم بنكتب المكتبة كلها في المستند، فالفتحات الجاية
          بتقرا مستند واحد بس. */
-      try {
+      /* RULE (٢٧ ديسمبر): لو الهجرة فشلت قبل كده بخطأ دايم (مكتبة أكبر من حد المستند) مانعيدش
+         كل فتحة؛ وغير كده مرة كل ٦ ساعات بالكتير. النتيجة بتتسجل في كاش الجهاز. */
+      if (!LC || !_fromLC || LC.shouldRetryMigration(_lrec, Date.now())) try {
         const all = {};
         for (const id in map) { const it = map[id] || {}; const ts = (typeof it.ts === "number") ? it.ts : (it.u || 0); all[id] = Object.assign({}, itemPayload(id), { ts: ts, u: (typeof it.u === "number") ? it.u : ts }) }
-        if (Object.keys(all).length) await fsSave("users/" + encodeURIComponent(u.uid), { lib: all });
+        if (Object.keys(all).length) {
+          try { if (_lrec) _lrec.migAt = Date.now(); } catch (e) {}
+          try {
+            await fsSave("users/" + encodeURIComponent(u.uid), { lib: all });
+            if (_lrec) _lrec.migFail = 0;
+          } catch (e) { if (_lrec) _lrec.migFail = +(e && e.status) || 1; }
+          try { if (LC && _lrec && S.user === u) LC.save(_lrec); } catch (e) {}
+        }
       } catch (e) {}
       restoreServerFavs(map, d && d.favs);
       S.libRemote = map;
