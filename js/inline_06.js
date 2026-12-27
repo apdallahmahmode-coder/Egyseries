@@ -1,14 +1,33 @@
 
-var UST={};
-try{ UST=JSON.parse(localStorage.getItem('cz_user_v1')||'{}') }catch(e){ UST={} }
+var UST={}, UREAD_FAIL=false, USAVE_FAIL=false;
+try{
+  var _uraw=localStorage.getItem('cz_user_v1');
+  if(_uraw) UST=JSON.parse(_uraw)||{};
+}catch(e){
+  /* قراءة فاشلة لا تعني مكتبة فاضية: بنحتفظ بالخام في مفتاح منفصل قبل أي كتابة. */
+  UREAD_FAIL=true; UST={};
+  try{ var _uraw2=localStorage.getItem('cz_user_v1');
+    if(_uraw2&&!localStorage.getItem('cz_user_v1_corrupt')) localStorage.setItem('cz_user_v1_corrupt',_uraw2); }catch(e2){}
+}
+/* كتابة واحدة للمكتبة: لو فشلت (حصة localStorage مثلًا) بنقول للمستخدم مرة واحدة بدل البلع. */
+function usave(){
+  try{ localStorage.setItem('cz_user_v1', JSON.stringify(UST)); return true }
+  catch(e){
+    if(!USAVE_FAIL){
+      USAVE_FAIL=true;
+      try{ toast('مساحة التخزين اتملّت — آخر تغيير مش اتحفظ. امسح كام حاجة من «قائمتي» وجرّب تاني.') }catch(e3){}
+    }
+    return false;
+  }
+}
 /* b708: ترحيل مرة واحدة — أي عمل في «قائمتي» كان متسجل في w بيتحوّل لـl (العلم الموحّد). */
-try{ var _mig=0; for(var _k in UST){ var _r=UST[_k]; if(_r && _r.w && !_r.l){ _r.l=true; _mig++ } } if(_mig){ try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e2){} } }catch(e){}
+try{ var _mig=0; for(var _k in UST){ var _r=UST[_k]; if(_r && _r.w && !_r.l){ _r.l=true; _mig++ } } if(_mig){ usave() } }catch(e){}
 /* RULE (١٥ ديسمبر b478): الرسم بيعمل سجل فاضي {} لكل معرّف بيلمسه، فالمخزن كان بيوصل ١٤٦ مفتاح
    منهم ١٢٦ فاضي. بنشيل الفاضي عند التحميل — أي سجل فيه علامة أو ختم وقت بيفضل زي ما هو. */
 try{ var _pr=0;
   for(var _pk in UST){ if(!UST.hasOwnProperty(_pk)) continue; var _pv=UST[_pk]||{};
     if(!_pv.r && !_pv.l && !_pv.w && !_pv.h && !_pv.ls && !_pv.c && !_pv.ts){ delete UST[_pk]; _pr++ } }
-  if(_pr) localStorage.setItem('cz_user_v1', JSON.stringify(UST));
+  if(_pr) usave();
 }catch(e){}
 /* Carry of the old app library (egy_my: {r:{id:{s,t,d}}, w:{id:ts}}) into cz_user_v1.
    Rules, because this used to be a one-shot and lost everything that came later:
@@ -54,7 +73,7 @@ function czOldMerge(){ if(localStorage.getItem('cz_oldmerge_done')==='1') return
       UST[id]=ny; WM[id]=Math.max(WM[id]||0,t2); n++;
     }
     if(n){
-      try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){}
+      usave();
       try{ localStorage.setItem('cz_mig2',JSON.stringify(WM)) }catch(e){}
     }
     return n;
@@ -85,7 +104,7 @@ window.czApplyRemote=function(map){
       if(typeof it.ls==='number'&&it.ls) nx.ls=it.ls;
       if(typeof it.c==='number'&&it.c) nx.c=it.c; if(!nx.r&&!nx.l&&!nx.w&&!nx.h&&!nx.ls&&!nx.c) continue; UST[id]=nx; n++;
     }
-    if(n) localStorage.setItem('cz_user_v1',JSON.stringify(UST)); try{ localStorage.setItem('cz_oldmerge_done','1') }catch(e){}
+    if(n) usave(); try{ localStorage.setItem('cz_oldmerge_done','1') }catch(e){}
   }catch(e){}
   try{ if(typeof libRender==='function') libRender() }catch(e){}
   return n;
@@ -112,7 +131,7 @@ function rec(id){ id=wlid(id); return UST[id]||(UST[id]={}) }
    فالعمل اللي يتضاف من سطح ماكانش يظهر في قائمة السطح التاني. القارئ بقى ياخد الاتنين،
    والكاتب بيكتب الاتنين، وترحيل محلي بيحوّل القديم من w لـl. */
 function inList(id){ try{ var r=rec(id); return !!(r && (r.l || r.w)) }catch(e){ return false } }
-function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); /* b474: أول تغيير من غير حساب بيعلّم المكتبة إنها "local" */ try{ if(window.czSocial&&window.czSocial.libSetOwner&&!window.czSocial.libOwner()) window.czSocial.libSetOwner('local') }catch(e){} /* RULE (١٥ ديسمبر): للتقييم ختم خاص بيه — الدمج مع السيرفر بيقارن بيه هو */ if(k==='r') r.rts=r.ts; try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} /* RULE (مراجعة): أي تغيير في ♥ بيعيد بناء مرآة favs في مستند المستخدم — مصدر واحد + مزامنة */ if(k==='l'){ try{ if(window.czFavMirror) window.czFavMirror() }catch(_e){} } }
+function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); /* b474: أول تغيير من غير حساب بيعلّم المكتبة إنها "local" */ try{ if(window.czSocial&&window.czSocial.libSetOwner&&!window.czSocial.libOwner()) window.czSocial.libSetOwner('local') }catch(e){} /* RULE (١٥ ديسمبر): للتقييم ختم خاص بيه — الدمج مع السيرفر بيقارن بيه هو */ if(k==='r') r.rts=r.ts; usave(); /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} /* RULE (مراجعة): أي تغيير في ♥ بيعيد بناء مرآة favs في مستند المستخدم — مصدر واحد + مزامنة */ if(k==='l'){ try{ if(window.czFavMirror) window.czFavMirror() }catch(_e){} } }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<div class="np2"><div class="npi2"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div><b'+(lat?' dir="ltr" style="unicode-bidi:isolate"':'')+'>'+esc(s)+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+(k?'<em class="npk">'+esc(String(k))+'</em>':'')+'</div>' }
 /* سنة صالحة للعرض: الفاضي و0 و«0000»/«0001» مش سنة، فالسطر بيختفي بدل ما يتحوّل لتاريخ غلط */
