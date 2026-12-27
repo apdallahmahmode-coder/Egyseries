@@ -93,7 +93,33 @@ def load_aliases():
     if not os.path.exists(p):
         return {}
     raw = json.load(open(p, encoding="utf-8"))
-    return {k: v for k, v in raw.items() if not k.startswith("_") and isinstance(v, dict)}
+    out = {}
+    for k, v in raw.items():
+        if k.startswith("_") or not isinstance(v, dict):
+            continue
+        # المفتاح مكتوب خام (فيه شرطات ونقط)، والبحث بيستعمل الاسم بعد التطبيع: لازم نطبّع المفتاح زيهم،
+        # وإلا الاستثناء ما بيتطابقش أبدًا (زي «Garee2a Awy - A COLORS SHOW»).
+        if "|" in k:
+            t, a = k.rsplit("|", 1)
+            k = norm(t) + "|" + norm(a)
+        out[k] = v
+    return out
+
+
+def load_arabic_layer():
+    """الطبقة العربية: العنوان العربي بالـid من trending_titles_ar.json، واسم المطرب العربي من الكتالوج.
+    من غير الطبقة دي كل تشغيل بيمسح الأسماء العربية من الشارت (اللي فاتت كانت بتتضاف بـtrending_merge بس)."""
+    titles = {}
+    if os.path.exists("trending_titles_ar.json"):
+        try:
+            titles = (json.load(open("trending_titles_ar.json", encoding="utf-8")) or {}).get("titles", {}) or {}
+        except Exception:
+            titles = {}
+    names = {}
+    for sg in json.load(open("songs.json", encoding="utf-8")).get("singers", []):
+        if sg.get("i") and sg.get("a"):
+            names[sg["i"]] = sg["a"]
+    return titles, names
 
 
 def match(idx, title, artist):
@@ -263,6 +289,15 @@ def main():
         items.append({"r": i, "t": disp, "a": d["artist"], "cv": cv,
                       "sid": sid, "sg": sg, "new": 0 if (sid or sg) else 1,
                       "p": dict(sorted(d["p"].items()))})
+
+    # الأسماء العربية بتتضاف بعد التجميع. مفيش روابط أغاني (يوتيوب/سبوتيفاي) في الملف: ممنوعة بقواعد الموقع.
+    titles, names = load_arabic_layer()
+    for it in items:
+        if it["sid"] in titles and (titles[it["sid"]] or {}).get("t"):
+            it["ta"] = titles[it["sid"]]["t"]
+        if it["sg"] in names:
+            it["aa"] = names[it["sg"]]
+            it["a0"] = it["a"]
 
     if kept:
         print("تحذير: أغلفة موجودة على الموقع وما اتبدلتش (%d): %s" % (len(kept), ", ".join(kept)))
