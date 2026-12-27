@@ -844,7 +844,9 @@ function fpersist(){
     set('d', fdec ? String(fdec) : '');
     set('g', fgen || '');
     set('du', fdur || '');
-    set('so', (FSORT && FSORT!=='new') ? FSORT : '');
+    /* «الأحدث» لو المستخدم اختاره بنفسه بيتكتب في اللينك (so=new)، عشان يفضل نفس الترتيب القديم
+       لما اللينك يتفتح تاني؛ من غير so= الصفحة بتفتح بالترتيب الافتراضي (النازل الأول). */
+    set('so', (FSORT && (FSORT!=='new' || FSORT_PICKED)) ? FSORT : '');
     /* RULE (١٧ ديسمبر، طلب المالك): لينك يفتح سنة بعينها. الفلتر بالنص (fq) مكانش بيتحفظ
        في اللينك، فالسنة كانت بتضيع عند المشاركة. لو خانة البحث فيها سنة ٤ أرقام بنحفظها كـy. */
     try{ var _qy=String((document.getElementById('fq')||{}).value||'').trim(); set('y', /^\d{4}$/.test(_qy)?_qy:'') }catch(e){}
@@ -865,7 +867,7 @@ function frestore(){
     /* y: سنة واحدة بعينها — بتتحط في خانة البحث فتشتغل بنفس فلتر السنة الموجود */
     var yv=q.get('y');
     if(yv && /^\d{4}$/.test(yv)){ var fi=document.getElementById('fq'); if(fi) fi.value=yv; fq=norm(yv) }
-    if(so2){ FSORT = so2; document.querySelectorAll('#fsrt button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-sort')===so2) }) }
+    if(so2){ FSORT = so2; FSORT_PICKED = true; document.querySelectorAll('#fsrt button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-sort')===so2) }) }
     if(du){ fdur = du; document.querySelectorAll('#fdur button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-du')||'')===du) }) }
     if(d){ fdec = +d; document.querySelectorAll('#fdch button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-d')===String(d)) }) }
     if(g){ fgen = g; try{ gapply() }catch(e){} }
@@ -916,6 +918,9 @@ function durNote(base, shown){
 }
 /* ---------- الترتيب للعربي ---------- */
 var FSORT = 'new';
+/* FSORT_PICKED: المستخدم داس على زرار ترتيب بنفسه أو فتح لينك فيه so=. قبل كده الترتيب «الأحدث»
+   بيحط الأعمال اللي نزلت الأول و«قريبا» بعدها (works_sort.js). بعده الترتيب زي ما كان بالظبط. */
+var FSORT_PICKED = false;
 function fsrtApply(){
   var a = flist.slice();
   if(FSORT === 'new') a.sort(function(x,y){ var X=fnum(x.y), Y=fnum(y.y); X=X===null?-1:X; Y=Y===null?-1:Y; if(Y!==X) return Y-X;
@@ -923,6 +928,7 @@ function fsrtApply(){
   else if(FSORT === 'old') a.sort(function(x,y){ var X=fnum(x.y), Y=fnum(y.y); if(X===null&&Y===null) return 0; if(X===null) return 1; if(Y===null) return -1; return X-Y });
   else if(FSORT === 'short') a.sort(function(x,y){ var X=rtmin(x.i), Y=rtmin(y.i); if(X==null&&Y==null) return 0; if(X==null) return 1; if(Y==null) return -1; return X-Y });
   else if(FSORT === 'long') a.sort(function(x,y){ var X=rtmin(x.i), Y=rtmin(y.i); if(X==null&&Y==null) return 0; if(X==null) return 1; if(Y==null) return -1; return Y-X });
+  if(window.CZWorksSort && CZWorksSort.useDefaultOrder(FSORT, FSORT_PICKED)) a = CZWorksSort.releasedFirst(a);
   flist = pfirst(a, pHasPoster);
 }
 function decName(d){ if(d===0) return ''; var map={1940:'الأربعينات',1950:'الخمسينات',1960:'الستينات',1970:'السبعينات',1980:'الثمانينات',1990:'التسعينات',2000:'الألفينات',2010:'العشرينات'}; return map[d]||('عقد '+d) }
@@ -1459,7 +1465,7 @@ document.getElementById('sheet').addEventListener('click',function(e){ if(e.targ
 document.getElementById('fseg').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); fmode=b.getAttribute('data-m'); fload(fmode,function(){fcounts();fapply()}) });
 document.getElementById('fdur').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); fdur=b.getAttribute('data-du')||''; if(RT){ fapply(); try{ if(window.FX&&FX.open) fxgrid(1) }catch(_){} } else { rtload(function(){ fapply(); try{ if(window.FX&&FX.open) fxgrid(1) }catch(_){} }) } });
 /* الترتيب */
-document.getElementById('fsrt').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b || b.disabled) return; document.querySelectorAll('#fsrt button').forEach(function(x){ x.classList.remove('on') }); b.classList.add('on'); FSORT=b.getAttribute('data-sort')||'new'; fapply(); });
+document.getElementById('fsrt').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b || b.disabled) return; document.querySelectorAll('#fsrt button').forEach(function(x){ x.classList.remove('on') }); b.classList.add('on'); FSORT=b.getAttribute('data-sort')||'new'; FSORT_PICKED=true; fapply(); });
 document.getElementById('fdch').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); fdec=+b.getAttribute('data-d'); fapply() });
 document.getElementById('fgch').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; fgen=b.getAttribute('data-g')||''; gapply(); fapply() });
 

@@ -1445,6 +1445,15 @@ body[data-view="gsearch"] .wrap.home{display:none}
 #czSignBar button{flex:none;font:800 12px Alm,sans-serif;border-radius:10px;padding:7px 11px;cursor:pointer}
 #czSignGo{background:#e8c274;color:#12161f;border:0}
 #czSignX{background:none;border:1px solid rgba(255,255,255,.14);color:#aab2c2}
+/* كارت الترحيب للزائر الجديد (welcome.js): صغير، مش بيقفل الصفحة، فوق شريط التنقّل */
+#czWelcome{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:420px;z-index:61;background:#1b2130;border:1px solid rgba(232,194,116,.38);border-radius:14px;padding:12px 14px;box-shadow:0 10px 26px rgba(0,0,0,.35);font:700 12.5px Alm,sans-serif;color:#e9edf6;box-sizing:border-box}
+#czWelcome .czw-h{font:800 14px Alm,sans-serif;color:#e8c274;margin-bottom:6px}
+#czWelcome ul{margin:0 0 10px;padding:0 18px 0 0;line-height:1.7;color:#cfd5e2}
+.cz-en #czWelcome ul{padding:0 0 0 18px}
+#czWelcome .czw-b{display:flex;gap:8px}
+#czWelcome button{font:800 12px Alm,sans-serif;border-radius:10px;padding:8px 12px;cursor:pointer;min-height:36px}
+#czWelcomeGo{background:#e8c274;color:#12161f;border:0;flex:1}
+#czWelcomeX{background:none;border:1px solid rgba(255,255,255,.14);color:#aab2c2}
 .bkrow{display:flex;gap:9px;flex-wrap:wrap;padding:6px 0}
 .bkrow button{flex:1;min-width:140px}
 .bkmsg{font:700 12px Alm,sans-serif;color:#8fc7a0;padding:6px 2px;min-height:16px}

@@ -21,6 +21,8 @@
   function tick(n){
     if(signedIn()){ var b=el('czSignBar'); if(b) b.remove(); return }
     if(pending() && n<20){ setTimeout(function(){ tick(n+1) },2500); return }
+    /* كارت الترحيب (welcome.js) ظاهر: استنى لحد ما يتقفل عشان الاتنين ميركبوش على بعض */
+    if(el('czWelcome') && n<20){ setTimeout(function(){ tick(n+1) },2500); return }
     if(!el('czSignBar') && !localStorage.getItem(K) && hasData()){ build(); return }
     if(n<6) setTimeout(function(){ tick(n+1) },2500);
   }
