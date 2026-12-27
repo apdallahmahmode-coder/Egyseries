@@ -1,0 +1,148 @@
+name: co-fix
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: 'skip this many candidates'
+        required: true
+        default: '0'
+      size:
+        description: 'how many works in this batch'
+        required: true
+        default: '200'
+      sources:
+        description: 'source labels to process (comma list)'
+        required: true
+        default: 'elcinema,imdb'
+
+permissions:
+  contents: write
+
+concurrency: co-fix
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: fetch and fill country
+        env:
+          START: ${{ inputs.start }}
+          SIZE: ${{ inputs.size }}
+          SOURCES: ${{ inputs.sources }}
+        run: |
+          cat > /tmp/co_fix.py <<'PY'
+          import json, os, re, time, urllib.parse, urllib.request
+
+          START = int(os.environ.get('START') or 0)
+          SIZE = int(os.environ.get('SIZE') or 200)
+          SOURCES = [s.strip() for s in (os.environ.get('SOURCES') or 'elcinema,imdb').split(',') if s.strip()]
+          FILES = ['films.json', 'films_2.json']
+
+          data = {}
+          for p in FILES:
+              with open(p, encoding='utf-8') as f:
+                  data[p] = json.load(f)
+
+          where = {}
+          for p, arr in data.items():
+              for w in arr:
+                  i = w.get('i')
+                  if i and i not in where:
+                      where[i] = (p, w)
+
+          def lab(w):
+              return (w.get('src') or w.get('source') or '').strip()
+
+          cands = sorted(i for i, (p, w) in where.items()
+                         if w.get('foreign') is not True and not w.get('co') and lab(w) in SOURCES)
+          batch = cands[START:START + SIZE]
+          print('candidates', len(cands), 'batch', len(batch))
+
+          UA = {'User-Agent': 'Mozilla/5.0 (compatible; CinemazikaCatalogue/1.0)', 'accept': 'text/html'}
+
+          def get(url):
+              req = urllib.request.Request(url, headers=UA)
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  return r.read().decode('utf-8', 'ignore')
+
+          def codes_for(i, l):
+              if l == 'elcinema':
+                  h = get('https://elcinema.com/work/%s/' % re.sub(r'\D', '', i))
+                  m = re.search(r'id="work_country".*?</ul>', h, re.S)
+                  if not m:
+                      return []
+                  return [c.upper() for c in re.findall(r'/index/work/country/([a-z]{2})"', m.group(0))]
+              if l == 'imdb':
+                  h = get('https://www.imdb.com/title/%s/' % i)
+                  return sorted(set(re.findall(r'country_of_origin=([A-Z]{2})', h)))
+              return []
+
+          found = {}
+          for n, i in enumerate(batch):
+              p, w = where[i]
+              try:
+                  cs = codes_for(i, lab(w))
+              except Exception as e:
+                  print('skip', i, type(e).__name__, str(e)[:80])
+                  cs = []
+              if cs:
+                  found[i] = cs
+              if n % 20 == 0:
+                  print('..', n, 'filled', len(found))
+              time.sleep(0.5)
+
+          allcodes = sorted({c for cs in found.values() for c in cs})
+          qmap = {}
+          if allcodes:
+              q = 'SELECT ?c ?item WHERE { VALUES ?c { %s } ?item wdt:P297 ?c }' % ' '.join('"%s"' % c for c in allcodes)
+              u = 'https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(q)
+              req = urllib.request.Request(u, headers={'User-Agent': 'CinemazikaCatalogue/1.0'})
+              d = json.load(urllib.request.urlopen(req, timeout=40))
+              for b in d['results']['bindings']:
+                  qmap[b['c']['value']] = b['item']['value'].rsplit('/', 1)[-1]
+
+          audit = {}
+          if os.path.exists('data/country_fix.json'):
+              with open('data/country_fix.json', encoding='utf-8') as f:
+                  audit = json.load(f)
+
+          applied = 0
+          for i, cs in found.items():
+              qs = [qmap[c] for c in cs if c in qmap]
+              if not qs:
+                  print('no qid for', i, cs)
+                  continue
+              p, w = where[i]
+              if w.get('co'):
+                  continue
+              w['co'] = qs
+              applied += 1
+              audit[i] = {'codes': cs, 'qids': qs, 'src': lab(w)}
+
+          print('applied', applied, 'of', len(batch))
+
+          for p, arr in data.items():
+              with open(p, 'w', encoding='utf-8') as f:
+                  json.dump(arr, f, ensure_ascii=False, separators=(',', ':'))
+
+          os.makedirs('data', exist_ok=True)
+          with open('data/country_fix.json', 'w', encoding='utf-8') as f:
+              json.dump(audit, f, ensure_ascii=False, indent=1, sort_keys=True)
+          print('audit entries', len(audit))
+          PY
+          python3 /tmp/co_fix.py
+
+      - name: commit
+        run: |
+          git config user.name "cinemazika-bot"
+          git config user.email "cinemazika-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes to commit"; exit 0; fi
+          git commit -m "data: بلد الإنتاج — دفعة ${START_S} بحجم ${SIZE_S}"
+          git push
+        env:
+          START_S: ${{ inputs.start }}
+          SIZE_S: ${{ inputs.size }}
