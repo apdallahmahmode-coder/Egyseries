@@ -2322,6 +2322,10 @@ const GALCAP = 96000;      /* أقصى طول لصورة بعد التصغير،
 const GALKEY = "cz_myph_v1";
 const GALMAX = 6;
 const GALMAP = {};
+/* RULE (قراءات فيرستور): كل فتح لقسم الصور كان بيقرا المستندات من جديد (المستند بيتحسب قراءة).
+   دلوقتي النتيجة بتتحفظ 5 دقايق لكل عمل، وبتتمسح بعد الرفع أو الحذف عشان تبان فورًا. */
+const GALCACHE = {};
+const GAL_TTL = 5 * 60 * 1000;
 
 function galIsAdmin() { return !!(S.user && S.user.uid === ADMIN); }
 function galDoc(k, w) { return k + "_" + String(w).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 120); }
@@ -2387,20 +2391,30 @@ function galLazy(host, k, w) {
     io.observe(host);
   } catch (e) { try { galPaint(host, k, w) } catch (e2) {} }
 }
-async function galPaint(host, k, w) {
+async function galPaint(host, k, w, force) {
   if (!GAL_ON) return;
   if (!host) return;
   const grid = $("[data-galg]", host), note = $("[data-galnote]", host), cnt = $("[data-galn]", host);
   let list = [];
-  try {
-    const { collection, query, where, limit, getDocs } = await fb();
-    const snap = await getDocs(query(collection(S.db, "works", galDoc(k, w), "photos"), where("st", "==", "ok"), limit(80)));
-    snap.forEach(d => {
-      const x = d.data();
-      GALMAP[d.id] = x.img;
-      list.push({ id: d.id, img: x.img, ts: x.ts });
-    });
-  } catch (e) {}
+  const gkey = galDoc(k, w);
+  const hit = GALCACHE[gkey];
+  if (!force && hit && Date.now() - hit.t < GAL_TTL) {
+    list = hit.list.map(x => Object.assign({}, x));
+    list.forEach(x => { GALMAP[x.id] = x.img; });
+  } else {
+    let ok = false;
+    try {
+      const { collection, query, where, limit, getDocs } = await fb();
+      const snap = await getDocs(query(collection(S.db, "works", gkey, "photos"), where("st", "==", "ok"), limit(80)));
+      snap.forEach(d => {
+        const x = d.data();
+        GALMAP[d.id] = x.img;
+        list.push({ id: d.id, img: x.img, ts: x.ts });
+      });
+      ok = true;
+    } catch (e) {}
+    if (ok) GALCACHE[gkey] = { t: Date.now(), list: list.map(x => Object.assign({}, x)) };
+  }
   list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
   const ids = {};
   list.forEach(x => { ids[x.id] = 1; });
@@ -2501,7 +2515,7 @@ async function galUpload(host, k, w, file) {
     ]);
     galMineAdd({ id: ref.id, k: k, w: String(w), img: data, ts: Date.now() });
     say("اترفعت. هتظهر للناس أول ما تتعتمد.");
-    await galPaint(host, k, w);
+    await galPaint(host, k, w, true);
   } catch (e) {
     const m = fsErrMsg(e, "مقدرناش نرفع الصورة، جرّب تاني");
     say(m);
@@ -2515,7 +2529,7 @@ async function galDel(host, k, w, id) {
     const { doc, deleteDoc } = await fb();
     await deleteDoc(doc(S.db, "queue", id));
   } catch (e) {}
-  await galPaint(host, k, w);
+  await galPaint(host, k, w, true);
 }
 
 /* المالك بس: حذف صورة معتمدة من صفحة العمل */
@@ -2525,7 +2539,7 @@ async function galDelOk(host, k, w, id) {
     const { doc, deleteDoc } = await fb();
     await deleteDoc(doc(S.db, "works", galDoc(k, w), "photos", id));
   } catch (e) { toast("ماحصلش، جرّب تاني"); return; }
-  await galPaint(host, k, w);
+  await galPaint(host, k, w, true);
 }
 
 /* ------------------------------------------------------- قائمة الاعتماد */
