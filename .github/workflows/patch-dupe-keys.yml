@@ -1,0 +1,48 @@
+name: patch-dupe-keys
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: patch-dupe-keys
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Drop the stale old-library copies once the merge is complete
+        run: |
+          cat > /tmp/patch.py <<'PY'
+          import json
+          pair = [
+           "czOldMerge();",
+           "czOldMerge();\n/* تنظيف النسخ المكررة (٢٧ ديسمبر): بعد ما الدمج يخلص، egy_my بيفضل نسخة كاملة من المكتبة\n   القديمة على الجهاز، و cz_mig2 خريطة أختام بتكبر مع كل عمل مدموج — الاتنين بياكلوا من نفس\n   حصة localStorage اللي بتخلص. بنمسحهم بس لما نتأكد إن كل عمل فيهم بقى موجود في cz_user_v1،\n   ولو أي عمل ناقص منمسحش حاجة. egy_my_backup بيفضل زي ما هو: ده الطريق اليدوي الوحيد\n   للرجوع (czRestoreOld). الاستعادة من نص خارجي (inline_18) بتعيد بناء egy_my بنفسها. */\nwindow.czDropOldCopies=function(){\n  try{\n    if(localStorage.getItem('cz_oldmerge_done')!=='1') return false;\n    var raw=localStorage.getItem('egy_my');\n    if(raw){\n      var old={}; try{ old=JSON.parse(raw)||{} }catch(e){ return false }\n      var miss=0, id, c, r=old.r||{}, w=old.w||{};\n      for(id in r){ if(!r.hasOwnProperty(id)) continue; c=UST[id];\n        if(!c||(!c.r&&!c.l&&!c.w&&!c.h&&!c.ls&&!c.c)) miss++; }\n      for(id in w){ if(!w.hasOwnProperty(id)) continue; c=UST[id];\n        if(!c||(!c.r&&!c.l&&!c.w&&!c.h&&!c.ls&&!c.c)) miss++; }\n      if(miss) return false;\n    }\n    localStorage.removeItem('egy_my');\n    localStorage.removeItem('cz_mig2');\n    return true;\n  }catch(e){ return false }\n};\ntry{ czDropOldCopies() }catch(e){}"
+          ]
+          p = 'js/inline_06.js'
+          s = open(p, encoding='utf-8').read()
+          o, n = pair
+          if s.count(o) != 1:
+              print('anchor count', s.count(o)); raise SystemExit(1)
+          if 'czDropOldCopies' in s:
+              print('already patched'); raise SystemExit(0)
+          s = s.replace(o, n, 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched, drop calls:', s.count('czDropOldCopies'))
+
+          PY
+          python3 /tmp/patch.py
+          node --check js/inline_06.js && echo "syntax ok"
+
+      - name: Commit
+        run: |
+          git config user.name  "Egyseries"
+          git config user.email "egyseries-app@users.noreply.github.com"
+          git add js/inline_06.js
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "lib: drop egy_my and cz_mig2 once the merge is verified; keep egy_my_backup"
+          git push
