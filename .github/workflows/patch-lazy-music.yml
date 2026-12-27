@@ -1,0 +1,55 @@
+name: patch-lazy-music
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: patch-lazy-music
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load music only on screens that use it
+        run: |
+          cat > /tmp/patch.py <<'PY'
+          import json
+          pairs = [
+           [
+            "js/inline_15.js",
+            "  function musicLater(){ if(ML.done||ML.busy||ML.timer) return; ML.timer=setTimeout(function(){ ML.timer=0; loadMusic() }, 3500) }",
+            "  /* RULE (٢٧ ديسمبر): songs.json + albums_v10.json مع بعض ٣٦ ميجا. كانوا بيتنزّلوا بعد ٣.٥ ثانية\n     من فتح الصفحة لأي حد، حتى اللي داخل يشوف فيلم بس. بقوا بيتنزّلوا بس على شاشة بتستخدمهم\n     (المطربين، صفحة مطرب، ألبوم، أو البحث) — والتاب نفسه بينده czLoadMusic مباشرة. */\n  function musicLater(){\n    if(ML.done||ML.busy||ML.timer) return;\n    var v=''; try{ v=document.body.getAttribute('data-view')||'' }catch(e){}\n    if(v!=='singers'&&v!=='singer'&&v!=='album'&&v!=='gsearch') return;\n    ML.timer=setTimeout(function(){ ML.timer=0; loadMusic() }, 600)\n  }"
+           ],
+           [
+            "js/inline_06.js",
+            "if(v==='art'){ try{ arList() }catch(e){} } if(v==='account')",
+            "if(v==='art'){ try{ arList() }catch(e){} } if(v==='singers'){ try{ if(window.czLoadMusic) czLoadMusic(); else setTimeout(function(){ try{ if(window.czLoadMusic) czLoadMusic() }catch(e2){} },800) }catch(e){} } if(v==='account')"
+           ]
+          ]
+          for p, o, n in pairs:
+              s = open(p, encoding='utf-8').read()
+              if n in s:
+                  print('already', p); continue
+              if o not in s:
+                  print('MISS', p); raise SystemExit(1)
+              s = s.replace(o, n, 1)
+              open(p, 'w', encoding='utf-8').write(s)
+              print('patched', p)
+
+          PY
+          python3 /tmp/patch.py
+          node --check js/inline_15.js && node --check js/inline_06.js && echo "syntax ok"
+
+      - name: Commit
+        run: |
+          git config user.name  "Egyseries"
+          git config user.email "egyseries-app@users.noreply.github.com"
+          git add js/inline_15.js js/inline_06.js
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "perf: load songs and albums only on the screens that use them"
+          git push
