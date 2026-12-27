@@ -12,11 +12,11 @@
    ٤) الصور اللي بتفشل أوفلاين بترجع فشل عادي، والتطبيق بيرسم كارت العنوان
       المصمم بدالها (أحسن من صورة مكسورة).
    ------------------------------------------------------------------ */
-var VER='cz2-202612271613';
+var VER='cz2-202612271726';
 var SHELL='cz2-shell-'+VER, ASSET='cz2-asset-'+VER;
 var SHELL_FILES=['./','./index.html','./offline.html','./manifest.json',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',
-  './cz-cache.js','./list-store.js?v=2','./social.js','./profile-public.js','./singer_filters.js','./numerals.js','./i18n.js'];
+  './cz-cache.js','./list-store.js?v=2','./fav-sync.js','./social.js','./profile-public.js','./singer_filters.js','./numerals.js','./i18n.js'];
 var ASSET_MAX_ENTRIES=700;
 var ASSET_MAX_BYTES=60*1024*1024;
 var SHELL_MAX_AGE=7*24*3600*1000;
@@ -86,7 +86,7 @@ self.addEventListener('fetch',function(e){
     e.respondWith((async function(){
       var c=await caches.open(SHELL);
       var m=await c.match('./index.html')||await c.match('./');
-      /* RULE (قرار عبدالله): الكاش بيتعرض فورًا، والتحديث بينزل في الخلفية لو الكاش عمره
+      /* RULE (قرار المالك): الكاش بيتعرض فورًا، والتحديث بينزل في الخلفية لو الكاش عمره
          أكبر من ١٠ دقايق. ولو النسخة الجديدة مختلفة فعلاً (ETag) بنقول للصفحة، عشان لينك
          عميق (مطرب/عمل/فنان) يتفتح من الهاش بدل ما يقعد على الرئيسية بنسخة قديمة. */
       /* RULE: stale-while-revalidate — الكاش بيتعرض فورًا، والتحديث بينزل في الخلفية،
