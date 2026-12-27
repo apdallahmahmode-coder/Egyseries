@@ -1,0 +1,366 @@
+{
+ "f1000047": {
+  "codes": [
+   "IR",
+   "LB"
+  ],
+  "qids": [
+   "Q794",
+   "Q822"
+  ],
+  "src": "elcinema"
+ },
+ "f1000253": {
+  "codes": [
+   "LB"
+  ],
+  "qids": [
+   "Q822"
+  ],
+  "src": "elcinema"
+ },
+ "f1000278": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1000289": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1000295": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1000648": {
+  "codes": [
+   "MA"
+  ],
+  "qids": [
+   "Q1028"
+  ],
+  "src": "elcinema"
+ },
+ "f1000656": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1000668": {
+  "codes": [
+   "LB"
+  ],
+  "qids": [
+   "Q822"
+  ],
+  "src": "elcinema"
+ },
+ "f1000671": {
+  "codes": [
+   "DZ"
+  ],
+  "qids": [
+   "Q262"
+  ],
+  "src": "elcinema"
+ },
+ "f1000715": {
+  "codes": [
+   "MA"
+  ],
+  "qids": [
+   "Q1028"
+  ],
+  "src": "elcinema"
+ },
+ "f1000843": {
+  "codes": [
+   "EG"
+  ],
+  "qids": [
+   "Q79"
+  ],
+  "src": "elcinema"
+ },
+ "f1000861": {
+  "codes": [
+   "DZ"
+  ],
+  "qids": [
+   "Q262"
+  ],
+  "src": "elcinema"
+ },
+ "f1000886": {
+  "codes": [
+   "TN"
+  ],
+  "qids": [
+   "Q948"
+  ],
+  "src": "elcinema"
+ },
+ "f1000910": {
+  "codes": [
+   "DZ"
+  ],
+  "qids": [
+   "Q262"
+  ],
+  "src": "elcinema"
+ },
+ "f1000939": {
+  "codes": [
+   "SY"
+  ],
+  "qids": [
+   "Q858"
+  ],
+  "src": "elcinema"
+ },
+ "f1000981": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1001042": {
+  "codes": [
+   "EG"
+  ],
+  "qids": [
+   "Q79"
+  ],
+  "src": "elcinema"
+ },
+ "f1001134": {
+  "codes": [
+   "TN"
+  ],
+  "qids": [
+   "Q948"
+  ],
+  "src": "elcinema"
+ },
+ "f1001136": {
+  "codes": [
+   "DZ"
+  ],
+  "qids": [
+   "Q262"
+  ],
+  "src": "elcinema"
+ },
+ "f1001145": {
+  "codes": [
+   "SY"
+  ],
+  "qids": [
+   "Q858"
+  ],
+  "src": "elcinema"
+ },
+ "f1001299": {
+  "codes": [
+   "TN"
+  ],
+  "qids": [
+   "Q948"
+  ],
+  "src": "elcinema"
+ },
+ "f1001326": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1001336": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1001352": {
+  "codes": [
+   "PS"
+  ],
+  "qids": [
+   "Q219060"
+  ],
+  "src": "elcinema"
+ },
+ "f1001410": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1001435": {
+  "codes": [
+   "SY"
+  ],
+  "qids": [
+   "Q858"
+  ],
+  "src": "elcinema"
+ },
+ "f1001512": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1001523": {
+  "codes": [
+   "EG"
+  ],
+  "qids": [
+   "Q79"
+  ],
+  "src": "elcinema"
+ },
+ "f1001533": {
+  "codes": [
+   "LB"
+  ],
+  "qids": [
+   "Q822"
+  ],
+  "src": "elcinema"
+ },
+ "f1001569": {
+  "codes": [
+   "LB"
+  ],
+  "qids": [
+   "Q822"
+  ],
+  "src": "elcinema"
+ },
+ "f1001747": {
+  "codes": [
+   "LB"
+  ],
+  "qids": [
+   "Q822"
+  ],
+  "src": "elcinema"
+ },
+ "f1001859": {
+  "codes": [
+   "LB"
+  ],
+  "qids": [
+   "Q822"
+  ],
+  "src": "elcinema"
+ },
+ "f1001944": {
+  "codes": [
+   "LB"
+  ],
+  "qids": [
+   "Q822"
+  ],
+  "src": "elcinema"
+ },
+ "f1001956": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1001966": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1002051": {
+  "codes": [
+   "LB"
+  ],
+  "qids": [
+   "Q822"
+  ],
+  "src": "elcinema"
+ },
+ "f1002105": {
+  "codes": [
+   "EG"
+  ],
+  "qids": [
+   "Q79"
+  ],
+  "src": "elcinema"
+ },
+ "f1002222": {
+  "codes": [
+   "SY"
+  ],
+  "qids": [
+   "Q858"
+  ],
+  "src": "elcinema"
+ },
+ "f1002326": {
+  "codes": [
+   "IQ"
+  ],
+  "qids": [
+   "Q796"
+  ],
+  "src": "elcinema"
+ },
+ "f1002357": {
+  "codes": [
+   "PS",
+   "SY"
+  ],
+  "qids": [
+   "Q219060",
+   "Q858"
+  ],
+  "src": "elcinema"
+ }
+}
