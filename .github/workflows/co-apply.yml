@@ -1,0 +1,83 @@
+name: co-apply
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'bump BUILD and VER (yes/no)'
+        required: true
+        default: 'yes'
+
+permissions:
+  contents: write
+
+concurrency: co-apply
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: write countries.json for egyptian works
+        run: |
+          cat > /tmp/apply.py <<'PY'
+          import json
+
+          audit = json.load(open('data/country_fix.json', encoding='utf-8'))
+          c = json.load(open('countries.json', encoding='utf-8'))
+          names = c['n']
+          m = c['m']
+          eg = names.index('مصر')
+
+          added = 0
+          for i, v in audit.items():
+              if 'EG' not in (v.get('codes') or []):
+                  continue
+              cur = m.get(i) or []
+              if eg in cur:
+                  continue
+              m[i] = cur + [eg]
+              added += 1
+          print('audit entries', len(audit))
+          print('countries.json entries added', added)
+          c['n'] = names
+          c['m'] = m
+          with open('countries.json', 'w', encoding='utf-8') as f:
+              json.dump(c, f, ensure_ascii=False, separators=(',', ':'))
+          PY
+          python3 /tmp/apply.py
+
+      - name: bump build and version
+        if: ${{ inputs.bump == 'yes' }}
+        run: |
+          cat > /tmp/bump.py <<'PY'
+          import datetime, re
+
+          now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
+          stamp = now.strftime('%Y-%m-%d-%H%M')
+          ver = 'cz2-' + now.strftime('%Y%m%d%H%M')
+
+          p = 'js/inline_01.js'
+          s = open(p, encoding='utf-8').read()
+          s2 = re.sub(r"BUILD='[^']*'", "BUILD='%s'" % stamp, s, count=1)
+          open(p, 'w', encoding='utf-8').write(s2)
+          print(p, 'BUILD', stamp, 'changed', s2 != s)
+
+          p = 'sw.js'
+          s = open(p, encoding='utf-8').read()
+          s2 = re.sub(r"VER='cz2-[^']*'", "VER='%s'" % ver, s, count=1)
+          open(p, 'w', encoding='utf-8').write(s2)
+          print(p, 'VER', ver, 'changed', s2 != s)
+          PY
+          python3 /tmp/bump.py
+
+      - name: commit
+        run: |
+          git config user.name "cinemazika-bot"
+          git config user.email "cinemazika-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes to commit"; exit 0; fi
+          git commit -m "data: بلد الإنتاج في countries.json + رفع البيلد"
+          git push
