@@ -1539,6 +1539,31 @@ var PMG={}, PCWL=0, PCWQ=[], PCWD={};
    gains the credit role, so nobody sees the same work twice. */
 function pcload(cb){ if(window.PCW){cb&&cb();return} if(cb) PCWQ.push(cb); if(PCWL){return} PCWL=1;
   fetch('pcrew.json?v='+BUILD).then(function(r){return r.json()}).then(function(j){ window.PCW=j||{} }).catch(function(){ window.PCW={} }).then(function(){ var q=PCWQ; PCWQ=[]; for(var qi=0;qi<q.length;qi++){ try{ q[qi]() }catch(e){} } }) }
+/* ترتيب أعمال الفنان: الاختيار بيتحفظ على الجهاز، والمقارنة في artist_sort.js.
+   الافتراضي «الأحدث» بيطلع نفس الترتيب القديم بالظبط. */
+var ASORT_KEY='cz_asort', ASFOCUS=0;
+var ASORT_LBL={new:'الأحدث',old:'الأقدم',rating_desc:'الأعلى تقييماً',rating_asc:'الأقل تقييماً',pop_desc:'الأكثر شهرة',pop_asc:'الأقل شهرة'};
+function asortNorm(m){ return window.CZArtistSort?CZArtistSort.norm(m):'new' }
+function asortGet(){ var m='new'; try{ m=localStorage.getItem(ASORT_KEY)||'new' }catch(e){} return asortNorm(m) }
+function asortSet(m){ try{ localStorage.setItem(ASORT_KEY,m) }catch(e){} }
+function asortBar(m){
+  var MD=['new','old','rating_desc','rating_asc','pop_desc','pop_asc'], o='';
+  for(var i=0;i<MD.length;i++) o+='<option value="'+MD[i]+'"'+(MD[i]===m?' selected':'')+'>'+ASORT_LBL[MD[i]]+'</option>';
+  return '<div class="gfil asortbar"><label for="asortSel">ترتيب الأعمال</label><select id="asortSel">'+o+'</select></div>';
+}
+function asortApply(list,m){
+  if(window.CZArtistSort) return CZArtistSort.sortWorks(list,m);
+  return (list||[]).slice().sort(function(a,b){ return (parseInt(b.y,10)||0)-(parseInt(a.y,10)||0) || String(a.t).localeCompare(String(b.t),'ar') });
+}
+/* التقييم والشعبية من ratings_2020_2026.json: rt = تقييم elcinema، pv = عدد المقيّمين. الصفر = مفيش قيمة */
+function asortRate(w){ var d=RATE[w.i]; if(d&&d.r>0&&d.v>0){ w.rt=d.r; w.pv=d.v } else { w.rt=0; w.pv=0 } }
+document.addEventListener('change',function(ev){
+  var t=ev.target; if(!t||t.id!=='asortSel') return;
+  var m=asortNorm(t.value); asortSet(m);
+  var hp=document.getElementById('personView'), k=hp&&hp.getAttribute('data-akey');
+  if(k){ ASFOCUS=1; try{ pdraw(k) }catch(e){} }
+},false);
+
 function pdraw(key){
   /* الكتالوج بالفهرس بالعنوان — محتاجينه بدري عشان مطابقة الفيلموغرافيا بالبوستر */
   if(!CATBY){ CATBY={}; try{ var _cf0=(FD.film||[]).concat(FD.series||[]);
@@ -1717,12 +1742,13 @@ function pdraw(key){
       if(dy && r.y && r.y>dy+2){ ambL++; continue }   /* wrong-person guard: work dated >2y after death */
       if(by && r.y && r.y<by-15) ambE++;
     }
-    visN++; shown++;
+    visN++; shown++; asortRate(r);
     if(r.role) cw.push(r); else if(r.m==='cinema') cin.push(r); else if(r.m==='tv') tv.push(r); else if(r.m==='theatre') th.push(r) }
   /* RULE (المالك, 19 Dec): الفيلموغرافيا ترتيب زمني تنازلي — الأحدث الأول، وبدون ما
      البوسترات تتقدّم على غيرها. كل مجموعة بتترتب لوحدها بنفس المقارنة. */
-  function abyYear(a,b){ var ay=parseInt(a.y,10)||0, by=parseInt(b.y,10)||0; return by-ay || String(a.t).localeCompare(String(b.t),'ar') }
-  cin.sort(abyYear); tv.sort(abyYear); th.sort(abyYear); cw.sort(abyYear);
+  var ASM=asortGet();
+  if(ASM!=='new' && !RATEDONE){ try{ rateLoad(function(){ var hp=document.getElementById('personView'); if(hp&&hp.getAttribute('data-akey')===String(key)&&document.body.getAttribute('data-view')==='person') pdraw(key) }) }catch(e){} }
+  cin=asortApply(cin,ASM); tv=asortApply(tv,ASM); th=asortApply(th,ASM); cw=asortApply(cw,ASM);
   var sg=psinger(key);
   var ambMix=(ambE>0 && ambE*2>=visN && (ambE>=3 || ambE===visN)), amb=(ambE>0||ambL>0);
   var face=ambMix?('<div class="apfig"><div class="apic ph"><span>'+esc((e.n||'?').charAt(0))+'</span></div></div>'):apic(key,e);
@@ -1735,6 +1761,7 @@ function pdraw(key){
     +(sg&&sg.albums?'<div class="pgoto" data-psing="'+esc(sg.id)+'">'+(afem(x)?'صفحة المطربة':'صفحة المطرب')+' ←</div>':'')+'</div></div>';
   if(bio && !ambMix) h+='<div class="abio">'+esc(bio)+'</div>';
   h+=awsec(key,(x&&x.qid)||null);
+  if(shown>1) h+=asortBar(ASM);
   if(cin.length) h+='<div class="agrp"><div class="agh"><h2>سينما</h2><span class="agc">'+cin.length+'</span></div>'+arows(cin)+'</div>';
   if(tv.length) h+='<div class="agrp"><div class="agh"><h2>تلفزيون</h2><span class="agc">'+tv.length+'</span></div>'+arows(tv)+'</div>';
   /* RULE: the theatre group is hidden until the catalogue actually carries plays.
@@ -1766,7 +1793,6 @@ function pdraw(key){
     if(/علاقات عامة/.test(r)) return 'علاقات عامة';
     return 'أعمال أخرى';
   }
-  cw.sort(abyYear);
   if(cw.length){
     var AORDER=['إخراج','إنتاج','تأليف','تمثيل','تصوير','مونتاج','موسيقى','صوت','ديكور','كاستينج','ماكياج','معمل','توزيع','ملابس','جرافيكس','فوتوغرافيا','دوبلاج','مجازفة','علاقات عامة','أعمال أخرى'], AG={};
     for(var _gi=0;_gi<cw.length;_gi++){ var _gr=arole(cw[_gi].role); (AG[_gr]=AG[_gr]||[]).push(cw[_gi]) }
@@ -1784,7 +1810,9 @@ function pdraw(key){
     }
     if(_albh) h+='<div class="agrp"><div class="agh"><h2>أغاني وألبومات</h2><span class="agc">'+sg.albums.length+' ألبوم'+((sg.n)?(' · '+sg.n+' أغنية'):'')+'</span></div>'+_albh+'</div>';
   }
+  host.setAttribute('data-akey',String(key));
   host.innerHTML=h;
+  if(ASFOCUS){ ASFOCUS=0; try{ var _se=document.getElementById('asortSel'); if(_se) _se.focus() }catch(e){} }
 }
 /* RULE (مراجعة): رابط الفنان بقى بالـid اللاتيني بدل الاسم العربي المرمّز.
    الخريطة (artist_ids.json) بتتحمّل مرة واحدة، ولو لسه ماجتش بنكتب الاسم زي الأول. */
