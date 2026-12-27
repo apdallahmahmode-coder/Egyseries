@@ -3,15 +3,16 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function uid() { return request.auth.uid; }
-    /* المالك = نفس الحساب بالإيميل الشخصي + الـuid معًا (قرار عبدالله ١٨ ديسمبر). */
-    function isOwner() {
-      return signedIn()
-        && request.auth.token.email == 'apdallah132004@gmail.com'
-        && uid() == 'mJXpoeeRRBeNkTW6Q3DX4Npfl833';
-    }
+    /* المالك: الـuid بتاع حساب المالك بس. ماعادش فيه إيميل شخصي في الملف (الإيميل كان بيتقارن
+       كمان، وده شال منه). الـuid مش سر، بس ده مش بيفتح حاجة لوحده: لازم الحساب نفسه يكون
+       داخل بالـuid ده. لو المالك غيّر الحساب، غيّر القيمة دي في مكان واحد بس وانشر الـrules.
+       شرح الخطوات في HANDOVER.md (قسم «المالك»). */
+    function ownerUid() { return 'mJXpoeeRRBeNkTW6Q3DX4Npfl833'; }
+    function isOwner() { return signedIn() && uid() == ownerUid(); }
     function onlyChanged(keys) {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
     }
+    function strOk(v, max) { return v is string && v.size() <= max; }
     function profileOk() {
       let d = request.resource.data;
       return d.keys().hasOnly(['nick', 'av', 'photo', 'favs', 't'])
@@ -23,6 +24,55 @@ service cloud.firestore {
         && (!('series' in d.favs) || (d.favs.series is string && d.favs.series.size() <= 17000))
         && (!('song' in d.favs) || (d.favs.song is string && d.favs.song.size() <= 17000))
         && 't' in d;
+    }
+    /* مراجعة فيلم/مسلسل: uid صاحبها + تقييم من ١ لـ٥ + نص محدود */
+    function reviewOk() {
+      let d = request.resource.data;
+      return d.uid == uid()
+        && strOk(d.workId, 200)
+        && (!('kind' in d) || strOk(d.kind, 20))
+        && (!('name' in d) || strOk(d.name, 60))
+        && (!('s' in d) || (d.s is number && d.s >= 1 && d.s <= 5))
+        && (!('t' in d) || strOk(d.t, 2000))
+        && (d.ts is number);
+    }
+    /* بوست في المجتمع: بيتكتب بـlk=0 و cm=0، والنص والصور محدودين */
+    function postOk() {
+      let d = request.resource.data;
+      return d.uid == uid()
+        && d.keys().hasOnly(['uid', 'nm', 'av', 'text', 'imgs', 'ts', 'lk', 'cm'])
+        && strOk(d.nm, 60)
+        && (d.av == null || (d.av is string && d.av.size() <= 40000))
+        && strOk(d.text, 2000)
+        && (!('imgs' in d) || (d.imgs is list && d.imgs.size() <= 4))
+        && d.ts is number
+        && d.lk == 0 && d.cm == 0;
+    }
+    /* تعليق على بوست: نص من ١ لـ١٠٠٠ حرف بس */
+    function commentOk() {
+      let d = request.resource.data;
+      return d.uid == uid()
+        && d.keys().hasOnly(['uid', 'nm', 'text', 'ts'])
+        && strOk(d.nm, 60)
+        && d.text is string && d.text.size() >= 1 && d.text.size() <= 1000
+        && d.ts is number;
+    }
+    /* بلاغ: بيتقدّم من أي حساب، والمالك بس يقراه ويغيّر حالته */
+    /* شكلين: بلاغ المجتمع (ts رقم) وبلاغ الغلط في الصفحة (timestamp من السيرفر + targetUid/reviewId) */
+    function reportOk() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['type', 'workId', 'title', 'year', 'text', 'uid', 'ts', 'timestamp', 'targetUid', 'reviewId', 'status'])
+        && (!('type' in d) || strOk(d.type, 40))
+        && (!('workId' in d) || strOk(d.workId, 200))
+        && (!('title' in d) || strOk(d.title, 200))
+        && (!('year' in d) || strOk(d.year, 10))
+        && (!('text' in d) || strOk(d.text, 600))
+        && (!('targetUid' in d) || strOk(d.targetUid, 200))
+        && (!('reviewId' in d) || strOk(d.reviewId, 200))
+        && (!('status' in d) || strOk(d.status, 20))
+        && (d.uid == null || d.uid == uid())
+        && (!('ts' in d) || d.ts is number)
+        && (!('timestamp' in d) || d.timestamp is timestamp);
     }
     match /profiles/{userId} {
       allow read: if true;
@@ -44,23 +94,28 @@ service cloud.firestore {
     }
     match /reviews/{rid} {
       allow read: if true;
-      allow create: if signedIn() && request.resource.data.uid == uid();
-      allow update: if signedIn() && resource.data.uid == uid() && request.resource.data.uid == uid();
+      allow create: if signedIn() && reviewOk();
+      allow update: if signedIn() && resource.data.uid == uid() && reviewOk();
       allow delete: if signedIn() && (resource.data.uid == uid() || isOwner());
     }
     match /reports/{rid} {
-      allow create: if signedIn();
+      allow create: if signedIn() && reportOk();
       allow read: if isOwner();
+      allow update: if isOwner();
       allow delete: if signedIn() && (isOwner() || resource.data.uid == uid());
     }
     match /rlikes/{lid} {
       allow read: if true;
-      allow create: if signedIn() && request.resource.data.uid == uid();
+      allow create: if signedIn()
+        && request.resource.data.uid == uid()
+        && request.resource.data.keys().hasOnly(['rid', 'uid', 'ts'])
+        && request.resource.data.rid is string;
       allow delete: if signedIn() && resource.data.uid == uid();
     }
     match /posts/{pid} {
       allow read: if true;
-      allow create: if signedIn() && request.resource.data.uid == uid();
+      allow create: if signedIn() && postOk();
+      /* التحديث الوحيد المسموح: عدّاد الإعجابات والتعليقات، بزيادة ١ أو نقص ١ بس */
       allow update: if signedIn() && onlyChanged(['lk','cm'])
         && (!('lk' in resource.data) || (request.resource.data.lk is int
              && request.resource.data.lk >= 0
@@ -71,7 +126,7 @@ service cloud.firestore {
       allow delete: if signedIn() && (resource.data.uid == uid() || isOwner());
       match /comments/{cid} {
         allow read: if true;
-        allow create: if signedIn() && request.resource.data.uid == uid();
+        allow create: if signedIn() && commentOk();
         allow delete: if signedIn() && (resource.data.uid == uid() || isOwner());
       }
     }
@@ -81,8 +136,7 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == uid();
     }
     /* overrides: مستند الإعدادات اللي inline_23 بيكتب فيه. القراءة عامة (كل الزوار بيقروا
-       الإعدادات)، والكتابة للمالك بس. قبل كده ماكانش فيه rule خالص فكان بيقع على
-       catch-all deny ويترفض بـ403. */
+       الإعدادات)، والكتابة للمالك بس. */
     match /overrides/{docId} {
       allow read: if true;
       allow write: if isOwner();
