@@ -110,6 +110,30 @@ window.czApplyRemote=function(map){
   return n;
 };
 czOldMerge();
+/* تنظيف النسخ المكررة (٢٧ ديسمبر): بعد ما الدمج يخلص، egy_my بيفضل نسخة كاملة من المكتبة
+   القديمة على الجهاز، و cz_mig2 خريطة أختام بتكبر مع كل عمل مدموج — الاتنين بياكلوا من نفس
+   حصة localStorage اللي بتخلص. بنمسحهم بس لما نتأكد إن كل عمل فيهم بقى موجود في cz_user_v1،
+   ولو أي عمل ناقص منمسحش حاجة. egy_my_backup بيفضل زي ما هو: ده الطريق اليدوي الوحيد
+   للرجوع (czRestoreOld). الاستعادة من نص خارجي (inline_18) بتعيد بناء egy_my بنفسها. */
+window.czDropOldCopies=function(){
+  try{
+    if(localStorage.getItem('cz_oldmerge_done')!=='1') return false;
+    var raw=localStorage.getItem('egy_my');
+    if(raw){
+      var old={}; try{ old=JSON.parse(raw)||{} }catch(e){ return false }
+      var miss=0, id, c, r=old.r||{}, w=old.w||{};
+      for(id in r){ if(!r.hasOwnProperty(id)) continue; c=UST[id];
+        if(!c||(!c.r&&!c.l&&!c.w&&!c.h&&!c.ls&&!c.c)) miss++; }
+      for(id in w){ if(!w.hasOwnProperty(id)) continue; c=UST[id];
+        if(!c||(!c.r&&!c.l&&!c.w&&!c.h&&!c.ls&&!c.c)) miss++; }
+      if(miss) return false;
+    }
+    localStorage.removeItem('egy_my');
+    localStorage.removeItem('cz_mig2');
+    return true;
+  }catch(e){ return false }
+};
+try{ czDropOldCopies() }catch(e){}
 /* fill the singers tile counts after the page is interactive, never before */
 /* RULE (مراجعة): كان فيه نداءات toast() من غير تعريف في نطاق الصفحة، فبتعمل ReferenceError
    وتاكل رسايل الفشل قبل ما تظهر. الغلاف ده بيوصلها لتنبيهات social.js. */
