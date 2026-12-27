@@ -2093,6 +2093,62 @@ function albumPaint(){
 window.__czErr=window.__czErr||[];
 function czErr(tag,e){ try{ window.__czErr.push({tag:tag,msg:String((e&&(e.message||e))||e).slice(0,200),t:Date.now()}) }catch(_){}
   try{ console.error('cz:'+tag,e) }catch(_){} }
+/* RULE (٢٧ ديسمبر): تقرير أعطال الحفظ من جهاز حقيقي — بيتبني لحظة الضغط، ومابيبعتش حاجة لوحده.
+   مفيش أي محتوى من المكتبة: أسماء المفاتيح وأحجامها بس. */
+function czDiagText(){
+  var L=[], i, k, n;
+  try{ L.push('build: '+((document.getElementById('czVerN')||{}).textContent||'?')) }catch(e){ L.push('build: ?') }
+  L.push('when: '+new Date().toISOString());
+  L.push('ua: '+navigator.userAgent);
+  try{
+    var pk='cz_diag_probe', pv='x'+Date.now();
+    localStorage.setItem(pk,pv);
+    var ok=localStorage.getItem(pk)===pv;
+    localStorage.removeItem(pk);
+    L.push('write_test: '+(ok?'ok':'MISMATCH'));
+  }catch(e){ L.push('write_test: FAIL '+String((e&&(e.name||e.code))||e)+' | '+String((e&&e.message)||'').slice(0,140)) }
+  try{
+    var tot=0, rows=[];
+    for(i=0;i<localStorage.length;i++){
+      k=localStorage.key(i); n=0;
+      try{ n=(localStorage.getItem(k)||'').length }catch(e){ n=-1 }
+      tot+=n; rows.push(k+'='+n);
+    }
+    L.push('localStorage_chars_total: '+tot);
+    L.push('localStorage_keys: '+rows.join(' | '));
+  }catch(e){ L.push('localStorage_read: FAIL '+String((e&&(e.name||e.code))||e)+' | '+String((e&&e.message)||'').slice(0,140)) }
+  var all=window.__czErr||[], er=all.slice(-20);
+  L.push('errors: showing '+er.length+' of '+all.length);
+  for(i=0;i<er.length;i++){
+    var x=er[i]||{};
+    L.push(' - ['+(x.tag||'?')+'] '+String(x.msg||'')+' @'+(x.t?new Date(x.t).toISOString():'?'));
+  }
+  return L.join('\n');
+}
+function czDiagWire(){
+  var b=document.getElementById('czDiagBtn'), box=document.getElementById('czDiagBox'),
+      tx=document.getElementById('czDiagTxt'), cp=document.getElementById('czDiagCopy'),
+      ms=document.getElementById('czDiagMsg');
+  if(!b||!box||!tx) return;
+  b.addEventListener('click',function(){
+    if(box.style.display==='none'){
+      try{ tx.value=czDiagText() }catch(e){ tx.value='ERR '+String((e&&e.message)||e) }
+      box.style.display='block';
+      if(ms) ms.textContent='';
+    } else { box.style.display='none' }
+  });
+  if(cp) cp.addEventListener('click',function(){
+    try{ tx.focus(); tx.select(); tx.setSelectionRange(0,tx.value.length) }catch(e){}
+    var done=false;
+    try{ done=document.execCommand('copy') }catch(e){}
+    if(!done && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(tx.value).then(function(){ if(ms) ms.textContent='اتنسخ' },function(){ if(ms) ms.textContent='اختار النص وانسخه' });
+      return;
+    }
+    if(ms) ms.textContent=done?'اتنسخ':'اختار النص وانسخه';
+  });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',czDiagWire); else czDiagWire();
 function czShowView(v){
   var n=0;
   (function run(){
