@@ -110,6 +110,30 @@ window.czApplyRemote=function(map){
   return n;
 };
 czOldMerge();
+/* تنظيف النسخ المكررة (٢٧ ديسمبر): بعد ما الدمج يخلص، egy_my بيفضل نسخة كاملة من المكتبة
+   القديمة على الجهاز، و cz_mig2 خريطة أختام بتكبر مع كل عمل مدموج — الاتنين بياكلوا من نفس
+   حصة localStorage اللي بتخلص. بنمسحهم بس لما نتأكد إن كل عمل فيهم بقى موجود في cz_user_v1،
+   ولو أي عمل ناقص منمسحش حاجة. egy_my_backup بيفضل زي ما هو: ده الطريق اليدوي الوحيد
+   للرجوع (czRestoreOld). الاستعادة من نص خارجي (inline_18) بتعيد بناء egy_my بنفسها. */
+window.czDropOldCopies=function(){
+  try{
+    if(localStorage.getItem('cz_oldmerge_done')!=='1') return false;
+    var raw=localStorage.getItem('egy_my');
+    if(raw){
+      var old={}; try{ old=JSON.parse(raw)||{} }catch(e){ return false }
+      var miss=0, id, c, r=old.r||{}, w=old.w||{};
+      for(id in r){ if(!r.hasOwnProperty(id)) continue; c=UST[id];
+        if(!c||(!c.r&&!c.l&&!c.w&&!c.h&&!c.ls&&!c.c)) miss++; }
+      for(id in w){ if(!w.hasOwnProperty(id)) continue; c=UST[id];
+        if(!c||(!c.r&&!c.l&&!c.w&&!c.h&&!c.ls&&!c.c)) miss++; }
+      if(miss) return false;
+    }
+    localStorage.removeItem('egy_my');
+    localStorage.removeItem('cz_mig2');
+    return true;
+  }catch(e){ return false }
+};
+try{ czDropOldCopies() }catch(e){}
 /* fill the singers tile counts after the page is interactive, never before */
 /* RULE (مراجعة): كان فيه نداءات toast() من غير تعريف في نطاق الصفحة، فبتعمل ReferenceError
    وتاكل رسايل الفشل قبل ما تظهر. الغلاف ده بيوصلها لتنبيهات social.js. */
@@ -605,7 +629,7 @@ else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'&&v!=='trk'){ if(cur.v!=
           g2.innerHTML='<div class="lempty"><b>مش قادر يحمّل الأعمال دلوقتي</b>جرّب تحديث الصفحة.</div>';
       }catch(e){} },7000);
     }catch(e){} },700) }
-try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ trnLoad() }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
+try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='singers'){ try{ if(window.czLoadMusic) czLoadMusic(); else setTimeout(function(){ try{ if(window.czLoadMusic) czLoadMusic() }catch(e2){} },800) }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ trnLoad() }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
 document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('click',function(){
   var t=n.getAttribute('data-tab'); if(t==='search'){ go('gsearch'); try{ if(window.czLoadMusic) czLoadMusic() }catch(e){} setTimeout(function(){var g=document.getElementById('gq'); if(g)g.focus()},60); return } if(t==='singers'){ try{ if(window.czLoadMusic) czLoadMusic() }catch(e){} } go(t) }) });
 document.querySelectorAll('[data-go]').forEach(function(e){ e.addEventListener('click',function(){ go(e.getAttribute('data-go')) }) });
@@ -2069,6 +2093,62 @@ function albumPaint(){
 window.__czErr=window.__czErr||[];
 function czErr(tag,e){ try{ window.__czErr.push({tag:tag,msg:String((e&&(e.message||e))||e).slice(0,200),t:Date.now()}) }catch(_){}
   try{ console.error('cz:'+tag,e) }catch(_){} }
+/* RULE (٢٧ ديسمبر): تقرير أعطال الحفظ من جهاز حقيقي — بيتبني لحظة الضغط، ومابيبعتش حاجة لوحده.
+   مفيش أي محتوى من المكتبة: أسماء المفاتيح وأحجامها بس. */
+function czDiagText(){
+  var L=[], i, k, n;
+  try{ L.push('build: '+((document.getElementById('czVerN')||{}).textContent||'?')) }catch(e){ L.push('build: ?') }
+  L.push('when: '+new Date().toISOString());
+  L.push('ua: '+navigator.userAgent);
+  try{
+    var pk='cz_diag_probe', pv='x'+Date.now();
+    localStorage.setItem(pk,pv);
+    var ok=localStorage.getItem(pk)===pv;
+    localStorage.removeItem(pk);
+    L.push('write_test: '+(ok?'ok':'MISMATCH'));
+  }catch(e){ L.push('write_test: FAIL '+String((e&&(e.name||e.code))||e)+' | '+String((e&&e.message)||'').slice(0,140)) }
+  try{
+    var tot=0, rows=[];
+    for(i=0;i<localStorage.length;i++){
+      k=localStorage.key(i); n=0;
+      try{ n=(localStorage.getItem(k)||'').length }catch(e){ n=-1 }
+      tot+=n; rows.push(k+'='+n);
+    }
+    L.push('localStorage_chars_total: '+tot);
+    L.push('localStorage_keys: '+rows.join(' | '));
+  }catch(e){ L.push('localStorage_read: FAIL '+String((e&&(e.name||e.code))||e)+' | '+String((e&&e.message)||'').slice(0,140)) }
+  var all=window.__czErr||[], er=all.slice(-20);
+  L.push('errors: showing '+er.length+' of '+all.length);
+  for(i=0;i<er.length;i++){
+    var x=er[i]||{};
+    L.push(' - ['+(x.tag||'?')+'] '+String(x.msg||'')+' @'+(x.t?new Date(x.t).toISOString():'?'));
+  }
+  return L.join('\n');
+}
+function czDiagWire(){
+  var b=document.getElementById('czDiagBtn'), box=document.getElementById('czDiagBox'),
+      tx=document.getElementById('czDiagTxt'), cp=document.getElementById('czDiagCopy'),
+      ms=document.getElementById('czDiagMsg');
+  if(!b||!box||!tx) return;
+  b.addEventListener('click',function(){
+    if(box.style.display==='none'){
+      try{ tx.value=czDiagText() }catch(e){ tx.value='ERR '+String((e&&e.message)||e) }
+      box.style.display='block';
+      if(ms) ms.textContent='';
+    } else { box.style.display='none' }
+  });
+  if(cp) cp.addEventListener('click',function(){
+    try{ tx.focus(); tx.select(); tx.setSelectionRange(0,tx.value.length) }catch(e){}
+    var done=false;
+    try{ done=document.execCommand('copy') }catch(e){}
+    if(!done && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(tx.value).then(function(){ if(ms) ms.textContent='اتنسخ' },function(){ if(ms) ms.textContent='اختار النص وانسخه' });
+      return;
+    }
+    if(ms) ms.textContent=done?'اتنسخ':'اختار النص وانسخه';
+  });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',czDiagWire); else czDiagWire();
 function czShowView(v){
   var n=0;
   (function run(){

@@ -118,7 +118,6 @@ def main():
         sg = by_id.get(it.get("sg") or "")
         if it.get("sid") in artitles and artitles[it["sid"]].get("t"):
             it["ta"] = artitles[it["sid"]]["t"]
-            it["tas"] = artitles[it["sid"]].get("src", "")
         if sg and sg.get("a"):
             it["aa"] = sg["a"]
             it.setdefault("a0", it.get("a"))
