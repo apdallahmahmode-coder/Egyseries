@@ -3,6 +3,7 @@ name: daily-data
 # Regenerates the two live data files that go stale on their own:
 #   now.json              «يعرض الآن» (cinema rail)
 #   schedule_section.json «على القنوات» (TV schedule, 30h validity)
+#   recent.json           «أحدث الإضافات» (newest works by first-seen date)
 # Runs without any agent or laptop being online. If it fails one day the 30h window
 # still covers the gap; two runs a day keep a wide margin.
 
@@ -34,6 +35,7 @@ jobs:
           set +e
           python3 tools/cinema_now.py;        echo "cinema_now exit=$?"
           python3 tools/schedule_section.py;  echo "schedule exit=$?"
+          python3 tools/recent_gen.py;        echo "recent exit=$?"
 
       - name: Sanity check the output
         run: |
@@ -60,6 +62,15 @@ jobs:
                   ok = False
           except Exception as e:
               print('schedule_section.json unreadable:', e); ok = False
+          try:
+              rec = json.load(open('recent.json', encoding='utf-8'))
+              print('recent.json rows:', len(rec))
+              if not rec:
+                  ok = False
+              for e in rec:
+                  datetime.date.fromisoformat(e['d'])
+          except Exception as e:
+              print('recent.json unreadable:', e); ok = False
           if not ok:
               print('refusing to commit: data looks empty or stale')
               sys.exit(1)
@@ -69,10 +80,10 @@ jobs:
         run: |
           git config user.name  "Egyseries"
           git config user.email "egyseries-app@users.noreply.github.com"
-          if git diff --quiet -- now.json schedule_section.json; then
+          if git diff --quiet -- now.json schedule_section.json recent.json data/recent_state.json; then
             echo "no change today"
             exit 0
           fi
-          git add now.json schedule_section.json
-          git commit -m "data: تحديث يومي — now.json + schedule_section.json"
+          git add now.json schedule_section.json recent.json data/recent_state.json
+          git commit -m "data: تحديث يومي — now.json + schedule_section.json + recent.json"
           git push
