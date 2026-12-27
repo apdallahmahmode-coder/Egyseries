@@ -1,0 +1,80 @@
+name: patch-diag-report
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: patch-diag-report
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add the diagnostics report to the account screen
+        run: |
+          cat > /tmp/patch.py <<'PY'
+          import json
+          pairs = [
+           [
+            "index.html",
+            "  <div id=\"czVer\" data-nonum",
+            "  <div id=\"czDiag\" dir=\"rtl\" style=\"margin:10px 0 0\">\n    <button class=\"btn2\" id=\"czDiagBtn\" style=\"font-size:12px;opacity:.85\">تقرير عن مشكلة في الحفظ</button>\n    <div id=\"czDiagBox\" style=\"display:none;margin-top:8px\">\n      <textarea id=\"czDiagTxt\" readonly dir=\"ltr\" style=\"width:100%;height:170px;box-sizing:border-box;font:600 11px monospace;direction:ltr;text-align:left;background:#12151c;color:#cfd6e4;border:1px solid #2a2f3a;border-radius:8px;padding:8px\"></textarea>\n      <div style=\"display:flex;gap:8px;margin-top:6px;align-items:center\"><button class=\"btn2\" id=\"czDiagCopy\" style=\"font-size:12px\">انسخ</button><span id=\"czDiagMsg\" style=\"font:700 12px Alm,sans-serif;color:#8fc7a0\"></span></div>\n    </div>\n  </div>\n  <div id=\"czVer\" data-nonum"
+           ],
+           [
+            "js/inline_06.js",
+            "function czShowView(v){",
+            "/* RULE (٢٧ ديسمبر): تقرير أعطال الحفظ من جهاز حقيقي — بيتبني لحظة الضغط، ومابيبعتش حاجة لوحده.\n   مفيش أي محتوى من المكتبة: أسماء المفاتيح وأحجامها بس. */\nfunction czDiagText(){\n  var L=[], i, k, n;\n  try{ L.push('build: '+((document.getElementById('czVerN')||{}).textContent||'?')) }catch(e){ L.push('build: ?') }\n  L.push('when: '+new Date().toISOString());\n  L.push('ua: '+navigator.userAgent);\n  try{\n    var pk='cz_diag_probe', pv='x'+Date.now();\n    localStorage.setItem(pk,pv);\n    var ok=localStorage.getItem(pk)===pv;\n    localStorage.removeItem(pk);\n    L.push('write_test: '+(ok?'ok':'MISMATCH'));\n  }catch(e){ L.push('write_test: FAIL '+String((e&&(e.name||e.code))||e)+' | '+String((e&&e.message)||'').slice(0,140)) }\n  try{\n    var tot=0, rows=[];\n    for(i=0;i<localStorage.length;i++){\n      k=localStorage.key(i); n=0;\n      try{ n=(localStorage.getItem(k)||'').length }catch(e){ n=-1 }\n      tot+=n; rows.push(k+'='+n);\n    }\n    L.push('localStorage_chars_total: '+tot);\n    L.push('localStorage_keys: '+rows.join(' | '));\n  }catch(e){ L.push('localStorage_read: FAIL '+String((e&&(e.name||e.code))||e)+' | '+String((e&&e.message)||'').slice(0,140)) }\n  var all=window.__czErr||[], er=all.slice(-20);\n  L.push('errors: showing '+er.length+' of '+all.length);\n  for(i=0;i<er.length;i++){\n    var x=er[i]||{};\n    L.push(' - ['+(x.tag||'?')+'] '+String(x.msg||'')+' @'+(x.t?new Date(x.t).toISOString():'?'));\n  }\n  return L.join('\\n');\n}\nfunction czDiagWire(){\n  var b=document.getElementById('czDiagBtn'), box=document.getElementById('czDiagBox'),\n      tx=document.getElementById('czDiagTxt'), cp=document.getElementById('czDiagCopy'),\n      ms=document.getElementById('czDiagMsg');\n  if(!b||!box||!tx) return;\n  b.addEventListener('click',function(){\n    if(box.style.display==='none'){\n      try{ tx.value=czDiagText() }catch(e){ tx.value='ERR '+String((e&&e.message)||e) }\n      box.style.display='block';\n      if(ms) ms.textContent='';\n    } else { box.style.display='none' }\n  });\n  if(cp) cp.addEventListener('click',function(){\n    try{ tx.focus(); tx.select(); tx.setSelectionRange(0,tx.value.length) }catch(e){}\n    var done=false;\n    try{ done=document.execCommand('copy') }catch(e){}\n    if(!done && navigator.clipboard && navigator.clipboard.writeText){\n      navigator.clipboard.writeText(tx.value).then(function(){ if(ms) ms.textContent='اتنسخ' },function(){ if(ms) ms.textContent='اختار النص وانسخه' });\n      return;\n    }\n    if(ms) ms.textContent=done?'اتنسخ':'اختار النص وانسخه';\n  });\n}\nif(document.readyState==='loading') document.addEventListener('DOMContentLoaded',czDiagWire); else czDiagWire();\nfunction czShowView(v){"
+           ]
+          ]
+          for p, o, n in pairs:
+              s = open(p, encoding='utf-8').read()
+              if n in s:
+                  print('already', p); continue
+              if o not in s:
+                  print('MISS', p); raise SystemExit(1)
+              s = s.replace(o, n, 1)
+              open(p, 'w', encoding='utf-8').write(s)
+              print('patched', p)
+
+          PY
+          python3 /tmp/patch.py
+          node --check js/inline_06.js && echo "syntax ok"
+
+      - name: Commit the report button
+        run: |
+          git config user.name  "Egyseries"
+          git config user.email "egyseries-app@users.noreply.github.com"
+          git add index.html js/inline_06.js
+          if git diff --cached --quiet; then echo "nothing changed"; else
+            git commit -m "feat: one-tap diagnostics report in the account screen"
+            git push
+          fi
+
+      - name: Bump BUILD and VER
+        run: |
+          cat > /tmp/bump.py <<'PY'
+          import re
+          s = open('js/inline_01.js', encoding='utf-8').read()
+          s2 = s.replace("var BUILD='2026-12-27-1757'", "var BUILD='2026-12-27-1806'")
+          if s2 == s:
+              print('BUILD not found'); raise SystemExit(1)
+          open('js/inline_01.js','w',encoding='utf-8').write(s2)
+          w = open('sw.js', encoding='utf-8').read()
+          w2 = w.replace('cz2-202612271757', 'cz2-202612271806')
+          if w2 == w:
+              print('VER not found'); raise SystemExit(1)
+          open('sw.js','w',encoding='utf-8').write(w2)
+          print('bumped')
+
+          PY
+          python3 /tmp/bump.py
+          git add js/inline_01.js sw.js
+          if git diff --cached --quiet; then echo "no bump"; else
+            git commit -m "build: رفع البيلد"
+            git push
+          fi

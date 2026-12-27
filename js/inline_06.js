@@ -1,14 +1,33 @@
 
-var UST={};
-try{ UST=JSON.parse(localStorage.getItem('cz_user_v1')||'{}') }catch(e){ UST={} }
+var UST={}, UREAD_FAIL=false, USAVE_FAIL=false;
+try{
+  var _uraw=localStorage.getItem('cz_user_v1');
+  if(_uraw) UST=JSON.parse(_uraw)||{};
+}catch(e){
+  /* قراءة فاشلة لا تعني مكتبة فاضية: بنحتفظ بالخام في مفتاح منفصل قبل أي كتابة. */
+  UREAD_FAIL=true; UST={};
+  try{ var _uraw2=localStorage.getItem('cz_user_v1');
+    if(_uraw2&&!localStorage.getItem('cz_user_v1_corrupt')) localStorage.setItem('cz_user_v1_corrupt',_uraw2); }catch(e2){}
+}
+/* كتابة واحدة للمكتبة: لو فشلت (حصة localStorage مثلًا) بنقول للمستخدم مرة واحدة بدل البلع. */
+function usave(){
+  try{ localStorage.setItem('cz_user_v1', JSON.stringify(UST)); return true }
+  catch(e){
+    if(!USAVE_FAIL){
+      USAVE_FAIL=true;
+      try{ toast('مساحة التخزين اتملّت — آخر تغيير مش اتحفظ. امسح كام حاجة من «قائمتي» وجرّب تاني.') }catch(e3){}
+    }
+    return false;
+  }
+}
 /* b708: ترحيل مرة واحدة — أي عمل في «قائمتي» كان متسجل في w بيتحوّل لـl (العلم الموحّد). */
-try{ var _mig=0; for(var _k in UST){ var _r=UST[_k]; if(_r && _r.w && !_r.l){ _r.l=true; _mig++ } } if(_mig){ try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e2){} } }catch(e){}
+try{ var _mig=0; for(var _k in UST){ var _r=UST[_k]; if(_r && _r.w && !_r.l){ _r.l=true; _mig++ } } if(_mig){ usave() } }catch(e){}
 /* RULE (١٥ ديسمبر b478): الرسم بيعمل سجل فاضي {} لكل معرّف بيلمسه، فالمخزن كان بيوصل ١٤٦ مفتاح
    منهم ١٢٦ فاضي. بنشيل الفاضي عند التحميل — أي سجل فيه علامة أو ختم وقت بيفضل زي ما هو. */
 try{ var _pr=0;
   for(var _pk in UST){ if(!UST.hasOwnProperty(_pk)) continue; var _pv=UST[_pk]||{};
     if(!_pv.r && !_pv.l && !_pv.w && !_pv.h && !_pv.ls && !_pv.c && !_pv.ts){ delete UST[_pk]; _pr++ } }
-  if(_pr) localStorage.setItem('cz_user_v1', JSON.stringify(UST));
+  if(_pr) usave();
 }catch(e){}
 /* Carry of the old app library (egy_my: {r:{id:{s,t,d}}, w:{id:ts}}) into cz_user_v1.
    Rules, because this used to be a one-shot and lost everything that came later:
@@ -54,7 +73,7 @@ function czOldMerge(){ if(localStorage.getItem('cz_oldmerge_done')==='1') return
       UST[id]=ny; WM[id]=Math.max(WM[id]||0,t2); n++;
     }
     if(n){
-      try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){}
+      usave();
       try{ localStorage.setItem('cz_mig2',JSON.stringify(WM)) }catch(e){}
     }
     return n;
@@ -85,12 +104,36 @@ window.czApplyRemote=function(map){
       if(typeof it.ls==='number'&&it.ls) nx.ls=it.ls;
       if(typeof it.c==='number'&&it.c) nx.c=it.c; if(!nx.r&&!nx.l&&!nx.w&&!nx.h&&!nx.ls&&!nx.c) continue; UST[id]=nx; n++;
     }
-    if(n) localStorage.setItem('cz_user_v1',JSON.stringify(UST)); try{ localStorage.setItem('cz_oldmerge_done','1') }catch(e){}
+    if(n) usave(); try{ localStorage.setItem('cz_oldmerge_done','1') }catch(e){}
   }catch(e){}
   try{ if(typeof libRender==='function') libRender() }catch(e){}
   return n;
 };
 czOldMerge();
+/* تنظيف النسخ المكررة (٢٧ ديسمبر): بعد ما الدمج يخلص، egy_my بيفضل نسخة كاملة من المكتبة
+   القديمة على الجهاز، و cz_mig2 خريطة أختام بتكبر مع كل عمل مدموج — الاتنين بياكلوا من نفس
+   حصة localStorage اللي بتخلص. بنمسحهم بس لما نتأكد إن كل عمل فيهم بقى موجود في cz_user_v1،
+   ولو أي عمل ناقص منمسحش حاجة. egy_my_backup بيفضل زي ما هو: ده الطريق اليدوي الوحيد
+   للرجوع (czRestoreOld). الاستعادة من نص خارجي (inline_18) بتعيد بناء egy_my بنفسها. */
+window.czDropOldCopies=function(){
+  try{
+    if(localStorage.getItem('cz_oldmerge_done')!=='1') return false;
+    var raw=localStorage.getItem('egy_my');
+    if(raw){
+      var old={}; try{ old=JSON.parse(raw)||{} }catch(e){ return false }
+      var miss=0, id, c, r=old.r||{}, w=old.w||{};
+      for(id in r){ if(!r.hasOwnProperty(id)) continue; c=UST[id];
+        if(!c||(!c.r&&!c.l&&!c.w&&!c.h&&!c.ls&&!c.c)) miss++; }
+      for(id in w){ if(!w.hasOwnProperty(id)) continue; c=UST[id];
+        if(!c||(!c.r&&!c.l&&!c.w&&!c.h&&!c.ls&&!c.c)) miss++; }
+      if(miss) return false;
+    }
+    localStorage.removeItem('egy_my');
+    localStorage.removeItem('cz_mig2');
+    return true;
+  }catch(e){ return false }
+};
+try{ czDropOldCopies() }catch(e){}
 /* fill the singers tile counts after the page is interactive, never before */
 /* RULE (مراجعة): كان فيه نداءات toast() من غير تعريف في نطاق الصفحة، فبتعمل ReferenceError
    وتاكل رسايل الفشل قبل ما تظهر. الغلاف ده بيوصلها لتنبيهات social.js. */
@@ -112,7 +155,7 @@ function rec(id){ id=wlid(id); return UST[id]||(UST[id]={}) }
    فالعمل اللي يتضاف من سطح ماكانش يظهر في قائمة السطح التاني. القارئ بقى ياخد الاتنين،
    والكاتب بيكتب الاتنين، وترحيل محلي بيحوّل القديم من w لـl. */
 function inList(id){ try{ var r=rec(id); return !!(r && (r.l || r.w)) }catch(e){ return false } }
-function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); /* b474: أول تغيير من غير حساب بيعلّم المكتبة إنها "local" */ try{ if(window.czSocial&&window.czSocial.libSetOwner&&!window.czSocial.libOwner()) window.czSocial.libSetOwner('local') }catch(e){} /* RULE (١٥ ديسمبر): للتقييم ختم خاص بيه — الدمج مع السيرفر بيقارن بيه هو */ if(k==='r') r.rts=r.ts; try{ localStorage.setItem('cz_user_v1',JSON.stringify(UST)) }catch(e){} /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} /* RULE (مراجعة): أي تغيير في ♥ بيعيد بناء مرآة favs في مستند المستخدم — مصدر واحد + مزامنة */ if(k==='l'){ try{ if(window.czFavMirror) window.czFavMirror() }catch(_e){} } }
+function setRec(id,k,v){ var r=rec(id); r[k]=v; r.ts=Date.now(); /* b474: أول تغيير من غير حساب بيعلّم المكتبة إنها "local" */ try{ if(window.czSocial&&window.czSocial.libSetOwner&&!window.czSocial.libOwner()) window.czSocial.libSetOwner('local') }catch(e){} /* RULE (١٥ ديسمبر): للتقييم ختم خاص بيه — الدمج مع السيرفر بيقارن بيه هو */ if(k==='r') r.rts=r.ts; usave(); /* every local change also goes to users/{uid}/items (social.js) */ try{ if(window.czCloudPush) window.czCloudPush(id) }catch(e){} /* RULE (مراجعة): أي تغيير في ♥ بيعيد بناء مرآة favs في مستند المستخدم — مصدر واحد + مزامنة */ if(k==='l'){ try{ if(window.czFavMirror) window.czFavMirror() }catch(_e){} } }
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function ph(t,y,k){ var s=String(t||''); var lat=!/[؀-ۿ]/.test(s); return '<div class="np2"><div class="npi2"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"/></svg></div><b'+(lat?' dir="ltr" style="unicode-bidi:isolate"':'')+'>'+esc(s)+'</b>'+(y?'<i>'+esc(String(y))+'</i>':'')+(k?'<em class="npk">'+esc(String(k))+'</em>':'')+'</div>' }
 /* سنة صالحة للعرض: الفاضي و0 و«0000»/«0001» مش سنة، فالسطر بيختفي بدل ما يتحوّل لتاريخ غلط */
@@ -586,7 +629,7 @@ else if(v!=='work'&&v!=='person'&&v!=='user'&&v!=='toon'&&v!=='trk'){ if(cur.v!=
           g2.innerHTML='<div class="lempty"><b>مش قادر يحمّل الأعمال دلوقتي</b>جرّب تحديث الصفحة.</div>';
       }catch(e){} },7000);
     }catch(e){} },700) }
-try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ trnLoad() }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
+try{ cartLoad(function(){ try{ fapply() }catch(e){} }) }catch(e){} try{ playLoad(function(){ if(fmode==='plays'){ try{ fapply() }catch(e){} } }) }catch(e){} } if(v==='box'){ try{ boLoad().then(boRender) }catch(e){} } if(v==='art'){ try{ arList() }catch(e){} } if(v==='singers'){ try{ if(window.czLoadMusic) czLoadMusic(); else setTimeout(function(){ try{ if(window.czLoadMusic) czLoadMusic() }catch(e2){} },800) }catch(e){} } if(v==='account'){ try{ libGo() }catch(e){} } if(v==='clas'){ try{ clRender() }catch(e){} } if(v==='singers'){ try{ sdLoad(function(){ srender(); try{ if(window.tzInit) tzInit() }catch(eT){} }) }catch(e){} try{ trnLoad() }catch(e){} try{ sxLoad(function(){ if(document.body.getAttribute('data-view')==='singers') srender() }) }catch(e){} } if(v==='lists'){ try{ listsIndex() }catch(e){} } setTimeout(kick,30); setTimeout(kick,260); document.querySelectorAll('.nav .nv').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-tab')===v || (v==='singer'&&n.getAttribute('data-tab')==='singers')) }); window.scrollTo(0,0) }
 document.querySelectorAll('.nav .nv').forEach(function(n){ n.addEventListener('click',function(){
   var t=n.getAttribute('data-tab'); if(t==='search'){ go('gsearch'); try{ if(window.czLoadMusic) czLoadMusic() }catch(e){} setTimeout(function(){var g=document.getElementById('gq'); if(g)g.focus()},60); return } if(t==='singers'){ try{ if(window.czLoadMusic) czLoadMusic() }catch(e){} } go(t) }) });
 document.querySelectorAll('[data-go]').forEach(function(e){ e.addEventListener('click',function(){ go(e.getAttribute('data-go')) }) });
@@ -2050,6 +2093,62 @@ function albumPaint(){
 window.__czErr=window.__czErr||[];
 function czErr(tag,e){ try{ window.__czErr.push({tag:tag,msg:String((e&&(e.message||e))||e).slice(0,200),t:Date.now()}) }catch(_){}
   try{ console.error('cz:'+tag,e) }catch(_){} }
+/* RULE (٢٧ ديسمبر): تقرير أعطال الحفظ من جهاز حقيقي — بيتبني لحظة الضغط، ومابيبعتش حاجة لوحده.
+   مفيش أي محتوى من المكتبة: أسماء المفاتيح وأحجامها بس. */
+function czDiagText(){
+  var L=[], i, k, n;
+  try{ L.push('build: '+((document.getElementById('czVerN')||{}).textContent||'?')) }catch(e){ L.push('build: ?') }
+  L.push('when: '+new Date().toISOString());
+  L.push('ua: '+navigator.userAgent);
+  try{
+    var pk='cz_diag_probe', pv='x'+Date.now();
+    localStorage.setItem(pk,pv);
+    var ok=localStorage.getItem(pk)===pv;
+    localStorage.removeItem(pk);
+    L.push('write_test: '+(ok?'ok':'MISMATCH'));
+  }catch(e){ L.push('write_test: FAIL '+String((e&&(e.name||e.code))||e)+' | '+String((e&&e.message)||'').slice(0,140)) }
+  try{
+    var tot=0, rows=[];
+    for(i=0;i<localStorage.length;i++){
+      k=localStorage.key(i); n=0;
+      try{ n=(localStorage.getItem(k)||'').length }catch(e){ n=-1 }
+      tot+=n; rows.push(k+'='+n);
+    }
+    L.push('localStorage_chars_total: '+tot);
+    L.push('localStorage_keys: '+rows.join(' | '));
+  }catch(e){ L.push('localStorage_read: FAIL '+String((e&&(e.name||e.code))||e)+' | '+String((e&&e.message)||'').slice(0,140)) }
+  var all=window.__czErr||[], er=all.slice(-20);
+  L.push('errors: showing '+er.length+' of '+all.length);
+  for(i=0;i<er.length;i++){
+    var x=er[i]||{};
+    L.push(' - ['+(x.tag||'?')+'] '+String(x.msg||'')+' @'+(x.t?new Date(x.t).toISOString():'?'));
+  }
+  return L.join('\n');
+}
+function czDiagWire(){
+  var b=document.getElementById('czDiagBtn'), box=document.getElementById('czDiagBox'),
+      tx=document.getElementById('czDiagTxt'), cp=document.getElementById('czDiagCopy'),
+      ms=document.getElementById('czDiagMsg');
+  if(!b||!box||!tx) return;
+  b.addEventListener('click',function(){
+    if(box.style.display==='none'){
+      try{ tx.value=czDiagText() }catch(e){ tx.value='ERR '+String((e&&e.message)||e) }
+      box.style.display='block';
+      if(ms) ms.textContent='';
+    } else { box.style.display='none' }
+  });
+  if(cp) cp.addEventListener('click',function(){
+    try{ tx.focus(); tx.select(); tx.setSelectionRange(0,tx.value.length) }catch(e){}
+    var done=false;
+    try{ done=document.execCommand('copy') }catch(e){}
+    if(!done && navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(tx.value).then(function(){ if(ms) ms.textContent='اتنسخ' },function(){ if(ms) ms.textContent='اختار النص وانسخه' });
+      return;
+    }
+    if(ms) ms.textContent=done?'اتنسخ':'اختار النص وانسخه';
+  });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',czDiagWire); else czDiagWire();
 function czShowView(v){
   var n=0;
   (function run(){

@@ -13,7 +13,15 @@
     G.cast=(function(){ var m={},out=[]; for(var i=0;i<a.length;i++){ var cs=String(a[i].c||'').split(/[،,]/);
       for(var k=0;k<cs.length;k++){ var nm=cs[k].trim(); if(nm.length<3) continue; if(!m[nm]){ m[nm]={n:nm,c:0}; out.push(m[nm]) } m[nm].c++ } } return out })() }
   var ML={busy:0,done:0,wait:[],timer:0};
-  function musicLater(){ if(ML.done||ML.busy||ML.timer) return; ML.timer=setTimeout(function(){ ML.timer=0; loadMusic() }, 3500) }
+  /* RULE (٢٧ ديسمبر): songs.json + albums_v10.json مع بعض ٣٦ ميجا. كانوا بيتنزّلوا بعد ٣.٥ ثانية
+     من فتح الصفحة لأي حد، حتى اللي داخل يشوف فيلم بس. بقوا بيتنزّلوا بس على شاشة بتستخدمهم
+     (المطربين، صفحة مطرب، ألبوم، أو البحث) — والتاب نفسه بينده czLoadMusic مباشرة. */
+  function musicLater(){
+    if(ML.done||ML.busy||ML.timer) return;
+    var v=''; try{ v=document.body.getAttribute('data-view')||'' }catch(e){}
+    if(v!=='singers'&&v!=='singer'&&v!=='album'&&v!=='gsearch') return;
+    ML.timer=setTimeout(function(){ ML.timer=0; loadMusic() }, 600)
+  }
   function loadMusic(cb){
     if(ML.done){ if(cb){ try{ cb() }catch(e){} } return }
     if(cb) ML.wait.push(cb);
