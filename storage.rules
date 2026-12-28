@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// صور لوحة التحرير (البوستر وصور المطربين) — قراءة عامة، والرفع لصاحب التطبيق بس.
+// الحد: صورة webp أو jpeg وأقل من ٣٠٠ ك.ب. الرفع بيتم من المتصفح بعد التصغير.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /ov/posters/{file} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.uid == 'mJXpoeeRRBeNkTW6Q3DX4Npfl833'
+        && request.resource.size < 300 * 1024
+        && request.resource.contentType.matches('image/(webp|jpeg)');
+    }
+    match /ov/artists/{file} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.uid == 'mJXpoeeRRBeNkTW6Q3DX4Npfl833'
+        && request.resource.size < 300 * 1024
+        && request.resource.contentType.matches('image/(webp|jpeg)');
+    }
+  }
+}
