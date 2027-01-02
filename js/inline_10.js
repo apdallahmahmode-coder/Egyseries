@@ -2655,7 +2655,7 @@ try{ document.addEventListener('click',function(e){
   var key=b.getAttribute('data-nmore'); var host=document.getElementById('newrail'); if(!host) return;
   var grpEl=b.closest('.nowgrp'); if(!grpEl) return;
   var row=grpEl.querySelector('.nowrow'); if(!row) return;
-  var all=(key==='cine')?(window.__nowCine||[]):(window.__nowPlat||[]);
+  var all=(key==='cine')?(window.__nowCine||[]):(key==='fx')?(window.__nowFx||[]):(window.__nowPlat||[]);
   var have=row.querySelectorAll('.ncd, .nowc, .ccard').length;
   var next=Math.min(have+8, all.length), buf='';
   for(var j=have;j<next;j++) buf+=nowCard(all[j]);
@@ -2698,7 +2698,7 @@ function nowPaint(){
   /* RULE (١٨ ديسمبر، طلب المالك): اللي ليه بوستر الأول، واللي من غير بوستر آخر القايمة. */
   try{ if(typeof pfirst==='function'){ cine=pfirst(cine,function(x){ return !!(x&&x.u) }); fxnow=pfirst(fxnow,function(x){ return !!(x&&x.u) }); plat=pfirst(plat,function(x){ return !!(x&&x.u) }); } }catch(e){}
   var NOWSTEP=8, nowAll={cine:cine, fx:fxnow, plat:plat};
-  try{ window.__nowCine=cine; window.__nowPlat=plat }catch(e){}
+  try{ window.__nowCine=cine; window.__nowPlat=plat; window.__nowFx=fxnow }catch(e){}
   function grp(title,key){
     var list=nowAll[key]; if(!list.length) return '';
     var shown=Math.min(NOWSTEP,list.length), h='<div class="nowgrp" data-ngrp="'+key+'"><div class="nowh">'+esc(title)+'</div><div class="nowrow">';
